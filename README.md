@@ -58,6 +58,8 @@ unset PACE_ZONE_STUDY_DIR
 
 The [Chinese guide](README.zh-CN.md) includes the PowerShell equivalent. The archived Set-TabM and SA-SetTree reports used an earlier 7,559-group benchmark. Their scores are comparable within that cohort. [Set-TabM report](outputs/verification/评测报告.md) · [SA-SetTree report](outputs/custom_tree_study_20261130/verification/魔改集合树实验报告.md)
 
+**Which PACE-Zone run produced the headline score?** The 85.34% figure comes from rescoring the predictions in `outputs/pace_zone_final_20261203/`. The checked-in Stage 1 script matches the SHA-256 recorded for a later PACE reference run in the MGeo comparison. Both runs cover the same 9,637 sites. Their primary school sets differ at 129 sites (58 in Shenzhen, 14 in Changsha, and 57 in Hangzhou). Both prediction sets and their original seals are included. [Headline run](outputs/pace_zone_final_20261203/stage1_blind/) · [Later reference run](outputs/mgeo_calibrated_20261203/pace_reference/stage1_blind/)
+
 ## Where to make changes
 
 | If you are working on… | Start here |

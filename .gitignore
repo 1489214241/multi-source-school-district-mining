@@ -52,3 +52,14 @@ Thumbs.db
 /outputs/mgeo_baseline_20261203/stage1_blind/folds/
 /outputs/mgeo_baseline_20261203/stage1_blind/public_inputs/*.pkl
 /outputs/**/run.lock
+
+# The completed PACE reference is independent of the in-progress MGeo training.
+!/outputs/mgeo_calibrated_20261203/
+/outputs/mgeo_calibrated_20261203/*
+!/outputs/mgeo_calibrated_20261203/pace_reference/
+/outputs/mgeo_calibrated_20261203/pace_reference/*
+!/outputs/mgeo_calibrated_20261203/pace_reference/stage1_blind/
+/outputs/mgeo_calibrated_20261203/pace_reference/stage1_blind/*
+!/outputs/mgeo_calibrated_20261203/pace_reference/stage1_blind/predictions/
+!/outputs/mgeo_calibrated_20261203/pace_reference/stage1_blind/opened_files_audit.json
+!/outputs/mgeo_calibrated_20261203/pace_reference/stage1_blind/seal_stage1.json

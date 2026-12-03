@@ -22,6 +22,8 @@ python -X utf8 scripts/inspect_real_case.py --district 龙华区 --name 尚峻�
 python -B -X utf8 scripts/run_pace_zone_stage2.py --output-dir outputs/local-replay
 ```
 
+85.34% Jaccard 对应 `pace_zone_final_20261203` 的封存预测。仓库当前训练脚本的 SHA-256 对应后来用于 MGeo 对照的一版 PACE 运行。两次覆盖同样的 9,637 个点，主模型在 129 个点上选出的学校集合有差异（深圳 58、长沙 14、杭州 57）。两版预测均可按 `district + site_id` 对照。[主报告对应的预测](outputs/pace_zone_final_20261203/stage1_blind/) · [当前脚本对应的参照预测](outputs/mgeo_calibrated_20261203/pace_reference/stage1_blind/)
+
 两人协作时，有写权限的成员在本地新建分支（例如 `git switch -c feature/policy-parser`），修改并提交后运行 `git push -u origin HEAD`，再在 GitHub 上向 `main` 发起 Pull Request。使用个人 Fork 的成员可以从自己的仓库分支向本仓库发起 Pull Request。[英文安装与训练说明](README.md)
 
 ---
