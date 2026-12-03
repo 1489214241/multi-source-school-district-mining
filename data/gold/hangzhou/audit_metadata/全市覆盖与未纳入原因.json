@@ -1,0 +1,413 @@
+[
+  {
+    "district_code": "330102",
+    "district_name": "上城区",
+    "school_campuses": 66,
+    "policy_scope_nonempty": 66,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 66
+    },
+    "official_named_scope_rows": 871,
+    "collection_status": "collected_main_platform",
+    "release_status": "no_gold_in_this_version",
+    "reason": "已取得目录，但本次无原序拓扑有效的学区面；保留政策与学校资料。"
+  },
+  {
+    "district_code": "330105",
+    "district_name": "拱墅区",
+    "school_campuses": 58,
+    "policy_scope_nonempty": 58,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 25,
+      "valid_native_sequence": 28,
+      "invalid_native_sequence": 5
+    },
+    "official_named_scope_rows": 1032,
+    "collection_status": "collected_main_platform",
+    "release_status": "included_explicit_partial_map_scope",
+    "release_statistics": {
+      "district": "拱墅区",
+      "district_code": "330105",
+      "scope_id": "hz2026:330105:valid_native_rendering_scope:v2",
+      "role": "primary",
+      "platform_school_campuses": 58,
+      "scope_school_campuses": 28,
+      "scope_schools_with_points": 28,
+      "scope_schools_without_catalog_point": [],
+      "source_area_candidate_records": 1308,
+      "source_area_coordinate_groups": 1304,
+      "source_area_covered_groups": 621,
+      "source_area_uncovered_groups": 683,
+      "matched_records_citywide_pool": 623,
+      "gold_coordinate_groups": 622,
+      "multiple_school_groups": 0,
+      "cross_source_area_coordinate_groups": 1,
+      "groups_in_invalid_geometry_envelope": 19,
+      "global_label_set_complete": false
+    }
+  },
+  {
+    "district_code": "330106",
+    "district_name": "西湖区",
+    "school_campuses": 58,
+    "policy_scope_nonempty": 58,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 57,
+      "invalid_native_sequence": 1
+    },
+    "official_named_scope_rows": 602,
+    "collection_status": "collected_main_platform",
+    "release_status": "no_gold_in_this_version",
+    "reason": "已取得目录，但本次无原序拓扑有效的学区面；保留政策与学校资料。"
+  },
+  {
+    "district_code": "330108",
+    "district_name": "滨江区",
+    "school_campuses": 27,
+    "policy_scope_nonempty": 27,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 22,
+      "valid_native_sequence": 4,
+      "invalid_native_sequence": 1
+    },
+    "official_named_scope_rows": 394,
+    "collection_status": "collected_main_platform",
+    "release_status": "included_explicit_partial_map_scope",
+    "release_statistics": {
+      "district": "滨江区",
+      "district_code": "330108",
+      "scope_id": "hz2026:330108:valid_native_rendering_scope:v2",
+      "role": "supplementary_small_scope",
+      "platform_school_campuses": 27,
+      "scope_school_campuses": 4,
+      "scope_schools_with_points": 4,
+      "scope_schools_without_catalog_point": [],
+      "source_area_candidate_records": 344,
+      "source_area_coordinate_groups": 343,
+      "source_area_covered_groups": 92,
+      "source_area_uncovered_groups": 251,
+      "matched_records_citywide_pool": 93,
+      "gold_coordinate_groups": 93,
+      "multiple_school_groups": 39,
+      "cross_source_area_coordinate_groups": 1,
+      "groups_in_invalid_geometry_envelope": 0,
+      "global_label_set_complete": false
+    }
+  },
+  {
+    "district_code": "3301A5",
+    "district_name": "钱塘区",
+    "school_campuses": 30,
+    "policy_scope_nonempty": 30,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 27,
+      "valid_native_sequence": 3
+    },
+    "official_named_scope_rows": 336,
+    "collection_status": "collected_main_platform",
+    "release_status": "included_explicit_partial_map_scope",
+    "release_statistics": {
+      "district": "钱塘区",
+      "district_code": "3301A5",
+      "scope_id": "hz2026:3301A5:valid_native_rendering_scope:v2",
+      "role": "supplementary_small_scope",
+      "platform_school_campuses": 30,
+      "scope_school_campuses": 3,
+      "scope_schools_with_points": 3,
+      "scope_schools_without_catalog_point": [],
+      "source_area_candidate_records": 313,
+      "source_area_coordinate_groups": 313,
+      "source_area_covered_groups": 22,
+      "source_area_uncovered_groups": 291,
+      "matched_records_citywide_pool": 22,
+      "gold_coordinate_groups": 22,
+      "multiple_school_groups": 0,
+      "cross_source_area_coordinate_groups": 0,
+      "groups_in_invalid_geometry_envelope": 0,
+      "global_label_set_complete": false
+    }
+  },
+  {
+    "district_code": "330109",
+    "district_name": "萧山区",
+    "school_campuses": 91,
+    "policy_scope_nonempty": 91,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 29,
+      "valid_native_sequence": 47,
+      "invalid_native_sequence": 15
+    },
+    "official_named_scope_rows": 1789,
+    "collection_status": "collected_main_platform",
+    "release_status": "included_explicit_partial_map_scope",
+    "release_statistics": {
+      "district": "萧山区",
+      "district_code": "330109",
+      "scope_id": "hz2026:330109:valid_native_rendering_scope:v2",
+      "role": "primary",
+      "platform_school_campuses": 91,
+      "scope_school_campuses": 47,
+      "scope_schools_with_points": 43,
+      "scope_schools_without_catalog_point": [
+        "hz:330109:2133005423001",
+        "hz:330109:2133005454001",
+        "hz:330109:2133005497001",
+        "hz:330109:2133005498001"
+      ],
+      "source_area_candidate_records": 1261,
+      "source_area_coordinate_groups": 1255,
+      "source_area_covered_groups": 508,
+      "source_area_uncovered_groups": 747,
+      "matched_records_citywide_pool": 515,
+      "gold_coordinate_groups": 511,
+      "multiple_school_groups": 19,
+      "cross_source_area_coordinate_groups": 3,
+      "groups_in_invalid_geometry_envelope": 165,
+      "global_label_set_complete": false
+    }
+  },
+  {
+    "district_code": "330110",
+    "district_name": "余杭区",
+    "school_campuses": 0,
+    "policy_scope_nonempty": 0,
+    "geometry_status_counts": {},
+    "official_named_scope_rows": 0,
+    "collection_status": "separate_platform_not_in_this_catalog",
+    "release_status": "no_gold_in_this_version",
+    "reason": "独立子平台已取得学校目录和范围样本，本次未取得可用原生学区面；0不代表本区没有学校。"
+  },
+  {
+    "district_code": "3301A6",
+    "district_name": "临平区",
+    "school_campuses": 0,
+    "policy_scope_nonempty": 0,
+    "geometry_status_counts": {},
+    "official_named_scope_rows": 0,
+    "collection_status": "separate_platform_not_in_this_catalog",
+    "release_status": "no_gold_in_this_version",
+    "reason": "独立子平台已取得学校目录和范围样本，本次未取得可用原生学区面；0不代表本区没有学校。"
+  },
+  {
+    "district_code": "330111",
+    "district_name": "富阳区",
+    "school_campuses": 48,
+    "policy_scope_nonempty": 48,
+    "geometry_status_counts": {
+      "valid_native_sequence": 38,
+      "missing_or_degenerate": 3,
+      "invalid_native_sequence": 7
+    },
+    "official_named_scope_rows": 855,
+    "collection_status": "collected_main_platform",
+    "release_status": "included_explicit_partial_map_scope",
+    "release_statistics": {
+      "district": "富阳区",
+      "district_code": "330111",
+      "scope_id": "hz2026:330111:valid_native_rendering_scope:v2",
+      "role": "primary",
+      "platform_school_campuses": 48,
+      "scope_school_campuses": 38,
+      "scope_schools_with_points": 25,
+      "scope_schools_without_catalog_point": [
+        "hz:330111:2133000642001",
+        "hz:330111:2133000767001",
+        "hz:330111:2133001895001",
+        "hz:330111:2133001943001",
+        "hz:330111:2133002126001",
+        "hz:330111:2133002713001",
+        "hz:330111:2133002905002",
+        "hz:330111:2133002924001",
+        "hz:330111:2133002958001",
+        "hz:330111:2133003337001",
+        "hz:330111:2133003460001",
+        "hz:330111:2133003744001",
+        "hz:330111:2133004598001"
+      ],
+      "source_area_candidate_records": 448,
+      "source_area_coordinate_groups": 438,
+      "source_area_covered_groups": 349,
+      "source_area_uncovered_groups": 89,
+      "matched_records_citywide_pool": 357,
+      "gold_coordinate_groups": 349,
+      "multiple_school_groups": 5,
+      "cross_source_area_coordinate_groups": 0,
+      "groups_in_invalid_geometry_envelope": 37,
+      "global_label_set_complete": false
+    }
+  },
+  {
+    "district_code": "330112",
+    "district_name": "临安区",
+    "school_campuses": 43,
+    "policy_scope_nonempty": 43,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 14,
+      "valid_native_sequence": 24,
+      "invalid_native_sequence": 5
+    },
+    "official_named_scope_rows": 844,
+    "collection_status": "collected_main_platform",
+    "release_status": "included_explicit_partial_map_scope",
+    "release_statistics": {
+      "district": "临安区",
+      "district_code": "330112",
+      "scope_id": "hz2026:330112:valid_native_rendering_scope:v2",
+      "role": "primary",
+      "platform_school_campuses": 43,
+      "scope_school_campuses": 24,
+      "scope_schools_with_points": 17,
+      "scope_schools_without_catalog_point": [
+        "hz:330112:2133000997001",
+        "hz:330112:2133001636001",
+        "hz:330112:2133001933001",
+        "hz:330112:2133002122001",
+        "hz:330112:2133002131003",
+        "hz:330112:2133002241001",
+        "hz:330112:2133002870002"
+      ],
+      "source_area_candidate_records": 769,
+      "source_area_coordinate_groups": 768,
+      "source_area_covered_groups": 285,
+      "source_area_uncovered_groups": 483,
+      "matched_records_citywide_pool": 285,
+      "gold_coordinate_groups": 285,
+      "multiple_school_groups": 36,
+      "cross_source_area_coordinate_groups": 0,
+      "groups_in_invalid_geometry_envelope": 1,
+      "global_label_set_complete": false
+    }
+  },
+  {
+    "district_code": "3301A2",
+    "district_name": "名胜区",
+    "school_campuses": 2,
+    "policy_scope_nonempty": 2,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 2
+    },
+    "official_named_scope_rows": 34,
+    "collection_status": "collected_main_platform",
+    "release_status": "no_gold_in_this_version",
+    "reason": "已取得目录，但本次无原序拓扑有效的学区面；保留政策与学校资料。"
+  },
+  {
+    "district_code": "330122",
+    "district_name": "桐庐县",
+    "school_campuses": 26,
+    "policy_scope_nonempty": 25,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 10,
+      "valid_native_sequence": 14,
+      "invalid_native_sequence": 2
+    },
+    "official_named_scope_rows": 685,
+    "collection_status": "collected_main_platform",
+    "release_status": "included_explicit_partial_map_scope",
+    "release_statistics": {
+      "district": "桐庐县",
+      "district_code": "330122",
+      "scope_id": "hz2026:330122:valid_native_rendering_scope:v2",
+      "role": "primary",
+      "platform_school_campuses": 26,
+      "scope_school_campuses": 14,
+      "scope_schools_with_points": 12,
+      "scope_schools_without_catalog_point": [
+        "hz:330122:2133001951001",
+        "hz:330122:2133003874001"
+      ],
+      "source_area_candidate_records": 375,
+      "source_area_coordinate_groups": 372,
+      "source_area_covered_groups": 191,
+      "source_area_uncovered_groups": 181,
+      "matched_records_citywide_pool": 192,
+      "gold_coordinate_groups": 191,
+      "multiple_school_groups": 0,
+      "cross_source_area_coordinate_groups": 0,
+      "groups_in_invalid_geometry_envelope": 0,
+      "global_label_set_complete": false
+    }
+  },
+  {
+    "district_code": "330127",
+    "district_name": "淳安县",
+    "school_campuses": 32,
+    "policy_scope_nonempty": 32,
+    "geometry_status_counts": {
+      "invalid_native_sequence": 5,
+      "missing_or_degenerate": 13,
+      "valid_native_sequence": 14
+    },
+    "official_named_scope_rows": 1539,
+    "collection_status": "collected_main_platform",
+    "release_status": "included_explicit_partial_map_scope",
+    "release_statistics": {
+      "district": "淳安县",
+      "district_code": "330127",
+      "scope_id": "hz2026:330127:valid_native_rendering_scope:v2",
+      "role": "supplementary_small_scope",
+      "platform_school_campuses": 32,
+      "scope_school_campuses": 14,
+      "scope_schools_with_points": 2,
+      "scope_schools_without_catalog_point": [
+        "hz:330127:2133006048002",
+        "hz:330127:2133006054001",
+        "hz:330127:2133006055001",
+        "hz:330127:2133006073001",
+        "hz:330127:2133006074001",
+        "hz:330127:2133006076001",
+        "hz:330127:2133006080001",
+        "hz:330127:2133006082001",
+        "hz:330127:2133006084001",
+        "hz:330127:2133006085001",
+        "hz:330127:3133000598001",
+        "hz:330127:3133000864001"
+      ],
+      "source_area_candidate_records": 73,
+      "source_area_coordinate_groups": 73,
+      "source_area_covered_groups": 35,
+      "source_area_uncovered_groups": 38,
+      "matched_records_citywide_pool": 35,
+      "gold_coordinate_groups": 35,
+      "multiple_school_groups": 0,
+      "cross_source_area_coordinate_groups": 0,
+      "groups_in_invalid_geometry_envelope": 2,
+      "global_label_set_complete": false
+    }
+  },
+  {
+    "district_code": "330182",
+    "district_name": "建德市",
+    "school_campuses": 26,
+    "policy_scope_nonempty": 26,
+    "geometry_status_counts": {
+      "missing_or_degenerate": 22,
+      "valid_native_sequence": 4
+    },
+    "official_named_scope_rows": 558,
+    "collection_status": "collected_main_platform",
+    "release_status": "included_explicit_partial_map_scope",
+    "release_statistics": {
+      "district": "建德市",
+      "district_code": "330182",
+      "scope_id": "hz2026:330182:valid_native_rendering_scope:v2",
+      "role": "supplementary_small_scope",
+      "platform_school_campuses": 26,
+      "scope_school_campuses": 4,
+      "scope_schools_with_points": 3,
+      "scope_schools_without_catalog_point": [
+        "hz:330182:2133004057001"
+      ],
+      "source_area_candidate_records": 31,
+      "source_area_coordinate_groups": 31,
+      "source_area_covered_groups": 5,
+      "source_area_uncovered_groups": 26,
+      "matched_records_citywide_pool": 5,
+      "gold_coordinate_groups": 5,
+      "multiple_school_groups": 0,
+      "cross_source_area_coordinate_groups": 0,
+      "groups_in_invalid_geometry_envelope": 0,
+      "global_label_set_complete": false
+    }
+  }
+]

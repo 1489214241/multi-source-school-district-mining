@@ -1,0 +1,182 @@
+{
+  "profile": "tabular-data-package",
+  "name": "multisource-school-zoning-public-catalog",
+  "title": "三城十二区（深圳、长沙、杭州）公开小区、学校与招生政策统一标准表",
+  "version": "3.0.0",
+  "resources": [
+    {
+      "name": "sites",
+      "path": "sites.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "district",
+            "type": "string"
+          },
+          {
+            "name": "site_id",
+            "type": "string"
+          },
+          {
+            "name": "row_index",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "group_id",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "epsg",
+            "type": "integer"
+          },
+          {
+            "name": "administrative_district",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "district",
+          "site_id"
+        ]
+      },
+      "rows": 9637,
+      "bytes": 1340286,
+      "hash": "sha256:e7946d6cc418eeda76c99f932984acb258326de959ae2f1668027a92c3d44d12"
+    },
+    {
+      "name": "schools",
+      "path": "schools.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "district",
+            "type": "string"
+          },
+          {
+            "name": "school_id",
+            "type": "string"
+          },
+          {
+            "name": "column_index",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "epsg",
+            "type": "integer"
+          }
+        ],
+        "primaryKey": [
+          "district",
+          "school_id"
+        ]
+      },
+      "rows": 772,
+      "bytes": 96492,
+      "hash": "sha256:4ec06a3d71c209639d702ce9689b67eaa1faa91e66c82ead2fcad758353aa919"
+    },
+    {
+      "name": "policy",
+      "path": "policy.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "district",
+            "type": "string"
+          },
+          {
+            "name": "school_id",
+            "type": "string"
+          },
+          {
+            "name": "entry",
+            "type": "integer"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "district",
+          "school_id",
+          "entry"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "district",
+              "school_id"
+            ],
+            "reference": {
+              "resource": "schools",
+              "fields": [
+                "district",
+                "school_id"
+              ]
+            }
+          }
+        ]
+      },
+      "rows": 1122,
+      "bytes": 295852,
+      "hash": "sha256:4a678b5d998977560bf79fec594e1b234e159031e1dfcb3827c09f4e31ca5c69"
+    }
+  ]
+}

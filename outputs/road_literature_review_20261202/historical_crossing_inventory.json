@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02",
+  "scope": "Previously collected OpenStreetMap source files selected by the historical manifests in F:/学区划片描述, with all source SHA-256 checked; no new requests or model predictions.",
+  "unit": "A node with highway=crossing or a way with footway=crossing in any archived version, deduplicated separately by type and OSM ID. The two counts can describe the same physical facility. These archives cover different geographic footprints. Data do not determine citywide completeness, end-to-end accessibility or school assignment.",
+  "长沙": {
+    "source_manifest": "科研推进/长沙四至道路类型统计_20261028/road_cache.json.gz",
+    "manifest_sha256": "d0f5edf829d1778a450a494f935c372c7f7a2d3e499eb55793eb3dbcfdfcfaa3",
+    "source_files_verified": 48,
+    "distinct_osm_ids": {
+      "nodes_highway_crossing": 509,
+      "ways_footway_crossing": 124
+    },
+    "source_files_with_tag": {
+      "nodes_highway_crossing": 37,
+      "ways_footway_crossing": 19
+    }
+  },
+  "杭州": {
+    "source_manifest": "科研推进/路段绑定与范围执行验证_20261031/prefit.json",
+    "manifest_sha256": "b5737eccee753c07e2030e1e5c7fd2301825884ca701c1317c4599e0b97a17fd",
+    "source_files_verified": 71,
+    "distinct_osm_ids": {
+      "nodes_highway_crossing": 1287,
+      "ways_footway_crossing": 454
+    },
+    "source_files_with_tag": {
+      "nodes_highway_crossing": 44,
+      "ways_footway_crossing": 40
+    }
+  }
+}

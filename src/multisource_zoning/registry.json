@@ -1,0 +1,122 @@
+{
+  "schema": "multisource_zoning_final_registry_v2_pure_policy",
+  "method_name": "SetTabM_PurePolicy_ZeroVerification_V2",
+  "protocol": "pure_policy_full_cohort_lodo",
+  "seeds": [
+    2026112201,
+    2026112202,
+    2026112203
+  ],
+  "pubref_weight_grid": [
+    [
+      1.0,
+      0.25
+    ],
+    [
+      0.85,
+      0.45
+    ],
+    [
+      0.75,
+      0.25
+    ],
+    [
+      0.75,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "views": [
+    {
+      "view_id": "shenzhen_pure_policy",
+      "city_key": "shenzhen",
+      "city_name_zh": "深圳",
+      "split_id": "shenzhen_pure_policy_full",
+      "pack_family": "pack_type_s",
+      "city_regime": "multi",
+      "districts": [
+        "龙华区",
+        "龙岗区",
+        "光明区",
+        "坪山区"
+      ],
+      "compiled_dir": "data/shenzhen/compiled_v13",
+      "source_supervision_dir": "data/shenzhen/source_supervision",
+      "policy_cnf_path": "data/shenzhen/compiled_v13/policy_cnf_schools.json",
+      "checkpoints_dir": "checkpoints/shenzhen",
+      "train_steps": 900,
+      "eval_steps": [
+        360,
+        540,
+        720,
+        900
+      ],
+      "expected_stage1_rows": 2047,
+      "expected_scored_rows": 2035,
+      "expected_scored_groups": 2035
+    },
+    {
+      "view_id": "changsha_pure_policy",
+      "city_key": "changsha",
+      "city_name_zh": "长沙",
+      "split_id": "changsha_pure_policy_full",
+      "pack_family": "pack_type_c",
+      "city_regime": "single",
+      "districts": [
+        "天心区",
+        "芙蓉区",
+        "雨花区",
+        "开福区"
+      ],
+      "compiled_dir": "data/changsha/compiled_v13",
+      "source_supervision_dir": "data/changsha/source_supervision",
+      "policy_cnf_path": null,
+      "checkpoints_dir": "checkpoints/changsha",
+      "train_steps": 640,
+      "eval_steps": [
+        240,
+        380,
+        520,
+        640
+      ],
+      "expected_stage1_rows": 3931,
+      "expected_scored_rows": 3864,
+      "expected_scored_groups": 3762
+    },
+    {
+      "view_id": "hangzhou_pure_policy",
+      "city_key": "hangzhou",
+      "city_name_zh": "杭州",
+      "split_id": "hangzhou_pure_policy_full",
+      "pack_family": "pack_type_h",
+      "city_regime": "single",
+      "districts": [
+        "拱墅区",
+        "萧山区",
+        "富阳区",
+        "临安区"
+      ],
+      "compiled_dir": "data/hangzhou/compiled_v13",
+      "source_supervision_dir": "data/hangzhou/source_supervision",
+      "policy_cnf_path": null,
+      "checkpoints_dir": "checkpoints/hangzhou",
+      "train_steps": 480,
+      "eval_steps": [
+        160,
+        280,
+        380,
+        480
+      ],
+      "expected_stage1_rows": 3659,
+      "expected_scored_rows": 1776,
+      "expected_scored_groups": 1762
+    }
+  ]
+}

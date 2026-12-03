@@ -1,0 +1,8 @@
+# Preserve the byte-level SHA-256 seals across Windows, macOS and Linux.
+* text=auto eol=lf
+data/** -text
+checkpoints/** -text
+outputs/** -text
+src/multisource_zoning/registry.json -text
+*.png binary
+*.pdf binary

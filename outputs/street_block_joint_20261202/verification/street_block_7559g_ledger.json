@@ -1,0 +1,4179 @@
+{
+  "schema": "street_block_joint_7559g_master_ledger_v1",
+  "scored_utc": "2026-12-02T01:54:48Z",
+  "elapsed_sec": 21.66,
+  "gate_a": {
+    "schema": "street_block_joint_gate_a_audit_v1",
+    "audited_utc": "2026-12-02T01:54:27Z",
+    "passed": true,
+    "issues": [],
+    "stage1_seal_sha256": "91475684639beee78b99ba3bf7f4df6a1b05c37e59f97eb5c13d7a85c4cfc4cb",
+    "contract_sha256": "455ea5e599406fa1132cacca22d7b952c8f06f1cc3695742b223e08ad5eb0390",
+    "opened_files_checked": 138,
+    "checkpoints_verified": 36,
+    "max_reload_err": 0.0,
+    "per_fold_source_supervision_isolation": true,
+    "zero_policy_and_empty_violations": true,
+    "stage1_elapsed_sec": 1001.69
+  },
+  "metrics_by_scope": {
+    "Shenzhen": {
+      "Hybrid_Frozen_Orig": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1440,
+        "multischool_pred_records": 1090,
+        "jaccard_pct": 81.5792,
+        "precision_pct": 88.5753,
+        "recall_pct": 84.1097,
+        "exact_pct": 70.7617,
+        "rational_jaccard": "199415563/244444200",
+        "rational_exact": "288/407"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1437,
+        "multischool_pred_records": 1090,
+        "jaccard_pct": 81.5423,
+        "precision_pct": 88.5426,
+        "recall_pct": 84.1548,
+        "exact_pct": 70.6143,
+        "rational_jaccard": "199325473/244444200",
+        "rational_exact": "1437/2035"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1440,
+        "multischool_pred_records": 1092,
+        "jaccard_pct": 81.6037,
+        "precision_pct": 88.5999,
+        "recall_pct": 84.1588,
+        "exact_pct": 70.7617,
+        "rational_jaccard": "199475623/244444200",
+        "rational_exact": "288/407"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1409,
+        "multischool_pred_records": 1106,
+        "jaccard_pct": 81.1049,
+        "precision_pct": 88.2653,
+        "recall_pct": 83.8449,
+        "exact_pct": 69.2383,
+        "rational_jaccard": "594768311/733332600",
+        "rational_exact": "1409/2035"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1407,
+        "multischool_pred_records": 1105,
+        "jaccard_pct": 81.1024,
+        "precision_pct": 88.2653,
+        "recall_pct": 83.8203,
+        "exact_pct": 69.14,
+        "rational_jaccard": "594750293/733332600",
+        "rational_exact": "1407/2035"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1413,
+        "multischool_pred_records": 1108,
+        "jaccard_pct": 81.3219,
+        "precision_pct": 88.4127,
+        "recall_pct": 84.0619,
+        "exact_pct": 69.4349,
+        "rational_jaccard": "596359901/733332600",
+        "rational_exact": "1413/2035"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1435,
+        "multischool_pred_records": 1079,
+        "jaccard_pct": 81.3142,
+        "precision_pct": 88.2042,
+        "recall_pct": 83.6961,
+        "exact_pct": 70.516,
+        "rational_jaccard": "596303423/733332600",
+        "rational_exact": "287/407"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1434,
+        "multischool_pred_records": 1083,
+        "jaccard_pct": 81.2929,
+        "precision_pct": 88.1551,
+        "recall_pct": 83.6748,
+        "exact_pct": 70.4668,
+        "rational_jaccard": "596147267/733332600",
+        "rational_exact": "1434/2035"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1436,
+        "multischool_pred_records": 1080,
+        "jaccard_pct": 81.3895,
+        "precision_pct": 88.3025,
+        "recall_pct": 83.7714,
+        "exact_pct": 70.5651,
+        "rational_jaccard": "23874239/29333304",
+        "rational_exact": "1436/2035"
+      },
+      "B0_PolicyOnly": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1232,
+        "multischool_pred_records": 839,
+        "jaccard_pct": 72.9231,
+        "precision_pct": 86.9505,
+        "recall_pct": 74.1348,
+        "exact_pct": 60.5405,
+        "rational_jaccard": "20568047/28205100",
+        "rational_exact": "112/185"
+      }
+    },
+    "Changsha": {
+      "Hybrid_Frozen_Orig": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3301,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.9873,
+        "precision_pct": 88.0272,
+        "recall_pct": 88.0405,
+        "exact_pct": 87.8943,
+        "rational_jaccard": "3611/4104",
+        "rational_exact": "39679/45144"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3306,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1202,
+        "precision_pct": 88.1601,
+        "recall_pct": 88.1734,
+        "exact_pct": 88.0272,
+        "rational_jaccard": "39781/45144",
+        "rational_exact": "39739/45144"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0139,
+        "precision_pct": 88.0538,
+        "recall_pct": 88.0671,
+        "exact_pct": 87.9209,
+        "rational_jaccard": "39733/45144",
+        "rational_exact": "2089/2376"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3307,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1601,
+        "precision_pct": 88.2133,
+        "recall_pct": 88.2133,
+        "exact_pct": 88.0538,
+        "rational_jaccard": "39799/45144",
+        "rational_exact": "39751/45144"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3309,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.2133,
+        "precision_pct": 88.2664,
+        "recall_pct": 88.2664,
+        "exact_pct": 88.1069,
+        "rational_jaccard": "39823/45144",
+        "rational_exact": "39775/45144"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3308,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1867,
+        "precision_pct": 88.2399,
+        "recall_pct": 88.2399,
+        "exact_pct": 88.0804,
+        "rational_jaccard": "39811/45144",
+        "rational_exact": "39763/45144"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3284,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.5222,
+        "precision_pct": 87.562,
+        "recall_pct": 87.5753,
+        "exact_pct": 87.4291,
+        "rational_jaccard": "39511/45144",
+        "rational_exact": "39469/45144"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3285,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.5487,
+        "precision_pct": 87.5886,
+        "recall_pct": 87.6019,
+        "exact_pct": 87.4557,
+        "rational_jaccard": "3593/4104",
+        "rational_exact": "39481/45144"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3286,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.5753,
+        "precision_pct": 87.6152,
+        "recall_pct": 87.6285,
+        "exact_pct": 87.4823,
+        "rational_jaccard": "39535/45144",
+        "rational_exact": "39493/45144"
+      },
+      "B0_PolicyOnly": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 2889,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 77.1137,
+        "precision_pct": 77.1536,
+        "recall_pct": 77.1668,
+        "exact_pct": 77.0206,
+        "rational_jaccard": "174061/225720",
+        "rational_exact": "173851/225720"
+      }
+    },
+    "Hangzhou": {
+      "Hybrid_Frozen_Orig": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1367,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 78.9444,
+        "precision_pct": 80.2781,
+        "recall_pct": 78.9728,
+        "exact_pct": 77.5823,
+        "rational_jaccard": "1391/1762",
+        "rational_exact": "1367/1762"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1360,
+        "multischool_pred_records": 4,
+        "jaccard_pct": 78.5755,
+        "precision_pct": 79.9092,
+        "recall_pct": 78.6322,
+        "exact_pct": 77.185,
+        "rational_jaccard": "2769/3524",
+        "rational_exact": "680/881"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1375,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 79.4268,
+        "precision_pct": 80.7889,
+        "recall_pct": 79.4552,
+        "exact_pct": 78.0363,
+        "rational_jaccard": "2799/3524",
+        "rational_exact": "1375/1762"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1364,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 78.7741,
+        "precision_pct": 80.1078,
+        "recall_pct": 78.8025,
+        "exact_pct": 77.412,
+        "rational_jaccard": "694/881",
+        "rational_exact": "682/881"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1366,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 78.8593,
+        "precision_pct": 80.193,
+        "recall_pct": 78.8593,
+        "exact_pct": 77.5255,
+        "rational_jaccard": "2779/3524",
+        "rational_exact": "683/881"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1382,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 79.8241,
+        "precision_pct": 81.1862,
+        "recall_pct": 79.8524,
+        "exact_pct": 78.4336,
+        "rational_jaccard": "2813/3524",
+        "rational_exact": "691/881"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1332,
+        "multischool_pred_records": 4,
+        "jaccard_pct": 76.958,
+        "precision_pct": 78.2917,
+        "recall_pct": 76.9864,
+        "exact_pct": 75.5959,
+        "rational_jaccard": "678/881",
+        "rational_exact": "666/881"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1323,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 76.4472,
+        "precision_pct": 77.8093,
+        "recall_pct": 76.4472,
+        "exact_pct": 75.0851,
+        "rational_jaccard": "1347/1762",
+        "rational_exact": "1323/1762"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1335,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 77.0999,
+        "precision_pct": 78.4336,
+        "recall_pct": 77.0999,
+        "exact_pct": 75.7662,
+        "rational_jaccard": "2717/3524",
+        "rational_exact": "1335/1762"
+      },
+      "B0_PolicyOnly": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1258,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 72.7015,
+        "precision_pct": 74.0068,
+        "recall_pct": 72.7015,
+        "exact_pct": 71.3961,
+        "rational_jaccard": "1281/1762",
+        "rational_exact": "629/881"
+      }
+    },
+    "Pooled_7559g": {
+      "Hybrid_Frozen_Orig": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6108,
+        "multischool_pred_records": 1106,
+        "jaccard_pct": 84.1542,
+        "precision_pct": 86.3685,
+        "recall_pct": 84.8686,
+        "exact_pct": 80.8782,
+        "rational_jaccard": "254703231/302662360",
+        "rational_exact": "73363/90708"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6103,
+        "multischool_pred_records": 1107,
+        "jaccard_pct": 84.1245,
+        "precision_pct": 86.3398,
+        "recall_pct": 84.8675,
+        "exact_pct": 80.8121,
+        "rational_jaccard": "254613141/302662360",
+        "rational_exact": "73303/90708"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6117,
+        "multischool_pred_records": 1108,
+        "jaccard_pct": 84.2865,
+        "precision_pct": 86.5074,
+        "recall_pct": 85.0075,
+        "exact_pct": 80.9973,
+        "rational_jaccard": "255103631/302662360",
+        "rational_exact": "73471/90708"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6080,
+        "multischool_pred_records": 1122,
+        "jaccard_pct": 84.0729,
+        "precision_pct": 86.3379,
+        "recall_pct": 84.8436,
+        "exact_pct": 80.5078,
+        "rational_jaccard": "2290111961/2723961240",
+        "rational_exact": "73027/90708"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6082,
+        "multischool_pred_records": 1120,
+        "jaccard_pct": 84.1185,
+        "precision_pct": 86.3842,
+        "recall_pct": 84.8767,
+        "exact_pct": 80.5342,
+        "rational_jaccard": "2291355203/2723961240",
+        "rational_exact": "73051/90708"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6103,
+        "multischool_pred_records": 1124,
+        "jaccard_pct": 84.3893,
+        "precision_pct": 86.6422,
+        "recall_pct": 85.16,
+        "exact_pct": 80.8121,
+        "rational_jaccard": "2298730571/2723961240",
+        "rational_exact": "73303/90708"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6051,
+        "multischool_pred_records": 1096,
+        "jaccard_pct": 83.3884,
+        "precision_pct": 85.574,
+        "recall_pct": 84.0627,
+        "exact_pct": 80.1175,
+        "rational_jaccard": "2271466913/2723961240",
+        "rational_exact": "72673/90708"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6042,
+        "multischool_pred_records": 1098,
+        "jaccard_pct": 83.2768,
+        "precision_pct": 85.4616,
+        "recall_pct": 83.9445,
+        "exact_pct": 79.9985,
+        "rational_jaccard": "2268427877/2723961240",
+        "rational_exact": "72565/90708"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6057,
+        "multischool_pred_records": 1095,
+        "jaccard_pct": 83.4682,
+        "precision_pct": 85.66,
+        "recall_pct": 84.1359,
+        "exact_pct": 80.1969,
+        "rational_jaccard": "454728217/544792248",
+        "rational_exact": "72745/90708"
+      },
+      "B0_PolicyOnly": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5379,
+        "multischool_pred_records": 854,
+        "jaccard_pct": 74.957,
+        "precision_pct": 79.0575,
+        "recall_pct": 75.3097,
+        "exact_pct": 71.2729,
+        "rational_jaccard": "39265399/52383870",
+        "rational_exact": "323251/453540"
+      }
+    }
+  },
+  "rule_unknown_subset": {
+    "Shenzhen": {
+      "Hybrid_Frozen_Orig": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 673,
+        "multischool_pred_records": 565,
+        "jaccard_pct": 75.1813,
+        "precision_pct": 83.19,
+        "recall_pct": 78.1955,
+        "exact_pct": 63.6106,
+        "rational_jaccard": "40948117/54465840",
+        "rational_exact": "673/1058"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 670,
+        "multischool_pred_records": 565,
+        "jaccard_pct": 75.1104,
+        "precision_pct": 83.127,
+        "recall_pct": 78.2821,
+        "exact_pct": 63.327,
+        "rational_jaccard": "40909507/54465840",
+        "rational_exact": "335/529"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 673,
+        "multischool_pred_records": 567,
+        "jaccard_pct": 75.2285,
+        "precision_pct": 83.2372,
+        "recall_pct": 78.29,
+        "exact_pct": 63.6106,
+        "rational_jaccard": "40973857/54465840",
+        "rational_exact": "673/1058"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 641,
+        "multischool_pred_records": 580,
+        "jaccard_pct": 74.2217,
+        "precision_pct": 82.5936,
+        "recall_pct": 77.6389,
+        "exact_pct": 60.586,
+        "rational_jaccard": "31442029/42362320",
+        "rational_exact": "641/1058"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 640,
+        "multischool_pred_records": 580,
+        "jaccard_pct": 74.2642,
+        "precision_pct": 82.5936,
+        "recall_pct": 77.6389,
+        "exact_pct": 60.4915,
+        "rational_jaccard": "31460047/42362320",
+        "rational_exact": "320/529"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 645,
+        "multischool_pred_records": 582,
+        "jaccard_pct": 74.6391,
+        "precision_pct": 82.8772,
+        "recall_pct": 78.0563,
+        "exact_pct": 60.9641,
+        "rational_jaccard": "94856617/127086960",
+        "rational_exact": "645/1058"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 668,
+        "multischool_pred_records": 554,
+        "jaccard_pct": 74.6716,
+        "precision_pct": 82.4761,
+        "recall_pct": 77.3999,
+        "exact_pct": 63.138,
+        "rational_jaccard": "31632617/42362320",
+        "rational_exact": "334/529"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 667,
+        "multischool_pred_records": 558,
+        "jaccard_pct": 74.6306,
+        "precision_pct": 82.3816,
+        "recall_pct": 77.3589,
+        "exact_pct": 63.0435,
+        "rational_jaccard": "94845799/127086960",
+        "rational_exact": "29/46"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 669,
+        "multischool_pred_records": 555,
+        "jaccard_pct": 74.8165,
+        "precision_pct": 82.6651,
+        "recall_pct": 77.5448,
+        "exact_pct": 63.2325,
+        "rational_jaccard": "19016407/25417392",
+        "rational_exact": "669/1058"
+      },
+      "B0_PolicyOnly": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 472,
+        "multischool_pred_records": 322,
+        "jaccard_pct": 58.847,
+        "precision_pct": 80.0173,
+        "recall_pct": 59.3401,
+        "exact_pct": 44.6125,
+        "rational_jaccard": "2157313/3665970",
+        "rational_exact": "236/529"
+      }
+    },
+    "Changsha": {
+      "Hybrid_Frozen_Orig": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.7489,
+        "precision_pct": 81.8175,
+        "recall_pct": 81.7489,
+        "exact_pct": 81.6804,
+        "rational_jaccard": "2683/3282",
+        "rational_exact": "10723/13128"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1789,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.9775,
+        "precision_pct": 82.046,
+        "recall_pct": 81.9775,
+        "exact_pct": 81.9089,
+        "rational_jaccard": "5381/6564",
+        "rational_exact": "10753/13128"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1785,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.7946,
+        "precision_pct": 81.8632,
+        "recall_pct": 81.7946,
+        "exact_pct": 81.7261,
+        "rational_jaccard": "5369/6564",
+        "rational_exact": "10729/13128"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1790,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.0232,
+        "precision_pct": 82.1146,
+        "recall_pct": 82.0232,
+        "exact_pct": 81.9317,
+        "rational_jaccard": "1346/1641",
+        "rational_exact": "2689/3282"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1792,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.1146,
+        "precision_pct": 82.206,
+        "recall_pct": 82.1146,
+        "exact_pct": 82.0232,
+        "rational_jaccard": "2695/3282",
+        "rational_exact": "1346/1641"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1791,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.0689,
+        "precision_pct": 82.1603,
+        "recall_pct": 82.0689,
+        "exact_pct": 81.9775,
+        "rational_jaccard": "5387/6564",
+        "rational_exact": "5381/6564"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1767,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 80.9491,
+        "precision_pct": 81.0177,
+        "recall_pct": 80.9491,
+        "exact_pct": 80.8806,
+        "rational_jaccard": "10627/13128",
+        "rational_exact": "5309/6564"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1768,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 80.9948,
+        "precision_pct": 81.0634,
+        "recall_pct": 80.9948,
+        "exact_pct": 80.9263,
+        "rational_jaccard": "10633/13128",
+        "rational_exact": "1328/1641"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1769,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.0405,
+        "precision_pct": 81.1091,
+        "recall_pct": 81.0405,
+        "exact_pct": 80.972,
+        "rational_jaccard": "10639/13128",
+        "rational_exact": "5315/6564"
+      },
+      "B0_PolicyOnly": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1372,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 63.0378,
+        "precision_pct": 63.1063,
+        "recall_pct": 63.0378,
+        "exact_pct": 62.9692,
+        "rational_jaccard": "20689/32820",
+        "rational_exact": "41333/65640"
+      }
+    },
+    "Hangzhou": {
+      "Hybrid_Frozen_Orig": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 927,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 73.1481,
+        "precision_pct": 74.7299,
+        "recall_pct": 73.1867,
+        "exact_pct": 71.5278,
+        "rational_jaccard": "79/108",
+        "rational_exact": "103/144"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 920,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 72.6466,
+        "precision_pct": 74.2284,
+        "recall_pct": 72.7238,
+        "exact_pct": 70.9877,
+        "rational_jaccard": "1883/2592",
+        "rational_exact": "115/162"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 935,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 73.804,
+        "precision_pct": 75.4244,
+        "recall_pct": 73.8426,
+        "exact_pct": 72.1451,
+        "rational_jaccard": "1913/2592",
+        "rational_exact": "935/1296"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 924,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 72.9167,
+        "precision_pct": 74.4985,
+        "recall_pct": 72.9552,
+        "exact_pct": 71.2963,
+        "rational_jaccard": "35/48",
+        "rational_exact": "77/108"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 926,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 73.0324,
+        "precision_pct": 74.6142,
+        "recall_pct": 73.0324,
+        "exact_pct": 71.4506,
+        "rational_jaccard": "631/864",
+        "rational_exact": "463/648"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 942,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 74.3441,
+        "precision_pct": 75.9645,
+        "recall_pct": 74.3827,
+        "exact_pct": 72.6852,
+        "rational_jaccard": "1927/2592",
+        "rational_exact": "157/216"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 892,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 70.4475,
+        "precision_pct": 72.0293,
+        "recall_pct": 70.4861,
+        "exact_pct": 68.8272,
+        "rational_jaccard": "913/1296",
+        "rational_exact": "223/324"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 883,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 69.7531,
+        "precision_pct": 71.3735,
+        "recall_pct": 69.7531,
+        "exact_pct": 68.1327,
+        "rational_jaccard": "113/162",
+        "rational_exact": "883/1296"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 895,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 70.6404,
+        "precision_pct": 72.2222,
+        "recall_pct": 70.6404,
+        "exact_pct": 69.0586,
+        "rational_jaccard": "1831/2592",
+        "rational_exact": "895/1296"
+      },
+      "B0_PolicyOnly": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 818,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 64.6605,
+        "precision_pct": 66.2037,
+        "recall_pct": 64.6605,
+        "exact_pct": 63.1173,
+        "rational_jaccard": "419/648",
+        "rational_exact": "409/648"
+      }
+    },
+    "Pooled_7559g": {
+      "Hybrid_Frozen_Orig": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3384,
+        "multischool_pred_records": 566,
+        "jaccard_pct": 77.765,
+        "precision_pct": 80.1149,
+        "recall_pct": 78.4781,
+        "exact_pct": 74.5743,
+        "rational_jaccard": "181831717/233822160",
+        "rational_exact": "20323/27252"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3379,
+        "multischool_pred_records": 567,
+        "jaccard_pct": 77.7154,
+        "precision_pct": 80.0672,
+        "recall_pct": 78.4762,
+        "exact_pct": 74.4643,
+        "rational_jaccard": "181715887/233822160",
+        "rational_exact": "20293/27252"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3393,
+        "multischool_pred_records": 568,
+        "jaccard_pct": 77.9851,
+        "precision_pct": 80.346,
+        "recall_pct": 78.7093,
+        "exact_pct": 74.7725,
+        "rational_jaccard": "182346517/233822160",
+        "rational_exact": "20377/27252"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3355,
+        "multischool_pred_records": 581,
+        "jaccard_pct": 77.6075,
+        "precision_pct": 80.053,
+        "recall_pct": 78.4145,
+        "exact_pct": 73.9248,
+        "rational_jaccard": "423414847/545585040",
+        "rational_exact": "10073/13626"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3358,
+        "multischool_pred_records": 580,
+        "jaccard_pct": 77.6945,
+        "precision_pct": 80.1301,
+        "recall_pct": 78.4805,
+        "exact_pct": 73.9909,
+        "rational_jaccard": "423889321/545585040",
+        "rational_exact": "5041/6813"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3378,
+        "multischool_pred_records": 583,
+        "jaccard_pct": 78.1341,
+        "precision_pct": 80.5594,
+        "recall_pct": 78.9411,
+        "exact_pct": 74.4312,
+        "rational_jaccard": "426287717/545585040",
+        "rational_exact": "5071/6813"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3327,
+        "multischool_pred_records": 556,
+        "jaccard_pct": 76.4904,
+        "precision_pct": 78.7927,
+        "recall_pct": 77.1369,
+        "exact_pct": 73.3084,
+        "rational_jaccard": "417319951/545585040",
+        "rational_exact": "9989/13626"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3318,
+        "multischool_pred_records": 558,
+        "jaccard_pct": 76.3047,
+        "precision_pct": 78.6055,
+        "recall_pct": 76.9402,
+        "exact_pct": 73.1102,
+        "rational_jaccard": "416306939/545585040",
+        "rational_exact": "4981/6813"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3333,
+        "multischool_pred_records": 555,
+        "jaccard_pct": 76.6232,
+        "precision_pct": 78.9358,
+        "recall_pct": 77.2587,
+        "exact_pct": 73.4405,
+        "rational_jaccard": "27869645/36372336",
+        "rational_exact": "10007/13626"
+      },
+      "B0_PolicyOnly": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 2662,
+        "multischool_pred_records": 322,
+        "jaccard_pct": 62.5246,
+        "precision_pct": 67.9293,
+        "recall_pct": 62.6395,
+        "exact_pct": 58.7355,
+        "rational_jaccard": "4920071/7869015",
+        "rational_exact": "80033/136260"
+      }
+    }
+  },
+  "macro_3city": {
+    "Hybrid_Frozen_Orig": {
+      "macro_jaccard_pct": 82.837,
+      "macro_exact_pct": 78.7461,
+      "unk_macro_jaccard_pct": 76.6928
+    },
+    "Hybrid_NoRoad_Joint": {
+      "macro_jaccard_pct": 82.746,
+      "macro_exact_pct": 78.6088,
+      "unk_macro_jaccard_pct": 76.5782
+    },
+    "Hybrid_StreetBlock_Joint": {
+      "macro_jaccard_pct": 83.0148,
+      "macro_exact_pct": 78.9063,
+      "unk_macro_jaccard_pct": 76.9424
+    },
+    "SASetTree_Frozen_Orig": {
+      "macro_jaccard_pct": 82.6797,
+      "macro_exact_pct": 78.2347,
+      "unk_macro_jaccard_pct": 76.3872
+    },
+    "SASetTree_NoRoad_Joint": {
+      "macro_jaccard_pct": 82.725,
+      "macro_exact_pct": 78.2575,
+      "unk_macro_jaccard_pct": 76.4704
+    },
+    "SASetTree_StreetBlock_Joint": {
+      "macro_jaccard_pct": 83.1109,
+      "macro_exact_pct": 78.6496,
+      "unk_macro_jaccard_pct": 77.0174
+    },
+    "SetTabM_Frozen_Orig": {
+      "macro_jaccard_pct": 81.9315,
+      "macro_exact_pct": 77.847,
+      "unk_macro_jaccard_pct": 75.3561
+    },
+    "SetTabM_NoRoad_Joint": {
+      "macro_jaccard_pct": 81.7629,
+      "macro_exact_pct": 77.6692,
+      "unk_macro_jaccard_pct": 75.1262
+    },
+    "SetTabM_StreetBlock_Joint": {
+      "macro_jaccard_pct": 82.0216,
+      "macro_exact_pct": 77.9379,
+      "unk_macro_jaccard_pct": 75.4991
+    },
+    "B0_PolicyOnly": {
+      "macro_jaccard_pct": 74.2461,
+      "macro_exact_pct": 69.6524,
+      "unk_macro_jaccard_pct": 62.1818
+    }
+  },
+  "by_district": {
+    "Shenzhen::龙华区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 424,
+        "multischool_pred_records": 365,
+        "jaccard_pct": 76.4186,
+        "precision_pct": 83.4636,
+        "recall_pct": 79.1866,
+        "exact_pct": 67.6236,
+        "rational_jaccard": "43123/56430",
+        "rational_exact": "424/627"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 423,
+        "multischool_pred_records": 364,
+        "jaccard_pct": 76.4186,
+        "precision_pct": 83.5167,
+        "recall_pct": 79.2929,
+        "exact_pct": 67.4641,
+        "rational_jaccard": "43123/56430",
+        "rational_exact": "141/209"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 424,
+        "multischool_pred_records": 366,
+        "jaccard_pct": 76.4186,
+        "precision_pct": 83.4636,
+        "recall_pct": 79.1866,
+        "exact_pct": 67.6236,
+        "rational_jaccard": "43123/56430",
+        "rational_exact": "424/627"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 421,
+        "multischool_pred_records": 369,
+        "jaccard_pct": 76.4806,
+        "precision_pct": 83.7826,
+        "recall_pct": 79.0962,
+        "exact_pct": 67.1451,
+        "rational_jaccard": "7193/9405",
+        "rational_exact": "421/627"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 421,
+        "multischool_pred_records": 368,
+        "jaccard_pct": 76.5603,
+        "precision_pct": 83.8623,
+        "recall_pct": 79.0962,
+        "exact_pct": 67.1451,
+        "rational_jaccard": "14401/18810",
+        "rational_exact": "421/627"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 424,
+        "multischool_pred_records": 369,
+        "jaccard_pct": 76.9591,
+        "precision_pct": 84.261,
+        "recall_pct": 79.5747,
+        "exact_pct": 67.6236,
+        "rational_jaccard": "658/855",
+        "rational_exact": "424/627"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 419,
+        "multischool_pred_records": 363,
+        "jaccard_pct": 75.8533,
+        "precision_pct": 82.9266,
+        "recall_pct": 78.6975,
+        "exact_pct": 66.8262,
+        "rational_jaccard": "2378/3135",
+        "rational_exact": "419/627"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 418,
+        "multischool_pred_records": 366,
+        "jaccard_pct": 75.7842,
+        "precision_pct": 82.7671,
+        "recall_pct": 78.6284,
+        "exact_pct": 66.6667,
+        "rational_jaccard": "2851/3762",
+        "rational_exact": "2/3"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 420,
+        "multischool_pred_records": 364,
+        "jaccard_pct": 76.0978,
+        "precision_pct": 83.2456,
+        "recall_pct": 78.9421,
+        "exact_pct": 66.9856,
+        "rational_jaccard": "7157/9405",
+        "rational_exact": "140/209"
+      },
+      "B0_PolicyOnly": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 331,
+        "multischool_pred_records": 313,
+        "jaccard_pct": 65.2658,
+        "precision_pct": 78.4024,
+        "recall_pct": 66.773,
+        "exact_pct": 52.7911,
+        "rational_jaccard": "24553/37620",
+        "rational_exact": "331/627"
+      }
+    },
+    "Shenzhen::龙岗区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 804,
+        "multischool_pred_records": 457,
+        "jaccard_pct": 82.3883,
+        "precision_pct": 89.6531,
+        "recall_pct": 85.1264,
+        "exact_pct": 70.8995,
+        "rational_jaccard": "56057/68040",
+        "rational_exact": "134/189"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 802,
+        "multischool_pred_records": 458,
+        "jaccard_pct": 82.3222,
+        "precision_pct": 89.565,
+        "recall_pct": 85.1484,
+        "exact_pct": 70.7231,
+        "rational_jaccard": "14003/17010",
+        "rational_exact": "401/567"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 804,
+        "multischool_pred_records": 458,
+        "jaccard_pct": 82.4324,
+        "precision_pct": 89.6972,
+        "recall_pct": 85.2146,
+        "exact_pct": 70.8995,
+        "rational_jaccard": "56087/68040",
+        "rational_exact": "134/189"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 795,
+        "multischool_pred_records": 470,
+        "jaccard_pct": 81.9768,
+        "precision_pct": 89.1975,
+        "recall_pct": 85.2366,
+        "exact_pct": 70.1058,
+        "rational_jaccard": "55777/68040",
+        "rational_exact": "265/378"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 794,
+        "multischool_pred_records": 471,
+        "jaccard_pct": 81.9871,
+        "precision_pct": 89.1534,
+        "recall_pct": 85.2513,
+        "exact_pct": 70.0176,
+        "rational_jaccard": "6973/8505",
+        "rational_exact": "397/567"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 796,
+        "multischool_pred_records": 472,
+        "jaccard_pct": 82.1017,
+        "precision_pct": 89.1975,
+        "recall_pct": 85.3616,
+        "exact_pct": 70.194,
+        "rational_jaccard": "27931/34020",
+        "rational_exact": "398/567"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 806,
+        "multischool_pred_records": 451,
+        "jaccard_pct": 82.0855,
+        "precision_pct": 89.1975,
+        "recall_pct": 84.5165,
+        "exact_pct": 71.0758,
+        "rational_jaccard": "18617/22680",
+        "rational_exact": "403/567"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 806,
+        "multischool_pred_records": 452,
+        "jaccard_pct": 82.0855,
+        "precision_pct": 89.1975,
+        "recall_pct": 84.5165,
+        "exact_pct": 71.0758,
+        "rational_jaccard": "18617/22680",
+        "rational_exact": "403/567"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 806,
+        "multischool_pred_records": 451,
+        "jaccard_pct": 82.0855,
+        "precision_pct": 89.1975,
+        "recall_pct": 84.5165,
+        "exact_pct": 71.0758,
+        "rational_jaccard": "18617/22680",
+        "rational_exact": "403/567"
+      },
+      "B0_PolicyOnly": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 740,
+        "multischool_pred_records": 323,
+        "jaccard_pct": 77.2487,
+        "precision_pct": 89.6899,
+        "recall_pct": 78.4612,
+        "exact_pct": 65.2557,
+        "rational_jaccard": "146/189",
+        "rational_exact": "370/567"
+      }
+    },
+    "Shenzhen::光明区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 114,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.0632,
+        "precision_pct": 96.6018,
+        "recall_pct": 89.6802,
+        "exact_pct": 68.2635,
+        "rational_jaccard": "10599311/12036024",
+        "rational_exact": "114/167"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 114,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.0632,
+        "precision_pct": 96.6018,
+        "recall_pct": 89.6802,
+        "exact_pct": 68.2635,
+        "rational_jaccard": "10599311/12036024",
+        "rational_exact": "114/167"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 114,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.0632,
+        "precision_pct": 96.6018,
+        "recall_pct": 89.6802,
+        "exact_pct": 68.2635,
+        "rational_jaccard": "10599311/12036024",
+        "rational_exact": "114/167"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 86.7268,
+        "precision_pct": 96.636,
+        "recall_pct": 88.0402,
+        "exact_pct": 58.6826,
+        "rational_jaccard": "52192277/60180120",
+        "rational_exact": "98/167"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 86.7268,
+        "precision_pct": 96.636,
+        "recall_pct": 88.0402,
+        "exact_pct": 58.6826,
+        "rational_jaccard": "52192277/60180120",
+        "rational_exact": "98/167"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 86.7268,
+        "precision_pct": 96.636,
+        "recall_pct": 88.0402,
+        "exact_pct": 58.6826,
+        "rational_jaccard": "52192277/60180120",
+        "rational_exact": "98/167"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 113,
+        "multischool_pred_records": 165,
+        "jaccard_pct": 88.7188,
+        "precision_pct": 96.1111,
+        "recall_pct": 90.4382,
+        "exact_pct": 67.6647,
+        "rational_jaccard": "53391053/60180120",
+        "rational_exact": "113/167"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 113,
+        "multischool_pred_records": 165,
+        "jaccard_pct": 88.7188,
+        "precision_pct": 96.1111,
+        "recall_pct": 90.4382,
+        "exact_pct": 67.6647,
+        "rational_jaccard": "53391053/60180120",
+        "rational_exact": "113/167"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 113,
+        "multischool_pred_records": 165,
+        "jaccard_pct": 88.7188,
+        "precision_pct": 96.1111,
+        "recall_pct": 90.4382,
+        "exact_pct": 67.6647,
+        "rational_jaccard": "53391053/60180120",
+        "rational_exact": "113/167"
+      },
+      "B0_PolicyOnly": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 80,
+        "multischool_pred_records": 114,
+        "jaccard_pct": 65.5505,
+        "precision_pct": 98.3683,
+        "recall_pct": 66.3228,
+        "exact_pct": 47.9042,
+        "rational_jaccard": "758623/1157310",
+        "rational_exact": "80/167"
+      }
+    },
+    "Shenzhen::坪山区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 94,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 89.5639,
+        "precision_pct": 91.5888,
+        "recall_pct": 89.7508,
+        "exact_pct": 87.8505,
+        "rational_jaccard": "575/642",
+        "rational_exact": "94/107"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 97,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 93.5826,
+        "precision_pct": 96.2617,
+        "recall_pct": 93.7695,
+        "exact_pct": 90.6542,
+        "rational_jaccard": "1502/1605",
+        "rational_exact": "97/107"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 97,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 93.5826,
+        "precision_pct": 96.2617,
+        "recall_pct": 93.7695,
+        "exact_pct": 90.6542,
+        "rational_jaccard": "1502/1605",
+        "rational_exact": "97/107"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 97,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 93.5826,
+        "precision_pct": 96.2617,
+        "recall_pct": 93.7695,
+        "exact_pct": 90.6542,
+        "rational_jaccard": "1502/1605",
+        "rational_exact": "97/107"
+      },
+      "B0_PolicyOnly": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 81,
+        "multischool_pred_records": 89,
+        "jaccard_pct": 83.4579,
+        "precision_pct": 90.1869,
+        "recall_pct": 83.6137,
+        "exact_pct": 75.7009,
+        "rational_jaccard": "893/1070",
+        "rational_exact": "81/107"
+      }
+    },
+    "Changsha::天心区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 739,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.7896,
+        "precision_pct": 93.7896,
+        "recall_pct": 93.7896,
+        "exact_pct": 93.7896,
+        "rational_jaccard": "740/789",
+        "rational_exact": "740/789"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 739,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.7896,
+        "precision_pct": 93.7896,
+        "recall_pct": 93.7896,
+        "exact_pct": 93.7896,
+        "rational_jaccard": "740/789",
+        "rational_exact": "740/789"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 739,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.7896,
+        "precision_pct": 93.7896,
+        "recall_pct": 93.7896,
+        "exact_pct": 93.7896,
+        "rational_jaccard": "740/789",
+        "rational_exact": "740/789"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 727,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.2053,
+        "precision_pct": 92.2053,
+        "recall_pct": 92.2053,
+        "exact_pct": 92.2053,
+        "rational_jaccard": "485/526",
+        "rational_exact": "485/526"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 727,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.2053,
+        "precision_pct": 92.2053,
+        "recall_pct": 92.2053,
+        "exact_pct": 92.2053,
+        "rational_jaccard": "485/526",
+        "rational_exact": "485/526"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 727,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.2053,
+        "precision_pct": 92.2053,
+        "recall_pct": 92.2053,
+        "exact_pct": 92.2053,
+        "rational_jaccard": "485/526",
+        "rational_exact": "485/526"
+      },
+      "B0_PolicyOnly": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 651,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.7123,
+        "precision_pct": 82.7123,
+        "recall_pct": 82.7123,
+        "exact_pct": 82.7123,
+        "rational_jaccard": "3263/3945",
+        "rational_exact": "3263/3945"
+      }
+    },
+    "Changsha::芙蓉区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 791,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.4349,
+        "precision_pct": 92.4349,
+        "recall_pct": 92.4349,
+        "exact_pct": 92.4349,
+        "rational_jaccard": "4753/5142",
+        "rational_exact": "4753/5142"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 791,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.4349,
+        "precision_pct": 92.4349,
+        "recall_pct": 92.4349,
+        "exact_pct": 92.4349,
+        "rational_jaccard": "4753/5142",
+        "rational_exact": "4753/5142"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 791,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.4349,
+        "precision_pct": 92.4349,
+        "recall_pct": 92.4349,
+        "exact_pct": 92.4349,
+        "rational_jaccard": "4753/5142",
+        "rational_exact": "4753/5142"
+      },
+      "B0_PolicyOnly": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 705,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.3804,
+        "precision_pct": 82.3804,
+        "recall_pct": 82.3804,
+        "exact_pct": 82.3804,
+        "rational_jaccard": "706/857",
+        "rational_exact": "706/857"
+      }
+    },
+    "Changsha::雨花区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 983,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.4201,
+        "precision_pct": 80.542,
+        "recall_pct": 80.5827,
+        "exact_pct": 80.1355,
+        "rational_jaccard": "1187/1476",
+        "rational_exact": "2957/3690"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 983,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.4201,
+        "precision_pct": 80.542,
+        "recall_pct": 80.5827,
+        "exact_pct": 80.1355,
+        "rational_jaccard": "1187/1476",
+        "rational_exact": "2957/3690"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 984,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.5014,
+        "precision_pct": 80.6233,
+        "recall_pct": 80.664,
+        "exact_pct": 80.2168,
+        "rational_jaccard": "5941/7380",
+        "rational_exact": "296/369"
+      },
+      "B0_PolicyOnly": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 836,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 68.6314,
+        "precision_pct": 68.7534,
+        "recall_pct": 68.794,
+        "exact_pct": 68.3469,
+        "rational_jaccard": "1013/1476",
+        "rational_exact": "1261/1845"
+      }
+    },
+    "Changsha::开福区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 789,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 89.1366,
+        "precision_pct": 89.1366,
+        "recall_pct": 89.1366,
+        "exact_pct": 89.1366,
+        "rational_jaccard": "3159/3544",
+        "rational_exact": "3159/3544"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 785,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.6851,
+        "precision_pct": 88.6851,
+        "recall_pct": 88.6851,
+        "exact_pct": 88.6851,
+        "rational_jaccard": "3143/3544",
+        "rational_exact": "3143/3544"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 785,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.6851,
+        "precision_pct": 88.6851,
+        "recall_pct": 88.6851,
+        "exact_pct": 88.6851,
+        "rational_jaccard": "3143/3544",
+        "rational_exact": "3143/3544"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "B0_PolicyOnly": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 697,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 78.8093,
+        "precision_pct": 78.8093,
+        "recall_pct": 78.8093,
+        "exact_pct": 78.8093,
+        "rational_jaccard": "2793/3544",
+        "rational_exact": "2793/3544"
+      }
+    },
+    "Hangzhou::拱墅区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 561,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.3382,
+        "precision_pct": 90.3382,
+        "recall_pct": 90.3382,
+        "exact_pct": 90.3382,
+        "rational_jaccard": "187/207",
+        "rational_exact": "187/207"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 558,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 89.8551,
+        "precision_pct": 89.8551,
+        "recall_pct": 89.8551,
+        "exact_pct": 89.8551,
+        "rational_jaccard": "62/69",
+        "rational_exact": "62/69"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 562,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.4992,
+        "precision_pct": 90.4992,
+        "recall_pct": 90.4992,
+        "exact_pct": 90.4992,
+        "rational_jaccard": "562/621",
+        "rational_exact": "562/621"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 560,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.1771,
+        "precision_pct": 90.1771,
+        "recall_pct": 90.1771,
+        "exact_pct": 90.1771,
+        "rational_jaccard": "560/621",
+        "rational_exact": "560/621"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 558,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 89.8551,
+        "precision_pct": 89.8551,
+        "recall_pct": 89.8551,
+        "exact_pct": 89.8551,
+        "rational_jaccard": "62/69",
+        "rational_exact": "62/69"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 560,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.1771,
+        "precision_pct": 90.1771,
+        "recall_pct": 90.1771,
+        "exact_pct": 90.1771,
+        "rational_jaccard": "560/621",
+        "rational_exact": "560/621"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 535,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 86.1514,
+        "precision_pct": 86.1514,
+        "recall_pct": 86.1514,
+        "exact_pct": 86.1514,
+        "rational_jaccard": "535/621",
+        "rational_exact": "535/621"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 529,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 85.1852,
+        "precision_pct": 85.1852,
+        "recall_pct": 85.1852,
+        "exact_pct": 85.1852,
+        "rational_jaccard": "23/27",
+        "rational_exact": "23/27"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 535,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 86.1514,
+        "precision_pct": 86.1514,
+        "recall_pct": 86.1514,
+        "exact_pct": 86.1514,
+        "rational_jaccard": "535/621",
+        "rational_exact": "535/621"
+      },
+      "B0_PolicyOnly": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 491,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 79.066,
+        "precision_pct": 79.066,
+        "recall_pct": 79.066,
+        "exact_pct": 79.066,
+        "rational_jaccard": "491/621",
+        "rational_exact": "491/621"
+      }
+    },
+    "Hangzhou::萧山区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 416,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 83.563,
+        "precision_pct": 85.1378,
+        "recall_pct": 83.6614,
+        "exact_pct": 81.8898,
+        "rational_jaccard": "849/1016",
+        "rational_exact": "104/127"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 416,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 83.563,
+        "precision_pct": 85.1378,
+        "recall_pct": 83.6614,
+        "exact_pct": 81.8898,
+        "rational_jaccard": "849/1016",
+        "rational_exact": "104/127"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 416,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 83.563,
+        "precision_pct": 85.1378,
+        "recall_pct": 83.6614,
+        "exact_pct": 81.8898,
+        "rational_jaccard": "849/1016",
+        "rational_exact": "104/127"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 412,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 82.6772,
+        "precision_pct": 84.252,
+        "recall_pct": 82.6772,
+        "exact_pct": 81.1024,
+        "rational_jaccard": "105/127",
+        "rational_exact": "103/127"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 411,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 82.4803,
+        "precision_pct": 84.0551,
+        "recall_pct": 82.4803,
+        "exact_pct": 80.9055,
+        "rational_jaccard": "419/508",
+        "rational_exact": "411/508"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 412,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 82.6772,
+        "precision_pct": 84.252,
+        "recall_pct": 82.6772,
+        "exact_pct": 81.1024,
+        "rational_jaccard": "105/127",
+        "rational_exact": "103/127"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 416,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.4646,
+        "precision_pct": 85.0394,
+        "recall_pct": 83.4646,
+        "exact_pct": 81.8898,
+        "rational_jaccard": "106/127",
+        "rational_exact": "104/127"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 415,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.2677,
+        "precision_pct": 84.8425,
+        "recall_pct": 83.2677,
+        "exact_pct": 81.6929,
+        "rational_jaccard": "423/508",
+        "rational_exact": "415/508"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 415,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.2677,
+        "precision_pct": 84.8425,
+        "recall_pct": 83.2677,
+        "exact_pct": 81.6929,
+        "rational_jaccard": "423/508",
+        "rational_exact": "415/508"
+      },
+      "B0_PolicyOnly": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 395,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 79.3307,
+        "precision_pct": 80.9055,
+        "recall_pct": 79.3307,
+        "exact_pct": 77.7559,
+        "rational_jaccard": "403/508",
+        "rational_exact": "395/508"
+      }
+    },
+    "Hangzhou::富阳区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 255,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 73.7822,
+        "precision_pct": 74.4986,
+        "recall_pct": 73.7822,
+        "exact_pct": 73.0659,
+        "rational_jaccard": "515/698",
+        "rational_exact": "255/349"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 255,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 73.7822,
+        "precision_pct": 74.4986,
+        "recall_pct": 73.7822,
+        "exact_pct": 73.0659,
+        "rational_jaccard": "515/698",
+        "rational_exact": "255/349"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 263,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 76.0745,
+        "precision_pct": 76.7908,
+        "recall_pct": 76.0745,
+        "exact_pct": 75.3582,
+        "rational_jaccard": "531/698",
+        "rational_exact": "263/349"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 257,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 74.3553,
+        "precision_pct": 75.0716,
+        "recall_pct": 74.3553,
+        "exact_pct": 73.639,
+        "rational_jaccard": "519/698",
+        "rational_exact": "257/349"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 264,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 76.361,
+        "precision_pct": 77.0774,
+        "recall_pct": 76.361,
+        "exact_pct": 75.6447,
+        "rational_jaccard": "533/698",
+        "rational_exact": "264/349"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 268,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 77.6504,
+        "precision_pct": 78.3668,
+        "recall_pct": 77.7937,
+        "exact_pct": 76.7908,
+        "rational_jaccard": "271/349",
+        "rational_exact": "268/349"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 246,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 71.3467,
+        "precision_pct": 72.063,
+        "recall_pct": 71.49,
+        "exact_pct": 70.4871,
+        "rational_jaccard": "249/349",
+        "rational_exact": "246/349"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 249,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 72.063,
+        "precision_pct": 72.7794,
+        "recall_pct": 72.063,
+        "exact_pct": 71.3467,
+        "rational_jaccard": "503/698",
+        "rational_exact": "249/349"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 251,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 72.6361,
+        "precision_pct": 73.3524,
+        "recall_pct": 72.6361,
+        "exact_pct": 71.9198,
+        "rational_jaccard": "507/698",
+        "rational_exact": "251/349"
+      },
+      "B0_PolicyOnly": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 258,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 74.6418,
+        "precision_pct": 75.3582,
+        "recall_pct": 74.6418,
+        "exact_pct": 73.9255,
+        "rational_jaccard": "521/698",
+        "rational_exact": "258/349"
+      }
+    },
+    "Hangzhou::临安区": {
+      "Hybrid_Frozen_Orig": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 135,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 52.1127,
+        "precision_pct": 56.6901,
+        "recall_pct": 52.1127,
+        "exact_pct": 47.5352,
+        "rational_jaccard": "37/71",
+        "rational_exact": "135/284"
+      },
+      "Hybrid_NoRoad_Joint": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 131,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 50.8803,
+        "precision_pct": 55.4577,
+        "recall_pct": 51.0563,
+        "exact_pct": 46.1268,
+        "rational_jaccard": "289/568",
+        "rational_exact": "131/284"
+      },
+      "Hybrid_StreetBlock_Joint": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 134,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 51.9366,
+        "precision_pct": 56.6901,
+        "recall_pct": 51.9366,
+        "exact_pct": 47.1831,
+        "rational_jaccard": "295/568",
+        "rational_exact": "67/142"
+      },
+      "SASetTree_Frozen_Orig": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 135,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 52.2887,
+        "precision_pct": 56.8662,
+        "recall_pct": 52.4648,
+        "exact_pct": 47.5352,
+        "rational_jaccard": "297/568",
+        "rational_exact": "135/284"
+      },
+      "SASetTree_NoRoad_Joint": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 133,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 51.4085,
+        "precision_pct": 55.9859,
+        "recall_pct": 51.4085,
+        "exact_pct": 46.831,
+        "rational_jaccard": "73/142",
+        "rational_exact": "133/284"
+      },
+      "SASetTree_StreetBlock_Joint": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 142,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 54.7535,
+        "precision_pct": 59.507,
+        "recall_pct": 54.7535,
+        "exact_pct": 50.0,
+        "rational_jaccard": "311/568",
+        "rational_exact": "1/2"
+      },
+      "SetTabM_Frozen_Orig": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 135,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 52.1127,
+        "precision_pct": 56.6901,
+        "recall_pct": 52.1127,
+        "exact_pct": 47.5352,
+        "rational_jaccard": "37/71",
+        "rational_exact": "135/284"
+      },
+      "SetTabM_NoRoad_Joint": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 130,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 50.5282,
+        "precision_pct": 55.2817,
+        "recall_pct": 50.5282,
+        "exact_pct": 45.7746,
+        "rational_jaccard": "287/568",
+        "rational_exact": "65/142"
+      },
+      "SetTabM_StreetBlock_Joint": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 134,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 51.7606,
+        "precision_pct": 56.338,
+        "recall_pct": 51.7606,
+        "exact_pct": 47.1831,
+        "rational_jaccard": "147/284",
+        "rational_exact": "67/142"
+      },
+      "B0_PolicyOnly": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 114,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 44.5423,
+        "precision_pct": 48.9437,
+        "recall_pct": 44.5423,
+        "exact_pct": 40.1408,
+        "rational_jaccard": "253/568",
+        "rational_exact": "57/142"
+      }
+    }
+  },
+  "paired_bootstrap_10000_all": {
+    "Shenzhen": {
+      "Hybrid_Road_vs_NoRoad": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_NoRoad_Joint",
+        "groups": 2035,
+        "delta_jaccard_pp": 0.0614,
+        "ci95_pp": [
+          -0.2743,
+          0.3915
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 8,
+        "harmed_groups": 8,
+        "tied_groups": 2019
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_NoRoad_Joint",
+        "groups": 2035,
+        "delta_jaccard_pp": 0.2195,
+        "ci95_pp": [
+          -0.0483,
+          0.536
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 8,
+        "harmed_groups": 4,
+        "tied_groups": 2023
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_NoRoad_Joint",
+        "groups": 2035,
+        "delta_jaccard_pp": 0.0966,
+        "ci95_pp": [
+          -0.1134,
+          0.3247
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 6,
+        "harmed_groups": 4,
+        "tied_groups": 2025
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 2035,
+        "delta_jaccard_pp": 0.0246,
+        "ci95_pp": [
+          -0.2461,
+          0.2513
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 2,
+        "tied_groups": 2030
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 2035,
+        "delta_jaccard_pp": 0.217,
+        "ci95_pp": [
+          0.0313,
+          0.4817
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 6,
+        "harmed_groups": 0,
+        "tied_groups": 2029
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 2035,
+        "delta_jaccard_pp": 0.0753,
+        "ci95_pp": [
+          0.0,
+          0.1998
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 0,
+        "tied_groups": 2032
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_NoRoad_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 2035,
+        "delta_jaccard_pp": -0.0369,
+        "ci95_pp": [
+          -0.3112,
+          0.2235
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 7,
+        "harmed_groups": 6,
+        "tied_groups": 2022
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_NoRoad_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 2035,
+        "delta_jaccard_pp": -0.0025,
+        "ci95_pp": [
+          -0.1891,
+          0.1788
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 7,
+        "harmed_groups": 6,
+        "tied_groups": 2022
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_NoRoad_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 2035,
+        "delta_jaccard_pp": -0.0213,
+        "ci95_pp": [
+          -0.2334,
+          0.1716
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 6,
+        "harmed_groups": 5,
+        "tied_groups": 2024
+      }
+    },
+    "Changsha": {
+      "Hybrid_Road_vs_NoRoad": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_NoRoad_Joint",
+        "groups": 3762,
+        "delta_jaccard_pp": -0.1063,
+        "ci95_pp": [
+          -0.2929,
+          0.0291
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 1,
+        "harmed_groups": 5,
+        "tied_groups": 3756
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_NoRoad_Joint",
+        "groups": 3762,
+        "delta_jaccard_pp": -0.0266,
+        "ci95_pp": [
+          -0.2179,
+          0.1299
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 4,
+        "tied_groups": 3755
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_NoRoad_Joint",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0266,
+        "ci95_pp": [
+          -0.1043,
+          0.1666
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 2,
+        "tied_groups": 3757
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0266,
+        "ci95_pp": [
+          -0.0578,
+          0.1232
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 1,
+        "tied_groups": 3759
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0266,
+        "ci95_pp": [
+          0.0,
+          0.0889
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 1,
+        "tied_groups": 3759
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0532,
+        "ci95_pp": [
+          0.0,
+          0.1367
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 0,
+        "tied_groups": 3760
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_NoRoad_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.1329,
+        "ci95_pp": [
+          0.0,
+          0.3087
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 6,
+        "harmed_groups": 1,
+        "tied_groups": 3755
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_NoRoad_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0532,
+        "ci95_pp": [
+          -0.1114,
+          0.2498
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 6,
+        "harmed_groups": 4,
+        "tied_groups": 3752
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_NoRoad_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0266,
+        "ci95_pp": [
+          -0.1149,
+          0.1653
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 2,
+        "tied_groups": 3757
+      }
+    },
+    "Hangzhou": {
+      "Hybrid_Road_vs_NoRoad": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_NoRoad_Joint",
+        "groups": 1762,
+        "delta_jaccard_pp": 0.8513,
+        "ci95_pp": [
+          0.1305,
+          1.6411
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 25,
+        "harmed_groups": 9,
+        "tied_groups": 1728
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_NoRoad_Joint",
+        "groups": 1762,
+        "delta_jaccard_pp": 0.9648,
+        "ci95_pp": [
+          0.1864,
+          1.8066
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 26,
+        "harmed_groups": 9,
+        "tied_groups": 1727
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_NoRoad_Joint",
+        "groups": 1762,
+        "delta_jaccard_pp": 0.6527,
+        "ci95_pp": [
+          -0.2879,
+          1.7806
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 27,
+        "harmed_groups": 16,
+        "tied_groups": 1719
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 1762,
+        "delta_jaccard_pp": 0.4824,
+        "ci95_pp": [
+          -0.0276,
+          1.0246
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 16,
+        "harmed_groups": 7,
+        "tied_groups": 1739
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 1762,
+        "delta_jaccard_pp": 1.0499,
+        "ci95_pp": [
+          0.4753,
+          1.6994
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 23,
+        "harmed_groups": 3,
+        "tied_groups": 1736
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 1762,
+        "delta_jaccard_pp": 0.1419,
+        "ci95_pp": [
+          -0.6626,
+          0.9776
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 18,
+        "harmed_groups": 16,
+        "tied_groups": 1728
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_NoRoad_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 1762,
+        "delta_jaccard_pp": -0.3689,
+        "ci95_pp": [
+          -0.9556,
+          0.1598
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 11,
+        "harmed_groups": 18,
+        "tied_groups": 1733
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_NoRoad_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 1762,
+        "delta_jaccard_pp": 0.0851,
+        "ci95_pp": [
+          -0.682,
+          0.8181
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 19,
+        "harmed_groups": 17,
+        "tied_groups": 1726
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_NoRoad_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 1762,
+        "delta_jaccard_pp": -0.5108,
+        "ci95_pp": [
+          -1.3272,
+          0.2096
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 13,
+        "harmed_groups": 21,
+        "tied_groups": 1728
+      }
+    },
+    "Pooled_7559g": {
+      "Hybrid_Road_vs_NoRoad": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_NoRoad_Joint",
+        "groups": 7559,
+        "delta_jaccard_pp": 0.1621,
+        "ci95_pp": [
+          -0.0425,
+          0.3776
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 34,
+        "harmed_groups": 22,
+        "tied_groups": 7503
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_NoRoad_Joint",
+        "groups": 7559,
+        "delta_jaccard_pp": 0.2708,
+        "ci95_pp": [
+          0.0546,
+          0.503
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 37,
+        "harmed_groups": 17,
+        "tied_groups": 7505
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_NoRoad_Joint",
+        "groups": 7559,
+        "delta_jaccard_pp": 0.1914,
+        "ci95_pp": [
+          -0.047,
+          0.4649
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 36,
+        "harmed_groups": 22,
+        "tied_groups": 7501
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 7559,
+        "delta_jaccard_pp": 0.1323,
+        "ci95_pp": [
+          -0.0068,
+          0.279
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 21,
+        "harmed_groups": 10,
+        "tied_groups": 7528
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 7559,
+        "delta_jaccard_pp": 0.3164,
+        "ci95_pp": [
+          0.1619,
+          0.4958
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 31,
+        "harmed_groups": 4,
+        "tied_groups": 7524
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 7559,
+        "delta_jaccard_pp": 0.0798,
+        "ci95_pp": [
+          -0.1095,
+          0.2766
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 23,
+        "harmed_groups": 16,
+        "tied_groups": 7520
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_NoRoad_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 7559,
+        "delta_jaccard_pp": -0.0298,
+        "ci95_pp": [
+          -0.1964,
+          0.1363
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 24,
+        "harmed_groups": 25,
+        "tied_groups": 7510
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_NoRoad_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 7559,
+        "delta_jaccard_pp": 0.0456,
+        "ci95_pp": [
+          -0.1601,
+          0.2471
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 32,
+        "harmed_groups": 27,
+        "tied_groups": 7500
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_NoRoad_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 7559,
+        "delta_jaccard_pp": -0.1116,
+        "ci95_pp": [
+          -0.3065,
+          0.0793
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 22,
+        "harmed_groups": 28,
+        "tied_groups": 7509
+      }
+    }
+  },
+  "paired_bootstrap_10000_unknown": {
+    "Shenzhen": {
+      "Hybrid_Road_vs_NoRoad": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_NoRoad_Joint",
+        "groups": 1058,
+        "delta_jaccard_pp": 0.1181,
+        "ci95_pp": [
+          -0.5354,
+          0.7403
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 8,
+        "harmed_groups": 8,
+        "tied_groups": 1042
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_NoRoad_Joint",
+        "groups": 1058,
+        "delta_jaccard_pp": 0.3749,
+        "ci95_pp": [
+          -0.114,
+          0.9695
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 7,
+        "harmed_groups": 4,
+        "tied_groups": 1047
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_NoRoad_Joint",
+        "groups": 1058,
+        "delta_jaccard_pp": 0.1859,
+        "ci95_pp": [
+          -0.2171,
+          0.6241
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 6,
+        "harmed_groups": 4,
+        "tied_groups": 1048
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 1058,
+        "delta_jaccard_pp": 0.0473,
+        "ci95_pp": [
+          -0.4774,
+          0.4744
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 2,
+        "tied_groups": 1053
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 1058,
+        "delta_jaccard_pp": 0.4175,
+        "ci95_pp": [
+          0.0625,
+          0.9313
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 6,
+        "harmed_groups": 0,
+        "tied_groups": 1052
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 1058,
+        "delta_jaccard_pp": 0.1449,
+        "ci95_pp": [
+          0.0,
+          0.3761
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 0,
+        "tied_groups": 1055
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_NoRoad_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 1058,
+        "delta_jaccard_pp": -0.0709,
+        "ci95_pp": [
+          -0.585,
+          0.4221
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 7,
+        "harmed_groups": 6,
+        "tied_groups": 1045
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_NoRoad_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 1058,
+        "delta_jaccard_pp": 0.0425,
+        "ci95_pp": [
+          -0.298,
+          0.3685
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 7,
+        "harmed_groups": 5,
+        "tied_groups": 1046
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_NoRoad_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 1058,
+        "delta_jaccard_pp": -0.041,
+        "ci95_pp": [
+          -0.447,
+          0.3358
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 6,
+        "harmed_groups": 5,
+        "tied_groups": 1047
+      }
+    },
+    "Changsha": {
+      "Hybrid_Road_vs_NoRoad": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_NoRoad_Joint",
+        "groups": 2188,
+        "delta_jaccard_pp": -0.1828,
+        "ci95_pp": [
+          -0.5028,
+          0.0501
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 1,
+        "harmed_groups": 5,
+        "tied_groups": 2182
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_NoRoad_Joint",
+        "groups": 2188,
+        "delta_jaccard_pp": -0.0457,
+        "ci95_pp": [
+          -0.3627,
+          0.2253
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 4,
+        "tied_groups": 2181
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_NoRoad_Joint",
+        "groups": 2188,
+        "delta_jaccard_pp": 0.0457,
+        "ci95_pp": [
+          -0.1768,
+          0.2962
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 2,
+        "tied_groups": 2183
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 2188,
+        "delta_jaccard_pp": 0.0457,
+        "ci95_pp": [
+          -0.0997,
+          0.2105
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 1,
+        "tied_groups": 2185
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 2188,
+        "delta_jaccard_pp": 0.0457,
+        "ci95_pp": [
+          0.0,
+          0.1517
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 1,
+        "tied_groups": 2185
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 2188,
+        "delta_jaccard_pp": 0.0914,
+        "ci95_pp": [
+          0.0,
+          0.2372
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 0,
+        "tied_groups": 2186
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_NoRoad_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 2188,
+        "delta_jaccard_pp": 0.2285,
+        "ci95_pp": [
+          0.0,
+          0.5196
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 6,
+        "harmed_groups": 1,
+        "tied_groups": 2181
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_NoRoad_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 2188,
+        "delta_jaccard_pp": 0.0914,
+        "ci95_pp": [
+          -0.1936,
+          0.4212
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 6,
+        "harmed_groups": 4,
+        "tied_groups": 2178
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_NoRoad_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 2188,
+        "delta_jaccard_pp": 0.0457,
+        "ci95_pp": [
+          -0.2103,
+          0.2729
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 3,
+        "harmed_groups": 2,
+        "tied_groups": 2183
+      }
+    },
+    "Hangzhou": {
+      "Hybrid_Road_vs_NoRoad": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_NoRoad_Joint",
+        "groups": 1296,
+        "delta_jaccard_pp": 1.1574,
+        "ci95_pp": [
+          0.1702,
+          2.2679
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 25,
+        "harmed_groups": 9,
+        "tied_groups": 1262
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_NoRoad_Joint",
+        "groups": 1296,
+        "delta_jaccard_pp": 1.3117,
+        "ci95_pp": [
+          0.2619,
+          2.4011
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 26,
+        "harmed_groups": 9,
+        "tied_groups": 1261
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_NoRoad_Joint",
+        "groups": 1296,
+        "delta_jaccard_pp": 0.8873,
+        "ci95_pp": [
+          -0.3988,
+          2.4194
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 27,
+        "harmed_groups": 16,
+        "tied_groups": 1253
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 1296,
+        "delta_jaccard_pp": 0.6559,
+        "ci95_pp": [
+          -0.0371,
+          1.4038
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 16,
+        "harmed_groups": 7,
+        "tied_groups": 1273
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 1296,
+        "delta_jaccard_pp": 1.4275,
+        "ci95_pp": [
+          0.6613,
+          2.2828
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 23,
+        "harmed_groups": 3,
+        "tied_groups": 1270
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 1296,
+        "delta_jaccard_pp": 0.1929,
+        "ci95_pp": [
+          -0.8857,
+          1.3376
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 18,
+        "harmed_groups": 16,
+        "tied_groups": 1262
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_NoRoad_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 1296,
+        "delta_jaccard_pp": -0.5015,
+        "ci95_pp": [
+          -1.2811,
+          0.2126
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 11,
+        "harmed_groups": 18,
+        "tied_groups": 1267
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_NoRoad_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 1296,
+        "delta_jaccard_pp": 0.1157,
+        "ci95_pp": [
+          -0.8913,
+          1.1408
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 19,
+        "harmed_groups": 17,
+        "tied_groups": 1260
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_NoRoad_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 1296,
+        "delta_jaccard_pp": -0.6944,
+        "ci95_pp": [
+          -1.7975,
+          0.3128
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 13,
+        "harmed_groups": 21,
+        "tied_groups": 1262
+      }
+    },
+    "Pooled_7559g": {
+      "Hybrid_Road_vs_NoRoad": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_NoRoad_Joint",
+        "groups": 4542,
+        "delta_jaccard_pp": 0.2697,
+        "ci95_pp": [
+          -0.0727,
+          0.6267
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 34,
+        "harmed_groups": 22,
+        "tied_groups": 4486
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_NoRoad_Joint",
+        "groups": 4542,
+        "delta_jaccard_pp": 0.4396,
+        "ci95_pp": [
+          0.0827,
+          0.8184
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 36,
+        "harmed_groups": 17,
+        "tied_groups": 4489
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_NoRoad_Joint",
+        "groups": 4542,
+        "delta_jaccard_pp": 0.3185,
+        "ci95_pp": [
+          -0.0738,
+          0.7704
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 36,
+        "harmed_groups": 22,
+        "tied_groups": 4484
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_StreetBlock_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 4542,
+        "delta_jaccard_pp": 0.2202,
+        "ci95_pp": [
+          -0.0114,
+          0.4687
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 21,
+        "harmed_groups": 10,
+        "tied_groups": 4511
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_StreetBlock_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 4542,
+        "delta_jaccard_pp": 0.5266,
+        "ci95_pp": [
+          0.2785,
+          0.8233
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 31,
+        "harmed_groups": 4,
+        "tied_groups": 4507
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_StreetBlock_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 4542,
+        "delta_jaccard_pp": 0.1328,
+        "ci95_pp": [
+          -0.19,
+          0.4705
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 23,
+        "harmed_groups": 16,
+        "tied_groups": 4503
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "Hybrid_NoRoad_Joint",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 4542,
+        "delta_jaccard_pp": -0.0495,
+        "ci95_pp": [
+          -0.321,
+          0.2168
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 24,
+        "harmed_groups": 25,
+        "tied_groups": 4493
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SASetTree_NoRoad_Joint",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 4542,
+        "delta_jaccard_pp": 0.087,
+        "ci95_pp": [
+          -0.2466,
+          0.4181
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 32,
+        "harmed_groups": 26,
+        "tied_groups": 4484
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "arm_cand": "SetTabM_NoRoad_Joint",
+        "arm_ctrl": "SetTabM_Frozen_Orig",
+        "groups": 4542,
+        "delta_jaccard_pp": -0.1857,
+        "ci95_pp": [
+          -0.5242,
+          0.1306
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 22,
+        "harmed_groups": 28,
+        "tied_groups": 4492
+      }
+    }
+  },
+  "win_loss_all": {
+    "Shenzhen": {
+      "Hybrid_Road_vs_NoRoad": {
+        "groups": 2035,
+        "changed_groups": 22,
+        "wins": 8,
+        "losses": 8,
+        "neutral_flips": 6,
+        "net_wins": 0
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "groups": 2035,
+        "changed_groups": 14,
+        "wins": 8,
+        "losses": 4,
+        "neutral_flips": 2,
+        "net_wins": 4
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "groups": 2035,
+        "changed_groups": 14,
+        "wins": 6,
+        "losses": 4,
+        "neutral_flips": 4,
+        "net_wins": 2
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "groups": 2035,
+        "changed_groups": 7,
+        "wins": 3,
+        "losses": 2,
+        "neutral_flips": 2,
+        "net_wins": 1
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "groups": 2035,
+        "changed_groups": 10,
+        "wins": 6,
+        "losses": 0,
+        "neutral_flips": 4,
+        "net_wins": 6
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "groups": 2035,
+        "changed_groups": 5,
+        "wins": 3,
+        "losses": 0,
+        "neutral_flips": 2,
+        "net_wins": 3
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "groups": 2035,
+        "changed_groups": 18,
+        "wins": 7,
+        "losses": 6,
+        "neutral_flips": 5,
+        "net_wins": 1
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "groups": 2035,
+        "changed_groups": 19,
+        "wins": 7,
+        "losses": 6,
+        "neutral_flips": 6,
+        "net_wins": 1
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "groups": 2035,
+        "changed_groups": 15,
+        "wins": 6,
+        "losses": 5,
+        "neutral_flips": 4,
+        "net_wins": 1
+      }
+    },
+    "Changsha": {
+      "Hybrid_Road_vs_NoRoad": {
+        "groups": 3762,
+        "changed_groups": 7,
+        "wins": 1,
+        "losses": 5,
+        "neutral_flips": 1,
+        "net_wins": -4
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "groups": 3762,
+        "changed_groups": 11,
+        "wins": 3,
+        "losses": 4,
+        "neutral_flips": 4,
+        "net_wins": -1
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "groups": 3762,
+        "changed_groups": 5,
+        "wins": 3,
+        "losses": 2,
+        "neutral_flips": 0,
+        "net_wins": 1
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "groups": 3762,
+        "changed_groups": 5,
+        "wins": 2,
+        "losses": 1,
+        "neutral_flips": 2,
+        "net_wins": 1
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "groups": 3762,
+        "changed_groups": 3,
+        "wins": 2,
+        "losses": 1,
+        "neutral_flips": 0,
+        "net_wins": 1
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "groups": 3762,
+        "changed_groups": 2,
+        "wins": 2,
+        "losses": 0,
+        "neutral_flips": 0,
+        "net_wins": 2
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "groups": 3762,
+        "changed_groups": 8,
+        "wins": 6,
+        "losses": 1,
+        "neutral_flips": 1,
+        "net_wins": 5
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "groups": 3762,
+        "changed_groups": 14,
+        "wins": 6,
+        "losses": 4,
+        "neutral_flips": 4,
+        "net_wins": 2
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "groups": 3762,
+        "changed_groups": 5,
+        "wins": 3,
+        "losses": 2,
+        "neutral_flips": 0,
+        "net_wins": 1
+      }
+    },
+    "Hangzhou": {
+      "Hybrid_Road_vs_NoRoad": {
+        "groups": 1762,
+        "changed_groups": 47,
+        "wins": 25,
+        "losses": 9,
+        "neutral_flips": 13,
+        "net_wins": 16
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "groups": 1762,
+        "changed_groups": 44,
+        "wins": 26,
+        "losses": 9,
+        "neutral_flips": 9,
+        "net_wins": 17
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "groups": 1762,
+        "changed_groups": 50,
+        "wins": 27,
+        "losses": 16,
+        "neutral_flips": 7,
+        "net_wins": 11
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "groups": 1762,
+        "changed_groups": 31,
+        "wins": 16,
+        "losses": 7,
+        "neutral_flips": 8,
+        "net_wins": 9
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "groups": 1762,
+        "changed_groups": 30,
+        "wins": 23,
+        "losses": 3,
+        "neutral_flips": 4,
+        "net_wins": 20
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "groups": 1762,
+        "changed_groups": 41,
+        "wins": 18,
+        "losses": 16,
+        "neutral_flips": 7,
+        "net_wins": 2
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "groups": 1762,
+        "changed_groups": 38,
+        "wins": 11,
+        "losses": 18,
+        "neutral_flips": 9,
+        "net_wins": -7
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "groups": 1762,
+        "changed_groups": 42,
+        "wins": 19,
+        "losses": 17,
+        "neutral_flips": 6,
+        "net_wins": 2
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "groups": 1762,
+        "changed_groups": 47,
+        "wins": 13,
+        "losses": 21,
+        "neutral_flips": 13,
+        "net_wins": -8
+      }
+    },
+    "Pooled_7559g": {
+      "Hybrid_Road_vs_NoRoad": {
+        "groups": 7559,
+        "changed_groups": 76,
+        "wins": 34,
+        "losses": 22,
+        "neutral_flips": 20,
+        "net_wins": 12
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "groups": 7559,
+        "changed_groups": 69,
+        "wins": 37,
+        "losses": 17,
+        "neutral_flips": 15,
+        "net_wins": 20
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "groups": 7559,
+        "changed_groups": 69,
+        "wins": 36,
+        "losses": 22,
+        "neutral_flips": 11,
+        "net_wins": 14
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "groups": 7559,
+        "changed_groups": 43,
+        "wins": 21,
+        "losses": 10,
+        "neutral_flips": 12,
+        "net_wins": 11
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "groups": 7559,
+        "changed_groups": 43,
+        "wins": 31,
+        "losses": 4,
+        "neutral_flips": 8,
+        "net_wins": 27
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "groups": 7559,
+        "changed_groups": 48,
+        "wins": 23,
+        "losses": 16,
+        "neutral_flips": 9,
+        "net_wins": 7
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "groups": 7559,
+        "changed_groups": 64,
+        "wins": 24,
+        "losses": 25,
+        "neutral_flips": 15,
+        "net_wins": -1
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "groups": 7559,
+        "changed_groups": 75,
+        "wins": 32,
+        "losses": 27,
+        "neutral_flips": 16,
+        "net_wins": 5
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "groups": 7559,
+        "changed_groups": 67,
+        "wins": 22,
+        "losses": 28,
+        "neutral_flips": 17,
+        "net_wins": -6
+      }
+    }
+  },
+  "win_loss_unknown": {
+    "Shenzhen": {
+      "Hybrid_Road_vs_NoRoad": {
+        "groups": 1058,
+        "changed_groups": 22,
+        "wins": 8,
+        "losses": 8,
+        "neutral_flips": 6,
+        "net_wins": 0
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "groups": 1058,
+        "changed_groups": 13,
+        "wins": 7,
+        "losses": 4,
+        "neutral_flips": 2,
+        "net_wins": 3
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "groups": 1058,
+        "changed_groups": 14,
+        "wins": 6,
+        "losses": 4,
+        "neutral_flips": 4,
+        "net_wins": 2
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "groups": 1058,
+        "changed_groups": 7,
+        "wins": 3,
+        "losses": 2,
+        "neutral_flips": 2,
+        "net_wins": 1
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "groups": 1058,
+        "changed_groups": 10,
+        "wins": 6,
+        "losses": 0,
+        "neutral_flips": 4,
+        "net_wins": 6
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "groups": 1058,
+        "changed_groups": 5,
+        "wins": 3,
+        "losses": 0,
+        "neutral_flips": 2,
+        "net_wins": 3
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "groups": 1058,
+        "changed_groups": 18,
+        "wins": 7,
+        "losses": 6,
+        "neutral_flips": 5,
+        "net_wins": 1
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "groups": 1058,
+        "changed_groups": 18,
+        "wins": 7,
+        "losses": 5,
+        "neutral_flips": 6,
+        "net_wins": 2
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "groups": 1058,
+        "changed_groups": 15,
+        "wins": 6,
+        "losses": 5,
+        "neutral_flips": 4,
+        "net_wins": 1
+      }
+    },
+    "Changsha": {
+      "Hybrid_Road_vs_NoRoad": {
+        "groups": 2188,
+        "changed_groups": 7,
+        "wins": 1,
+        "losses": 5,
+        "neutral_flips": 1,
+        "net_wins": -4
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "groups": 2188,
+        "changed_groups": 11,
+        "wins": 3,
+        "losses": 4,
+        "neutral_flips": 4,
+        "net_wins": -1
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "groups": 2188,
+        "changed_groups": 5,
+        "wins": 3,
+        "losses": 2,
+        "neutral_flips": 0,
+        "net_wins": 1
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "groups": 2188,
+        "changed_groups": 5,
+        "wins": 2,
+        "losses": 1,
+        "neutral_flips": 2,
+        "net_wins": 1
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "groups": 2188,
+        "changed_groups": 3,
+        "wins": 2,
+        "losses": 1,
+        "neutral_flips": 0,
+        "net_wins": 1
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "groups": 2188,
+        "changed_groups": 2,
+        "wins": 2,
+        "losses": 0,
+        "neutral_flips": 0,
+        "net_wins": 2
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "groups": 2188,
+        "changed_groups": 8,
+        "wins": 6,
+        "losses": 1,
+        "neutral_flips": 1,
+        "net_wins": 5
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "groups": 2188,
+        "changed_groups": 14,
+        "wins": 6,
+        "losses": 4,
+        "neutral_flips": 4,
+        "net_wins": 2
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "groups": 2188,
+        "changed_groups": 5,
+        "wins": 3,
+        "losses": 2,
+        "neutral_flips": 0,
+        "net_wins": 1
+      }
+    },
+    "Hangzhou": {
+      "Hybrid_Road_vs_NoRoad": {
+        "groups": 1296,
+        "changed_groups": 47,
+        "wins": 25,
+        "losses": 9,
+        "neutral_flips": 13,
+        "net_wins": 16
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "groups": 1296,
+        "changed_groups": 44,
+        "wins": 26,
+        "losses": 9,
+        "neutral_flips": 9,
+        "net_wins": 17
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "groups": 1296,
+        "changed_groups": 50,
+        "wins": 27,
+        "losses": 16,
+        "neutral_flips": 7,
+        "net_wins": 11
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "groups": 1296,
+        "changed_groups": 31,
+        "wins": 16,
+        "losses": 7,
+        "neutral_flips": 8,
+        "net_wins": 9
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "groups": 1296,
+        "changed_groups": 30,
+        "wins": 23,
+        "losses": 3,
+        "neutral_flips": 4,
+        "net_wins": 20
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "groups": 1296,
+        "changed_groups": 41,
+        "wins": 18,
+        "losses": 16,
+        "neutral_flips": 7,
+        "net_wins": 2
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "groups": 1296,
+        "changed_groups": 38,
+        "wins": 11,
+        "losses": 18,
+        "neutral_flips": 9,
+        "net_wins": -7
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "groups": 1296,
+        "changed_groups": 42,
+        "wins": 19,
+        "losses": 17,
+        "neutral_flips": 6,
+        "net_wins": 2
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "groups": 1296,
+        "changed_groups": 47,
+        "wins": 13,
+        "losses": 21,
+        "neutral_flips": 13,
+        "net_wins": -8
+      }
+    },
+    "Pooled_7559g": {
+      "Hybrid_Road_vs_NoRoad": {
+        "groups": 4542,
+        "changed_groups": 76,
+        "wins": 34,
+        "losses": 22,
+        "neutral_flips": 20,
+        "net_wins": 12
+      },
+      "SASetTree_Road_vs_NoRoad": {
+        "groups": 4542,
+        "changed_groups": 68,
+        "wins": 36,
+        "losses": 17,
+        "neutral_flips": 15,
+        "net_wins": 19
+      },
+      "SetTabM_Road_vs_NoRoad": {
+        "groups": 4542,
+        "changed_groups": 69,
+        "wins": 36,
+        "losses": 22,
+        "neutral_flips": 11,
+        "net_wins": 14
+      },
+      "Hybrid_StreetBlock_vs_FrozenOrig": {
+        "groups": 4542,
+        "changed_groups": 43,
+        "wins": 21,
+        "losses": 10,
+        "neutral_flips": 12,
+        "net_wins": 11
+      },
+      "SASetTree_StreetBlock_vs_FrozenOrig": {
+        "groups": 4542,
+        "changed_groups": 43,
+        "wins": 31,
+        "losses": 4,
+        "neutral_flips": 8,
+        "net_wins": 27
+      },
+      "SetTabM_StreetBlock_vs_FrozenOrig": {
+        "groups": 4542,
+        "changed_groups": 48,
+        "wins": 23,
+        "losses": 16,
+        "neutral_flips": 9,
+        "net_wins": 7
+      },
+      "Hybrid_NoRoad_vs_FrozenOrig": {
+        "groups": 4542,
+        "changed_groups": 64,
+        "wins": 24,
+        "losses": 25,
+        "neutral_flips": 15,
+        "net_wins": -1
+      },
+      "SASetTree_NoRoad_vs_FrozenOrig": {
+        "groups": 4542,
+        "changed_groups": 74,
+        "wins": 32,
+        "losses": 26,
+        "neutral_flips": 16,
+        "net_wins": 6
+      },
+      "SetTabM_NoRoad_vs_FrozenOrig": {
+        "groups": 4542,
+        "changed_groups": 67,
+        "wins": 22,
+        "losses": 28,
+        "neutral_flips": 17,
+        "net_wins": -6
+      }
+    }
+  },
+  "selective_aurc_7559g": {
+    "Hybrid_Frozen_Orig": {
+      "aurc_jaccard_risk_pct": 6.1604,
+      "aurc_exact_risk_pct": 8.1704
+    },
+    "Hybrid_NoRoad_Joint": {
+      "aurc_jaccard_risk_pct": 6.1811,
+      "aurc_exact_risk_pct": 8.1973
+    },
+    "Hybrid_StreetBlock_Joint": {
+      "aurc_jaccard_risk_pct": 6.14,
+      "aurc_exact_risk_pct": 8.1483
+    },
+    "SASetTree_Frozen_Orig": {
+      "aurc_jaccard_risk_pct": 6.1012,
+      "aurc_exact_risk_pct": 8.0915
+    },
+    "SASetTree_NoRoad_Joint": {
+      "aurc_jaccard_risk_pct": 6.1437,
+      "aurc_exact_risk_pct": 8.1425
+    },
+    "SASetTree_StreetBlock_Joint": {
+      "aurc_jaccard_risk_pct": 6.0708,
+      "aurc_exact_risk_pct": 8.0609
+    },
+    "SetTabM_Frozen_Orig": {
+      "aurc_jaccard_risk_pct": 6.5667,
+      "aurc_exact_risk_pct": 8.6882
+    },
+    "SetTabM_NoRoad_Joint": {
+      "aurc_jaccard_risk_pct": 6.5837,
+      "aurc_exact_risk_pct": 8.7063
+    },
+    "SetTabM_StreetBlock_Joint": {
+      "aurc_jaccard_risk_pct": 6.5425,
+      "aurc_exact_risk_pct": 8.662
+    }
+  }
+}

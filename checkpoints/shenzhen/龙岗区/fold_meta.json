@@ -1,0 +1,20 @@
+{
+  "district": "龙岗区",
+  "sources": [
+    "龙华区",
+    "光明区",
+    "坪山区"
+  ],
+  "ckpt_sha256": {
+    "set_tabm_seed2026112201.pt": "920b72d12f42a40ef6750e930576e4f69ba102947f94565f680f17c91cd333b4",
+    "set_tabm_seed2026112202.pt": "09f0ccb1469608879c3dd233467731645ba55a5b8067aa8cf059e87f0df11f23",
+    "set_tabm_seed2026112203.pt": "ef68a084aa9cafdd021b4152cacd94ad2c32687432f4408e226296783d75adee"
+  },
+  "model_meta": {
+    "model": "SetTabM",
+    "mode": "retrain",
+    "params": 38470,
+    "source_val_jaccard": 0.757677,
+    "max_reload_err": 0.0
+  }
+}

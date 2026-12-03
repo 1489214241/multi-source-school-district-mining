@@ -1,0 +1,22 @@
+{
+  "upstream": "19f75f75076d16ee1ad3edac927f2d52e8ea7586",
+  "script": "0356d59b9ec80b76bac9518b52b9632cb92c152034cdff150404f28d7aba98be",
+  "worker": "4e9dba706d06bc097a1c44399ba5782c8ccee9b44448a402be7872b3a86adaef",
+  "arms": [
+    "BaseScore",
+    "AuthorGBeST",
+    "GroupGBeST"
+  ],
+  "candidate_limit": 4,
+  "max_top2_logit_gap": 3.0,
+  "tree_weight": 0.35,
+  "sources": "source validation queries with scoped labels; base checkpoints fit on source training queries",
+  "decoder": "same source-calibrated AutoRegime, common policy weight (0.75,0.25)",
+  "target_label_access": false,
+  "seeds": [
+    2026112201,
+    2026112202,
+    2026112203
+  ],
+  "registry": "67ba2ff203bbc6f8680cee9fe970c21d276d2c6f0dfd19cfce383c4d968f57d0"
+}

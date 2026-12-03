@@ -1,0 +1,13 @@
+{
+  "schema": "v3_redundancy_gate_a_audit_v1",
+  "audited_utc": "2026-12-02T15:13:43Z",
+  "passed": true,
+  "issues": [],
+  "stage1_seal_sha256": "2789eed77021262a35a353bde8a8640ac976a2e42026fecee07e7a5cec69b398",
+  "opened_files_checked": 81,
+  "total_rows_verified": 9637,
+  "changsha_replay_diff_rows_vs_sealed_v3": 19,
+  "shenzhen_overlap_rows_vs_earlier_pack": 2047,
+  "shenzhen_diff_rows_after_pack_update": 107,
+  "stage1_elapsed_sec": 4245.86
+}

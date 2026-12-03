@@ -1,0 +1,67 @@
+{
+  "schema": "xgb_reference_distance_v1",
+  "arms": [
+    "XGB_StraightRef",
+    "XGB_BarrierRef"
+  ],
+  "seeds": [
+    2026112201,
+    2026112202,
+    2026112203
+  ],
+  "factor": "target query to hard G1 reference distance in the decoder",
+  "calibration": "once on three source districts using straight-distance G1 retrieval",
+  "network_reference_attention": "disabled in both decoders; scorer features unmodified",
+  "school_catalog_and_policy": "same hard G1 pack, school columns, observations and decision manifest",
+  "eligibility": "exclude same estate group and empty reference labels; stable ties in original G1 order",
+  "class_groups": [
+    [
+      "major"
+    ],
+    [
+      "secondary"
+    ],
+    [
+      "tertiary"
+    ],
+    [
+      "rail",
+      "river"
+    ]
+  ],
+  "penalties_m": [
+    260.0,
+    120.0,
+    40.0,
+    380.0
+  ],
+  "crossing_radius_m": 2000.0,
+  "main_top_k": 16,
+  "main_scale_m": 450.0,
+  "local_scale_m": 180.0,
+  "versions": {
+    "numpy": "1.26.4",
+    "shapely": "2.1.1",
+    "torch": "2.6.0+cu118",
+    "xgboost": "3.4.1",
+    "device": "cuda"
+  },
+  "code_sha256": {
+    "scripts/run_reference_distance_stage1.py": "5148760d6c3b4f9c314927f87e247fa41f904a93d78530b26bc17968d0600ed7",
+    "src/multisource_zoning/registry.json": "67ba2ff203bbc6f8680cee9fe970c21d276d2c6f0dfd19cfce383c4d968f57d0",
+    "src/multisource_zoning/audit_guard.py": "6e0a90e56339d02d3d75e61ae2f8ad7f25151cbb1d5e02789a787dce2bedaea5",
+    "src/multisource_zoning/compiler.py": "fe57de1d4b6d859d5204a2997ec2579980810c4ff1f77c99ed7ee7b4a3768fab",
+    "src/multisource_zoning/reference_distance.py": "1534a153a3edc445d15bd7f3b98dea470f0da479fac40479f682637728e76dc4",
+    "src/multisource_zoning/custom_set_tree.py": "169ef843310ea51f06ee17591ee9f717e8dfddf8a58dda385f6ca21e940aa8ba",
+    "src/multisource_zoning/v13_data.py": "b540466d261d401b05a0c130ea742e17192e9583fb4b0ad51d2ef20926586c6d",
+    "src/multisource_zoning/set_tabm.py": "5a27a30d31e5db003948c026057a9d5b9e367a5523f34f4546f427963490283f",
+    "src/multisource_zoning/baselines.py": "fc164b160b3d6b2a145163454c452d1d30a971dba90851af7d379530e9a49ee1",
+    "src/multisource_zoning/decoder.py": "3191f8902dabfd1a2577d023e4098b52c30faaac4e626234582fac3be8a5da88",
+    "src/multisource_zoning/decoder_core.py": "77d7996f0cea89d33707f968d413bc7f611f7778ff25983cbdb46d85358205c5",
+    "src/multisource_zoning/decoder_candidates.py": "a7dc840544b9b01afff262484b1fe72c95e855cb5da5e6165e1312c6e05f714f",
+    "src/multisource_zoning/decoder_constraints.py": "67f8cb4f702a785df02c20c55b189e541522a159a383fa512d8ba7bd46ea653a",
+    "src/multisource_zoning/decoder_posterior.py": "1590c13bcce63c3b2f62f30dd200436b9fef33dba0180ae0712c5cd5018c4a36",
+    "src/multisource_zoning/schemas.py": "40f22779c012ef5a651414da0aaf966f7fe14877c780211ac0ae4b649f1780d7",
+    "src/multisource_zoning/policy_cnf.py": "368aec991d691a8c434b5338accea91c1242af57f39c54a5644f6ba18dd2616b"
+  }
+}

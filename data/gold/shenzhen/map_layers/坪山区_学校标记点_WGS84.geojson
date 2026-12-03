@@ -1,0 +1,470 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0175",
+        "school_name": "深圳市坪山高级中学教育集团坪山区第二外国语学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.34103007006934,
+          22.685389480579566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0180",
+        "school_name": "深圳市中山小学教育集团中山小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.32760800534535,
+          22.679876438629606
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0179",
+        "school_name": "马峦小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.34856581473869,
+          22.668931681453373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0172",
+        "school_name": "东北师范大学深圳坪山实验 学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.33809665833628,
+          22.699577033875787
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0191",
+        "school_name": "深圳技术大学附属坪山实验学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.36734023164364,
+          22.705066443200067
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0184",
+        "school_name": "科源实验学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.30951414061667,
+          22.67329430210744
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0177",
+        "school_name": "坪山第二小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.37098101982083,
+          22.689898718075423
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0201",
+        "school_name": "深圳市坪山外国语教育集团龙田小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.35470992355684,
+          22.75801325735741
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0197",
+        "school_name": "锦绣实验学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.39966612134636,
+          22.73664210673168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0189",
+        "school_name": "深圳中学坪山创新学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.37661836928622,
+          22.70022942600715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0173",
+        "school_name": "深圳市中山小学教育集团六联小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.33475882200808,
+          22.694625994831256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0195",
+        "school_name": "深圳市聚龙科学中学教育集团外国语文源学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.39528296594054,
+          22.710971247455536
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0190",
+        "school_name": "深圳外国语学校坪山学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.36046301536415,
+          22.699997220669474
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0181",
+        "school_name": "深圳市坪山实验教育集团锦龙小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.3272133451597,
+          22.669633647671585
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0183",
+        "school_name": "深圳市中山小学教育集团日新小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.33008517293615,
+          22.690838122376938
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0196",
+        "school_name": "深圳市聚龙科学中学教育集团东部湾区实验学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.35382208887569,
+          22.724953412716122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0176",
+        "school_name": "树人实验学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.34802447500527,
+          22.68136478185226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0178",
+        "school_name": "东纵小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.36084811528451,
+          22.68778066294767
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0194",
+        "school_name": "南方科技大学附属坪山学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.3800257384632,
+          22.72698473163528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0185",
+        "school_name": "深圳市坪山实验教育集团科悦实验小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.29706966280571,
+          22.668596204322274
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0174",
+        "school_name": "坪山中心小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.34027907543403,
+          22.689451291109847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0192",
+        "school_name": "深圳高级中学（集团）东校区（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.39730552542132,
+          22.697050760601748
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0199",
+        "school_name": "深圳技术大学附属坪山创新学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.40191042883207,
+          22.76146791720877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0171",
+        "school_name": "深圳市坪山实验教育集团坪山实验学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.33639800114268,
+          22.708126679685897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0193",
+        "school_name": "深圳市坪山外国语教育集团坪山区外国语学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.38049358793478,
+          22.733247604269103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0198",
+        "school_name": "深圳市坪山外国语教育集团金田小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.39610794232831,
+          22.75498252810685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0188",
+        "school_name": "深圳实验坪山学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.28879818214256,
+          22.665855370250906
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0186",
+        "school_name": "深圳市坪山实验教育集团坪山区未来学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.30419459068975,
+          22.67076949095707
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0187",
+        "school_name": "碧岭实验学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.28231918984197,
+          22.667143284396815
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0200",
+        "school_name": "坑梓中心小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.36391514008206,
+          22.738444197796902
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:pingshan:school:sz_2026_primary_scope_0182",
+        "school_name": "新合实验学校（小学部）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.33412993405247,
+          22.679959808846796
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "district": "天心区",
+  "sources": [
+    "芙蓉区",
+    "雨花区",
+    "开福区"
+  ],
+  "ckpt_sha256": {
+    "set_tabm_seed2026112201.pt": "1a8ac5bd1fec86ca857c46d07306ca84f10dde34f1046414cd77da07c5dc5042",
+    "set_tabm_seed2026112202.pt": "853623222dcecdc9218f7d1c0c8562a0bf8f41188f55716ce1c4e0d86db3216c",
+    "set_tabm_seed2026112203.pt": "e82aa90d5f4359703293952b025048e227d4cf8bacc73faa42d0dd2a98331e6f"
+  },
+  "model_meta": {
+    "model": "SetTabM",
+    "mode": "retrain",
+    "params": 35590,
+    "source_val_jaccard": 0.82989,
+    "max_reload_err": 0.0
+  }
+}

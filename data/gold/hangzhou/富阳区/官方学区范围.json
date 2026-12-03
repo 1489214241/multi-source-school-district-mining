@@ -1,0 +1,5880 @@
+{
+  "type": "FeatureCollection",
+  "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133000642001",
+        "school_name": "杭州市富阳区胥口镇中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133000642001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000642001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:13.803499+00:00",
+          "http_status": 200,
+          "sha256": "4d08bb827b4634a305111d212472a0d4ed6584d00a5fc4c188de1403f5ae1caa"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.629274,
+              29.953749
+            ],
+            [
+              119.610233,
+              29.967816
+            ],
+            [
+              119.619902,
+              29.982408
+            ],
+            [
+              119.628539,
+              30.001052
+            ],
+            [
+              119.645211,
+              30.016134
+            ],
+            [
+              119.680881,
+              29.997414
+            ],
+            [
+              119.690633,
+              29.987155
+            ],
+            [
+              119.679609,
+              29.968494
+            ],
+            [
+              119.660071,
+              29.95262
+            ],
+            [
+              119.648954,
+              29.93783
+            ],
+            [
+              119.629274,
+              29.953749
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133000705001",
+        "school_name": "杭州市富阳区银湖街道高桥小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133000705001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000705001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:13.878627+00:00",
+          "http_status": 200,
+          "sha256": "4a083ca3964982409125156a0f4c5c68f8552d8aac2388c791adbd02ba5c154b"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.963556,
+              30.090868
+            ],
+            [
+              119.964856,
+              30.090282
+            ],
+            [
+              119.965523,
+              30.090082
+            ],
+            [
+              119.96592,
+              30.089778
+            ],
+            [
+              119.965271,
+              30.088259
+            ],
+            [
+              119.966137,
+              30.087821
+            ],
+            [
+              119.965866,
+              30.086748
+            ],
+            [
+              119.964385,
+              30.083947
+            ],
+            [
+              119.964385,
+              30.083947
+            ],
+            [
+              119.96276,
+              30.08146
+            ],
+            [
+              119.962326,
+              30.079592
+            ],
+            [
+              119.961821,
+              30.078788
+            ],
+            [
+              119.960846,
+              30.078461
+            ],
+            [
+              119.958934,
+              30.078023
+            ],
+            [
+              119.959223,
+              30.078831
+            ],
+            [
+              119.958285,
+              30.07983
+            ],
+            [
+              119.958249,
+              30.079831
+            ],
+            [
+              119.956446,
+              30.080482
+            ],
+            [
+              119.95641,
+              30.080514
+            ],
+            [
+              119.955329,
+              30.081717
+            ],
+            [
+              119.955329,
+              30.081717
+            ],
+            [
+              119.954032,
+              30.082765
+            ],
+            [
+              119.952842,
+              30.083498
+            ],
+            [
+              119.95205,
+              30.08407
+            ],
+            [
+              119.94924,
+              30.085129
+            ],
+            [
+              119.946756,
+              30.085461
+            ],
+            [
+              119.945245,
+              30.085376
+            ],
+            [
+              119.943159,
+              30.084479
+            ],
+            [
+              119.942403,
+              30.083824
+            ],
+            [
+              119.941756,
+              30.083263
+            ],
+            [
+              119.941432,
+              30.082732
+            ],
+            [
+              119.941109,
+              30.082483
+            ],
+            [
+              119.940785,
+              30.082202
+            ],
+            [
+              119.940425,
+              30.081796
+            ],
+            [
+              119.940317,
+              30.081577
+            ],
+            [
+              119.940389,
+              30.08114
+            ],
+            [
+              119.94064,
+              30.079952
+            ],
+            [
+              119.940855,
+              30.079389
+            ],
+            [
+              119.940927,
+              30.079108
+            ],
+            [
+              119.940855,
+              30.078952
+            ],
+            [
+              119.939957,
+              30.078858
+            ],
+            [
+              119.938987,
+              30.078608
+            ],
+            [
+              119.937693,
+              30.078387
+            ],
+            [
+              119.93658,
+              30.078134
+            ],
+            [
+              119.935288,
+              30.078004
+            ],
+            [
+              119.934929,
+              30.078002
+            ],
+            [
+              119.934211,
+              30.077998
+            ],
+            [
+              119.932955,
+              30.077991
+            ],
+            [
+              119.932382,
+              30.078612
+            ],
+            [
+              119.932239,
+              30.080455
+            ],
+            [
+              119.931847,
+              30.087952
+            ],
+            [
+              119.931434,
+              30.094979
+            ],
+            [
+              119.930911,
+              30.102441
+            ],
+            [
+              119.929401,
+              30.108674
+            ],
+            [
+              119.932645,
+              30.109686
+            ],
+            [
+              119.935013,
+              30.110293
+            ],
+            [
+              119.936556,
+              30.110674
+            ],
+            [
+              119.939051,
+              30.111203
+            ],
+            [
+              119.941099,
+              30.111702
+            ],
+            [
+              119.942053,
+              30.110272
+            ],
+            [
+              119.942504,
+              30.109068
+            ],
+            [
+              119.942828,
+              30.108005
+            ],
+            [
+              119.943152,
+              30.107286
+            ],
+            [
+              119.943153,
+              30.105599
+            ],
+            [
+              119.943514,
+              30.104754
+            ],
+            [
+              119.943802,
+              30.10341
+            ],
+            [
+              119.943947,
+              30.102504
+            ],
+            [
+              119.943983,
+              30.101442
+            ],
+            [
+              119.943948,
+              30.100942
+            ],
+            [
+              119.944883,
+              30.101031
+            ],
+            [
+              119.946213,
+              30.103055
+            ],
+            [
+              119.947545,
+              30.103077
+            ],
+            [
+              119.947761,
+              30.102763
+            ],
+            [
+              119.947761,
+              30.10217
+            ],
+            [
+              119.947978,
+              30.101637
+            ],
+            [
+              119.948122,
+              30.100824
+            ],
+            [
+              119.948698,
+              30.100319
+            ],
+            [
+              119.949671,
+              30.099936
+            ],
+            [
+              119.950319,
+              30.100054
+            ],
+            [
+              119.951904,
+              30.100257
+            ],
+            [
+              119.952625,
+              30.100124
+            ],
+            [
+              119.953562,
+              30.099925
+            ],
+            [
+              119.955256,
+              30.099778
+            ],
+            [
+              119.955833,
+              30.099927
+            ],
+            [
+              119.956879,
+              30.099912
+            ],
+            [
+              119.95742,
+              30.099654
+            ],
+            [
+              119.95807,
+              30.098926
+            ],
+            [
+              119.9589,
+              30.097288
+            ],
+            [
+              119.959008,
+              30.096724
+            ],
+            [
+              119.958793,
+              30.094665
+            ],
+            [
+              119.959117,
+              30.094332
+            ],
+            [
+              119.959623,
+              30.093137
+            ],
+            [
+              119.960038,
+              30.092646
+            ],
+            [
+              119.960615,
+              30.09184
+            ],
+            [
+              119.960922,
+              30.091272
+            ],
+            [
+              119.961283,
+              30.09086
+            ],
+            [
+              119.963556,
+              30.090868
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133000755001",
+        "school_name": "杭州市富阳区春江中心小学（本部校区）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133000755001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000755001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.009931+00:00",
+          "http_status": 200,
+          "sha256": "f2e0893a743407a7def969138293059596a5aa62eef2775eb7c57ccafa6e5d0d"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.965521,
+              30.041021
+            ],
+            [
+              119.965232,
+              30.040651
+            ],
+            [
+              119.983312,
+              30.036736
+            ],
+            [
+              119.971333,
+              30.039818
+            ],
+            [
+              119.986485,
+              30.036319
+            ],
+            [
+              119.99268,
+              30.035133
+            ],
+            [
+              120.00734,
+              30.026127
+            ],
+            [
+              120.012652,
+              30.013546
+            ],
+            [
+              119.993418,
+              29.999735
+            ],
+            [
+              119.979302,
+              29.987273
+            ],
+            [
+              119.960971,
+              29.979848
+            ],
+            [
+              119.936625,
+              29.990547
+            ],
+            [
+              119.946708,
+              30.009134
+            ],
+            [
+              119.954298,
+              30.027474
+            ],
+            [
+              119.965521,
+              30.041021
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133000767001",
+        "school_name": "杭州市富阳区常安镇中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133000767001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000767001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.057911+00:00",
+          "http_status": 200,
+          "sha256": "9f5e5dddd95fa85c0899d4badd839d80364f85d456402d0e27269de993a7720a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.906608,
+              29.902912
+            ],
+            [
+              119.908397,
+              29.901693
+            ],
+            [
+              119.912331,
+              29.902268
+            ],
+            [
+              119.915764,
+              29.903083
+            ],
+            [
+              119.934642,
+              29.901819
+            ],
+            [
+              119.942698,
+              29.888306
+            ],
+            [
+              119.943576,
+              29.872901
+            ],
+            [
+              119.943588,
+              29.85098
+            ],
+            [
+              119.934125,
+              29.82415
+            ],
+            [
+              119.920058,
+              29.798664
+            ],
+            [
+              119.901742,
+              29.789054
+            ],
+            [
+              119.879953,
+              29.774303
+            ],
+            [
+              119.858629,
+              29.777264
+            ],
+            [
+              119.869597,
+              29.812217
+            ],
+            [
+              119.876807,
+              29.823452
+            ],
+            [
+              119.882567,
+              29.835233
+            ],
+            [
+              119.866454,
+              29.850104
+            ],
+            [
+              119.865294,
+              29.865652
+            ],
+            [
+              119.868168,
+              29.875386
+            ],
+            [
+              119.87852,
+              29.888593
+            ],
+            [
+              119.890001,
+              29.896653
+            ],
+            [
+              119.89086,
+              29.898915
+            ],
+            [
+              119.892579,
+              29.900687
+            ],
+            [
+              119.900025,
+              29.904047
+            ],
+            [
+              119.906608,
+              29.902912
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133000965001",
+        "school_name": "杭州市富阳区新登镇中心小学（惠来校区）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133000965001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000965001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.220574+00:00",
+          "http_status": 200,
+          "sha256": "74042af1fc8b0b9ae46c88d411540b7793d7c90f973aefe7d3027144ba155620"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.726134,
+              29.969352
+            ],
+            [
+              119.735085,
+              29.96249
+            ],
+            [
+              119.73624,
+              29.961218
+            ],
+            [
+              119.738261,
+              29.960306
+            ],
+            [
+              119.740281,
+              29.960586
+            ],
+            [
+              119.742279,
+              29.961399
+            ],
+            [
+              119.739756,
+              29.970825
+            ],
+            [
+              119.739404,
+              29.973472
+            ],
+            [
+              119.738925,
+              29.976991
+            ],
+            [
+              119.734891,
+              29.977836
+            ],
+            [
+              119.734296,
+              29.976079
+            ],
+            [
+              119.729531,
+              29.975276
+            ],
+            [
+              119.726319,
+              29.974554
+            ],
+            [
+              119.723828,
+              29.972628
+            ],
+            [
+              119.726134,
+              29.969352
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133000965002",
+        "school_name": "杭州市富阳区新登镇中心小学（福光校区）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133000965002.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000965002&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.211837+00:00",
+          "http_status": 200,
+          "sha256": "5d2ed3c26e1a136798f558c71a14eb60ac9f4fe99463a596ccc97ceec64d43ce"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.728986,
+              29.976888
+            ],
+            [
+              119.728982,
+              29.9769
+            ],
+            [
+              119.72488,
+              29.97248
+            ],
+            [
+              119.719502,
+              29.974606
+            ],
+            [
+              119.710523,
+              29.980745
+            ],
+            [
+              119.706183,
+              29.983736
+            ],
+            [
+              119.674969,
+              30.022167
+            ],
+            [
+              119.687157,
+              30.060969
+            ],
+            [
+              119.675715,
+              30.106014
+            ],
+            [
+              119.70293,
+              30.08333
+            ],
+            [
+              119.7122,
+              30.06035
+            ],
+            [
+              119.714707,
+              30.042873
+            ],
+            [
+              119.711267,
+              29.996077
+            ],
+            [
+              119.737486,
+              29.985026
+            ],
+            [
+              119.734107,
+              29.975442
+            ],
+            [
+              119.728986,
+              29.976888
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133001152001",
+        "school_name": "杭州市富阳区富春第八小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133001152001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001152001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.241807+00:00",
+          "http_status": 200,
+          "sha256": "61aa398a041d692b9b76bfcbf9a1f1832398ff32a301dcca7214f2ef233a8378"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.934034,
+              30.052815
+            ],
+            [
+              119.925323,
+              30.052388
+            ],
+            [
+              119.925219,
+              30.056451
+            ],
+            [
+              119.920243,
+              30.05619
+            ],
+            [
+              119.919736,
+              30.068562
+            ],
+            [
+              119.919756,
+              30.070907
+            ],
+            [
+              119.933155,
+              30.071552
+            ],
+            [
+              119.933297,
+              30.069834
+            ],
+            [
+              119.933297,
+              30.069834
+            ],
+            [
+              119.933893,
+              30.055378
+            ],
+            [
+              119.934034,
+              30.052815
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133001386001",
+        "school_name": "杭州市富阳区富春三桥小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133001386001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001386001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.355852+00:00",
+          "http_status": 200,
+          "sha256": "82143a8ace9e9339935247514d8321e497be2df927d55408f0acb2e49d2c9247"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.899535,
+              30.052755
+            ],
+            [
+              119.913055,
+              30.052469
+            ],
+            [
+              119.913281,
+              30.06426
+            ],
+            [
+              119.913178,
+              30.068447
+            ],
+            [
+              119.904587,
+              30.084867
+            ],
+            [
+              119.898594,
+              30.084781
+            ],
+            [
+              119.898468,
+              30.081748
+            ],
+            [
+              119.888634,
+              30.081597
+            ],
+            [
+              119.879141,
+              30.089469
+            ],
+            [
+              119.870362,
+              30.091732
+            ],
+            [
+              119.853014,
+              30.090881
+            ],
+            [
+              119.846658,
+              30.0805
+            ],
+            [
+              119.846942,
+              30.073368
+            ],
+            [
+              119.884612,
+              30.055267
+            ],
+            [
+              119.899535,
+              30.052755
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133001552001",
+        "school_name": "杭州市富阳区富春第四小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133001552001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001552001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.417218+00:00",
+          "http_status": 200,
+          "sha256": "a21c439090e427978b758dc73f0859772e690b073d65fd39f3ca548c867d22b8"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.93349,
+              30.065333
+            ],
+            [
+              119.933562,
+              30.06524
+            ],
+            [
+              119.947471,
+              30.066639
+            ],
+            [
+              119.951533,
+              30.05938
+            ],
+            [
+              119.934263,
+              30.047798
+            ],
+            [
+              119.93349,
+              30.065333
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133001555001",
+        "school_name": "杭州市富阳区东吴小学（本部）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133001555001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001555001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.462872+00:00",
+          "http_status": 200,
+          "sha256": "316da9c9e7228b5209dda3c6a9065a38d6addecae9b8918832f52285f1ffe3b4"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.930949,
+              30.023667
+            ],
+            [
+              119.930877,
+              30.023604
+            ],
+            [
+              119.92794,
+              30.018667
+            ],
+            [
+              119.91964,
+              30.009264
+            ],
+            [
+              119.92512,
+              30.006658
+            ],
+            [
+              119.930605,
+              30.003873
+            ],
+            [
+              119.918378,
+              29.979911
+            ],
+            [
+              119.908938,
+              29.970165
+            ],
+            [
+              119.89577,
+              29.964309
+            ],
+            [
+              119.883437,
+              29.974399
+            ],
+            [
+              119.876393,
+              29.977841
+            ],
+            [
+              119.847329,
+              29.957971
+            ],
+            [
+              119.819652,
+              29.953711
+            ],
+            [
+              119.796503,
+              29.957477
+            ],
+            [
+              119.819656,
+              29.980868
+            ],
+            [
+              119.839663,
+              29.999206
+            ],
+            [
+              119.872767,
+              30.010694
+            ],
+            [
+              119.872767,
+              30.010694
+            ],
+            [
+              119.88369,
+              30.017053
+            ],
+            [
+              119.908544,
+              30.020443
+            ],
+            [
+              119.930949,
+              30.023667
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133001895001",
+        "school_name": "杭州市富阳区新桐乡中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133001895001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001895001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.508685+00:00",
+          "http_status": 200,
+          "sha256": "ab935aa2d6785ff90bab72e372cd964accb1c9c3dc1c17c3bd60c9deb888bda2"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.787501,
+              29.878402
+            ],
+            [
+              119.792212,
+              29.88926
+            ],
+            [
+              119.802367,
+              29.896072
+            ],
+            [
+              119.814835,
+              29.913105
+            ],
+            [
+              119.826774,
+              29.92787
+            ],
+            [
+              119.83384,
+              29.93494
+            ],
+            [
+              119.839472,
+              29.940994
+            ],
+            [
+              119.85865,
+              29.954297
+            ],
+            [
+              119.865577,
+              29.956446
+            ],
+            [
+              119.867592,
+              29.952165
+            ],
+            [
+              119.839236,
+              29.91345
+            ],
+            [
+              119.809404,
+              29.878505
+            ],
+            [
+              119.797948,
+              29.876091
+            ],
+            [
+              119.787501,
+              29.878402
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133001943001",
+        "school_name": "杭州市富阳区富春大青小学（本部校区）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133001943001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001943001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.518645+00:00",
+          "http_status": 200,
+          "sha256": "83741ba801e7941e01a9cbdc119078abe6a3367bb660017eae93da2ab65b081a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.866989,
+              30.0494
+            ],
+            [
+              119.816015,
+              30.02383
+            ],
+            [
+              119.850197,
+              29.98808
+            ],
+            [
+              119.89049,
+              30.040304
+            ],
+            [
+              119.886551,
+              30.049027
+            ],
+            [
+              119.882969,
+              30.056702
+            ],
+            [
+              119.866989,
+              30.0494
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002126001",
+        "school_name": "杭州市富阳区永昌镇中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002126001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002126001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.592993+00:00",
+          "http_status": 200,
+          "sha256": "911ff5b04d445c1a157b4e14d2b9e04b96def56a5253341c20559d6d2fd66717"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.716354,
+              30.077324
+            ],
+            [
+              119.724204,
+              30.05976
+            ],
+            [
+              119.721918,
+              30.045574
+            ],
+            [
+              119.711005,
+              30.036887
+            ],
+            [
+              119.715257,
+              30.032741
+            ],
+            [
+              119.706431,
+              30.030922
+            ],
+            [
+              119.707169,
+              30.027158
+            ],
+            [
+              119.710428,
+              30.026544
+            ],
+            [
+              119.711294,
+              30.02147
+            ],
+            [
+              119.712631,
+              30.015234
+            ],
+            [
+              119.722149,
+              30.019158
+            ],
+            [
+              119.74258,
+              30.01467
+            ],
+            [
+              119.747192,
+              30.019329
+            ],
+            [
+              119.748523,
+              30.026443
+            ],
+            [
+              119.758386,
+              30.038387
+            ],
+            [
+              119.774676,
+              30.042894
+            ],
+            [
+              119.779939,
+              30.043597
+            ],
+            [
+              119.786632,
+              30.048093
+            ],
+            [
+              119.792361,
+              30.055298
+            ],
+            [
+              119.811337,
+              30.076897
+            ],
+            [
+              119.804495,
+              30.081588
+            ],
+            [
+              119.796658,
+              30.083439
+            ],
+            [
+              119.784104,
+              30.081644
+            ],
+            [
+              119.771934,
+              30.08368
+            ],
+            [
+              119.744254,
+              30.087035
+            ],
+            [
+              119.716354,
+              30.077324
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002350001",
+        "school_name": "杭州市富阳区富春第六小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002350001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002350001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.699538+00:00",
+          "http_status": 200,
+          "sha256": "65740eabf9e139a7df0362405c46205392083fa83f8709beb571a7f9af5e3654"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.954163,
+              30.059227
+            ],
+            [
+              119.951533,
+              30.059914
+            ],
+            [
+              119.949448,
+              30.063718
+            ],
+            [
+              119.947614,
+              30.066797
+            ],
+            [
+              119.945925,
+              30.069027
+            ],
+            [
+              119.942566,
+              30.07459
+            ],
+            [
+              119.941526,
+              30.078155
+            ],
+            [
+              119.940522,
+              30.082157
+            ],
+            [
+              119.945988,
+              30.082483
+            ],
+            [
+              119.953551,
+              30.081163
+            ],
+            [
+              119.956432,
+              30.076249
+            ],
+            [
+              119.95744,
+              30.073609
+            ],
+            [
+              119.959819,
+              30.070884
+            ],
+            [
+              119.959743,
+              30.066571
+            ],
+            [
+              119.956491,
+              30.061165
+            ],
+            [
+              119.955137,
+              30.059136
+            ],
+            [
+              119.954163,
+              30.059227
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002436001",
+        "school_name": "杭州市富阳区富春第九小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002436001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002436001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:14.816490+00:00",
+          "http_status": 200,
+          "sha256": "0e84eaa5d442e46b643e85cbfca74a821031962fdae9dbe12d2e04288a7add82"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.933428,
+              30.065356
+            ],
+            [
+              119.940268,
+              30.0659
+            ],
+            [
+              119.943872,
+              30.066151
+            ],
+            [
+              119.947075,
+              30.066634
+            ],
+            [
+              119.943491,
+              30.072404
+            ],
+            [
+              119.942432,
+              30.073869
+            ],
+            [
+              119.94184,
+              30.075511
+            ],
+            [
+              119.94088,
+              30.078966
+            ],
+            [
+              119.936812,
+              30.078235
+            ],
+            [
+              119.932541,
+              30.077995
+            ],
+            [
+              119.933093,
+              30.071692
+            ],
+            [
+              119.933428,
+              30.065356
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002463001",
+        "school_name": "杭州银湖科技城硅谷小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002463001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002463001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.571771+00:00",
+          "http_status": 200,
+          "sha256": "aadf311a936a585b774253387bd7dd32388b723046652e70d7955828a792ed7b"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.979778,
+              30.134849
+            ],
+            [
+              119.980968,
+              30.135365
+            ],
+            [
+              119.98155,
+              30.135641
+            ],
+            [
+              119.982163,
+              30.13592
+            ],
+            [
+              119.983335,
+              30.136442
+            ],
+            [
+              119.98438,
+              30.13704
+            ],
+            [
+              119.985506,
+              30.137649
+            ],
+            [
+              119.986574,
+              30.138327
+            ],
+            [
+              119.988604,
+              30.139783
+            ],
+            [
+              119.992304,
+              30.142544
+            ],
+            [
+              119.99645,
+              30.14505
+            ],
+            [
+              120.000574,
+              30.146543
+            ],
+            [
+              120.004713,
+              30.147678
+            ],
+            [
+              120.008758,
+              30.148391
+            ],
+            [
+              120.011769,
+              30.148638
+            ],
+            [
+              120.014778,
+              30.148643
+            ],
+            [
+              120.011981,
+              30.165488
+            ],
+            [
+              120.011843,
+              30.172232
+            ],
+            [
+              120.008349,
+              30.173229
+            ],
+            [
+              120.004691,
+              30.174456
+            ],
+            [
+              120.002899,
+              30.177322
+            ],
+            [
+              119.999163,
+              30.177756
+            ],
+            [
+              119.996143,
+              30.177138
+            ],
+            [
+              119.990959,
+              30.176172
+            ],
+            [
+              119.986632,
+              30.17222
+            ],
+            [
+              119.983892,
+              30.172256
+            ],
+            [
+              119.979782,
+              30.17388
+            ],
+            [
+              119.97464,
+              30.175312
+            ],
+            [
+              119.974472,
+              30.169491
+            ],
+            [
+              119.974651,
+              30.167942
+            ],
+            [
+              119.974074,
+              30.167828
+            ],
+            [
+              119.974361,
+              30.166105
+            ],
+            [
+              119.973169,
+              30.16544
+            ],
+            [
+              119.970715,
+              30.166173
+            ],
+            [
+              119.969343,
+              30.166323
+            ],
+            [
+              119.970063,
+              30.162937
+            ],
+            [
+              119.967679,
+              30.161701
+            ],
+            [
+              119.961902,
+              30.158526
+            ],
+            [
+              119.957968,
+              30.154921
+            ],
+            [
+              119.959591,
+              30.148822
+            ],
+            [
+              119.960421,
+              30.147653
+            ],
+            [
+              119.957409,
+              30.146591
+            ],
+            [
+              119.954543,
+              30.146038
+            ],
+            [
+              119.953308,
+              30.146553
+            ],
+            [
+              119.95297,
+              30.146628
+            ],
+            [
+              119.952664,
+              30.146815
+            ],
+            [
+              119.95192,
+              30.146804
+            ],
+            [
+              119.952975,
+              30.145386
+            ],
+            [
+              119.953822,
+              30.144424
+            ],
+            [
+              119.953813,
+              30.143834
+            ],
+            [
+              119.953922,
+              30.143267
+            ],
+            [
+              119.954111,
+              30.142453
+            ],
+            [
+              119.954215,
+              30.141905
+            ],
+            [
+              119.954436,
+              30.141605
+            ],
+            [
+              119.955063,
+              30.140824
+            ],
+            [
+              119.955257,
+              30.140564
+            ],
+            [
+              119.955518,
+              30.140287
+            ],
+            [
+              119.956298,
+              30.140276
+            ],
+            [
+              119.956956,
+              30.140173
+            ],
+            [
+              119.958115,
+              30.139742
+            ],
+            [
+              119.958728,
+              30.14079
+            ],
+            [
+              119.959828,
+              30.140968
+            ],
+            [
+              119.961113,
+              30.14097
+            ],
+            [
+              119.961677,
+              30.140785
+            ],
+            [
+              119.962061,
+              30.140357
+            ],
+            [
+              119.962386,
+              30.139922
+            ],
+            [
+              119.962585,
+              30.139462
+            ],
+            [
+              119.96359,
+              30.140147
+            ],
+            [
+              119.964416,
+              30.140706
+            ],
+            [
+              119.966089,
+              30.141987
+            ],
+            [
+              119.966897,
+              30.142577
+            ],
+            [
+              119.967745,
+              30.143127
+            ],
+            [
+              119.968151,
+              30.143315
+            ],
+            [
+              119.968561,
+              30.143483
+            ],
+            [
+              119.969026,
+              30.143681
+            ],
+            [
+              119.969482,
+              30.14384
+            ],
+            [
+              119.97024,
+              30.144127
+            ],
+            [
+              119.971061,
+              30.144447
+            ],
+            [
+              119.97195,
+              30.144696
+            ],
+            [
+              119.97283,
+              30.144867
+            ],
+            [
+              119.972902,
+              30.144557
+            ],
+            [
+              119.972997,
+              30.144247
+            ],
+            [
+              119.97316,
+              30.143627
+            ],
+            [
+              119.973372,
+              30.142858
+            ],
+            [
+              119.973508,
+              30.142356
+            ],
+            [
+              119.973616,
+              30.142151
+            ],
+            [
+              119.973977,
+              30.141809
+            ],
+            [
+              119.974347,
+              30.141626
+            ],
+            [
+              119.974943,
+              30.141409
+            ],
+            [
+              119.97525,
+              30.141278
+            ],
+            [
+              119.975539,
+              30.141133
+            ],
+            [
+              119.975972,
+              30.140934
+            ],
+            [
+              119.976369,
+              30.140641
+            ],
+            [
+              119.977408,
+              30.138746
+            ],
+            [
+              119.978026,
+              30.137705
+            ],
+            [
+              119.978514,
+              30.136865
+            ],
+            [
+              119.979151,
+              30.13582
+            ],
+            [
+              119.979778,
+              30.134849
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002713001",
+        "school_name": "杭州市富阳区龙门镇中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002713001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002713001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:15.231532+00:00",
+          "http_status": 200,
+          "sha256": "4ea79824b571335544bf030ee06980ecbee545b16de9d37c0f85e8732df7616f"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.937199,
+              29.912828
+            ],
+            [
+              119.929602,
+              29.909243
+            ],
+            [
+              119.9286,
+              29.902095
+            ],
+            [
+              119.945559,
+              29.888712
+            ],
+            [
+              119.963305,
+              29.875499
+            ],
+            [
+              119.97369,
+              29.886953
+            ],
+            [
+              119.963787,
+              29.904008
+            ],
+            [
+              119.954768,
+              29.911069
+            ],
+            [
+              119.937199,
+              29.912828
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002864001",
+        "school_name": "杭州市富阳区富春第二小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002864001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002864001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.589431+00:00",
+          "http_status": 200,
+          "sha256": "bd17d239d25db404905fbdd8aebd7a5729feb4542b85090016691357df340343"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.944674,
+              30.052858
+            ],
+            [
+              119.944786,
+              30.047018
+            ],
+            [
+              119.944739,
+              30.044126
+            ],
+            [
+              119.944765,
+              30.042656
+            ],
+            [
+              119.944998,
+              30.041264
+            ],
+            [
+              119.94802,
+              30.039931
+            ],
+            [
+              119.951084,
+              30.043687
+            ],
+            [
+              119.954041,
+              30.046685
+            ],
+            [
+              119.953105,
+              30.048479
+            ],
+            [
+              119.952063,
+              30.051211
+            ],
+            [
+              119.949579,
+              30.053113
+            ],
+            [
+              119.946987,
+              30.053321
+            ],
+            [
+              119.944674,
+              30.052858
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002905001",
+        "school_name": "杭州市富阳区场口镇中心小学（场口校区）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002905001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002905001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:15.100385+00:00",
+          "http_status": 200,
+          "sha256": "8f8e3bdd1b11675287abb467343ad3f8f0ee736f1744b537bff3ddb126d4f579"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.851794,
+              29.915943
+            ],
+            [
+              119.868906,
+              29.944105
+            ],
+            [
+              119.899787,
+              29.953109
+            ],
+            [
+              119.907136,
+              29.941029
+            ],
+            [
+              119.905296,
+              29.923465
+            ],
+            [
+              119.90691,
+              29.909913
+            ],
+            [
+              119.904898,
+              29.907086
+            ],
+            [
+              119.902788,
+              29.907173
+            ],
+            [
+              119.896919,
+              29.907015
+            ],
+            [
+              119.893518,
+              29.902916
+            ],
+            [
+              119.887804,
+              29.895847
+            ],
+            [
+              119.867734,
+              29.896536
+            ],
+            [
+              119.86632,
+              29.895657
+            ],
+            [
+              119.86279,
+              29.89151
+            ],
+            [
+              119.861727,
+              29.890149
+            ],
+            [
+              119.859979,
+              29.888032
+            ],
+            [
+              119.857813,
+              29.889555
+            ],
+            [
+              119.856296,
+              29.89135
+            ],
+            [
+              119.85476,
+              29.893193
+            ],
+            [
+              119.851798,
+              29.895971
+            ],
+            [
+              119.848765,
+              29.897218
+            ],
+            [
+              119.848187,
+              29.897917
+            ],
+            [
+              119.846707,
+              29.898226
+            ],
+            [
+              119.844216,
+              29.89774
+            ],
+            [
+              119.843566,
+              29.898878
+            ],
+            [
+              119.843276,
+              29.901074
+            ],
+            [
+              119.843411,
+              29.903298
+            ],
+            [
+              119.845882,
+              29.90892
+            ],
+            [
+              119.848643,
+              29.911729
+            ],
+            [
+              119.850386,
+              29.913684
+            ],
+            [
+              119.851198,
+              29.914796
+            ],
+            [
+              119.851794,
+              29.915943
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002905002",
+        "school_name": "杭州市富阳区场口镇中心小学（东图校区）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002905002.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002905002&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:15.350478+00:00",
+          "http_status": 200,
+          "sha256": "64bf4e0c34890ba81dedfb4f9b07ce161d1d1f3a6049cbf45b141449ede6160a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.815526,
+              29.882351
+            ],
+            [
+              119.815526,
+              29.882351
+            ],
+            [
+              119.819068,
+              29.886696
+            ],
+            [
+              119.821186,
+              29.88884
+            ],
+            [
+              119.823576,
+              29.890383
+            ],
+            [
+              119.827549,
+              29.893132
+            ],
+            [
+              119.830699,
+              29.895045
+            ],
+            [
+              119.833355,
+              29.896362
+            ],
+            [
+              119.836113,
+              29.89817
+            ],
+            [
+              119.837356,
+              29.89853
+            ],
+            [
+              119.838221,
+              29.898298
+            ],
+            [
+              119.840658,
+              29.897912
+            ],
+            [
+              119.853598,
+              29.896271
+            ],
+            [
+              119.860494,
+              29.892332
+            ],
+            [
+              119.861865,
+              29.891371
+            ],
+            [
+              119.864178,
+              29.886767
+            ],
+            [
+              119.864144,
+              29.883825
+            ],
+            [
+              119.863931,
+              29.881074
+            ],
+            [
+              119.86322,
+              29.870878
+            ],
+            [
+              119.860308,
+              29.854263
+            ],
+            [
+              119.835306,
+              29.860005
+            ],
+            [
+              119.830753,
+              29.86496
+            ],
+            [
+              119.829275,
+              29.866633
+            ],
+            [
+              119.826715,
+              29.871318
+            ],
+            [
+              119.822145,
+              29.872997
+            ],
+            [
+              119.811441,
+              29.877974
+            ],
+            [
+              119.81187,
+              29.878792
+            ],
+            [
+              119.814809,
+              29.881346
+            ],
+            [
+              119.815347,
+              29.881787
+            ],
+            [
+              119.815706,
+              29.882289
+            ],
+            [
+              119.815204,
+              29.881974
+            ],
+            [
+              119.815526,
+              29.882351
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002924001",
+        "school_name": "杭州市富阳区湖源乡中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002924001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002924001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:15.599431+00:00",
+          "http_status": 200,
+          "sha256": "cda917df1084480715525910f38dfa0912654b089892494eb0b61d67d4d4811a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.873558,
+              29.788328
+            ],
+            [
+              119.882046,
+              29.777904
+            ],
+            [
+              119.889084,
+              29.771798
+            ],
+            [
+              119.897832,
+              29.764695
+            ],
+            [
+              119.907354,
+              29.759469
+            ],
+            [
+              119.935355,
+              29.758615
+            ],
+            [
+              119.96322,
+              29.760521
+            ],
+            [
+              120.007584,
+              29.784323
+            ],
+            [
+              120.016327,
+              29.790185
+            ],
+            [
+              120.022484,
+              29.797179
+            ],
+            [
+              120.026076,
+              29.815986
+            ],
+            [
+              120.021501,
+              29.820668
+            ],
+            [
+              120.015922,
+              29.824404
+            ],
+            [
+              120.009332,
+              29.827274
+            ],
+            [
+              120.000648,
+              29.829427
+            ],
+            [
+              119.961718,
+              29.833572
+            ],
+            [
+              119.929768,
+              29.830473
+            ],
+            [
+              119.912864,
+              29.822696
+            ],
+            [
+              119.899047,
+              29.813044
+            ],
+            [
+              119.886499,
+              29.804249
+            ],
+            [
+              119.88032,
+              29.798713
+            ],
+            [
+              119.875285,
+              29.793835
+            ],
+            [
+              119.873558,
+              29.788328
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133002958001",
+        "school_name": "杭州市富阳区施肩吾小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133002958001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002958001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:15.680717+00:00",
+          "http_status": 200,
+          "sha256": "7a6974258e6bc693b66d92cd7a4056acdead32dee10608c54bb0675345f83757"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.578074,
+              30.084443
+            ],
+            [
+              119.572331,
+              30.083417
+            ],
+            [
+              119.569893,
+              30.083021
+            ],
+            [
+              119.567169,
+              30.081992
+            ],
+            [
+              119.496374,
+              30.029572
+            ],
+            [
+              119.507785,
+              30.005015
+            ],
+            [
+              119.537666,
+              30.002209
+            ],
+            [
+              119.586107,
+              30.002265
+            ],
+            [
+              119.605282,
+              30.006015
+            ],
+            [
+              119.613933,
+              30.02899
+            ],
+            [
+              119.643196,
+              30.055599
+            ],
+            [
+              119.65082,
+              30.077032
+            ],
+            [
+              119.665144,
+              30.089245
+            ],
+            [
+              119.658555,
+              30.104753
+            ],
+            [
+              119.641341,
+              30.110721
+            ],
+            [
+              119.621899,
+              30.112494
+            ],
+            [
+              119.620025,
+              30.110525
+            ],
+            [
+              119.613528,
+              30.110888
+            ],
+            [
+              119.598523,
+              30.091663
+            ],
+            [
+              119.578074,
+              30.084443
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003140001",
+        "school_name": "杭州市富阳区阳陂湖小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003140001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003140001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:15.870281+00:00",
+          "http_status": 200,
+          "sha256": "8d680cf5103a9dff809bc77662d654a4987b44acbaf8c7c5c00130d835396313"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.928172,
+              30.080157
+            ],
+            [
+              119.931076,
+              30.080295
+            ],
+            [
+              119.931721,
+              30.080331
+            ],
+            [
+              119.932062,
+              30.080396
+            ],
+            [
+              119.931972,
+              30.080411
+            ],
+            [
+              119.931041,
+              30.096122
+            ],
+            [
+              119.93068,
+              30.102367
+            ],
+            [
+              119.929197,
+              30.108849
+            ],
+            [
+              119.929215,
+              30.108834
+            ],
+            [
+              119.937482,
+              30.11087
+            ],
+            [
+              119.938622,
+              30.111169
+            ],
+            [
+              119.943365,
+              30.11235
+            ],
+            [
+              119.945038,
+              30.112703
+            ],
+            [
+              119.94509,
+              30.113905
+            ],
+            [
+              119.941453,
+              30.11907
+            ],
+            [
+              119.93147,
+              30.130497
+            ],
+            [
+              119.929199,
+              30.134349
+            ],
+            [
+              119.92762,
+              30.138141
+            ],
+            [
+              119.931497,
+              30.155885
+            ],
+            [
+              119.930947,
+              30.185109
+            ],
+            [
+              119.927697,
+              30.187699
+            ],
+            [
+              119.921168,
+              30.190178
+            ],
+            [
+              119.913988,
+              30.192306
+            ],
+            [
+              119.894915,
+              30.191904
+            ],
+            [
+              119.890344,
+              30.169959
+            ],
+            [
+              119.892556,
+              30.154556
+            ],
+            [
+              119.891484,
+              30.1387
+            ],
+            [
+              119.894428,
+              30.130553
+            ],
+            [
+              119.901155,
+              30.103886
+            ],
+            [
+              119.897757,
+              30.101582
+            ],
+            [
+              119.890447,
+              30.105926
+            ],
+            [
+              119.886141,
+              30.108204
+            ],
+            [
+              119.880969,
+              30.110997
+            ],
+            [
+              119.873199,
+              30.114643
+            ],
+            [
+              119.862678,
+              30.118666
+            ],
+            [
+              119.856621,
+              30.114331
+            ],
+            [
+              119.856983,
+              30.108074
+            ],
+            [
+              119.858236,
+              30.089542
+            ],
+            [
+              119.893145,
+              30.086995
+            ],
+            [
+              119.893409,
+              30.088604
+            ],
+            [
+              119.905596,
+              30.088625
+            ],
+            [
+              119.904791,
+              30.084969
+            ],
+            [
+              119.905738,
+              30.08494
+            ],
+            [
+              119.907271,
+              30.083472
+            ],
+            [
+              119.908684,
+              30.084686
+            ],
+            [
+              119.91505,
+              30.084478
+            ],
+            [
+              119.916516,
+              30.082551
+            ],
+            [
+              119.920094,
+              30.083518
+            ],
+            [
+              119.921473,
+              30.084353
+            ],
+            [
+              119.921724,
+              30.086122
+            ],
+            [
+              119.922672,
+              30.086285
+            ],
+            [
+              119.92371,
+              30.086449
+            ],
+            [
+              119.923871,
+              30.084053
+            ],
+            [
+              119.926772,
+              30.085184
+            ],
+            [
+              119.928375,
+              30.084671
+            ],
+            [
+              119.928172,
+              30.080157
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003171001",
+        "school_name": "杭州市富阳区富春第十小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003171001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003171001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:15.933559+00:00",
+          "http_status": 200,
+          "sha256": "44b6283f70f1d8836d2a79e42482f2dfabff935f2b8e2ebd5f53d6e5ea0386fc"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.919649,
+              30.070983
+            ],
+            [
+              119.91583,
+              30.070748
+            ],
+            [
+              119.915949,
+              30.068906
+            ],
+            [
+              119.914635,
+              30.068992
+            ],
+            [
+              119.913204,
+              30.069075
+            ],
+            [
+              119.91304,
+              30.052322
+            ],
+            [
+              119.908118,
+              30.052464
+            ],
+            [
+              119.905722,
+              30.05256
+            ],
+            [
+              119.903335,
+              30.052775
+            ],
+            [
+              119.901877,
+              30.052718
+            ],
+            [
+              119.900052,
+              30.052476
+            ],
+            [
+              119.90052,
+              30.045394
+            ],
+            [
+              119.903633,
+              30.045816
+            ],
+            [
+              119.906754,
+              30.046099
+            ],
+            [
+              119.913004,
+              30.04667
+            ],
+            [
+              119.917243,
+              30.046935
+            ],
+            [
+              119.921439,
+              30.047357
+            ],
+            [
+              119.920619,
+              30.051659
+            ],
+            [
+              119.919716,
+              30.061242
+            ],
+            [
+              119.919649,
+              30.065399
+            ],
+            [
+              119.919643,
+              30.069314
+            ],
+            [
+              119.919649,
+              30.070983
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003337001",
+        "school_name": "杭州市富阳区渌渚镇中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003337001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003337001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.132858+00:00",
+          "http_status": 200,
+          "sha256": "914513491d4b7bab9550dc72ce1d4b7e81f401d56a747395da9a46ff25300860"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.732,
+              29.925554
+            ],
+            [
+              119.729482,
+              29.925304
+            ],
+            [
+              119.711791,
+              29.918746
+            ],
+            [
+              119.714529,
+              29.904814
+            ],
+            [
+              119.71714,
+              29.884494
+            ],
+            [
+              119.734325,
+              29.878931
+            ],
+            [
+              119.752922,
+              29.886065
+            ],
+            [
+              119.752477,
+              29.913615
+            ],
+            [
+              119.747006,
+              29.922057
+            ],
+            [
+              119.735031,
+              29.923871
+            ],
+            [
+              119.735175,
+              29.923492
+            ],
+            [
+              119.73431,
+              29.924885
+            ],
+            [
+              119.732,
+              29.925554
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003379001",
+        "school_name": "杭州市富阳区东洲街道新民小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003379001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003379001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.489454+00:00",
+          "http_status": 200,
+          "sha256": "8a2874ad371c73a938a5fff53a3c8bde34a530bf9b4fd4242fa3d195f312097a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.04299,
+              30.088674
+            ],
+            [
+              120.042095,
+              30.089723
+            ],
+            [
+              120.041809,
+              30.094311
+            ],
+            [
+              120.037673,
+              30.100827
+            ],
+            [
+              120.016453,
+              30.109572
+            ],
+            [
+              120.001459,
+              30.11507
+            ],
+            [
+              119.985415,
+              30.108112
+            ],
+            [
+              119.972792,
+              30.100634
+            ],
+            [
+              119.964199,
+              30.077358
+            ],
+            [
+              119.979032,
+              30.073524
+            ],
+            [
+              119.987749,
+              30.062052
+            ],
+            [
+              119.995317,
+              30.069087
+            ],
+            [
+              120.003443,
+              30.074177
+            ],
+            [
+              120.009794,
+              30.075405
+            ],
+            [
+              120.018856,
+              30.076176
+            ],
+            [
+              120.027871,
+              30.075647
+            ],
+            [
+              120.035741,
+              30.078952
+            ],
+            [
+              120.043276,
+              30.085709
+            ],
+            [
+              120.043384,
+              30.087367
+            ],
+            [
+              120.04299,
+              30.088674
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003460001",
+        "school_name": "杭州市富阳区常绿镇中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003460001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003460001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.804114+00:00",
+          "http_status": 200,
+          "sha256": "9466834f0bd0d6de1fd8a012c0b758f01d8abcd23f063df8f6ed4d350e6d7955"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.093126,
+              29.830229
+            ],
+            [
+              120.093126,
+              29.830229
+            ],
+            [
+              120.093126,
+              29.830229
+            ],
+            [
+              120.081864,
+              29.830561
+            ],
+            [
+              120.081178,
+              29.830354
+            ],
+            [
+              120.050129,
+              29.828753
+            ],
+            [
+              120.050129,
+              29.828753
+            ],
+            [
+              120.031884,
+              29.850562
+            ],
+            [
+              120.031884,
+              29.850562
+            ],
+            [
+              120.039033,
+              29.865097
+            ],
+            [
+              120.039033,
+              29.865097
+            ],
+            [
+              120.062001,
+              29.88226
+            ],
+            [
+              120.062001,
+              29.88226
+            ],
+            [
+              120.090419,
+              29.869778
+            ],
+            [
+              120.090419,
+              29.869778
+            ],
+            [
+              120.104104,
+              29.846871
+            ],
+            [
+              120.104104,
+              29.846871
+            ],
+            [
+              120.093126,
+              29.830229
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003473001",
+        "school_name": "杭州市富阳区大源镇中心小学（本部）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003473001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003473001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.893110+00:00",
+          "http_status": 200,
+          "sha256": "bbea6abc64b7273762d1c581dc5dd5a92542ba4b2b67197dd9784ca50b469223"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.99447,
+              30.007885
+            ],
+            [
+              119.992755,
+              30.01368
+            ],
+            [
+              119.999858,
+              30.014576
+            ],
+            [
+              120.00923,
+              30.014663
+            ],
+            [
+              120.019762,
+              30.012672
+            ],
+            [
+              120.027207,
+              30.013559
+            ],
+            [
+              120.027385,
+              30.008915
+            ],
+            [
+              120.030984,
+              29.999713
+            ],
+            [
+              120.032853,
+              29.990367
+            ],
+            [
+              120.033864,
+              29.969367
+            ],
+            [
+              120.060658,
+              29.947624
+            ],
+            [
+              120.075488,
+              29.945634
+            ],
+            [
+              120.089055,
+              29.944903
+            ],
+            [
+              120.098793,
+              29.941083
+            ],
+            [
+              120.091296,
+              29.922353
+            ],
+            [
+              120.08425,
+              29.901699
+            ],
+            [
+              120.078989,
+              29.89127
+            ],
+            [
+              120.067388,
+              29.887714
+            ],
+            [
+              120.056963,
+              29.886046
+            ],
+            [
+              120.045201,
+              29.886199
+            ],
+            [
+              120.034968,
+              29.888334
+            ],
+            [
+              120.004453,
+              29.909803
+            ],
+            [
+              119.988172,
+              29.91719
+            ],
+            [
+              119.985475,
+              29.926927
+            ],
+            [
+              119.978712,
+              29.946187
+            ],
+            [
+              119.995707,
+              29.993559
+            ],
+            [
+              119.995509,
+              29.994138
+            ],
+            [
+              119.995436,
+              29.994748
+            ],
+            [
+              119.995112,
+              29.995125
+            ],
+            [
+              119.994499,
+              29.996176
+            ],
+            [
+              119.994515,
+              29.998286
+            ],
+            [
+              119.996256,
+              30.001827
+            ],
+            [
+              119.994335,
+              30.007405
+            ],
+            [
+              119.99447,
+              30.007885
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003481001",
+        "school_name": "杭州市富阳区东洲中心小学（公望校区）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003481001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003481001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.740081+00:00",
+          "http_status": 200,
+          "sha256": "d9ea5ef3d16c2d64b6dfb548e7ccf40b015efb1f2b3281b3ed0da1c3b6ae7a13"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.014412,
+              30.073831
+            ],
+            [
+              120.025363,
+              30.074273
+            ],
+            [
+              120.04048,
+              30.083472
+            ],
+            [
+              120.04972,
+              30.08228
+            ],
+            [
+              120.045772,
+              30.072547
+            ],
+            [
+              120.033474,
+              30.066235
+            ],
+            [
+              120.034732,
+              30.053831
+            ],
+            [
+              120.036938,
+              30.038895
+            ],
+            [
+              120.025138,
+              30.042927
+            ],
+            [
+              120.018843,
+              30.045821
+            ],
+            [
+              120.013796,
+              30.047218
+            ],
+            [
+              120.008278,
+              30.049726
+            ],
+            [
+              119.988551,
+              30.057042
+            ],
+            [
+              119.996136,
+              30.064145
+            ],
+            [
+              120.006236,
+              30.070471
+            ],
+            [
+              120.014412,
+              30.073831
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003533001",
+        "school_name": "杭州市富阳区灵桥镇中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003533001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003533001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.924528+00:00",
+          "http_status": 200,
+          "sha256": "3fbbbce5920fc0360cbb90059bf96750ac48b4aaed0cc30c6ecb2db38d3e2282"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.024333,
+              30.035831
+            ],
+            [
+              120.019825,
+              30.036253
+            ],
+            [
+              120.015386,
+              30.035749
+            ],
+            [
+              120.012019,
+              30.033581
+            ],
+            [
+              120.008201,
+              30.031684
+            ],
+            [
+              120.004649,
+              30.030552
+            ],
+            [
+              120.001255,
+              30.030074
+            ],
+            [
+              119.99723,
+              30.031328
+            ],
+            [
+              119.9959,
+              30.029301
+            ],
+            [
+              119.996835,
+              30.027015
+            ],
+            [
+              120.000718,
+              30.023321
+            ],
+            [
+              120.003486,
+              30.017042
+            ],
+            [
+              120.005748,
+              30.015238
+            ],
+            [
+              120.018972,
+              30.013666
+            ],
+            [
+              120.022369,
+              30.016693
+            ],
+            [
+              120.025195,
+              30.016251
+            ],
+            [
+              120.027315,
+              30.015861
+            ],
+            [
+              120.03006,
+              30.015803
+            ],
+            [
+              120.033709,
+              30.014121
+            ],
+            [
+              120.036001,
+              30.01088
+            ],
+            [
+              120.042085,
+              30.009418
+            ],
+            [
+              120.039434,
+              29.982937
+            ],
+            [
+              120.057016,
+              29.990925
+            ],
+            [
+              120.057864,
+              30.004935
+            ],
+            [
+              120.059985,
+              30.012207
+            ],
+            [
+              120.058426,
+              30.01985
+            ],
+            [
+              120.051821,
+              30.024572
+            ],
+            [
+              120.051748,
+              30.027322
+            ],
+            [
+              120.054475,
+              30.034406
+            ],
+            [
+              120.051391,
+              30.039451
+            ],
+            [
+              120.046516,
+              30.035024
+            ],
+            [
+              120.040679,
+              30.034096
+            ],
+            [
+              120.032058,
+              30.033474
+            ],
+            [
+              120.024333,
+              30.035831
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003683001",
+        "school_name": "杭州市富阳区新登镇贤明小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003683001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003683001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.113437+00:00",
+          "http_status": 200,
+          "sha256": "58d31a3f84adeb31dde6aefe65596f20dfc0f2d8ac5a4c6a7babbb87f5fc8b65"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.812269,
+              29.938629
+            ],
+            [
+              119.798155,
+              29.935693
+            ],
+            [
+              119.776876,
+              29.942139
+            ],
+            [
+              119.740976,
+              29.947056
+            ],
+            [
+              119.71823,
+              29.939131
+            ],
+            [
+              119.710291,
+              29.913038
+            ],
+            [
+              119.69102,
+              29.918052
+            ],
+            [
+              119.686087,
+              29.924332
+            ],
+            [
+              119.678216,
+              29.929786
+            ],
+            [
+              119.662334,
+              29.937845
+            ],
+            [
+              119.668858,
+              29.942698
+            ],
+            [
+              119.667577,
+              29.949748
+            ],
+            [
+              119.686037,
+              29.959724
+            ],
+            [
+              119.694716,
+              29.972317
+            ],
+            [
+              119.700749,
+              29.977085
+            ],
+            [
+              119.723808,
+              29.969176
+            ],
+            [
+              119.734707,
+              29.960183
+            ],
+            [
+              119.737499,
+              29.959343
+            ],
+            [
+              119.740404,
+              29.959373
+            ],
+            [
+              119.745743,
+              29.962205
+            ],
+            [
+              119.748933,
+              29.96719
+            ],
+            [
+              119.778062,
+              29.950944
+            ],
+            [
+              119.812269,
+              29.938629
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003708001",
+        "school_name": "杭州市富阳区富春第三小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003708001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003708001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.277876+00:00",
+          "http_status": 200,
+          "sha256": "1e6d49fff1bcd4d3ae2ba35a6a60ed4a62f2889d9a142f25ce602ae8971250d0"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.971527,
+              30.04919
+            ],
+            [
+              119.98061,
+              30.055032
+            ],
+            [
+              119.98411,
+              30.05734
+            ],
+            [
+              119.985608,
+              30.058258
+            ],
+            [
+              119.987303,
+              30.059988
+            ],
+            [
+              119.986673,
+              30.060449
+            ],
+            [
+              119.984581,
+              30.059147
+            ],
+            [
+              119.984257,
+              30.059636
+            ],
+            [
+              119.983734,
+              30.059909
+            ],
+            [
+              119.982869,
+              30.059578
+            ],
+            [
+              119.982183,
+              30.059229
+            ],
+            [
+              119.981623,
+              30.05887
+            ],
+            [
+              119.981767,
+              30.057953
+            ],
+            [
+              119.979276,
+              30.056961
+            ],
+            [
+              119.977688,
+              30.056168
+            ],
+            [
+              119.976389,
+              30.056808
+            ],
+            [
+              119.974493,
+              30.055451
+            ],
+            [
+              119.973481,
+              30.053781
+            ],
+            [
+              119.972288,
+              30.05274
+            ],
+            [
+              119.971747,
+              30.053305
+            ],
+            [
+              119.969727,
+              30.054937
+            ],
+            [
+              119.968714,
+              30.052932
+            ],
+            [
+              119.966134,
+              30.054074
+            ],
+            [
+              119.964244,
+              30.054984
+            ],
+            [
+              119.963119,
+              30.053229
+            ],
+            [
+              119.961235,
+              30.054102
+            ],
+            [
+              119.960857,
+              30.055007
+            ],
+            [
+              119.961859,
+              30.056319
+            ],
+            [
+              119.960911,
+              30.055687
+            ],
+            [
+              119.96036,
+              30.054977
+            ],
+            [
+              119.959576,
+              30.055693
+            ],
+            [
+              119.959351,
+              30.055415
+            ],
+            [
+              119.958638,
+              30.055747
+            ],
+            [
+              119.958432,
+              30.056965
+            ],
+            [
+              119.958325,
+              30.057514
+            ],
+            [
+              119.95855,
+              30.057995
+            ],
+            [
+              119.957829,
+              30.058397
+            ],
+            [
+              119.956999,
+              30.057706
+            ],
+            [
+              119.956188,
+              30.057428
+            ],
+            [
+              119.955206,
+              30.058482
+            ],
+            [
+              119.954458,
+              30.058992
+            ],
+            [
+              119.954134,
+              30.059246
+            ],
+            [
+              119.953657,
+              30.059416
+            ],
+            [
+              119.952522,
+              30.059586
+            ],
+            [
+              119.952053,
+              30.059662
+            ],
+            [
+              119.951531,
+              30.059527
+            ],
+            [
+              119.950877,
+              30.059041
+            ],
+            [
+              119.949949,
+              30.058261
+            ],
+            [
+              119.949219,
+              30.057642
+            ],
+            [
+              119.946949,
+              30.055792
+            ],
+            [
+              119.947622,
+              30.053762
+            ],
+            [
+              119.949809,
+              30.053283
+            ],
+            [
+              119.951276,
+              30.052839
+            ],
+            [
+              119.953105,
+              30.052544
+            ],
+            [
+              119.953627,
+              30.052311
+            ],
+            [
+              119.953708,
+              30.052029
+            ],
+            [
+              119.953915,
+              30.051737
+            ],
+            [
+              119.954711,
+              30.050305
+            ],
+            [
+              119.955197,
+              30.048727
+            ],
+            [
+              119.957857,
+              30.048869
+            ],
+            [
+              119.959327,
+              30.048924
+            ],
+            [
+              119.95913,
+              30.051522
+            ],
+            [
+              119.961485,
+              30.051421
+            ],
+            [
+              119.966619,
+              30.051001
+            ],
+            [
+              119.971527,
+              30.04919
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003744001",
+        "school_name": "杭州市富阳区灵桥镇礼源小学（礼源校区）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003744001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003744001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.292936+00:00",
+          "http_status": 200,
+          "sha256": "ff00e6744936f104aa037a9d4e8eedfe29486bf123d244532e60e658a3e13375"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.069766,
+              29.979524
+            ],
+            [
+              120.074089,
+              29.979477
+            ],
+            [
+              120.080058,
+              29.97989
+            ],
+            [
+              120.097169,
+              29.966066
+            ],
+            [
+              120.097344,
+              29.954672
+            ],
+            [
+              120.082631,
+              29.95004
+            ],
+            [
+              120.072261,
+              29.94869
+            ],
+            [
+              120.063188,
+              29.947275
+            ],
+            [
+              120.046684,
+              29.953706
+            ],
+            [
+              120.039886,
+              29.961745
+            ],
+            [
+              120.033125,
+              29.979269
+            ],
+            [
+              120.033319,
+              29.983277
+            ],
+            [
+              120.044484,
+              29.982712
+            ],
+            [
+              120.053086,
+              29.982426
+            ],
+            [
+              120.059836,
+              29.981698
+            ],
+            [
+              120.069766,
+              29.979524
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133004008001",
+        "school_name": "杭州市富阳区富春第七小学（本部）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133004008001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004008001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.360801+00:00",
+          "http_status": 200,
+          "sha256": "ae5271ffe5fef0c349f424d35b07ca99810bc72ea946550bdc77631d1e7ddc32"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.947394,
+              30.039392
+            ],
+            [
+              119.943868,
+              30.041037
+            ],
+            [
+              119.939177,
+              30.04081
+            ],
+            [
+              119.939071,
+              30.04403
+            ],
+            [
+              119.934834,
+              30.043893
+            ],
+            [
+              119.934994,
+              30.040877
+            ],
+            [
+              119.931675,
+              30.040215
+            ],
+            [
+              119.927408,
+              30.035202
+            ],
+            [
+              119.923683,
+              30.034653
+            ],
+            [
+              119.924756,
+              30.032511
+            ],
+            [
+              119.926977,
+              30.032789
+            ],
+            [
+              119.928625,
+              30.030338
+            ],
+            [
+              119.929844,
+              30.029318
+            ],
+            [
+              119.928016,
+              30.028299
+            ],
+            [
+              119.932247,
+              30.026931
+            ],
+            [
+              119.935152,
+              30.029981
+            ],
+            [
+              119.937558,
+              30.029802
+            ],
+            [
+              119.938528,
+              30.029679
+            ],
+            [
+              119.942157,
+              30.028207
+            ],
+            [
+              119.947394,
+              30.039392
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133004008002",
+        "school_name": "杭州市富阳区富春第七小学（青云校区）",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133004008002.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004008002&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.392734+00:00",
+          "http_status": 200,
+          "sha256": "cef9d1a0b47bb09c560c1ce8286ead2ea47a7f91fcec82eddf7968ce441a470c"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.934825,
+              30.040765
+            ],
+            [
+              119.934432,
+              30.043952
+            ],
+            [
+              119.934435,
+              30.047891
+            ],
+            [
+              119.934152,
+              30.052673
+            ],
+            [
+              119.925369,
+              30.05234
+            ],
+            [
+              119.925158,
+              30.056433
+            ],
+            [
+              119.920432,
+              30.056144
+            ],
+            [
+              119.92093,
+              30.052338
+            ],
+            [
+              119.921856,
+              30.047631
+            ],
+            [
+              119.922605,
+              30.044078
+            ],
+            [
+              119.928729,
+              30.042875
+            ],
+            [
+              119.934825,
+              30.040765
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133004598001",
+        "school_name": "杭州市富阳区上官乡中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133004598001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004598001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:18.572716+00:00",
+          "http_status": 200,
+          "sha256": "ba8c2aad8826960b20c1210161531c61cb0db67668951c08f7b32f8fbcbd5f5d"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.021293,
+              29.881607
+            ],
+            [
+              120.020431,
+              29.885474
+            ],
+            [
+              120.01871,
+              29.888201
+            ],
+            [
+              120.014264,
+              29.8954
+            ],
+            [
+              120.008707,
+              29.900068
+            ],
+            [
+              120.004508,
+              29.90242
+            ],
+            [
+              119.999911,
+              29.904602
+            ],
+            [
+              119.989476,
+              29.90885
+            ],
+            [
+              119.981871,
+              29.911295
+            ],
+            [
+              119.968842,
+              29.909272
+            ],
+            [
+              119.964799,
+              29.904651
+            ],
+            [
+              119.966102,
+              29.898179
+            ],
+            [
+              119.970076,
+              29.89366
+            ],
+            [
+              119.975278,
+              29.888555
+            ],
+            [
+              119.980046,
+              29.883965
+            ],
+            [
+              119.982645,
+              29.882171
+            ],
+            [
+              119.985532,
+              29.879627
+            ],
+            [
+              119.988997,
+              29.874452
+            ],
+            [
+              119.992744,
+              29.871727
+            ],
+            [
+              120.000046,
+              29.870949
+            ],
+            [
+              120.011384,
+              29.872012
+            ],
+            [
+              120.016434,
+              29.873547
+            ],
+            [
+              120.019759,
+              29.877104
+            ],
+            [
+              120.020151,
+              29.879271
+            ],
+            [
+              120.020438,
+              29.878462
+            ],
+            [
+              120.021293,
+              29.881607
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133006522001",
+        "school_name": "杭州市富阳区新登镇松溪小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133006522001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133006522001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.579178+00:00",
+          "http_status": 200,
+          "sha256": "0e28f72eb96da62b61733cff31e8ce470944cd60413be0587babe5504945da26"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.819069,
+              30.013226
+            ],
+            [
+              119.802901,
+              30.020018
+            ],
+            [
+              119.781918,
+              30.026648
+            ],
+            [
+              119.762962,
+              30.025205
+            ],
+            [
+              119.749927,
+              30.019482
+            ],
+            [
+              119.740764,
+              30.015349
+            ],
+            [
+              119.727221,
+              30.014701
+            ],
+            [
+              119.721136,
+              30.007923
+            ],
+            [
+              119.720813,
+              29.996368
+            ],
+            [
+              119.725548,
+              29.988655
+            ],
+            [
+              119.740064,
+              29.981152
+            ],
+            [
+              119.740064,
+              29.981152
+            ],
+            [
+              119.765474,
+              29.979876
+            ],
+            [
+              119.79874,
+              29.990436
+            ],
+            [
+              119.819069,
+              30.013226
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:L000000810001",
+        "school_name": "杭州市富阳区东吴实验学校",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_L000000810001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=L000000810001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.789204+00:00",
+          "http_status": 200,
+          "sha256": "e72428586bb1b0e7fa115397a4417ee1bd3dfd86cfca8484e21a8049313fdc45"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.94209,
+              30.027348
+            ],
+            [
+              119.940061,
+              30.021175
+            ],
+            [
+              119.93859,
+              30.017766
+            ],
+            [
+              119.937371,
+              30.014247
+            ],
+            [
+              119.93094,
+              30.003565
+            ],
+            [
+              119.919796,
+              30.009128
+            ],
+            [
+              119.923138,
+              30.01462
+            ],
+            [
+              119.928167,
+              30.018889
+            ],
+            [
+              119.931159,
+              30.022654
+            ],
+            [
+              119.932198,
+              30.024898
+            ],
+            [
+              119.933417,
+              30.027064
+            ],
+            [
+              119.935695,
+              30.029983
+            ],
+            [
+              119.937293,
+              30.029645
+            ],
+            [
+              119.938981,
+              30.029054
+            ],
+            [
+              119.940796,
+              30.028272
+            ],
+            [
+              119.941587,
+              30.027818
+            ],
+            [
+              119.94209,
+              30.027348
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:L000000018001",
+        "school_name": "杭州市富阳区东洲街道江丰小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_L000000018001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=L000000018001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.789204+00:00",
+          "http_status": 200,
+          "sha256": "9d242106d5b4624da67218f92c58edbd19c2a837209bc1dc41bd86191d23f63c"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.09982700000002,
+                30.077874
+              ],
+              [
+                120.07036800000002,
+                30.058852
+              ],
+              [
+                120.05137799999999,
+                30.043048000000006
+              ],
+              [
+                120.041561,
+                30.03999
+              ],
+              [
+                120.04093800000001,
+                30.045655000000007
+              ],
+              [
+                120.04011799999999,
+                30.049659999999992
+              ],
+              [
+                120.040282,
+                30.053571000000012
+              ],
+              [
+                120.036141,
+                30.062551
+              ],
+              [
+                120.036187,
+                30.073079
+              ],
+              [
+                120.042628,
+                30.074123000000004
+              ],
+              [
+                120.04830800000002,
+                30.077884999999995
+              ],
+              [
+                120.05161,
+                30.089792000000003
+              ],
+              [
+                120.05548400000002,
+                30.091690000000003
+              ],
+              [
+                120.05787199999999,
+                30.092659000000015
+              ],
+              [
+                120.06022500000002,
+                30.092074999999998
+              ],
+              [
+                120.081058,
+                30.078025000000014
+              ],
+              [
+                120.09058699999999,
+                30.078476999999996
+              ],
+              [
+                120.096292,
+                30.079434999999993
+              ],
+              [
+                120.09824,
+                30.07940100000001
+              ],
+              [
+                120.098962,
+                30.079514
+              ],
+              [
+                120.09898716450604,
+                30.078701142668173
+              ],
+              [
+                120.09872699999998,
+                30.07830700000001
+              ],
+              [
+                120.09900272636344,
+                30.078198464254942
+              ],
+              [
+                120.09901500000001,
+                30.077802
+              ],
+              [
+                120.09910429637976,
+                30.078158482638592
+              ],
+              [
+                120.09982700000002,
+                30.077874
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.09900272636344,
+                30.078198464254942
+              ],
+              [
+                120.09898716450604,
+                30.078701142668173
+              ],
+              [
+                120.09939500000002,
+                30.07931899999999
+              ],
+              [
+                120.09910429637976,
+                30.078158482638592
+              ],
+              [
+                120.09900272636344,
+                30.078198464254942
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003375001",
+        "school_name": "杭州市富阳区富春湾未来小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003375001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003375001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.586419+00:00",
+          "http_status": 200,
+          "sha256": "97f6da338ef3de07ec07d16fb1503aad9c025cf217475f57f1b020a0b6c99047"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.956564,
+              30.00105499999999
+            ],
+            [
+              119.95351200000002,
+              30.00570799999999
+            ],
+            [
+              119.96217200000001,
+              30.011338000000013
+            ],
+            [
+              119.99083000000002,
+              30.019006000000005
+            ],
+            [
+              119.99620700000001,
+              30.001831000000006
+            ],
+            [
+              119.989547,
+              30.00286200000001
+            ],
+            [
+              119.983131,
+              30.003385999999995
+            ],
+            [
+              119.98045461784682,
+              30.00317076344992
+            ],
+            [
+              119.956564,
+              30.00105499999999
+            ]
+          ],
+          [
+            [
+              119.97096999999998,
+              30.002407999999996
+            ],
+            [
+              119.970898,
+              30.002378000000004
+            ],
+            [
+              119.97737072619353,
+              30.002922754118032
+            ],
+            [
+              119.97096999999998,
+              30.002407999999996
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133004032001",
+        "school_name": "杭州市富阳区富春第五小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133004032001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004032001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.478487+00:00",
+          "http_status": 200,
+          "sha256": "cc6f973dad5192726bcaefaa8df203539db3eaee728e2d1f31a362293e925e2a"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                119.939192,
+                30.040843999999993
+              ],
+              [
+                119.93920317189995,
+                30.040844717681267
+              ],
+              [
+                119.939205,
+                30.040840000000003
+              ],
+              [
+                119.939192,
+                30.040843999999993
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.943681,
+                30.041243999999995
+              ],
+              [
+                119.943353,
+                30.041210000000014
+              ],
+              [
+                119.94300700000001,
+                30.041187
+              ],
+              [
+                119.94266,
+                30.041161
+              ],
+              [
+                119.941964,
+                30.041084
+              ],
+              [
+                119.94059299999999,
+                30.040933999999993
+              ],
+              [
+                119.93920317189995,
+                30.040844717681267
+              ],
+              [
+                119.93914300000002,
+                30.041
+              ],
+              [
+                119.939019,
+                30.044174000000005
+              ],
+              [
+                119.93687299999999,
+                30.04413799999999
+              ],
+              [
+                119.93463800000002,
+                30.04409800000001
+              ],
+              [
+                119.93462099999999,
+                30.044637000000005
+              ],
+              [
+                119.93460300000001,
+                30.045168999999994
+              ],
+              [
+                119.93454099999998,
+                30.046239000000003
+              ],
+              [
+                119.934467,
+                30.048381
+              ],
+              [
+                119.934866,
+                30.048686999999987
+              ],
+              [
+                119.935019,
+                30.048790000000015
+              ],
+              [
+                119.93505000000002,
+                30.048758999999993
+              ],
+              [
+                119.935149,
+                30.048814000000007
+              ],
+              [
+                119.93519800000001,
+                30.048865000000003
+              ],
+              [
+                119.93532400000001,
+                30.048948000000003
+              ],
+              [
+                119.935517,
+                30.049119999999995
+              ],
+              [
+                119.935688,
+                30.049273000000014
+              ],
+              [
+                119.935881,
+                30.049422999999997
+              ],
+              [
+                119.93607800000001,
+                30.049583999999996
+              ],
+              [
+                119.93898900000002,
+                30.052025000000004
+              ],
+              [
+                119.94096200000001,
+                30.053591999999995
+              ],
+              [
+                119.94451421722052,
+                30.054765420092064
+              ],
+              [
+                119.944729,
+                30.04133700000001
+              ],
+              [
+                119.944063,
+                30.04127300000001
+              ],
+              [
+                119.943883,
+                30.041261999999993
+              ],
+              [
+                119.943681,
+                30.041243999999995
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.94451421722052,
+                30.054765420092064
+              ],
+              [
+                119.94451409563445,
+                30.054773021252117
+              ],
+              [
+                119.94450499999999,
+                30.054771
+              ],
+              [
+                119.94450728571414,
+                30.054773793650735
+              ],
+              [
+                119.94451,
+                30.05477499999999
+              ],
+              [
+                119.94451408408382,
+                30.05477374335884
+              ],
+              [
+                119.94451400000001,
+                30.054779000000003
+              ],
+              [
+                119.94451400000001,
+                30.054781999999992
+              ],
+              [
+                119.944519,
+                30.054781999999992
+              ],
+              [
+                119.94452300000002,
+                30.05477499999999
+              ],
+              [
+                119.9445154516129,
+                30.054773322580665
+              ],
+              [
+                119.94452300000002,
+                30.054771
+              ],
+              [
+                119.944519,
+                30.05476700000001
+              ],
+              [
+                119.94451421722052,
+                30.054765420092064
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.94450728571414,
+                30.054773793650735
+              ],
+              [
+                119.944501,
+                30.054771
+              ],
+              [
+                119.94451400000001,
+                30.054781999999992
+              ],
+              [
+                119.94450728571414,
+                30.054773793650735
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003685001",
+        "school_name": "杭州市富阳区渔山乡中心小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003685001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003685001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.169267+00:00",
+          "http_status": 200,
+          "sha256": "1bc73897c0f0f3e6782c060b36fb7b98d21c8b0e195291560cf7d990993cb610"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.11280100000002,
+              30.04501
+            ],
+            [
+              120.13827700000002,
+              30.03835200000001
+            ],
+            [
+              120.127097,
+              30.035347000000012
+            ],
+            [
+              120.132367,
+              30.023639000000003
+            ],
+            [
+              120.12749200000002,
+              30.022281000000003
+            ],
+            [
+              120.123402,
+              30.021164999999993
+            ],
+            [
+              120.119559,
+              30.020128000000014
+            ],
+            [
+              120.119063,
+              30.009967000000014
+            ],
+            [
+              120.11810399999999,
+              29.997774999999997
+            ],
+            [
+              120.11670199999999,
+              29.997966000000016
+            ],
+            [
+              120.110887,
+              30.027671999999995
+            ],
+            [
+              120.098235,
+              30.039926
+            ],
+            [
+              120.09064,
+              30.044895000000007
+            ],
+            [
+              120.09371299999998,
+              30.051152999999992
+            ],
+            [
+              120.092606,
+              30.063211000000013
+            ],
+            [
+              120.09764500000001,
+              30.066496
+            ],
+            [
+              120.102662,
+              30.069165999999996
+            ],
+            [
+              120.111926,
+              30.07224700000002
+            ],
+            [
+              120.13114600000002,
+              30.075712000000003
+            ],
+            [
+              120.129522,
+              30.063286000000005
+            ],
+            [
+              120.12668714106769,
+              30.0600428260702
+            ],
+            [
+              120.15082500000001,
+              30.069334
+            ],
+            [
+              120.13834085180227,
+              30.0395099415191
+            ],
+            [
+              120.13813400000001,
+              30.03844299999999
+            ],
+            [
+              120.13762991117326,
+              30.038576904497393
+            ],
+            [
+              120.11280100000002,
+              30.04501
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133004106001",
+        "school_name": "杭州市富阳区银湖街道受降小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133004106001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004106001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.669912+00:00",
+          "http_status": 200,
+          "sha256": "27ee24cad9c0a3622a1aec32f137e9e06fce56afe63b981f16a2ad10d2f8bcf8"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                119.963762,
+                30.13986699999999
+              ],
+              [
+                119.96585500000002,
+                30.14139000000001
+              ],
+              [
+                119.96888599999998,
+                30.14356699999999
+              ],
+              [
+                119.972749,
+                30.144712000000013
+              ],
+              [
+                119.973688,
+                30.14225900000001
+              ],
+              [
+                119.975819,
+                30.140877999999994
+              ],
+              [
+                119.97690200000001,
+                30.139516000000004
+              ],
+              [
+                119.977624,
+                30.13834799999999
+              ],
+              [
+                119.97769700000002,
+                30.13834700000001
+              ],
+              [
+                119.97769700000002,
+                30.138191000000006
+              ],
+              [
+                119.97772412923298,
+                30.138331167736244
+              ],
+              [
+                119.97897334829244,
+                30.136174659675888
+              ],
+              [
+                119.978311,
+                30.137087000000015
+              ],
+              [
+                119.97915479784976,
+                30.135861422116832
+              ],
+              [
+                119.97924077433511,
+                30.135713000000003
+              ],
+              [
+                119.97923200000001,
+                30.135713000000003
+              ],
+              [
+                119.97925950990977,
+                30.135680656549535
+              ],
+              [
+                119.979268,
+                30.135665999999997
+              ],
+              [
+                119.97926328264725,
+                30.135676220934442
+              ],
+              [
+                119.9794191729083,
+                30.135492940265213
+              ],
+              [
+                119.97977400000002,
+                30.135016999999998
+              ],
+              [
+                119.9795868713669,
+                30.135295776281065
+              ],
+              [
+                119.98008,
+                30.134716000000004
+              ],
+              [
+                119.98386700000002,
+                30.136437999999995
+              ],
+              [
+                119.99449000000001,
+                30.143747999999995
+              ],
+              [
+                120.000601,
+                30.146668000000012
+              ],
+              [
+                120.00627400000002,
+                30.147935999999987
+              ],
+              [
+                120.011867,
+                30.14854600000001
+              ],
+              [
+                120.01394900000001,
+                30.136829000000013
+              ],
+              [
+                120.00266,
+                30.127920000000003
+              ],
+              [
+                119.99007600000002,
+                30.123718000000004
+              ],
+              [
+                119.98071400000002,
+                30.112721000000004
+              ],
+              [
+                119.976102,
+                30.104491000000007
+              ],
+              [
+                119.96693699999999,
+                30.098163
+              ],
+              [
+                119.958129,
+                30.102188000000012
+              ],
+              [
+                119.94703900000002,
+                30.102235999999998
+              ],
+              [
+                119.94264300000002,
+                30.112376999999995
+              ],
+              [
+                119.938247,
+                30.123934999999996
+              ],
+              [
+                119.93647300000002,
+                30.129583000000014
+              ],
+              [
+                119.93736500000001,
+                30.136314999999993
+              ],
+              [
+                119.938907,
+                30.14083000000001
+              ],
+              [
+                119.942499,
+                30.145198
+              ],
+              [
+                119.946861,
+                30.146332999999988
+              ],
+              [
+                119.94696,
+                30.146427000000003
+              ],
+              [
+                119.950506,
+                30.1466
+              ],
+              [
+                119.951497,
+                30.14652699999999
+              ],
+              [
+                119.95203800000002,
+                30.145927999999987
+              ],
+              [
+                119.95221800000002,
+                30.14556700000001
+              ],
+              [
+                119.954923,
+                30.140161999999986
+              ],
+              [
+                119.959305,
+                30.139786
+              ],
+              [
+                119.963762,
+                30.13986699999999
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.97926328264725,
+                30.135676220934442
+              ],
+              [
+                119.97925950990977,
+                30.135680656549535
+              ],
+              [
+                119.979250042648,
+                30.135697000000015
+              ],
+              [
+                119.97925369231108,
+                30.135697000000015
+              ],
+              [
+                119.97926328264725,
+                30.135676220934442
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.97925000000001,
+                30.135697073623778
+              ],
+              [
+                119.979250042648,
+                30.135697000000015
+              ],
+              [
+                119.97925000000001,
+                30.135697000000015
+              ],
+              [
+                119.97925000000001,
+                30.135697073623778
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.97925000000001,
+                30.135705000007682
+              ],
+              [
+                119.97925000000001,
+                30.135697073623778
+              ],
+              [
+                119.97924077433511,
+                30.135713000000003
+              ],
+              [
+                119.9792463076957,
+                30.135713000000003
+              ],
+              [
+                119.97925000000001,
+                30.135705000007682
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.9792463076957,
+                30.135713000000003
+              ],
+              [
+                119.97923200000001,
+                30.135744
+              ],
+              [
+                119.97925000000001,
+                30.135719856174507
+              ],
+              [
+                119.97926704001065,
+                30.135697000000015
+              ],
+              [
+                119.97925369231108,
+                30.135697000000015
+              ],
+              [
+                119.97925000000001,
+                30.135705000007682
+              ],
+              [
+                119.97925000000001,
+                30.135713000000003
+              ],
+              [
+                119.9792463076957,
+                30.135713000000003
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.9795868713669,
+                30.135295776281065
+              ],
+              [
+                119.9794191729083,
+                30.135492940265213
+              ],
+              [
+                119.97926704001065,
+                30.135697000000015
+              ],
+              [
+                119.979268,
+                30.135697000000015
+              ],
+              [
+                119.97925000000001,
+                30.13572314438127
+              ],
+              [
+                119.97915479784976,
+                30.135861422116832
+              ],
+              [
+                119.97897334829244,
+                30.136174659675888
+              ],
+              [
+                119.97928599999999,
+                30.135744
+              ],
+              [
+                119.9795868713669,
+                30.135295776281065
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.97772412923298,
+                30.138331167736244
+              ],
+              [
+                119.97769700000002,
+                30.138378000000007
+              ],
+              [
+                119.97773300000001,
+                30.138377000000002
+              ],
+              [
+                119.97772412923298,
+                30.138331167736244
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330111:2133003440001",
+        "school_name": "浙江省杭州市富阳区实验小学",
+        "district": "富阳区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330111_2133003440001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003440001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:16.689355+00:00",
+          "http_status": 200,
+          "sha256": "0176d08c100deb851abb93118eba1c2153ef18496d1e843952001f3b20028233"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                119.963422,
+                30.044528000000007
+              ],
+              [
+                119.95519,
+                30.046744999999994
+              ],
+              [
+                119.95522700000001,
+                30.048636000000016
+              ],
+              [
+                119.959312,
+                30.048975000000006
+              ],
+              [
+                119.95921535409232,
+                30.051530636751483
+              ],
+              [
+                119.96619799999999,
+                30.051011999999997
+              ],
+              [
+                119.96848899999999,
+                30.050157
+              ],
+              [
+                119.969869,
+                30.04861500000001
+              ],
+              [
+                119.96913700000002,
+                30.047697999999997
+              ],
+              [
+                119.963422,
+                30.044528000000007
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.959197,
+                30.051532000000016
+              ],
+              [
+                119.959215,
+                30.051539999999996
+              ],
+              [
+                119.95921535409232,
+                30.051530636751483
+              ],
+              [
+                119.959197,
+                30.051532000000016
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

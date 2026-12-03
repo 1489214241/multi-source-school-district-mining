@@ -1,0 +1,27 @@
+<figure id="longmen-repair-changes" lang="zh-CN" aria-labelledby="longmen-change-caption">
+  <style>
+    #longmen-repair-changes { margin: 0; color: var(--foreground, CanvasText); font-family: var(--font-sans, system-ui), "Microsoft YaHei UI", sans-serif; }
+    #longmen-repair-changes figcaption { margin-bottom: .5em; font-weight: 500; }
+    #longmen-repair-changes table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+    #longmen-repair-changes th, #longmen-repair-changes td { text-align: start; vertical-align: top; padding: .5em .45em .5em 0; overflow-wrap: anywhere; font-weight: 400; }
+    #longmen-repair-changes thead th { color: var(--muted-foreground, GrayText); }
+    #longmen-repair-changes tbody tr { border-top: 1px solid var(--border, GrayText); }
+    #longmen-repair-changes tbody th { font-weight: 500; }
+    #longmen-repair-changes .school { display: block; }
+    #longmen-repair-changes .add::before { content: "＋"; color: var(--viz-series-1, var(--chart-1, LinkText)); }
+    #longmen-repair-changes .extra::before { content: "× "; color: var(--viz-series-2, var(--chart-2, CanvasText)); }
+    #longmen-repair-changes col:nth-child(1) { width: 19%; }
+    #longmen-repair-changes col:nth-child(2) { width: 31%; }
+    #longmen-repair-changes col:nth-child(3) { width: 30%; }
+    #longmen-repair-changes col:nth-child(4) { width: 20%; }
+  </style>
+  <figcaption id="longmen-change-caption">龙华回查中改动的两个小区</figcaption>
+  <table aria-labelledby="longmen-change-caption">
+    <colgroup><col><col><col><col></colgroup>
+    <thead><tr><th scope="col">小区</th><th scope="col">原先已报对</th><th scope="col">这次补对</th><th scope="col">仍然多报</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">珑门</th><td><span class="school">第三外国语</span><span class="school">教科院附属</span></td><td><span class="school add">福城实验</span><span class="school add">龙澜</span></td><td>无</td></tr>
+      <tr><th scope="row">观澜福安阁</th><td>福城实验</td><td><span class="school add">龙澜</span></td><td><span class="school extra">行知</span></td></tr>
+    </tbody>
+  </table>
+</figure>

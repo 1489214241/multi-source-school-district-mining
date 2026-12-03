@@ -1,0 +1,20 @@
+{
+  "district": "临安区",
+  "sources": [
+    "拱墅区",
+    "萧山区",
+    "富阳区"
+  ],
+  "ckpt_sha256": {
+    "set_tabm_seed2026112201.pt": "b8d09037224edb408586f415dda6080ea9871dbfb6d6bda3b79a0ba57b4e4ba2",
+    "set_tabm_seed2026112202.pt": "c2063977d74c744e4293f078edb07a9a1588c45ecff9d7cf3493d196dcf5ce9e",
+    "set_tabm_seed2026112203.pt": "adf1d4c9fd2ea66839d51f1908d3f5781ed8f2942acbde60d6bf0e84773dce5f"
+  },
+  "model_meta": {
+    "model": "SetTabM",
+    "mode": "retrain",
+    "params": 36310,
+    "source_val_jaccard": 0.903433,
+    "max_reload_err": 0.0
+  }
+}

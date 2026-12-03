@@ -1,0 +1,138 @@
+{
+  "committees": {
+    "Committee3": [
+      "DE_GBeST_AutoRegime",
+      "SA_SetTree_AutoRegime",
+      "Fair_XGBoost_AutoRegime"
+    ],
+    "Committee4_BaseScore": [
+      "DE_GBeST_AutoRegime",
+      "SA_SetTree_AutoRegime",
+      "Fair_XGBoost_AutoRegime",
+      "BaseScore"
+    ],
+    "Committee4_AuthorGBeST": [
+      "DE_GBeST_AutoRegime",
+      "SA_SetTree_AutoRegime",
+      "Fair_XGBoost_AutoRegime",
+      "AuthorGBeST"
+    ],
+    "Committee4_GroupGBeST": [
+      "DE_GBeST_AutoRegime",
+      "SA_SetTree_AutoRegime",
+      "Fair_XGBoost_AutoRegime",
+      "GroupGBeST"
+    ]
+  },
+  "tie": "first member",
+  "files": {
+    "predictions/predictions_shenzhen_pure_policy.json": "6fef733b0ed1b82a797a747807f15b4a27cee0eabdacdb5981072c25c3104ce9",
+    "predictions/predictions_changsha_pure_policy.json": "66733b426112a2db0523bba577f5f257e1815a8385795dae34b6de10b2170cde",
+    "predictions/predictions_hangzhou_pure_policy.json": "8cf0d7fcb1d0dc672b0630cd5a2822e2545c424471bc0f000706ee544ee1c597"
+  },
+  "folds": {
+    "shenzhen_pure_policy/龙华区": {
+      "conditional_subset_nodes": {
+        "author": 45,
+        "group": 43
+      },
+      "positive_negative_pairs": 164,
+      "target_sites": 628
+    },
+    "shenzhen_pure_policy/龙岗区": {
+      "conditional_subset_nodes": {
+        "author": 54,
+        "group": 49
+      },
+      "positive_negative_pairs": 175,
+      "target_sites": 1174
+    },
+    "shenzhen_pure_policy/光明区": {
+      "conditional_subset_nodes": {
+        "author": 51,
+        "group": 52
+      },
+      "positive_negative_pairs": 279,
+      "target_sites": 167
+    },
+    "shenzhen_pure_policy/坪山区": {
+      "conditional_subset_nodes": {
+        "author": 44,
+        "group": 46
+      },
+      "positive_negative_pairs": 297,
+      "target_sites": 107
+    },
+    "changsha_pure_policy/天心区": {
+      "conditional_subset_nodes": {
+        "author": 62,
+        "group": 61
+      },
+      "positive_negative_pairs": 408,
+      "target_sites": 832
+    },
+    "changsha_pure_policy/芙蓉区": {
+      "conditional_subset_nodes": {
+        "author": 58,
+        "group": 54
+      },
+      "positive_negative_pairs": 315,
+      "target_sites": 880
+    },
+    "changsha_pure_policy/雨花区": {
+      "conditional_subset_nodes": {
+        "author": 53,
+        "group": 59
+      },
+      "positive_negative_pairs": 156,
+      "target_sites": 1297
+    },
+    "changsha_pure_policy/开福区": {
+      "conditional_subset_nodes": {
+        "author": 57,
+        "group": 54
+      },
+      "positive_negative_pairs": 369,
+      "target_sites": 922
+    },
+    "hangzhou_pure_policy/拱墅区": {
+      "conditional_subset_nodes": {
+        "author": 49,
+        "group": 50
+      },
+      "positive_negative_pairs": 104,
+      "target_sites": 1304
+    },
+    "hangzhou_pure_policy/萧山区": {
+      "conditional_subset_nodes": {
+        "author": 51,
+        "group": 58
+      },
+      "positive_negative_pairs": 113,
+      "target_sites": 1255
+    },
+    "hangzhou_pure_policy/富阳区": {
+      "conditional_subset_nodes": {
+        "author": 47,
+        "group": 49
+      },
+      "positive_negative_pairs": 97,
+      "target_sites": 438
+    },
+    "hangzhou_pure_policy/临安区": {
+      "conditional_subset_nodes": {
+        "author": 53,
+        "group": 52
+      },
+      "positive_negative_pairs": 84,
+      "target_sites": 768
+    }
+  },
+  "code": "bec5456b1b1f0e3cabb477aada3e98809d04b7a204842c33cdc8a8a6def6b63e",
+  "access": "14c520f3cb49ce70981bcae92ff1ea537c2cd0e20672d63ed479fee189e444bb",
+  "source_seals": {
+    "outputs/official_settree_20261201/stage1_blind/seal.json": "f09304a72d80b5912a9230d3d6dec99c48914cc69ff0f6e042ff1b31ff165937",
+    "outputs/degbest_study_20261130/stage1_blind/seal_stage1.json": "5e23a93ac059f4de0294f83e9e80e062affa8cd5a56d6bd1eab3fd803cec3239",
+    "outputs/custom_tree_study_20261130/stage1_blind/seal_stage1.json": "1978cb99532c2f8aa26efd18da39a6516ab44fc36787c8c5e5a25f21e9fe2d83"
+  }
+}

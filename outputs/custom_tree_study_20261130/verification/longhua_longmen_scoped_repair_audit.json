@@ -1,0 +1,141 @@
+{
+  "model_arm": "SA_SetTree_AutoRegime",
+  "status": "这是根据珑门的已知错例提出的局部修正规则。本次只在封存结果上回查，独立样本验证待做。",
+  "hypothesis": "对龙华小学部，在名单尚未由政策完全锁定时，如果同一小区的社区线索同时支持福城实验和龙澜，就把缺少的这两校补入原名单。沿用必含、必排和学校间强制关系。",
+  "selection_origin": "这对学校是根据已知的珑门地图错例选出的。触发条件本身不使用小区名、地图真值、模型置信度或学校距离。",
+  "scoring": "与项目 Stage-2 同一套官方地图标签和逐小区评分。逐组检查原本全对的名单是否变动，也检查全部小区的学校集合重合度是否下降。",
+  "pair_school_ids": [
+    "sz:longhua:school:496FFFE16B435558E053BC09A8C0A5ED",
+    "sz:longhua:school:57e88fc8ebe3404891cd5d07f1e506bc"
+  ],
+  "fold_prediction_sha256": {
+    "shenzhen_pure_policy": "ea7b87c57c61b679db90b8318bdfbbd8eb46cd7d7b08409f33aa864507fc9172",
+    "changsha_pure_policy": "98e3680b0100a2db56f59117d62406f9053e0af37cb4e18b987028c209fe68b0",
+    "hangzhou_pure_policy": "fd75f56f64b193d19b1eda4df80d2b05c622656ee303bdc62efa36237e01c503"
+  },
+  "pack_sha256": "e83ddefa5eff6cedaa9568809b6a5d0cf4a7d3de2c0544cc6497ba8c1393b87c",
+  "longhua_prediction_rows": 628,
+  "longhua_labeled_groups": {
+    "groups": 627,
+    "changed_groups": 2,
+    "unchanged_groups": 625,
+    "baseline_fully_correct": 421,
+    "baseline_fully_correct_predictions_changed": 0,
+    "fully_correct_to_wrong": 0,
+    "wrong_to_fully_correct": 1,
+    "jaccard_improved": 2,
+    "jaccard_harmed": 0
+  },
+  "all_evaluated_groups": {
+    "groups": 7559,
+    "changed_groups": 2,
+    "unchanged_groups": 7557,
+    "baseline_fully_correct": 6080,
+    "baseline_fully_correct_predictions_changed": 0,
+    "fully_correct_to_wrong": 0,
+    "wrong_to_fully_correct": 1,
+    "jaccard_improved": 2,
+    "jaccard_harmed": 0
+  },
+  "all_scored_records": 7675,
+  "other_evaluated_districts": 11,
+  "changed_estates": [
+    {
+      "site_id": "bd09:a8fef3a62a03af6fae773137",
+      "estate": "珑门",
+      "original": [
+        "龙华区教育科学研究院附属学校（小学部）",
+        "龙华区第三外国语学校（小学部）"
+      ],
+      "trial": [
+        "龙华区教育科学研究院附属学校（小学部）",
+        "龙华区福城实验学校（小学部）",
+        "龙华区第三外国语学校（小学部）",
+        "龙华区观澜第二中学教育集团龙澜学校（小学部）"
+      ],
+      "added": [
+        "龙华区福城实验学校（小学部）",
+        "龙华区观澜第二中学教育集团龙澜学校（小学部）"
+      ],
+      "community_compatible": [
+        "龙华区福城实验学校（小学部）",
+        "龙华区行知学校（小学部）",
+        "龙华区观澜第二中学教育集团龙澜学校（小学部）"
+      ],
+      "map": [
+        "龙华区教育科学研究院附属学校（小学部）",
+        "龙华区福城实验学校（小学部）",
+        "龙华区第三外国语学校（小学部）",
+        "龙华区观澜第二中学教育集团龙澜学校（小学部）"
+      ],
+      "jaccard_before": "1/2",
+      "jaccard_after": "1",
+      "exact_before": false,
+      "exact_after": true
+    },
+    {
+      "site_id": "bd09:70682f9d16e16d320886389a",
+      "estate": "观澜福安阁",
+      "original": [
+        "龙华区福城实验学校（小学部）",
+        "龙华区行知学校（小学部）"
+      ],
+      "trial": [
+        "龙华区福城实验学校（小学部）",
+        "龙华区行知学校（小学部）",
+        "龙华区观澜第二中学教育集团龙澜学校（小学部）"
+      ],
+      "added": [
+        "龙华区观澜第二中学教育集团龙澜学校（小学部）"
+      ],
+      "community_compatible": [
+        "龙华区福城实验学校（小学部）",
+        "龙华区行知学校（小学部）",
+        "龙华区观澜第二中学教育集团龙澜学校（小学部）"
+      ],
+      "map": [
+        "龙华区福城实验学校（小学部）",
+        "龙华区观澜第二中学教育集团龙澜学校（小学部）"
+      ],
+      "jaccard_before": "1/3",
+      "jaccard_after": "2/3",
+      "exact_before": false,
+      "exact_after": false
+    }
+  ],
+  "alternate_rule_remove_xingzhi_where_both_predicted": {
+    "affected": 32,
+    "original_exact_to_wrong": 8,
+    "example": {
+      "estate": "冼屋大厦",
+      "original": [
+        "龙华区福城实验学校（小学部）",
+        "龙华区行知学校（小学部）"
+      ],
+      "map": [
+        "龙华区福城实验学校（小学部）",
+        "龙华区行知学校（小学部）"
+      ]
+    }
+  },
+  "public_sources": {
+    "2026_primary_annual_scope": "https://www.szlhq.gov.cn/ywjyzszt/zszxdh/content/post_12833739.html",
+    "official_community_directory": "https://www.szlhq.gov.cn/jdbxxgkml/fcjdb/jgzn_124658/sqgzz_124663/content/post_11247543.html",
+    "interpretation": "街道把珑门名苑列入桔塘社区，2026小学部年度招生表中，福城实验、龙澜、行知三校均列桔塘。仅凭这一社区线索，无法独立推出四校地图答案中福城与行知的差异。"
+  },
+  "policy_condition_matches_including_estates_already_predicting_both": 7,
+  "general_control_add_all_community_hints_in_longhua": {
+    "evaluated": 627,
+    "jaccard_harmed": 0,
+    "jaccard_improved": 8,
+    "changed": 8,
+    "original_fully_correct_to_wrong": 0,
+    "wrong_to_fully_correct": 0,
+    "longmen": {
+      "extra_vs_map": [
+        "龙华区行知学校（小学部）"
+      ],
+      "jaccard_after": "4/5"
+    }
+  }
+}

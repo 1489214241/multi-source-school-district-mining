@@ -1,0 +1,16 @@
+{
+  "schema": "pace_zone_gate_a_audit_v2",
+  "audited_utc": "2026-12-03T03:51:19Z",
+  "passed": true,
+  "issues": [],
+  "stage1_seal_sha256": "14a91af45d152fcb41d69491903951e18e1dccbd6c5fd834b5f9588cf90061e8",
+  "opened_files_checked": 107,
+  "total_rows_verified": 9637,
+  "zero_policy_violations": true,
+  "parity_diff_rows_vs_abl4c": {
+    "shenzhen_pure_policy": 107,
+    "changsha_pure_policy": 36,
+    "hangzhou_pure_policy": 52
+  },
+  "stage1_elapsed_sec": 2918.84
+}

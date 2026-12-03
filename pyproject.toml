@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multisource-zoning"
+version = "1.0.0"
+description = "Policy-constrained school attendance zone inference from enrollment policies and geographic data"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "torch>=2.2",
+    "shapely>=2.0",
+    "pycosat>=0.6.6",
+]
+
+[project.optional-dependencies]
+experiments = [
+    "lightgbm>=4.0",
+    "xgboost>=2.0",
+    "catboost>=1.2",
+]
+dev = [
+    "pytest>=8.0",
+]
+mgeo = [
+    "transformers~=4.49.0",
+    "pyproj>=3.6",
+    "requests>=2.31",
+    "matplotlib>=3.8",
+]
+
+[project.urls]
+Repository = "https://github.com/1489214241/multi-source-school-district-mining"
+
+[project.scripts]
+msz-inspect = "multisource_zoning.cli:inspect_main"
+msz-demo = "multisource_zoning.cli:demo_main"
+msz-stage1 = "multisource_zoning.cli:stage1_main"
+msz-stage2 = "multisource_zoning.cli:stage2_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+multisource_zoning = ["registry.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"

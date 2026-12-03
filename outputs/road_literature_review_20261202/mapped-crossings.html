@@ -1,0 +1,57 @@
+<style>
+  #sz-crossing-coverage { color:var(--foreground); font-family:var(--font-sans); }
+  #sz-crossing-coverage h3 { font-size:1rem; font-weight:500; margin:0 0 .45rem; }
+  #sz-crossing-coverage .viz-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; margin:0 0 .4rem; }
+  #sz-crossing-coverage select { font:inherit; color:var(--foreground); background:var(--background); }
+  #sz-crossing-coverage .bars { height:112px; }
+  #sz-crossing-coverage .bar-row { height:28px; display:grid; grid-template-columns:2.6em minmax(0,1fr) 3em; gap:.6em; align-items:center; }
+  #sz-crossing-coverage .track { height:8px; border-radius:4px; background:var(--secondary); overflow:hidden; }
+  #sz-crossing-coverage .amount { height:8px; border-radius:4px; background:var(--chart-1); }
+  #sz-crossing-coverage .value { text-align:right; font-variant-numeric:tabular-nums; }
+  #sz-crossing-coverage .detail { margin:.5em 0 0; color:var(--muted-foreground); }
+  @media (prefers-reduced-motion:no-preference) { #sz-crossing-coverage .amount { transition:width .16s ease; } }
+</style>
+<section id="sz-crossing-coverage" aria-labelledby="sz-heading">
+  <h3 id="sz-heading">深圳各区有过街线索的相邻地点对数</h3>
+  <div class="viz-controls">
+    <label for="sz-meters">沿同一路段查找</label>
+    <select id="sz-meters" class="form-select">
+      <option value="50">50 米内</option><option value="100" selected>100 米内</option><option value="150">150 米内</option>
+    </select>
+  </div>
+  <div class="bars" aria-label="各区地点对数">
+    <div class="bar-row"><span>龙华</span><div class="track" aria-hidden="true"><div class="amount" style="width:75.57%"></div></div><span class="value">529</span></div>
+    <div class="bar-row"><span>龙岗</span><div class="track" aria-hidden="true"><div class="amount" style="width:10.29%"></div></div><span class="value">72</span></div>
+    <div class="bar-row"><span>坪山</span><div class="track" aria-hidden="true"><div class="amount" style="width:0.14%"></div></div><span class="value">1</span></div>
+    <div class="bar-row"><span>光明</span><div class="track" aria-hidden="true"><div class="amount" style="width:0"></div></div><span class="value">0</span></div>
+  </div>
+  <p class="detail" aria-live="polite">跨主、次干路的 4,050 对地点中，602 对（14.9%）查到至少一处过街线索。</p>
+</section>
+<script>
+(() => {
+  const root = document.getElementById("sz-crossing-coverage");
+  const selector = root.querySelector("select");
+  const rows = Array.from(root.querySelectorAll(".bar-row"));
+  const data = {"50":[329,35,1,0],"100":[529,72,1,0],"150":[674,88,1,0]};
+  function show(meters) {
+    if (!Object.hasOwn(data, meters)) return;
+    selector.value = meters;
+    data[meters].forEach((count, i) => {
+      rows[i].querySelector(".amount").style.width = (count / 700 * 100) + "%";
+      rows[i].querySelector(".value").textContent = String(count);
+    });
+    const total = data[meters].reduce((a,b) => a + b, 0);
+    root.querySelector(".detail").textContent = "跨主、次干路的 4,050 对地点中，" + total +
+      " 对（" + (100 * total / 4050).toFixed(1) + "%）查到至少一处过街线索。";
+  }
+  show(window.openai?.widgetState?.modelContent?.meters || "100");
+  selector.addEventListener("change", () => {
+    show(selector.value);
+    window.openai?.setWidgetState?.({modelContent:{meters:selector.value},privateContent:null})?.catch(() => {});
+  });
+  window.addEventListener("openai:set_globals", (event) => {
+    const saved = event.detail?.globals?.widgetState?.modelContent?.meters;
+    if (saved) show(saved);
+  });
+})();
+</script>

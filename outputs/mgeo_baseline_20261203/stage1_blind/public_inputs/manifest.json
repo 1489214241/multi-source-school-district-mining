@@ -1,0 +1,289 @@
+{
+  "changsha": {
+    "cache_sha256": "f7c0875e9896a69af8694be4663b46222a130bd6be77ccc586497c4b3200871d",
+    "districts": {
+      "天心区": {
+        "query": {
+          "locations": 832,
+          "with_road": 832,
+          "with_named_road": 805,
+          "with_area": 0,
+          "masked_object_tokens": 4840
+        },
+        "school": {
+          "locations": 251,
+          "with_road": 251,
+          "with_named_road": 224,
+          "with_area": 0,
+          "masked_object_tokens": 1343
+        },
+        "queries": 832,
+        "schools": 251,
+        "pairs": 208832,
+        "longest_text_tokens_with_specials": 354
+      },
+      "开福区": {
+        "query": {
+          "locations": 922,
+          "with_road": 922,
+          "with_named_road": 891,
+          "with_area": 0,
+          "masked_object_tokens": 5384
+        },
+        "school": {
+          "locations": 251,
+          "with_road": 251,
+          "with_named_road": 224,
+          "with_area": 0,
+          "masked_object_tokens": 1343
+        },
+        "queries": 922,
+        "schools": 251,
+        "pairs": 231422,
+        "longest_text_tokens_with_specials": 351
+      },
+      "芙蓉区": {
+        "query": {
+          "locations": 880,
+          "with_road": 880,
+          "with_named_road": 877,
+          "with_area": 0,
+          "masked_object_tokens": 5247
+        },
+        "school": {
+          "locations": 251,
+          "with_road": 251,
+          "with_named_road": 224,
+          "with_area": 0,
+          "masked_object_tokens": 1343
+        },
+        "queries": 880,
+        "schools": 251,
+        "pairs": 220880,
+        "longest_text_tokens_with_specials": 352
+      },
+      "雨花区": {
+        "query": {
+          "locations": 1297,
+          "with_road": 1297,
+          "with_named_road": 1275,
+          "with_area": 0,
+          "masked_object_tokens": 7495
+        },
+        "school": {
+          "locations": 251,
+          "with_road": 251,
+          "with_named_road": 224,
+          "with_area": 0,
+          "masked_object_tokens": 1343
+        },
+        "queries": 1297,
+        "schools": 251,
+        "pairs": 325547,
+        "longest_text_tokens_with_specials": 355
+      }
+    }
+  },
+  "shenzhen": {
+    "cache_sha256": "562b15d7e3d85dde78713e9d47acfc7f87cc6dfe87f1f08b3129ccbe7cfcc51e",
+    "districts": {
+      "光明区": {
+        "query": {
+          "locations": 167,
+          "with_road": 167,
+          "with_named_road": 167,
+          "with_area": 167,
+          "masked_object_tokens": 1001
+        },
+        "school": {
+          "locations": 48,
+          "with_road": 48,
+          "with_named_road": 48,
+          "with_area": 48,
+          "masked_object_tokens": 283
+        },
+        "queries": 167,
+        "schools": 48,
+        "pairs": 8016,
+        "longest_text_tokens_with_specials": 144
+      },
+      "坪山区": {
+        "query": {
+          "locations": 107,
+          "with_road": 107,
+          "with_named_road": 106,
+          "with_area": 107,
+          "masked_object_tokens": 641
+        },
+        "school": {
+          "locations": 31,
+          "with_road": 31,
+          "with_named_road": 31,
+          "with_area": 31,
+          "masked_object_tokens": 186
+        },
+        "queries": 107,
+        "schools": 31,
+        "pairs": 3317,
+        "longest_text_tokens_with_specials": 170
+      },
+      "龙华区": {
+        "query": {
+          "locations": 628,
+          "with_road": 628,
+          "with_named_road": 623,
+          "with_area": 628,
+          "masked_object_tokens": 3759
+        },
+        "school": {
+          "locations": 71,
+          "with_road": 71,
+          "with_named_road": 69,
+          "with_area": 71,
+          "masked_object_tokens": 418
+        },
+        "queries": 628,
+        "schools": 71,
+        "pairs": 44588,
+        "longest_text_tokens_with_specials": 162
+      },
+      "龙岗区": {
+        "query": {
+          "locations": 1145,
+          "with_road": 1145,
+          "with_named_road": 1137,
+          "with_area": 1145,
+          "masked_object_tokens": 6855
+        },
+        "school": {
+          "locations": 131,
+          "with_road": 131,
+          "with_named_road": 130,
+          "with_area": 131,
+          "masked_object_tokens": 778
+        },
+        "queries": 1145,
+        "schools": 131,
+        "pairs": 149995,
+        "longest_text_tokens_with_specials": 371
+      }
+    }
+  },
+  "input_hashes": {
+    "data/changsha/compiled_v13/天心区_pack.pkl.gz": "eca4d746916fdbaaf21c215043f3bd273e5169015994e60bb7369590f2123a7b",
+    "data/changsha/compiled_v13/开福区_pack.pkl.gz": "b0befad5032dcb0d837b105bcd6aefdeb953477faa14a609cb6e4287d77fdb59",
+    "data/changsha/compiled_v13/芙蓉区_pack.pkl.gz": "5d2b480243da49a4f18dbedabb573393cbf15acebedc203ca7cfd3327389a36b",
+    "data/changsha/compiled_v13/雨花区_pack.pkl.gz": "f8c13eb5067cb0fefd4409cb19a56a48d27bb6a2fbe55e960ad4b894d6c4f8b5",
+    "data/changsha/raw/map/osm_lines.pkl": "65e988e32e9a287d2a7206bebcbde8c399f9555042df5f2be62890479a01c5fd",
+    "data/changsha/raw/天心区/buildings.json": "8414069b0b9d62e2f80d2f0ef806d87e1c6a7d313f84541e48f0da2e59ab0527",
+    "data/changsha/raw/天心区/schools.json": "6f32135593c869736f2845f5a20f4d340e4502a657f322c310514545712bd102",
+    "data/changsha/raw/天心区/sites.json": "4156ba8309d93cb313536925db40b519e8cccd4de189b8205b9a807bd033350d",
+    "data/changsha/raw/开福区/buildings.json": "96d694a14026b823fef6c449e9e5da4d17d24c01e83e4f402419e89cf3258b2e",
+    "data/changsha/raw/开福区/schools.json": "c9fa7804c5eb6a262ada18f3239e78622c44256d68df7e198a775b9aa9504421",
+    "data/changsha/raw/开福区/sites.json": "9f12e253bcfffbffbbb932ae990be2032866523b4aeaac46383e3fe8deb21ab4",
+    "data/changsha/raw/芙蓉区/buildings.json": "1f4745f8894834e2a2468ecdf58d07a85f935e9e6f5de8dfd8bda75d0c72fdb2",
+    "data/changsha/raw/芙蓉区/schools.json": "9c72bb1b61846bf7bf5203b4c3d896c9a882085b726c6915a244106089eb2660",
+    "data/changsha/raw/芙蓉区/sites.json": "16230cca3a2cddf2314bbd28b4a9b8fd215fbe5c93b3808fe932078277098897",
+    "data/changsha/raw/雨花区/buildings.json": "b823367c82066b1622e9eb808ee32dbe686f97d041187c9794dc1b5311b2a81e",
+    "data/changsha/raw/雨花区/schools.json": "a3a1231303897588f668bc6c0787f10aa96edca3da8f0e4b7f2361790730c97c",
+    "data/changsha/raw/雨花区/sites.json": "b5bf4a07f4df1a0403ea0888bfa4ddc76ade394c4c482b464875fd058f783d7c",
+    "data/shenzhen/compiled_v13/光明区_pack.pkl.gz": "a477f68cb746e3321360a7a3001efb939b42846763f6e5c60d96f4af3749abad",
+    "data/shenzhen/compiled_v13/坪山区_pack.pkl.gz": "aff6a57c31169bc4ea8f99d6a3921b5e9c10d09f89a2e18c53e855c49b6522e4",
+    "data/shenzhen/compiled_v13/龙华区_pack.pkl.gz": "e83ddefa5eff6cedaa9568809b6a5d0cf4a7d3de2c0544cc6497ba8c1393b87c",
+    "data/shenzhen/compiled_v13/龙岗区_pack.pkl.gz": "b45a2f5b18fa9feaaff577bddf57ecaef4b4679a933e34408cbfb0f2ee563b2d",
+    "data/shenzhen/raw/map/admin_boundaries.json.gz": "1362c884fd4ab952d6c9d597a1e66866f6691fc7664b8e19a189b408ed518198",
+    "data/shenzhen/raw/map/osm_lines.pkl": "193d121ef84aba577c2dd86896ef0bcc6905ee8c1583362b8a677e8e39a08553",
+    "data/shenzhen/raw/光明区/buildings.json": "97e6d631246674eaa3d6ed854945b450a380e425323d6e8769a5af84780a5344",
+    "data/shenzhen/raw/光明区/schools.json": "6ad91d7eff26eb513d5b0485ca45ae14c9f3e52f95b0742b5cfbdb6c5bc19f6e",
+    "data/shenzhen/raw/光明区/sites.json": "4e51196e24608a112006e6ecb93453b82410e10aa08d73ea2a0a851f534b5309",
+    "data/shenzhen/raw/坪山区/buildings.json": "9f819692250bffa6da83e6ba8f4255c8f80560f5ea8a4bbcc0c1f3cf8d443473",
+    "data/shenzhen/raw/坪山区/schools.json": "2eea2a486f855383de2b101a8b699baeedec06982a0b778b3dc7760549daa4b6",
+    "data/shenzhen/raw/坪山区/sites.json": "55b50b5bf7c54a2e3f276caf5dab319f3d202526295b96ba77f8d85b7c84357f",
+    "data/shenzhen/raw/龙华区/buildings.json": "34e8f4fffd829d1fb4e7bac78425b650835eaed29f7b348075d9ecde2d8c60f8",
+    "data/shenzhen/raw/龙华区/schools.json": "fadfb67928b0d46059b8233c3c29c4fb62e7d7fe07b31faf29e7fba8621fa13e",
+    "data/shenzhen/raw/龙华区/sites.json": "ffa781b45a3aae7f889ae5ba03b5cc022bafab0081df350485a8047231189890",
+    "data/shenzhen/raw/龙岗区/buildings.json": "5cdf75e81c8857a8edffbc90a41edd3469605a3e5dab656705593b1398fed1a9",
+    "data/shenzhen/raw/龙岗区/schools.json": "e64fef1a69ddba9faafeecfebf428202d2f5c81a41da5d91f8f97e8d937b97c5",
+    "data/shenzhen/raw/龙岗区/sites.json": "4f60afb643457e4c1c282e53b42a4dc5dd8e1067e32ffc0f4c4c196858a44848",
+    "data/tabular_catalog/policy.csv": "4a678b5d998977560bf79fec594e1b234e159031e1dfcb3827c09f4e31ca5c69",
+    "data/tabular_catalog/schools.csv": "4ec06a3d71c209639d702ce9689b67eaa1faa91e66c82ead2fcad758353aa919",
+    "data/tabular_catalog/sites.csv": "e7946d6cc418eeda76c99f932984acb258326de959ae2f1668027a92c3d44d12",
+    "src/multisource_zoning/mgeo_inputs.py": "524c342994d1e2ea76dbebc94d3f6818975e725b11ec3c32d7b4590e19fec705",
+    "scripts/prepare_mgeo_inputs.py": "2f4c6687b37e7cb45ca3ea6385b6a881d762c34b63dd871d11e50b566df48111",
+    "checkpoints/mgeo_paper/vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+  },
+  "access": {
+    "init": [
+      "checkpoints/mgeo_paper/vocab.txt"
+    ],
+    "changsha": [
+      "data/changsha/compiled_v13/天心区_pack.pkl.gz",
+      "data/changsha/compiled_v13/开福区_pack.pkl.gz",
+      "data/changsha/compiled_v13/芙蓉区_pack.pkl.gz",
+      "data/changsha/compiled_v13/雨花区_pack.pkl.gz",
+      "data/changsha/raw/map/osm_lines.pkl",
+      "data/changsha/raw/天心区/buildings.json",
+      "data/changsha/raw/天心区/schools.json",
+      "data/changsha/raw/天心区/sites.json",
+      "data/changsha/raw/开福区/buildings.json",
+      "data/changsha/raw/开福区/schools.json",
+      "data/changsha/raw/开福区/sites.json",
+      "data/changsha/raw/芙蓉区/buildings.json",
+      "data/changsha/raw/芙蓉区/schools.json",
+      "data/changsha/raw/芙蓉区/sites.json",
+      "data/changsha/raw/雨花区/buildings.json",
+      "data/changsha/raw/雨花区/schools.json",
+      "data/changsha/raw/雨花区/sites.json",
+      "data/tabular_catalog/policy.csv",
+      "data/tabular_catalog/schools.csv",
+      "data/tabular_catalog/sites.csv",
+      "outputs/mgeo_baseline_20261203/stage1_blind/public_inputs/changsha.part",
+      "outputs/mgeo_baseline_20261203/stage1_blind/public_inputs/changsha.pkl"
+    ],
+    "shenzhen": [
+      "checkpoints/mgeo_paper/vocab.txt",
+      "data/changsha/compiled_v13/天心区_pack.pkl.gz",
+      "data/changsha/compiled_v13/开福区_pack.pkl.gz",
+      "data/changsha/compiled_v13/芙蓉区_pack.pkl.gz",
+      "data/changsha/compiled_v13/雨花区_pack.pkl.gz",
+      "data/changsha/raw/map/osm_lines.pkl",
+      "data/changsha/raw/天心区/buildings.json",
+      "data/changsha/raw/天心区/schools.json",
+      "data/changsha/raw/天心区/sites.json",
+      "data/changsha/raw/开福区/buildings.json",
+      "data/changsha/raw/开福区/schools.json",
+      "data/changsha/raw/开福区/sites.json",
+      "data/changsha/raw/芙蓉区/buildings.json",
+      "data/changsha/raw/芙蓉区/schools.json",
+      "data/changsha/raw/芙蓉区/sites.json",
+      "data/changsha/raw/雨花区/buildings.json",
+      "data/changsha/raw/雨花区/schools.json",
+      "data/changsha/raw/雨花区/sites.json",
+      "data/shenzhen/compiled_v13/光明区_pack.pkl.gz",
+      "data/shenzhen/compiled_v13/坪山区_pack.pkl.gz",
+      "data/shenzhen/compiled_v13/龙华区_pack.pkl.gz",
+      "data/shenzhen/compiled_v13/龙岗区_pack.pkl.gz",
+      "data/shenzhen/raw/map/admin_boundaries.json.gz",
+      "data/shenzhen/raw/map/osm_lines.pkl",
+      "data/shenzhen/raw/光明区/buildings.json",
+      "data/shenzhen/raw/光明区/schools.json",
+      "data/shenzhen/raw/光明区/sites.json",
+      "data/shenzhen/raw/坪山区/buildings.json",
+      "data/shenzhen/raw/坪山区/schools.json",
+      "data/shenzhen/raw/坪山区/sites.json",
+      "data/shenzhen/raw/龙华区/buildings.json",
+      "data/shenzhen/raw/龙华区/schools.json",
+      "data/shenzhen/raw/龙华区/sites.json",
+      "data/shenzhen/raw/龙岗区/buildings.json",
+      "data/shenzhen/raw/龙岗区/schools.json",
+      "data/shenzhen/raw/龙岗区/sites.json",
+      "data/tabular_catalog/policy.csv",
+      "data/tabular_catalog/schools.csv",
+      "data/tabular_catalog/sites.csv",
+      "outputs/mgeo_baseline_20261203/stage1_blind/public_inputs/shenzhen.part",
+      "outputs/mgeo_baseline_20261203/stage1_blind/public_inputs/shenzhen.pkl",
+      "scripts/prepare_mgeo_inputs.py",
+      "src/multisource_zoning/mgeo_inputs.py"
+    ]
+  }
+}

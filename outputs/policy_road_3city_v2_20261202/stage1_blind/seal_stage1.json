@@ -1,0 +1,31 @@
+{
+  "schema": "policy_road_3city_v2_stage1_seal_v1",
+  "sealed_utc": "2026-12-02T13:04:45Z",
+  "contract_sha256": "2912c6ed70a8d35e2d72acebdda02f209e5045e7f359a626aed9521b4953aec9",
+  "opened_files_audit_sha256": "a51a61e7233f03783e4e543ec6a853a983d3c2e7c37ed70443d6de3b4f04afdb",
+  "max_reload_err": 0.0,
+  "elapsed_sec": 1127.27,
+  "views": [
+    {
+      "view_id": "shenzhen_pure_policy",
+      "pred_file": "predictions/predictions_shenzhen_pure_policy.json",
+      "pred_sha256": "e0891842811cc85bc4671fc68ed5bdc092fba2e39ea7d838b8109a91017efa8e",
+      "rows": 2047,
+      "max_reload_err": 0.0
+    },
+    {
+      "view_id": "changsha_pure_policy",
+      "pred_file": "predictions/predictions_changsha_pure_policy.json",
+      "pred_sha256": "aab0b0cc3784804e4cde65f0d74122071d82321f32a60c6d79853aa059b17d71",
+      "rows": 3931,
+      "max_reload_err": 0.0
+    },
+    {
+      "view_id": "hangzhou_pure_policy",
+      "pred_file": "predictions/predictions_hangzhou_pure_policy.json",
+      "pred_sha256": "cbbe15c8136cc825cb06f4c2a56130976b60a5b01abd88f9fa61bc263678acf0",
+      "rows": 3659,
+      "max_reload_err": 0.0
+    }
+  ]
+}

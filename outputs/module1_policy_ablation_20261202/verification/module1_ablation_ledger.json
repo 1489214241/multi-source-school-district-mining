@@ -1,0 +1,4196 @@
+{
+  "schema": "module1_policy_ablation_7559g_ledger_v1",
+  "scored_utc": "2026-12-01T18:02:18Z",
+  "gate_a": {
+    "schema": "module1_policy_ablation_gate_a_audit_v1",
+    "audited_utc": "2026-12-01T18:01:46Z",
+    "passed": true,
+    "issues": [],
+    "stage1_seal_sha256": "0b3578beca75415f63b809f52d8d095240382133f7384e7e9169dba3710648df",
+    "opened_files_checked": 77,
+    "total_public_rows_verified": 9772,
+    "zero_feasible_policy_and_empty_violations": true,
+    "stage1_elapsed_sec": 1494.22
+  },
+  "reproducibility_vs_sealed_fair_xgboost": {
+    "checked": true,
+    "prev_Fair_XGBoost_rational_jaccard": "2722010/3242811",
+    "cur_Arm5_rational_jaccard": "2722010/3242811",
+    "exact_rational_match": true
+  },
+  "policy_violations_on_9772_public_rows": {
+    "B0_PolicyOnly": {
+      "total_rows": 9772,
+      "violating_rows": 0,
+      "rule_known_mismatch": 0,
+      "excluded_school_predicted": 0,
+      "missing_mandatory_include": 0,
+      "broken_cozoning_closure": 0
+    },
+    "Arm1_DirectRaw_XGB": {
+      "total_rows": 9772,
+      "violating_rows": 2533,
+      "rule_known_mismatch": 810,
+      "excluded_school_predicted": 1569,
+      "missing_mandatory_include": 746,
+      "broken_cozoning_closure": 662
+    },
+    "Arm2_AddRulesCoZone_XGB": {
+      "total_rows": 9772,
+      "violating_rows": 0,
+      "rule_known_mismatch": 0,
+      "excluded_school_predicted": 0,
+      "missing_mandatory_include": 0,
+      "broken_cozoning_closure": 0
+    },
+    "Arm3_AddPolicyRef_XGB": {
+      "total_rows": 9772,
+      "violating_rows": 0,
+      "rule_known_mismatch": 0,
+      "excluded_school_predicted": 0,
+      "missing_mandatory_include": 0,
+      "broken_cozoning_closure": 0
+    },
+    "Arm4_FullCompiled_Marginal_XGB": {
+      "total_rows": 9772,
+      "violating_rows": 0,
+      "rule_known_mismatch": 0,
+      "excluded_school_predicted": 0,
+      "missing_mandatory_include": 0,
+      "broken_cozoning_closure": 0
+    },
+    "Arm5_FullFramework_XGB_Auto": {
+      "total_rows": 9772,
+      "violating_rows": 0,
+      "rule_known_mismatch": 0,
+      "excluded_school_predicted": 0,
+      "missing_mandatory_include": 0,
+      "broken_cozoning_closure": 0
+    }
+  },
+  "metrics_by_scope": {
+    "Shenzhen": {
+      "B0_PolicyOnly": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1232,
+        "multischool_pred_records": 839,
+        "jaccard_pct": 72.9231,
+        "precision_pct": 86.9505,
+        "recall_pct": 74.1348,
+        "exact_pct": 60.5405,
+        "rational_jaccard": "20568047/28205100",
+        "rational_exact": "112/185"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 176,
+        "multischool_pred_records": 1337,
+        "jaccard_pct": 35.0124,
+        "precision_pct": 51.5614,
+        "recall_pct": 71.5345,
+        "exact_pct": 8.6486,
+        "rational_jaccard": "19750537/56410200",
+        "rational_exact": "16/185"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1151,
+        "multischool_pred_records": 1157,
+        "jaccard_pct": 73.0524,
+        "precision_pct": 82.6791,
+        "recall_pct": 79.8785,
+        "exact_pct": 56.5602,
+        "rational_jaccard": "572347/783475",
+        "rational_exact": "1151/2035"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1296,
+        "multischool_pred_records": 1074,
+        "jaccard_pct": 77.7852,
+        "precision_pct": 86.1373,
+        "recall_pct": 81.6543,
+        "exact_pct": 63.6855,
+        "rational_jaccard": "142606111/183333150",
+        "rational_exact": "1296/2035"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1309,
+        "multischool_pred_records": 1203,
+        "jaccard_pct": 78.8827,
+        "precision_pct": 84.9082,
+        "recall_pct": 85.6397,
+        "exact_pct": 64.3243,
+        "rational_jaccard": "756464347/958973400",
+        "rational_exact": "119/185"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1419,
+        "multischool_pred_records": 1046,
+        "jaccard_pct": 80.6722,
+        "precision_pct": 88.183,
+        "recall_pct": 82.9522,
+        "exact_pct": 69.7297,
+        "rational_jaccard": "46952/58201",
+        "rational_exact": "129/185"
+      }
+    },
+    "Changsha": {
+      "B0_PolicyOnly": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 2889,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 77.1137,
+        "precision_pct": 77.1536,
+        "recall_pct": 77.1668,
+        "exact_pct": 77.0206,
+        "rational_jaccard": "174061/225720",
+        "rational_exact": "173851/225720"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 2813,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 76.3831,
+        "precision_pct": 76.5426,
+        "recall_pct": 77.5797,
+        "exact_pct": 75.0625,
+        "rational_jaccard": "43103/56430",
+        "rational_exact": "56477/75240"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3084,
+        "multischool_pred_records": 74,
+        "jaccard_pct": 82.9975,
+        "precision_pct": 83.0507,
+        "recall_pct": 83.8109,
+        "exact_pct": 82.1575,
+        "rational_jaccard": "93671/112860",
+        "rational_exact": "92723/112860"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3197,
+        "multischool_pred_records": 20,
+        "jaccard_pct": 85.3571,
+        "precision_pct": 85.397,
+        "recall_pct": 85.5033,
+        "exact_pct": 85.171,
+        "rational_jaccard": "48167/56430",
+        "rational_exact": "24031/28215"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3267,
+        "multischool_pred_records": 104,
+        "jaccard_pct": 88.1225,
+        "precision_pct": 88.1756,
+        "recall_pct": 89.2522,
+        "exact_pct": 86.9573,
+        "rational_jaccard": "19891/22572",
+        "rational_exact": "4907/5643"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 14,
+        "jaccard_pct": 88.0073,
+        "precision_pct": 88.0604,
+        "recall_pct": 88.0737,
+        "exact_pct": 87.8876,
+        "rational_jaccard": "19865/22572",
+        "rational_exact": "9919/11286"
+      }
+    },
+    "Hangzhou": {
+      "B0_PolicyOnly": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1258,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 72.7015,
+        "precision_pct": 74.0068,
+        "recall_pct": 72.7015,
+        "exact_pct": 71.3961,
+        "rational_jaccard": "1281/1762",
+        "rational_exact": "629/881"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1171,
+        "multischool_pred_records": 261,
+        "jaccard_pct": 73.794,
+        "precision_pct": 74.6926,
+        "recall_pct": 80.7889,
+        "exact_pct": 66.4586,
+        "rational_jaccard": "5201/7048",
+        "rational_exact": "1171/1762"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1263,
+        "multischool_pred_records": 189,
+        "jaccard_pct": 77.0384,
+        "precision_pct": 77.9275,
+        "recall_pct": 81.9523,
+        "exact_pct": 71.6799,
+        "rational_jaccard": "16289/21144",
+        "rational_exact": "1263/1762"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1322,
+        "multischool_pred_records": 137,
+        "jaccard_pct": 79.3038,
+        "precision_pct": 80.1078,
+        "recall_pct": 82.7753,
+        "exact_pct": 75.0284,
+        "rational_jaccard": "2096/2643",
+        "rational_exact": "661/881"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1251,
+        "multischool_pred_records": 247,
+        "jaccard_pct": 78.2775,
+        "precision_pct": 79.4504,
+        "recall_pct": 85.017,
+        "exact_pct": 70.9989,
+        "rational_jaccard": "5517/7048",
+        "rational_exact": "1251/1762"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1369,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 79.0295,
+        "precision_pct": 80.3348,
+        "recall_pct": 79.0579,
+        "exact_pct": 77.6958,
+        "rational_jaccard": "2785/3524",
+        "rational_exact": "1369/1762"
+      }
+    },
+    "Pooled_7559g": {
+      "B0_PolicyOnly": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5379,
+        "multischool_pred_records": 854,
+        "jaccard_pct": 74.957,
+        "precision_pct": 79.0575,
+        "recall_pct": 75.3097,
+        "exact_pct": 71.2729,
+        "rational_jaccard": "39265399/52383870",
+        "rational_exact": "323251/453540"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 4160,
+        "multischool_pred_records": 1698,
+        "jaccard_pct": 64.6419,
+        "precision_pct": 69.386,
+        "recall_pct": 76.7003,
+        "exact_pct": 55.1773,
+        "rational_jaccard": "135447811/209535480",
+        "rational_exact": "83417/151180"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5498,
+        "multischool_pred_records": 1420,
+        "jaccard_pct": 78.9311,
+        "precision_pct": 81.7565,
+        "recall_pct": 82.319,
+        "exact_pct": 72.824,
+        "rational_jaccard": "27564763/34922580",
+        "rational_exact": "165143/226770"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5815,
+        "multischool_pred_records": 1231,
+        "jaccard_pct": 81.9076,
+        "precision_pct": 84.3634,
+        "recall_pct": 83.8312,
+        "exact_pct": 77.0225,
+        "rational_jaccard": "557782873/680990310",
+        "rational_exact": "87332/113385"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5827,
+        "multischool_pred_records": 1554,
+        "jaccard_pct": 83.3401,
+        "precision_pct": 85.2622,
+        "recall_pct": 87.2924,
+        "exact_pct": 77.1442,
+        "rational_jaccard": "2968661257/3562103160",
+        "rational_exact": "17494/22677"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6090,
+        "multischool_pred_records": 1063,
+        "jaccard_pct": 83.9398,
+        "precision_pct": 86.2926,
+        "recall_pct": 84.5933,
+        "exact_pct": 80.6235,
+        "rational_jaccard": "2722010/3242811",
+        "rational_exact": "18283/22677"
+      }
+    }
+  },
+  "rule_unknown_subset_4542g": {
+    "Shenzhen": {
+      "B0_PolicyOnly": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 472,
+        "multischool_pred_records": 322,
+        "jaccard_pct": 58.847,
+        "precision_pct": 80.0173,
+        "recall_pct": 59.3401,
+        "exact_pct": 44.6125,
+        "rational_jaccard": "2157313/3665970",
+        "rational_exact": "236/529"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 92,
+        "multischool_pred_records": 626,
+        "jaccard_pct": 34.9684,
+        "precision_pct": 52.9652,
+        "recall_pct": 67.4969,
+        "exact_pct": 8.6957,
+        "rational_jaccard": "5127721/14663880",
+        "rational_exact": "2/23"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 391,
+        "multischool_pred_records": 640,
+        "jaccard_pct": 59.0955,
+        "precision_pct": 71.8017,
+        "recall_pct": 70.3878,
+        "exact_pct": 36.9565,
+        "rational_jaccard": "8665697/14663880",
+        "rational_exact": "17/46"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 536,
+        "multischool_pred_records": 557,
+        "jaccard_pct": 68.1989,
+        "precision_pct": 78.4534,
+        "recall_pct": 73.8034,
+        "exact_pct": 50.6616,
+        "rational_jaccard": "130007887/190630440",
+        "rational_exact": "268/529"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 549,
+        "multischool_pred_records": 686,
+        "jaccard_pct": 70.3099,
+        "precision_pct": 76.0893,
+        "recall_pct": 81.469,
+        "exact_pct": 51.8904,
+        "rational_jaccard": "116848439/166190640",
+        "rational_exact": "549/1058"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 1058,
+        "groups": 1058,
+        "exact_full_groups": 652,
+        "multischool_pred_records": 521,
+        "jaccard_pct": 73.4367,
+        "precision_pct": 82.4354,
+        "recall_pct": 75.969,
+        "exact_pct": 61.6257,
+        "rational_jaccard": "27998533/38126088",
+        "rational_exact": "326/529"
+      }
+    },
+    "Changsha": {
+      "B0_PolicyOnly": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1372,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 63.0378,
+        "precision_pct": 63.1063,
+        "recall_pct": 63.0378,
+        "exact_pct": 62.9692,
+        "rational_jaccard": "20689/32820",
+        "rational_exact": "41333/65640"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1539,
+        "multischool_pred_records": 62,
+        "jaccard_pct": 71.9127,
+        "precision_pct": 72.0041,
+        "recall_pct": 73.2503,
+        "exact_pct": 70.5446,
+        "rational_jaccard": "31469/43760",
+        "rational_exact": "92611/131280"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1567,
+        "multischool_pred_records": 61,
+        "jaccard_pct": 73.2,
+        "precision_pct": 73.2914,
+        "recall_pct": 74.5072,
+        "exact_pct": 71.8472,
+        "rational_jaccard": "96097/131280",
+        "rational_exact": "94321/131280"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1680,
+        "multischool_pred_records": 7,
+        "jaccard_pct": 77.257,
+        "precision_pct": 77.3256,
+        "recall_pct": 77.417,
+        "exact_pct": 77.0285,
+        "rational_jaccard": "101423/131280",
+        "rational_exact": "101123/131280"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1750,
+        "multischool_pred_records": 91,
+        "jaccard_pct": 82.046,
+        "precision_pct": 82.1374,
+        "recall_pct": 83.9084,
+        "exact_pct": 80.1226,
+        "rational_jaccard": "10771/13128",
+        "rational_exact": "21037/26256"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1785,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 81.8594,
+        "precision_pct": 81.9508,
+        "recall_pct": 81.8822,
+        "exact_pct": 81.7451,
+        "rational_jaccard": "21493/26256",
+        "rational_exact": "21463/26256"
+      }
+    },
+    "Hangzhou": {
+      "B0_PolicyOnly": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 818,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 64.6605,
+        "precision_pct": 66.2037,
+        "recall_pct": 64.6605,
+        "exact_pct": 63.1173,
+        "rational_jaccard": "419/648",
+        "rational_exact": "409/648"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 811,
+        "multischool_pred_records": 208,
+        "jaccard_pct": 70.3125,
+        "precision_pct": 71.2641,
+        "recall_pct": 77.7778,
+        "exact_pct": 62.5772,
+        "rational_jaccard": "45/64",
+        "rational_exact": "811/1296"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 823,
+        "multischool_pred_records": 187,
+        "jaccard_pct": 70.5568,
+        "precision_pct": 71.5342,
+        "recall_pct": 77.2377,
+        "exact_pct": 63.5031,
+        "rational_jaccard": "10973/15552",
+        "rational_exact": "823/1296"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 882,
+        "multischool_pred_records": 135,
+        "jaccard_pct": 73.6368,
+        "precision_pct": 74.4985,
+        "recall_pct": 78.3565,
+        "exact_pct": 68.0556,
+        "rational_jaccard": "2863/3888",
+        "rational_exact": "49/72"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 811,
+        "multischool_pred_records": 245,
+        "jaccard_pct": 72.2415,
+        "precision_pct": 73.6047,
+        "recall_pct": 81.4043,
+        "exact_pct": 62.5772,
+        "rational_jaccard": "3745/5184",
+        "rational_exact": "811/1296"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 1308,
+        "groups": 1296,
+        "exact_full_groups": 929,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 73.2639,
+        "precision_pct": 74.8071,
+        "recall_pct": 73.3025,
+        "exact_pct": 71.6821,
+        "rational_jaccard": "211/288",
+        "rational_exact": "929/1296"
+      }
+    },
+    "Pooled_7559g": {
+      "B0_PolicyOnly": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 2662,
+        "multischool_pred_records": 322,
+        "jaccard_pct": 62.5246,
+        "precision_pct": 67.9293,
+        "recall_pct": 62.6395,
+        "exact_pct": 58.7355,
+        "rational_jaccard": "4920071/7869015",
+        "rational_exact": "80033/136260"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 2442,
+        "multischool_pred_records": 896,
+        "jaccard_pct": 62.8504,
+        "precision_pct": 67.3581,
+        "recall_pct": 73.202,
+        "exact_pct": 53.8643,
+        "rational_jaccard": "39565663/62952120",
+        "rational_exact": "146791/272520"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 2781,
+        "multischool_pred_records": 888,
+        "jaccard_pct": 69.1604,
+        "precision_pct": 72.443,
+        "recall_pct": 74.3267,
+        "exact_pct": 61.339,
+        "rational_jaccard": "43537919/62952120",
+        "rational_exact": "167161/272520"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3098,
+        "multischool_pred_records": 699,
+        "jaccard_pct": 74.1141,
+        "precision_pct": 76.7816,
+        "recall_pct": 76.8433,
+        "exact_pct": 68.3264,
+        "rational_jaccard": "75816617/102297195",
+        "rational_exact": "186203/272520"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3110,
+        "multischool_pred_records": 1022,
+        "jaccard_pct": 76.5146,
+        "precision_pct": 78.2939,
+        "recall_pct": 82.6257,
+        "exact_pct": 68.5399,
+        "rational_jaccard": "545899369/713457360",
+        "rational_exact": "37357/54504"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3366,
+        "multischool_pred_records": 523,
+        "jaccard_pct": 77.4448,
+        "precision_pct": 80.0253,
+        "recall_pct": 78.0567,
+        "exact_pct": 74.1872,
+        "rational_jaccard": "63379097/81837756",
+        "rational_exact": "40435/54504"
+      }
+    }
+  },
+  "rule_known_subset_3026g": {
+    "Shenzhen": {
+      "B0_PolicyOnly": {
+        "records": 977,
+        "groups": 977,
+        "exact_full_groups": 760,
+        "multischool_pred_records": 517,
+        "jaccard_pct": 88.1663,
+        "precision_pct": 94.4584,
+        "recall_pct": 90.156,
+        "exact_pct": 77.7892,
+        "rational_jaccard": "217069/246204",
+        "rational_exact": "760/977"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 977,
+        "groups": 977,
+        "exact_full_groups": 84,
+        "multischool_pred_records": 711,
+        "jaccard_pct": 35.06,
+        "precision_pct": 50.0412,
+        "recall_pct": 75.9069,
+        "exact_pct": 8.5977,
+        "rational_jaccard": "1899019/5416488",
+        "rational_exact": "84/977"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 977,
+        "groups": 977,
+        "exact_full_groups": 760,
+        "multischool_pred_records": 517,
+        "jaccard_pct": 88.1663,
+        "precision_pct": 94.4584,
+        "recall_pct": 90.156,
+        "exact_pct": 77.7892,
+        "rational_jaccard": "217069/246204",
+        "rational_exact": "760/977"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 977,
+        "groups": 977,
+        "exact_full_groups": 760,
+        "multischool_pred_records": 517,
+        "jaccard_pct": 88.1663,
+        "precision_pct": 94.4584,
+        "recall_pct": 90.156,
+        "exact_pct": 77.7892,
+        "rational_jaccard": "217069/246204",
+        "rational_exact": "760/977"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 977,
+        "groups": 977,
+        "exact_full_groups": 760,
+        "multischool_pred_records": 517,
+        "jaccard_pct": 88.1663,
+        "precision_pct": 94.4584,
+        "recall_pct": 90.156,
+        "exact_pct": 77.7892,
+        "rational_jaccard": "217069/246204",
+        "rational_exact": "760/977"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 977,
+        "groups": 977,
+        "exact_full_groups": 767,
+        "multischool_pred_records": 525,
+        "jaccard_pct": 88.5075,
+        "precision_pct": 94.4072,
+        "recall_pct": 90.5143,
+        "exact_pct": 78.5056,
+        "rational_jaccard": "217909/246204",
+        "rational_exact": "767/977"
+      }
+    },
+    "Changsha": {
+      "B0_PolicyOnly": {
+        "records": 1626,
+        "groups": 1583,
+        "exact_full_groups": 1526,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 96.573,
+        "precision_pct": 96.573,
+        "recall_pct": 96.6993,
+        "exact_pct": 96.4466,
+        "rational_jaccard": "6115/6332",
+        "rational_exact": "6107/6332"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 1626,
+        "groups": 1583,
+        "exact_full_groups": 1283,
+        "multischool_pred_records": 38,
+        "jaccard_pct": 82.6016,
+        "precision_pct": 82.8543,
+        "recall_pct": 83.5965,
+        "exact_pct": 81.354,
+        "rational_jaccard": "15691/18996",
+        "rational_exact": "7727/9498"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 1626,
+        "groups": 1583,
+        "exact_full_groups": 1526,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 96.573,
+        "precision_pct": 96.573,
+        "recall_pct": 96.6993,
+        "exact_pct": 96.4466,
+        "rational_jaccard": "6115/6332",
+        "rational_exact": "6107/6332"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 1626,
+        "groups": 1583,
+        "exact_full_groups": 1526,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 96.573,
+        "precision_pct": 96.573,
+        "recall_pct": 96.6993,
+        "exact_pct": 96.4466,
+        "rational_jaccard": "6115/6332",
+        "rational_exact": "6107/6332"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 1626,
+        "groups": 1583,
+        "exact_full_groups": 1526,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 96.573,
+        "precision_pct": 96.573,
+        "recall_pct": 96.6993,
+        "exact_pct": 96.4466,
+        "rational_jaccard": "6115/6332",
+        "rational_exact": "6107/6332"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 1626,
+        "groups": 1583,
+        "exact_full_groups": 1526,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 96.573,
+        "precision_pct": 96.573,
+        "recall_pct": 96.6993,
+        "exact_pct": 96.4466,
+        "rational_jaccard": "6115/6332",
+        "rational_exact": "6107/6332"
+      }
+    },
+    "Hangzhou": {
+      "B0_PolicyOnly": {
+        "records": 468,
+        "groups": 466,
+        "exact_full_groups": 440,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 95.0644,
+        "precision_pct": 95.7082,
+        "recall_pct": 95.0644,
+        "exact_pct": 94.4206,
+        "rational_jaccard": "443/466",
+        "rational_exact": "220/233"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 468,
+        "groups": 466,
+        "exact_full_groups": 360,
+        "multischool_pred_records": 53,
+        "jaccard_pct": 83.4764,
+        "precision_pct": 84.2275,
+        "recall_pct": 89.1631,
+        "exact_pct": 77.2532,
+        "rational_jaccard": "389/466",
+        "rational_exact": "180/233"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 468,
+        "groups": 466,
+        "exact_full_groups": 440,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 95.0644,
+        "precision_pct": 95.7082,
+        "recall_pct": 95.0644,
+        "exact_pct": 94.4206,
+        "rational_jaccard": "443/466",
+        "rational_exact": "220/233"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 468,
+        "groups": 466,
+        "exact_full_groups": 440,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 95.0644,
+        "precision_pct": 95.7082,
+        "recall_pct": 95.0644,
+        "exact_pct": 94.4206,
+        "rational_jaccard": "443/466",
+        "rational_exact": "220/233"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 468,
+        "groups": 466,
+        "exact_full_groups": 440,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 95.0644,
+        "precision_pct": 95.7082,
+        "recall_pct": 95.0644,
+        "exact_pct": 94.4206,
+        "rational_jaccard": "443/466",
+        "rational_exact": "220/233"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 468,
+        "groups": 466,
+        "exact_full_groups": 440,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 95.0644,
+        "precision_pct": 95.7082,
+        "recall_pct": 95.0644,
+        "exact_pct": 94.4206,
+        "rational_jaccard": "443/466",
+        "rational_exact": "220/233"
+      }
+    },
+    "Pooled_7559g": {
+      "B0_PolicyOnly": {
+        "records": 3071,
+        "groups": 3026,
+        "exact_full_groups": 2726,
+        "multischool_pred_records": 532,
+        "jaccard_pct": 93.6264,
+        "precision_pct": 95.7571,
+        "recall_pct": 94.3349,
+        "exact_pct": 90.1107,
+        "rational_jaccard": "356975/381276",
+        "rational_exact": "10907/12104"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 3071,
+        "groups": 3026,
+        "exact_full_groups": 1727,
+        "multischool_pred_records": 802,
+        "jaccard_pct": 67.3866,
+        "precision_pct": 72.4715,
+        "recall_pct": 81.971,
+        "exact_pct": 57.2318,
+        "rational_jaccard": "11304877/16776144",
+        "rational_exact": "10391/18156"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 3071,
+        "groups": 3026,
+        "exact_full_groups": 2726,
+        "multischool_pred_records": 532,
+        "jaccard_pct": 93.6264,
+        "precision_pct": 95.7571,
+        "recall_pct": 94.3349,
+        "exact_pct": 90.1107,
+        "rational_jaccard": "356975/381276",
+        "rational_exact": "10907/12104"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 3071,
+        "groups": 3026,
+        "exact_full_groups": 2726,
+        "multischool_pred_records": 532,
+        "jaccard_pct": 93.6264,
+        "precision_pct": 95.7571,
+        "recall_pct": 94.3349,
+        "exact_pct": 90.1107,
+        "rational_jaccard": "356975/381276",
+        "rational_exact": "10907/12104"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 3071,
+        "groups": 3026,
+        "exact_full_groups": 2726,
+        "multischool_pred_records": 532,
+        "jaccard_pct": 93.6264,
+        "precision_pct": 95.7571,
+        "recall_pct": 94.3349,
+        "exact_pct": 90.1107,
+        "rational_jaccard": "356975/381276",
+        "rational_exact": "10907/12104"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 3071,
+        "groups": 3026,
+        "exact_full_groups": 2733,
+        "multischool_pred_records": 540,
+        "jaccard_pct": 93.7366,
+        "precision_pct": 95.7405,
+        "recall_pct": 94.4506,
+        "exact_pct": 90.342,
+        "rational_jaccard": "357395/381276",
+        "rational_exact": "10935/12104"
+      }
+    }
+  },
+  "macro_3city": {
+    "B0_PolicyOnly": {
+      "macro_jaccard_pct": 74.2461,
+      "macro_exact_pct": 69.6524
+    },
+    "Arm1_DirectRaw_XGB": {
+      "macro_jaccard_pct": 61.7298,
+      "macro_exact_pct": 50.0566
+    },
+    "Arm2_AddRulesCoZone_XGB": {
+      "macro_jaccard_pct": 77.6961,
+      "macro_exact_pct": 70.1325
+    },
+    "Arm3_AddPolicyRef_XGB": {
+      "macro_jaccard_pct": 80.8154,
+      "macro_exact_pct": 74.6283
+    },
+    "Arm4_FullCompiled_Marginal_XGB": {
+      "macro_jaccard_pct": 81.7609,
+      "macro_exact_pct": 74.0935
+    },
+    "Arm5_FullFramework_XGB_Auto": {
+      "macro_jaccard_pct": 82.5697,
+      "macro_exact_pct": 78.4377
+    }
+  },
+  "cardinality_diagnostics_all": {
+    "B0_PolicyOnly": {
+      "single_gold_records": 6373,
+      "false_multi_pred_on_single": 83,
+      "false_multi_rate_pct": 1.3,
+      "multi_gold_records": 1302,
+      "multi_exact_records": 605,
+      "multi_exact_rate_pct": 46.47,
+      "multi_recall_pct": 67.29
+    },
+    "Arm1_DirectRaw_XGB": {
+      "single_gold_records": 6373,
+      "false_multi_pred_on_single": 952,
+      "false_multi_rate_pct": 14.94,
+      "multi_gold_records": 1302,
+      "multi_exact_records": 59,
+      "multi_exact_rate_pct": 4.53,
+      "multi_recall_pct": 59.77
+    },
+    "Arm2_AddRulesCoZone_XGB": {
+      "single_gold_records": 6373,
+      "false_multi_pred_on_single": 449,
+      "false_multi_rate_pct": 7.05,
+      "multi_gold_records": 1302,
+      "multi_exact_records": 635,
+      "multi_exact_rate_pct": 48.77,
+      "multi_recall_pct": 74.62
+    },
+    "Arm3_AddPolicyRef_XGB": {
+      "single_gold_records": 6373,
+      "false_multi_pred_on_single": 247,
+      "false_multi_rate_pct": 3.88,
+      "multi_gold_records": 1302,
+      "multi_exact_records": 698,
+      "multi_exact_rate_pct": 53.61,
+      "multi_recall_pct": 77.09
+    },
+    "Arm4_FullCompiled_Marginal_XGB": {
+      "single_gold_records": 6373,
+      "false_multi_pred_on_single": 491,
+      "false_multi_rate_pct": 7.7,
+      "multi_gold_records": 1302,
+      "multi_exact_records": 725,
+      "multi_exact_rate_pct": 55.68,
+      "multi_recall_pct": 81.01
+    },
+    "Arm5_FullFramework_XGB_Auto": {
+      "single_gold_records": 6373,
+      "false_multi_pred_on_single": 67,
+      "false_multi_rate_pct": 1.05,
+      "multi_gold_records": 1302,
+      "multi_exact_records": 763,
+      "multi_exact_rate_pct": 58.6,
+      "multi_recall_pct": 77.66
+    }
+  },
+  "cardinality_diagnostics_unknown": {
+    "B0_PolicyOnly": {
+      "single_gold_records": 3907,
+      "false_multi_pred_on_single": 57,
+      "false_multi_rate_pct": 1.46,
+      "multi_gold_records": 697,
+      "multi_exact_records": 183,
+      "multi_exact_rate_pct": 26.26,
+      "multi_recall_pct": 50.4
+    },
+    "Arm1_DirectRaw_XGB": {
+      "single_gold_records": 3907,
+      "false_multi_pred_on_single": 559,
+      "false_multi_rate_pct": 14.31,
+      "multi_gold_records": 697,
+      "multi_exact_records": 33,
+      "multi_exact_rate_pct": 4.73,
+      "multi_recall_pct": 55.4
+    },
+    "Arm2_AddRulesCoZone_XGB": {
+      "single_gold_records": 3907,
+      "false_multi_pred_on_single": 423,
+      "false_multi_rate_pct": 10.83,
+      "multi_gold_records": 697,
+      "multi_exact_records": 213,
+      "multi_exact_rate_pct": 30.56,
+      "multi_recall_pct": 64.09
+    },
+    "Arm3_AddPolicyRef_XGB": {
+      "single_gold_records": 3907,
+      "false_multi_pred_on_single": 221,
+      "false_multi_rate_pct": 5.66,
+      "multi_gold_records": 697,
+      "multi_exact_records": 276,
+      "multi_exact_rate_pct": 39.6,
+      "multi_recall_pct": 68.7
+    },
+    "Arm4_FullCompiled_Marginal_XGB": {
+      "single_gold_records": 3907,
+      "false_multi_pred_on_single": 465,
+      "false_multi_rate_pct": 11.9,
+      "multi_gold_records": 697,
+      "multi_exact_records": 303,
+      "multi_exact_rate_pct": 43.47,
+      "multi_recall_pct": 76.03
+    },
+    "Arm5_FullFramework_XGB_Auto": {
+      "single_gold_records": 3907,
+      "false_multi_pred_on_single": 41,
+      "false_multi_rate_pct": 1.05,
+      "multi_gold_records": 697,
+      "multi_exact_records": 334,
+      "multi_exact_rate_pct": 47.92,
+      "multi_recall_pct": 69.26
+    }
+  },
+  "by_district_all": {
+    "Shenzhen::龙华区": {
+      "B0_PolicyOnly": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 331,
+        "multischool_pred_records": 313,
+        "jaccard_pct": 65.2658,
+        "precision_pct": 78.4024,
+        "recall_pct": 66.773,
+        "exact_pct": 52.7911,
+        "rational_jaccard": "24553/37620",
+        "rational_exact": "331/627"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 142,
+        "multischool_pred_records": 129,
+        "jaccard_pct": 44.4019,
+        "precision_pct": 67.823,
+        "recall_pct": 48.1871,
+        "exact_pct": 22.6475,
+        "rational_jaccard": "464/1045",
+        "rational_exact": "142/627"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 343,
+        "multischool_pred_records": 342,
+        "jaccard_pct": 66.5577,
+        "precision_pct": 78.3094,
+        "recall_pct": 68.8437,
+        "exact_pct": 54.7049,
+        "rational_jaccard": "25039/37620",
+        "rational_exact": "343/627"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 347,
+        "multischool_pred_records": 344,
+        "jaccard_pct": 68.0835,
+        "precision_pct": 78.9261,
+        "recall_pct": 70.8533,
+        "exact_pct": 55.3429,
+        "rational_jaccard": "25613/37620",
+        "rational_exact": "347/627"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 357,
+        "multischool_pred_records": 429,
+        "jaccard_pct": 70.7721,
+        "precision_pct": 75.532,
+        "recall_pct": 80.9942,
+        "exact_pct": 56.9378,
+        "rational_jaccard": "279557/395010",
+        "rational_exact": "119/209"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 426,
+        "multischool_pred_records": 342,
+        "jaccard_pct": 76.431,
+        "precision_pct": 83.8517,
+        "recall_pct": 78.6736,
+        "exact_pct": 67.9426,
+        "rational_jaccard": "227/297",
+        "rational_exact": "142/209"
+      }
+    },
+    "Shenzhen::龙岗区": {
+      "B0_PolicyOnly": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 740,
+        "multischool_pred_records": 323,
+        "jaccard_pct": 77.2487,
+        "precision_pct": 89.6899,
+        "recall_pct": 78.4612,
+        "exact_pct": 65.2557,
+        "rational_jaccard": "146/189",
+        "rational_exact": "370/567"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 28,
+        "multischool_pred_records": 1115,
+        "jaccard_pct": 31.5542,
+        "precision_pct": 32.2185,
+        "recall_pct": 94.878,
+        "exact_pct": 2.4691,
+        "rational_jaccard": "4959457/15717240",
+        "rational_exact": "2/81"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 648,
+        "multischool_pred_records": 588,
+        "jaccard_pct": 75.8818,
+        "precision_pct": 82.1487,
+        "recall_pct": 86.5594,
+        "exact_pct": 57.1429,
+        "rational_jaccard": "1721/2268",
+        "rational_exact": "4/7"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 757,
+        "multischool_pred_records": 464,
+        "jaccard_pct": 80.3557,
+        "precision_pct": 88.1143,
+        "recall_pct": 85.1044,
+        "exact_pct": 66.7549,
+        "rational_jaccard": "27337/34020",
+        "rational_exact": "757/1134"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 755,
+        "multischool_pred_records": 506,
+        "jaccard_pct": 80.9056,
+        "precision_pct": 88.1731,
+        "recall_pct": 86.4051,
+        "exact_pct": 66.5785,
+        "rational_jaccard": "385337/476280",
+        "rational_exact": "755/1134"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 437,
+        "jaccard_pct": 80.823,
+        "precision_pct": 88.7052,
+        "recall_pct": 83.4215,
+        "exact_pct": 69.0476,
+        "rational_jaccard": "982/1215",
+        "rational_exact": "29/42"
+      }
+    },
+    "Shenzhen::光明区": {
+      "B0_PolicyOnly": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 80,
+        "multischool_pred_records": 114,
+        "jaccard_pct": 65.5505,
+        "precision_pct": 98.3683,
+        "recall_pct": 66.3228,
+        "exact_pct": 47.9042,
+        "rational_jaccard": "758623/1157310",
+        "rational_exact": "80/167"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 0,
+        "multischool_pred_records": 64,
+        "jaccard_pct": 19.1075,
+        "precision_pct": 97.3054,
+        "recall_pct": 19.1182,
+        "exact_pct": 0.0,
+        "rational_jaccard": "884531/4629240",
+        "rational_exact": "0/1"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 80,
+        "multischool_pred_records": 140,
+        "jaccard_pct": 70.3216,
+        "precision_pct": 96.2425,
+        "recall_pct": 71.1542,
+        "exact_pct": 47.9042,
+        "rational_jaccard": "180853/257180",
+        "rational_exact": "80/167"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 103,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.8148,
+        "precision_pct": 95.9997,
+        "recall_pct": 90.498,
+        "exact_pct": 61.6766,
+        "rational_jaccard": "26724421/30090060",
+        "rational_exact": "103/167"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 110,
+        "multischool_pred_records": 167,
+        "jaccard_pct": 89.6526,
+        "precision_pct": 94.6589,
+        "recall_pct": 92.7547,
+        "exact_pct": 65.8683,
+        "rational_jaccard": "70553957/78697080",
+        "rational_exact": "110/167"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 111,
+        "multischool_pred_records": 165,
+        "jaccard_pct": 86.994,
+        "precision_pct": 96.2026,
+        "recall_pct": 88.4793,
+        "exact_pct": 66.4671,
+        "rational_jaccard": "13088267/15045030",
+        "rational_exact": "111/167"
+      }
+    },
+    "Shenzhen::坪山区": {
+      "B0_PolicyOnly": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 81,
+        "multischool_pred_records": 89,
+        "jaccard_pct": 83.4579,
+        "precision_pct": 90.1869,
+        "recall_pct": 83.6137,
+        "exact_pct": 75.7009,
+        "rational_jaccard": "893/1070",
+        "rational_exact": "81/107"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 6,
+        "multischool_pred_records": 29,
+        "jaccard_pct": 41.4642,
+        "precision_pct": 89.8754,
+        "recall_pct": 42.757,
+        "exact_pct": 5.6075,
+        "rational_jaccard": "1331/3210",
+        "rational_exact": "6/107"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 80,
+        "multischool_pred_records": 87,
+        "jaccard_pct": 85.385,
+        "precision_pct": 92.737,
+        "recall_pct": 87.352,
+        "exact_pct": 74.7664,
+        "rational_jaccard": "9593/11235",
+        "rational_exact": "80/107"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 89,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 90.1795,
+        "precision_pct": 92.0487,
+        "recall_pct": 94.5794,
+        "exact_pct": 83.1776,
+        "rational_jaccard": "6079/6741",
+        "rational_exact": "89/107"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 87,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 88.162,
+        "precision_pct": 90.0312,
+        "recall_pct": 93.6449,
+        "exact_pct": 81.3084,
+        "rational_jaccard": "283/321",
+        "rational_exact": "87/107"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 99,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 94.0587,
+        "precision_pct": 95.514,
+        "recall_pct": 94.4237,
+        "exact_pct": 92.5234,
+        "rational_jaccard": "1409/1498",
+        "rational_exact": "99/107"
+      }
+    },
+    "Changsha::天心区": {
+      "B0_PolicyOnly": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 651,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.7123,
+        "precision_pct": 82.7123,
+        "recall_pct": 82.7123,
+        "exact_pct": 82.7123,
+        "rational_jaccard": "3263/3945",
+        "rational_exact": "3263/3945"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 598,
+        "multischool_pred_records": 30,
+        "jaccard_pct": 78.12,
+        "precision_pct": 78.12,
+        "recall_pct": 79.9282,
+        "exact_pct": 76.354,
+        "rational_jaccard": "18491/23670",
+        "rational_exact": "18073/23670"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 706,
+        "multischool_pred_records": 14,
+        "jaccard_pct": 90.4351,
+        "precision_pct": 90.4351,
+        "recall_pct": 91.2294,
+        "exact_pct": 89.6831,
+        "rational_jaccard": "10703/11835",
+        "rational_exact": "3538/3945"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 717,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 91.1027,
+        "precision_pct": 91.1027,
+        "recall_pct": 91.1027,
+        "exact_pct": 91.1027,
+        "rational_jaccard": "1198/1315",
+        "rational_exact": "1198/1315"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 725,
+        "multischool_pred_records": 19,
+        "jaccard_pct": 92.9658,
+        "precision_pct": 92.9658,
+        "recall_pct": 93.9797,
+        "exact_pct": 91.9518,
+        "rational_jaccard": "489/526",
+        "rational_exact": "1451/1578"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 737,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.4728,
+        "precision_pct": 93.4728,
+        "recall_pct": 93.4728,
+        "exact_pct": 93.4728,
+        "rational_jaccard": "1475/1578",
+        "rational_exact": "1475/1578"
+      }
+    },
+    "Changsha::芙蓉区": {
+      "B0_PolicyOnly": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 705,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.3804,
+        "precision_pct": 82.3804,
+        "recall_pct": 82.3804,
+        "exact_pct": 82.3804,
+        "rational_jaccard": "706/857",
+        "rational_exact": "706/857"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 633,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 73.9207,
+        "precision_pct": 73.9207,
+        "recall_pct": 73.9207,
+        "exact_pct": 73.9207,
+        "rational_jaccard": "1267/1714",
+        "rational_exact": "1267/1714"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 724,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 84.5391,
+        "precision_pct": 84.5391,
+        "recall_pct": 84.5391,
+        "exact_pct": 84.5391,
+        "rational_jaccard": "1449/1714",
+        "rational_exact": "1449/1714"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 770,
+        "multischool_pred_records": 7,
+        "jaccard_pct": 90.3151,
+        "precision_pct": 90.3151,
+        "recall_pct": 90.7235,
+        "exact_pct": 89.9067,
+        "rational_jaccard": "774/857",
+        "rational_exact": "1541/1714"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 797,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.1155,
+        "precision_pct": 93.1155,
+        "recall_pct": 93.1155,
+        "exact_pct": 93.1155,
+        "rational_jaccard": "798/857",
+        "rational_exact": "798/857"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 797,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.1155,
+        "precision_pct": 93.1155,
+        "recall_pct": 93.1155,
+        "exact_pct": 93.1155,
+        "rational_jaccard": "798/857",
+        "rational_exact": "798/857"
+      }
+    },
+    "Changsha::雨花区": {
+      "B0_PolicyOnly": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 836,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 68.6314,
+        "precision_pct": 68.7534,
+        "recall_pct": 68.794,
+        "exact_pct": 68.3469,
+        "rational_jaccard": "1013/1476",
+        "rational_exact": "1261/1845"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 893,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 73.3537,
+        "precision_pct": 73.8415,
+        "recall_pct": 73.3537,
+        "exact_pct": 72.8659,
+        "rational_jaccard": "1203/1640",
+        "rational_exact": "239/328"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 923,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 75.5894,
+        "precision_pct": 75.752,
+        "recall_pct": 75.752,
+        "exact_pct": 75.2642,
+        "rational_jaccard": "3719/4920",
+        "rational_exact": "3703/4920"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 951,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 77.8252,
+        "precision_pct": 77.9472,
+        "recall_pct": 77.9878,
+        "exact_pct": 77.5407,
+        "rational_jaccard": "3829/4920",
+        "rational_exact": "763/984"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 962,
+        "multischool_pred_records": 85,
+        "jaccard_pct": 81.294,
+        "precision_pct": 81.4566,
+        "recall_pct": 84.0989,
+        "exact_pct": 78.3808,
+        "rational_jaccard": "11999/14760",
+        "rational_exact": "11569/14760"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.6572,
+        "precision_pct": 80.8198,
+        "recall_pct": 80.8198,
+        "exact_pct": 80.332,
+        "rational_jaccard": "2381/2952",
+        "rational_exact": "11857/14760"
+      }
+    },
+    "Changsha::开福区": {
+      "B0_PolicyOnly": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 697,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 78.8093,
+        "precision_pct": 78.8093,
+        "recall_pct": 78.8093,
+        "exact_pct": 78.8093,
+        "rational_jaccard": "2793/3544",
+        "rational_exact": "2793/3544"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 689,
+        "multischool_pred_records": 70,
+        "jaccard_pct": 81.424,
+        "precision_pct": 81.424,
+        "recall_pct": 84.8947,
+        "exact_pct": 78.0662,
+        "rational_jaccard": "8657/10632",
+        "rational_exact": "2075/2658"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 731,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 85.1674,
+        "precision_pct": 85.1674,
+        "recall_pct": 87.6881,
+        "exact_pct": 82.722,
+        "rational_jaccard": "9055/10632",
+        "rational_exact": "8795/10632"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 759,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 85.9011,
+        "precision_pct": 85.9011,
+        "recall_pct": 85.9011,
+        "exact_pct": 85.9011,
+        "rational_jaccard": "9133/10632",
+        "rational_exact": "9133/10632"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 782,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 88.4029,
+        "precision_pct": 88.4029,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.3465,
+        "rational_jaccard": "3133/3544",
+        "rational_exact": "3131/3544"
+      }
+    },
+    "Hangzhou::拱墅区": {
+      "B0_PolicyOnly": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 491,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 79.066,
+        "precision_pct": 79.066,
+        "recall_pct": 79.066,
+        "exact_pct": 79.066,
+        "rational_jaccard": "491/621",
+        "rational_exact": "491/621"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 384,
+        "multischool_pred_records": 167,
+        "jaccard_pct": 74.0875,
+        "precision_pct": 74.0875,
+        "recall_pct": 87.7617,
+        "exact_pct": 61.8357,
+        "rational_jaccard": "5521/7452",
+        "rational_exact": "128/207"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 466,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 82.2464,
+        "precision_pct": 82.2464,
+        "recall_pct": 90.4992,
+        "exact_pct": 75.0403,
+        "rational_jaccard": "227/276",
+        "rational_exact": "466/621"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 495,
+        "multischool_pred_records": 85,
+        "jaccard_pct": 86.5539,
+        "precision_pct": 86.5539,
+        "recall_pct": 93.3977,
+        "exact_pct": 79.7101,
+        "rational_jaccard": "1075/1242",
+        "rational_exact": "55/69"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 489,
+        "multischool_pred_records": 117,
+        "jaccard_pct": 87.4128,
+        "precision_pct": 87.4128,
+        "recall_pct": 96.7794,
+        "exact_pct": 78.744,
+        "rational_jaccard": "3257/3726",
+        "rational_exact": "163/207"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 560,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.1771,
+        "precision_pct": 90.1771,
+        "recall_pct": 90.1771,
+        "exact_pct": 90.1771,
+        "rational_jaccard": "560/621",
+        "rational_exact": "560/621"
+      }
+    },
+    "Hangzhou::萧山区": {
+      "B0_PolicyOnly": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 395,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 79.3307,
+        "precision_pct": 80.9055,
+        "recall_pct": 79.3307,
+        "exact_pct": 77.7559,
+        "rational_jaccard": "403/508",
+        "rational_exact": "395/508"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 374,
+        "multischool_pred_records": 14,
+        "jaccard_pct": 76.0827,
+        "precision_pct": 77.5591,
+        "recall_pct": 77.0669,
+        "exact_pct": 73.622,
+        "rational_jaccard": "773/1016",
+        "rational_exact": "187/254"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 395,
+        "multischool_pred_records": 25,
+        "jaccard_pct": 80.7743,
+        "precision_pct": 82.0538,
+        "recall_pct": 82.5787,
+        "exact_pct": 77.7559,
+        "rational_jaccard": "1231/1524",
+        "rational_exact": "395/508"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 403,
+        "multischool_pred_records": 33,
+        "jaccard_pct": 83.0709,
+        "precision_pct": 84.3504,
+        "recall_pct": 85.5315,
+        "exact_pct": 79.3307,
+        "rational_jaccard": "211/254",
+        "rational_exact": "403/508"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 413,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 84.252,
+        "precision_pct": 85.9252,
+        "recall_pct": 85.5315,
+        "exact_pct": 81.2992,
+        "rational_jaccard": "107/127",
+        "rational_exact": "413/508"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 413,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 82.874,
+        "precision_pct": 84.4488,
+        "recall_pct": 82.874,
+        "exact_pct": 81.2992,
+        "rational_jaccard": "421/508",
+        "rational_exact": "413/508"
+      }
+    },
+    "Hangzhou::富阳区": {
+      "B0_PolicyOnly": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 258,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 74.6418,
+        "precision_pct": 75.3582,
+        "recall_pct": 74.6418,
+        "exact_pct": 73.9255,
+        "rational_jaccard": "521/698",
+        "rational_exact": "258/349"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 245,
+        "multischool_pred_records": 55,
+        "jaccard_pct": 77.1729,
+        "precision_pct": 77.5072,
+        "recall_pct": 84.0974,
+        "exact_pct": 70.2006,
+        "rational_jaccard": "808/1047",
+        "rational_exact": "245/349"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 241,
+        "multischool_pred_records": 55,
+        "jaccard_pct": 76.0267,
+        "precision_pct": 76.361,
+        "recall_pct": 82.9513,
+        "exact_pct": 69.0544,
+        "rational_jaccard": "796/1047",
+        "rational_exact": "241/349"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 266,
+        "multischool_pred_records": 12,
+        "jaccard_pct": 77.5072,
+        "precision_pct": 77.6504,
+        "recall_pct": 78.6533,
+        "exact_pct": 76.2178,
+        "rational_jaccard": "541/698",
+        "rational_exact": "266/349"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 212,
+        "multischool_pred_records": 99,
+        "jaccard_pct": 72.3734,
+        "precision_pct": 72.5167,
+        "recall_pct": 85.8166,
+        "exact_pct": 60.745,
+        "rational_jaccard": "3031/4188",
+        "rational_exact": "212/349"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 250,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 72.4928,
+        "precision_pct": 73.2092,
+        "recall_pct": 72.6361,
+        "exact_pct": 71.6332,
+        "rational_jaccard": "253/349",
+        "rational_exact": "250/349"
+      }
+    },
+    "Hangzhou::临安区": {
+      "B0_PolicyOnly": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 114,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 44.5423,
+        "precision_pct": 48.9437,
+        "recall_pct": 44.5423,
+        "exact_pct": 40.1408,
+        "rational_jaccard": "253/568",
+        "rational_exact": "57/142"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 168,
+        "multischool_pred_records": 25,
+        "jaccard_pct": 64.9061,
+        "precision_pct": 67.4296,
+        "recall_pct": 68.1338,
+        "exact_pct": 59.1549,
+        "rational_jaccard": "553/852",
+        "rational_exact": "42/71"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 161,
+        "multischool_pred_records": 7,
+        "jaccard_pct": 60.2113,
+        "precision_pct": 63.0282,
+        "recall_pct": 60.9155,
+        "exact_pct": 56.6901,
+        "rational_jaccard": "171/284",
+        "rational_exact": "161/284"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 158,
+        "multischool_pred_records": 7,
+        "jaccard_pct": 58.9202,
+        "precision_pct": 61.4437,
+        "recall_pct": 59.6831,
+        "exact_pct": 55.6338,
+        "rational_jaccard": "251/426",
+        "rational_exact": "79/142"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 137,
+        "multischool_pred_records": 16,
+        "jaccard_pct": 54.8709,
+        "precision_pct": 58.9789,
+        "recall_pct": 57.3944,
+        "exact_pct": 48.2394,
+        "rational_jaccard": "935/1704",
+        "rational_exact": "137/284"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 146,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 55.8099,
+        "precision_pct": 60.2113,
+        "recall_pct": 55.8099,
+        "exact_pct": 51.4085,
+        "rational_jaccard": "317/568",
+        "rational_exact": "73/142"
+      }
+    }
+  },
+  "by_district_unknown": {
+    "Shenzhen::龙华区": {
+      "B0_PolicyOnly": {
+        "records": 402,
+        "groups": 402,
+        "exact_full_groups": 143,
+        "multischool_pred_records": 190,
+        "jaccard_pct": 51.8159,
+        "precision_pct": 71.1028,
+        "recall_pct": 52.7197,
+        "exact_pct": 35.5721,
+        "rational_jaccard": "2083/4020",
+        "rational_exact": "143/402"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 402,
+        "groups": 402,
+        "exact_full_groups": 80,
+        "multischool_pred_records": 63,
+        "jaccard_pct": 42.529,
+        "precision_pct": 69.6517,
+        "recall_pct": 44.4983,
+        "exact_pct": 19.9005,
+        "rational_jaccard": "5129/12060",
+        "rational_exact": "40/201"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 402,
+        "groups": 402,
+        "exact_full_groups": 155,
+        "multischool_pred_records": 219,
+        "jaccard_pct": 53.8308,
+        "precision_pct": 70.9577,
+        "recall_pct": 55.9494,
+        "exact_pct": 38.5572,
+        "rational_jaccard": "541/1005",
+        "rational_exact": "155/402"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 402,
+        "groups": 402,
+        "exact_full_groups": 159,
+        "multischool_pred_records": 221,
+        "jaccard_pct": 56.2106,
+        "precision_pct": 71.9196,
+        "recall_pct": 59.0837,
+        "exact_pct": 39.5522,
+        "rational_jaccard": "6779/12060",
+        "rational_exact": "53/134"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 402,
+        "groups": 402,
+        "exact_full_groups": 169,
+        "multischool_pred_records": 306,
+        "jaccard_pct": 60.4041,
+        "precision_pct": 66.6258,
+        "recall_pct": 74.9005,
+        "exact_pct": 42.0398,
+        "rational_jaccard": "305959/506520",
+        "rational_exact": "169/402"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 402,
+        "groups": 402,
+        "exact_full_groups": 238,
+        "multischool_pred_records": 219,
+        "jaccard_pct": 69.2302,
+        "precision_pct": 79.602,
+        "recall_pct": 71.2811,
+        "exact_pct": 59.204,
+        "rational_jaccard": "10019/14472",
+        "rational_exact": "119/201"
+      }
+    },
+    "Shenzhen::龙岗区": {
+      "B0_PolicyOnly": {
+        "records": 532,
+        "groups": 532,
+        "exact_full_groups": 292,
+        "multischool_pred_records": 78,
+        "jaccard_pct": 67.3089,
+        "precision_pct": 83.7876,
+        "recall_pct": 67.6065,
+        "exact_pct": 54.8872,
+        "rational_jaccard": "4297/6384",
+        "rational_exact": "73/133"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 532,
+        "groups": 532,
+        "exact_full_groups": 9,
+        "multischool_pred_records": 520,
+        "jaccard_pct": 30.2597,
+        "precision_pct": 30.9596,
+        "recall_pct": 93.3427,
+        "exact_pct": 1.6917,
+        "rational_jaccard": "495823/1638560",
+        "rational_exact": "9/532"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 532,
+        "groups": 532,
+        "exact_full_groups": 200,
+        "multischool_pred_records": 343,
+        "jaccard_pct": 64.3954,
+        "precision_pct": 67.713,
+        "recall_pct": 84.8684,
+        "exact_pct": 37.594,
+        "rational_jaccard": "4111/6384",
+        "rational_exact": "50/133"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 532,
+        "groups": 532,
+        "exact_full_groups": 309,
+        "multischool_pred_records": 219,
+        "jaccard_pct": 73.9317,
+        "precision_pct": 80.4292,
+        "recall_pct": 81.7669,
+        "exact_pct": 58.0827,
+        "rational_jaccard": "23599/31920",
+        "rational_exact": "309/532"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 532,
+        "groups": 532,
+        "exact_full_groups": 307,
+        "multischool_pred_records": 261,
+        "jaccard_pct": 75.1038,
+        "precision_pct": 80.5545,
+        "recall_pct": 84.5395,
+        "exact_pct": 57.7068,
+        "rational_jaccard": "41953/55860",
+        "rational_exact": "307/532"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 532,
+        "groups": 532,
+        "exact_full_groups": 328,
+        "multischool_pred_records": 184,
+        "jaccard_pct": 74.3014,
+        "precision_pct": 81.7826,
+        "recall_pct": 77.5219,
+        "exact_pct": 61.6541,
+        "rational_jaccard": "23717/31920",
+        "rational_exact": "82/133"
+      }
+    },
+    "Shenzhen::光明区": {
+      "B0_PolicyOnly": {
+        "records": 63,
+        "groups": 63,
+        "exact_full_groups": 0,
+        "multischool_pred_records": 10,
+        "jaccard_pct": 17.859,
+        "precision_pct": 100.0,
+        "recall_pct": 17.859,
+        "exact_pct": 0.0,
+        "rational_jaccard": "155941/873180",
+        "rational_exact": "0/1"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 63,
+        "groups": 63,
+        "exact_full_groups": 0,
+        "multischool_pred_records": 24,
+        "jaccard_pct": 19.71,
+        "precision_pct": 96.8254,
+        "recall_pct": 19.71,
+        "exact_pct": 0.0,
+        "rational_jaccard": "344207/1746360",
+        "rational_exact": "0/1"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 63,
+        "groups": 63,
+        "exact_full_groups": 0,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 30.506,
+        "precision_pct": 94.3651,
+        "recall_pct": 30.6659,
+        "exact_pct": 0.0,
+        "rational_jaccard": "66593/218295",
+        "rational_exact": "0/1"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 63,
+        "groups": 63,
+        "exact_full_groups": 23,
+        "multischool_pred_records": 62,
+        "jaccard_pct": 79.5277,
+        "precision_pct": 93.7213,
+        "recall_pct": 81.9424,
+        "exact_pct": 36.5079,
+        "rational_jaccard": "752288/945945",
+        "rational_exact": "23/63"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 63,
+        "groups": 63,
+        "exact_full_groups": 30,
+        "multischool_pred_records": 63,
+        "jaccard_pct": 81.7485,
+        "precision_pct": 90.1672,
+        "recall_pct": 87.9245,
+        "exact_pct": 47.619,
+        "rational_jaccard": "24269587/29688120",
+        "rational_exact": "10/21"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 63,
+        "groups": 63,
+        "exact_full_groups": 31,
+        "multischool_pred_records": 61,
+        "jaccard_pct": 74.701,
+        "precision_pct": 94.2593,
+        "recall_pct": 76.5911,
+        "exact_pct": 49.2063,
+        "rational_jaccard": "403789/540540",
+        "rational_exact": "31/63"
+      }
+    },
+    "Shenzhen::坪山区": {
+      "B0_PolicyOnly": {
+        "records": 61,
+        "groups": 61,
+        "exact_full_groups": 37,
+        "multischool_pred_records": 44,
+        "jaccard_pct": 73.7158,
+        "precision_pct": 85.2459,
+        "recall_pct": 73.7158,
+        "exact_pct": 60.6557,
+        "rational_jaccard": "1349/1830",
+        "rational_exact": "37/61"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 61,
+        "groups": 61,
+        "exact_full_groups": 3,
+        "multischool_pred_records": 19,
+        "jaccard_pct": 41.9672,
+        "precision_pct": 89.6175,
+        "recall_pct": 43.0055,
+        "exact_pct": 4.918,
+        "rational_jaccard": "128/305",
+        "rational_exact": "3/61"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 61,
+        "groups": 61,
+        "exact_full_groups": 36,
+        "multischool_pred_records": 42,
+        "jaccard_pct": 77.096,
+        "precision_pct": 89.719,
+        "recall_pct": 80.2732,
+        "exact_pct": 59.0164,
+        "rational_jaccard": "1646/2135",
+        "rational_exact": "36/61"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 61,
+        "groups": 61,
+        "exact_full_groups": 45,
+        "multischool_pred_records": 55,
+        "jaccard_pct": 85.5061,
+        "precision_pct": 88.5116,
+        "recall_pct": 92.9508,
+        "exact_pct": 73.7705,
+        "rational_jaccard": "3286/3843",
+        "rational_exact": "45/61"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 61,
+        "groups": 61,
+        "exact_full_groups": 43,
+        "multischool_pred_records": 56,
+        "jaccard_pct": 81.9672,
+        "precision_pct": 84.9727,
+        "recall_pct": 91.3115,
+        "exact_pct": 70.4918,
+        "rational_jaccard": "50/61",
+        "rational_exact": "43/61"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 61,
+        "groups": 61,
+        "exact_full_groups": 55,
+        "multischool_pred_records": 57,
+        "jaccard_pct": 92.3107,
+        "precision_pct": 94.5902,
+        "recall_pct": 92.6776,
+        "exact_pct": 90.1639,
+        "rational_jaccard": "2365/2562",
+        "rational_exact": "55/61"
+      }
+    },
+    "Changsha::天心区": {
+      "B0_PolicyOnly": {
+        "records": 423,
+        "groups": 410,
+        "exact_full_groups": 272,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 66.6098,
+        "precision_pct": 66.6098,
+        "recall_pct": 66.6098,
+        "exact_pct": 66.6098,
+        "rational_jaccard": "2731/4100",
+        "rational_exact": "2731/4100"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 423,
+        "groups": 410,
+        "exact_full_groups": 313,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 78.3008,
+        "precision_pct": 78.3008,
+        "recall_pct": 79.9512,
+        "exact_pct": 76.7317,
+        "rational_jaccard": "9631/12300",
+        "rational_exact": "1573/2050"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 423,
+        "groups": 410,
+        "exact_full_groups": 327,
+        "multischool_pred_records": 14,
+        "jaccard_pct": 81.5935,
+        "precision_pct": 81.5935,
+        "recall_pct": 83.122,
+        "exact_pct": 80.1463,
+        "rational_jaccard": "2509/3075",
+        "rational_exact": "1643/2050"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 423,
+        "groups": 410,
+        "exact_full_groups": 338,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.878,
+        "precision_pct": 82.878,
+        "recall_pct": 82.878,
+        "exact_pct": 82.878,
+        "rational_jaccard": "1699/2050",
+        "rational_exact": "1699/2050"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 423,
+        "groups": 410,
+        "exact_full_groups": 346,
+        "multischool_pred_records": 19,
+        "jaccard_pct": 86.4634,
+        "precision_pct": 86.4634,
+        "recall_pct": 88.4146,
+        "exact_pct": 84.5122,
+        "rational_jaccard": "709/820",
+        "rational_exact": "693/820"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 423,
+        "groups": 410,
+        "exact_full_groups": 358,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 87.439,
+        "precision_pct": 87.439,
+        "recall_pct": 87.439,
+        "exact_pct": 87.439,
+        "rational_jaccard": "717/820",
+        "rational_exact": "717/820"
+      }
+    },
+    "Changsha::芙蓉区": {
+      "B0_PolicyOnly": {
+        "records": 375,
+        "groups": 372,
+        "exact_full_groups": 235,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 63.4409,
+        "precision_pct": 63.4409,
+        "recall_pct": 63.4409,
+        "exact_pct": 63.4409,
+        "rational_jaccard": "59/93",
+        "rational_exact": "59/93"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 375,
+        "groups": 372,
+        "exact_full_groups": 240,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 64.5161,
+        "precision_pct": 64.5161,
+        "recall_pct": 64.5161,
+        "exact_pct": 64.5161,
+        "rational_jaccard": "20/31",
+        "rational_exact": "20/31"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 375,
+        "groups": 372,
+        "exact_full_groups": 254,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 68.414,
+        "precision_pct": 68.414,
+        "recall_pct": 68.414,
+        "exact_pct": 68.414,
+        "rational_jaccard": "509/744",
+        "rational_exact": "509/744"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 375,
+        "groups": 372,
+        "exact_full_groups": 300,
+        "multischool_pred_records": 7,
+        "jaccard_pct": 81.7204,
+        "precision_pct": 81.7204,
+        "recall_pct": 82.6613,
+        "exact_pct": 80.7796,
+        "rational_jaccard": "76/93",
+        "rational_exact": "601/744"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 375,
+        "groups": 372,
+        "exact_full_groups": 327,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.172,
+        "precision_pct": 88.172,
+        "recall_pct": 88.172,
+        "exact_pct": 88.172,
+        "rational_jaccard": "82/93",
+        "rational_exact": "82/93"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 375,
+        "groups": 372,
+        "exact_full_groups": 327,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.172,
+        "precision_pct": 88.172,
+        "recall_pct": 88.172,
+        "exact_pct": 88.172,
+        "rational_jaccard": "82/93",
+        "rational_exact": "82/93"
+      }
+    },
+    "Changsha::雨花区": {
+      "B0_PolicyOnly": {
+        "records": 872,
+        "groups": 849,
+        "exact_full_groups": 480,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 57.0868,
+        "precision_pct": 57.2634,
+        "recall_pct": 57.0868,
+        "exact_pct": 56.9101,
+        "rational_jaccard": "1454/2547",
+        "rational_exact": "2899/5094"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 872,
+        "groups": 849,
+        "exact_full_groups": 567,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 67.2261,
+        "precision_pct": 67.4617,
+        "recall_pct": 67.2261,
+        "exact_pct": 66.9906,
+        "rational_jaccard": "761/1132",
+        "rational_exact": "2275/3396"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 872,
+        "groups": 849,
+        "exact_full_groups": 567,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 67.2261,
+        "precision_pct": 67.4617,
+        "recall_pct": 67.2261,
+        "exact_pct": 66.9906,
+        "rational_jaccard": "761/1132",
+        "rational_exact": "2275/3396"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 872,
+        "groups": 849,
+        "exact_full_groups": 595,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 70.4653,
+        "precision_pct": 70.6419,
+        "recall_pct": 70.4653,
+        "exact_pct": 70.2886,
+        "rational_jaccard": "2393/3396",
+        "rational_exact": "2387/3396"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 872,
+        "groups": 849,
+        "exact_full_groups": 606,
+        "multischool_pred_records": 72,
+        "jaccard_pct": 75.5791,
+        "precision_pct": 75.8147,
+        "recall_pct": 79.4366,
+        "exact_pct": 71.5646,
+        "rational_jaccard": "1925/2547",
+        "rational_exact": "7291/10188"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 872,
+        "groups": 849,
+        "exact_full_groups": 630,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 74.6859,
+        "precision_pct": 74.9215,
+        "recall_pct": 74.6859,
+        "exact_pct": 74.4503,
+        "rational_jaccard": "7609/10188",
+        "rational_exact": "7585/10188"
+      }
+    },
+    "Changsha::开福区": {
+      "B0_PolicyOnly": {
+        "records": 568,
+        "groups": 557,
+        "exact_full_groups": 385,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 69.2101,
+        "precision_pct": 69.2101,
+        "recall_pct": 69.2101,
+        "exact_pct": 69.2101,
+        "rational_jaccard": "771/1114",
+        "rational_exact": "771/1114"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 568,
+        "groups": 557,
+        "exact_full_groups": 419,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 79.2938,
+        "precision_pct": 79.2938,
+        "recall_pct": 83.3333,
+        "exact_pct": 75.4339,
+        "rational_jaccard": "1325/1671",
+        "rational_exact": "2521/3342"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 568,
+        "groups": 557,
+        "exact_full_groups": 419,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 79.3238,
+        "precision_pct": 79.3238,
+        "recall_pct": 83.3333,
+        "exact_pct": 75.4339,
+        "rational_jaccard": "2651/3342",
+        "rational_exact": "2521/3342"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 568,
+        "groups": 557,
+        "exact_full_groups": 447,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 80.4907,
+        "precision_pct": 80.4907,
+        "recall_pct": 80.4907,
+        "exact_pct": 80.4907,
+        "rational_jaccard": "1345/1671",
+        "rational_exact": "1345/1671"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 568,
+        "groups": 557,
+        "exact_full_groups": 471,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 84.5601,
+        "precision_pct": 84.5601,
+        "recall_pct": 84.5601,
+        "exact_pct": 84.5601,
+        "rational_jaccard": "471/557",
+        "rational_exact": "471/557"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 568,
+        "groups": 557,
+        "exact_full_groups": 470,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 84.4704,
+        "precision_pct": 84.4704,
+        "recall_pct": 84.5601,
+        "exact_pct": 84.3806,
+        "rational_jaccard": "941/1114",
+        "rational_exact": "470/557"
+      }
+    },
+    "Hangzhou::拱墅区": {
+      "B0_PolicyOnly": {
+        "records": 372,
+        "groups": 371,
+        "exact_full_groups": 243,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 65.4987,
+        "precision_pct": 65.4987,
+        "recall_pct": 65.4987,
+        "exact_pct": 65.4987,
+        "rational_jaccard": "243/371",
+        "rational_exact": "243/371"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 372,
+        "groups": 371,
+        "exact_full_groups": 195,
+        "multischool_pred_records": 120,
+        "jaccard_pct": 66.8688,
+        "precision_pct": 66.8688,
+        "recall_pct": 83.2884,
+        "exact_pct": 52.5606,
+        "rational_jaccard": "2977/4452",
+        "rational_exact": "195/371"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 372,
+        "groups": 371,
+        "exact_full_groups": 218,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 70.8221,
+        "precision_pct": 70.8221,
+        "recall_pct": 84.6361,
+        "exact_pct": 58.7601,
+        "rational_jaccard": "1051/1484",
+        "rational_exact": "218/371"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 372,
+        "groups": 371,
+        "exact_full_groups": 247,
+        "multischool_pred_records": 85,
+        "jaccard_pct": 78.0323,
+        "precision_pct": 78.0323,
+        "recall_pct": 89.4879,
+        "exact_pct": 66.5768,
+        "rational_jaccard": "579/742",
+        "rational_exact": "247/371"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 372,
+        "groups": 371,
+        "exact_full_groups": 241,
+        "multischool_pred_records": 117,
+        "jaccard_pct": 79.4699,
+        "precision_pct": 79.4699,
+        "recall_pct": 95.1482,
+        "exact_pct": 64.9596,
+        "rational_jaccard": "1769/2226",
+        "rational_exact": "241/371"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 372,
+        "groups": 371,
+        "exact_full_groups": 312,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 84.097,
+        "precision_pct": 84.097,
+        "recall_pct": 84.097,
+        "exact_pct": 84.097,
+        "rational_jaccard": "312/371",
+        "rational_exact": "312/371"
+      }
+    },
+    "Hangzhou::萧山区": {
+      "B0_PolicyOnly": {
+        "records": 327,
+        "groups": 324,
+        "exact_full_groups": 229,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 72.2222,
+        "precision_pct": 73.7654,
+        "recall_pct": 72.2222,
+        "exact_pct": 70.679,
+        "rational_jaccard": "13/18",
+        "rational_exact": "229/324"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 327,
+        "groups": 324,
+        "exact_full_groups": 232,
+        "multischool_pred_records": 8,
+        "jaccard_pct": 73.6111,
+        "precision_pct": 74.8457,
+        "recall_pct": 74.3827,
+        "exact_pct": 71.6049,
+        "rational_jaccard": "53/72",
+        "rational_exact": "58/81"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 327,
+        "groups": 324,
+        "exact_full_groups": 229,
+        "multischool_pred_records": 23,
+        "jaccard_pct": 74.4856,
+        "precision_pct": 75.5658,
+        "recall_pct": 77.3148,
+        "exact_pct": 70.679,
+        "rational_jaccard": "181/243",
+        "rational_exact": "229/324"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 327,
+        "groups": 324,
+        "exact_full_groups": 237,
+        "multischool_pred_records": 31,
+        "jaccard_pct": 78.0864,
+        "precision_pct": 79.1667,
+        "recall_pct": 81.9444,
+        "exact_pct": 73.1481,
+        "rational_jaccard": "253/324",
+        "rational_exact": "79/108"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 327,
+        "groups": 324,
+        "exact_full_groups": 247,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 79.9383,
+        "precision_pct": 81.6358,
+        "recall_pct": 81.9444,
+        "exact_pct": 76.2346,
+        "rational_jaccard": "259/324",
+        "rational_exact": "247/324"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 327,
+        "groups": 324,
+        "exact_full_groups": 247,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 77.7778,
+        "precision_pct": 79.321,
+        "recall_pct": 77.7778,
+        "exact_pct": 76.2346,
+        "rational_jaccard": "7/9",
+        "rational_exact": "247/324"
+      }
+    },
+    "Hangzhou::富阳区": {
+      "B0_PolicyOnly": {
+        "records": 337,
+        "groups": 330,
+        "exact_full_groups": 243,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 74.3939,
+        "precision_pct": 75.1515,
+        "recall_pct": 74.3939,
+        "exact_pct": 73.6364,
+        "rational_jaccard": "491/660",
+        "rational_exact": "81/110"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 337,
+        "groups": 330,
+        "exact_full_groups": 226,
+        "multischool_pred_records": 55,
+        "jaccard_pct": 75.8586,
+        "precision_pct": 76.2121,
+        "recall_pct": 83.1818,
+        "exact_pct": 68.4848,
+        "rational_jaccard": "751/990",
+        "rational_exact": "113/165"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 337,
+        "groups": 330,
+        "exact_full_groups": 226,
+        "multischool_pred_records": 55,
+        "jaccard_pct": 75.8586,
+        "precision_pct": 76.2121,
+        "recall_pct": 83.1818,
+        "exact_pct": 68.4848,
+        "rational_jaccard": "751/990",
+        "rational_exact": "113/165"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 337,
+        "groups": 330,
+        "exact_full_groups": 251,
+        "multischool_pred_records": 12,
+        "jaccard_pct": 77.4242,
+        "precision_pct": 77.5758,
+        "recall_pct": 78.6364,
+        "exact_pct": 76.0606,
+        "rational_jaccard": "511/660",
+        "rational_exact": "251/330"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 337,
+        "groups": 330,
+        "exact_full_groups": 197,
+        "multischool_pred_records": 99,
+        "jaccard_pct": 71.9949,
+        "precision_pct": 72.1465,
+        "recall_pct": 86.2121,
+        "exact_pct": 59.697,
+        "rational_jaccard": "2851/3960",
+        "rational_exact": "197/330"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 337,
+        "groups": 330,
+        "exact_full_groups": 235,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 72.1212,
+        "precision_pct": 72.8788,
+        "recall_pct": 72.2727,
+        "exact_pct": 71.2121,
+        "rational_jaccard": "119/165",
+        "rational_exact": "47/66"
+      }
+    },
+    "Hangzhou::临安区": {
+      "B0_PolicyOnly": {
+        "records": 272,
+        "groups": 271,
+        "exact_full_groups": 103,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 42.6199,
+        "precision_pct": 47.2325,
+        "recall_pct": 42.6199,
+        "exact_pct": 38.0074,
+        "rational_jaccard": "231/542",
+        "rational_exact": "103/271"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 272,
+        "groups": 271,
+        "exact_full_groups": 158,
+        "multischool_pred_records": 25,
+        "jaccard_pct": 64.3296,
+        "precision_pct": 66.9742,
+        "recall_pct": 67.7122,
+        "exact_pct": 58.3026,
+        "rational_jaccard": "523/813",
+        "rational_exact": "158/271"
+      },
+      "Arm2_AddRulesCoZone_XGB": {
+        "records": 272,
+        "groups": 271,
+        "exact_full_groups": 150,
+        "multischool_pred_records": 7,
+        "jaccard_pct": 59.0406,
+        "precision_pct": 61.9926,
+        "recall_pct": 59.7786,
+        "exact_pct": 55.3506,
+        "rational_jaccard": "160/271",
+        "rational_exact": "150/271"
+      },
+      "Arm3_AddPolicyRef_XGB": {
+        "records": 272,
+        "groups": 271,
+        "exact_full_groups": 147,
+        "multischool_pred_records": 7,
+        "jaccard_pct": 57.6876,
+        "precision_pct": 60.3321,
+        "recall_pct": 58.4871,
+        "exact_pct": 54.2435,
+        "rational_jaccard": "469/813",
+        "rational_exact": "147/271"
+      },
+      "Arm4_FullCompiled_Marginal_XGB": {
+        "records": 272,
+        "groups": 271,
+        "exact_full_groups": 126,
+        "multischool_pred_records": 16,
+        "jaccard_pct": 53.444,
+        "precision_pct": 57.7491,
+        "recall_pct": 56.0886,
+        "exact_pct": 46.4945,
+        "rational_jaccard": "869/1626",
+        "rational_exact": "126/271"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 272,
+        "groups": 271,
+        "exact_full_groups": 135,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 54.428,
+        "precision_pct": 59.0406,
+        "recall_pct": 54.428,
+        "exact_pct": 49.8155,
+        "rational_jaccard": "295/542",
+        "rational_exact": "135/271"
+      }
+    }
+  },
+  "paired_bootstrap_10000_all": {
+    "Shenzhen": {
+      "Arm2_vs_Arm1_RulesCoZone": {
+        "arm_cand": "Arm2_AddRulesCoZone_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 2035,
+        "delta_jaccard_pp": 38.04,
+        "ci95_pp": [
+          34.9486,
+          41.2445
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1461,
+        "harmed_groups": 157,
+        "tied_groups": 417,
+        "delta_exact_pp": 47.9115,
+        "ci95_exact_pp": [
+          43.4545,
+          52.3214
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 1003,
+        "harmed_exact_groups": 28,
+        "tied_exact_groups": 1004
+      },
+      "Arm3_vs_Arm2_PolicyRefField": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm2_AddRulesCoZone_XGB",
+        "groups": 2035,
+        "delta_jaccard_pp": 4.7329,
+        "ci95_pp": [
+          3.1053,
+          6.6079
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 317,
+        "harmed_groups": 123,
+        "tied_groups": 1595,
+        "delta_exact_pp": 7.1253,
+        "ci95_exact_pp": [
+          4.783,
+          9.618
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 203,
+        "harmed_exact_groups": 58,
+        "tied_exact_groups": 1774
+      },
+      "Arm3_vs_Arm1_Module1Total": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 2035,
+        "delta_jaccard_pp": 42.7729,
+        "ci95_pp": [
+          39.2856,
+          46.358
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1531,
+        "harmed_groups": 195,
+        "tied_groups": 309,
+        "delta_exact_pp": 55.0369,
+        "ci95_exact_pp": [
+          50.1878,
+          59.8023
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 1160,
+        "harmed_exact_groups": 40,
+        "tied_exact_groups": 835
+      },
+      "Arm4_vs_Arm3_Module2AndFineBoundary": {
+        "arm_cand": "Arm4_FullCompiled_Marginal_XGB",
+        "arm_ctrl": "Arm3_AddPolicyRef_XGB",
+        "groups": 2035,
+        "delta_jaccard_pp": 1.0975,
+        "ci95_pp": [
+          -0.432,
+          2.5851
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 227,
+        "harmed_groups": 175,
+        "tied_groups": 1633,
+        "delta_exact_pp": 0.6388,
+        "ci95_exact_pp": [
+          -1.8226,
+          2.9789
+        ],
+        "statistically_significant_exact_95": false,
+        "improved_exact_groups": 130,
+        "harmed_exact_groups": 117,
+        "tied_exact_groups": 1788
+      },
+      "Arm5_vs_Arm4_Module3AutoRegime": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm4_FullCompiled_Marginal_XGB",
+        "groups": 2035,
+        "delta_jaccard_pp": 1.7894,
+        "ci95_pp": [
+          0.4298,
+          3.2223
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 202,
+        "harmed_groups": 124,
+        "tied_groups": 1709,
+        "delta_exact_pp": 5.4054,
+        "ci95_exact_pp": [
+          3.2512,
+          7.6182
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 154,
+        "harmed_exact_groups": 44,
+        "tied_exact_groups": 1837
+      },
+      "Arm5_vs_Arm1_FullFrameworkGain": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 2035,
+        "delta_jaccard_pp": 45.6598,
+        "ci95_pp": [
+          42.2076,
+          49.1762
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1551,
+        "harmed_groups": 224,
+        "tied_groups": 260,
+        "delta_exact_pp": 61.0811,
+        "ci95_exact_pp": [
+          56.453,
+          65.6346
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 1276,
+        "harmed_exact_groups": 33,
+        "tied_exact_groups": 726
+      },
+      "Arm5_vs_B0_PolicyOnly": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "B0_PolicyOnly",
+        "groups": 2035,
+        "delta_jaccard_pp": 7.749,
+        "ci95_pp": [
+          5.6397,
+          10.0174
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 341,
+        "harmed_groups": 94,
+        "tied_groups": 1600,
+        "delta_exact_pp": 9.1892,
+        "ci95_exact_pp": [
+          6.5372,
+          11.9567
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 235,
+        "harmed_exact_groups": 48,
+        "tied_exact_groups": 1752
+      }
+    },
+    "Changsha": {
+      "Arm2_vs_Arm1_RulesCoZone": {
+        "arm_cand": "Arm2_AddRulesCoZone_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 3762,
+        "delta_jaccard_pp": 6.6144,
+        "ci95_pp": [
+          4.9637,
+          8.3266
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 295,
+        "harmed_groups": 22,
+        "tied_groups": 3445,
+        "delta_exact_pp": 7.0951,
+        "ci95_exact_pp": [
+          5.3722,
+          8.8727
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 292,
+        "harmed_exact_groups": 21,
+        "tied_exact_groups": 3449
+      },
+      "Arm3_vs_Arm2_PolicyRefField": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm2_AddRulesCoZone_XGB",
+        "groups": 3762,
+        "delta_jaccard_pp": 2.3596,
+        "ci95_pp": [
+          0.9957,
+          3.7239
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 217,
+        "harmed_groups": 124,
+        "tied_groups": 3421,
+        "delta_exact_pp": 3.0135,
+        "ci95_exact_pp": [
+          1.5833,
+          4.4586
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 217,
+        "harmed_exact_groups": 104,
+        "tied_exact_groups": 3441
+      },
+      "Arm3_vs_Arm1_Module1Total": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 3762,
+        "delta_jaccard_pp": 8.974,
+        "ci95_pp": [
+          6.5394,
+          11.4368
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 508,
+        "harmed_groups": 143,
+        "tied_groups": 3111,
+        "delta_exact_pp": 10.1085,
+        "ci95_exact_pp": [
+          7.5975,
+          12.6241
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 506,
+        "harmed_exact_groups": 122,
+        "tied_exact_groups": 3134
+      },
+      "Arm4_vs_Arm3_Module2AndFineBoundary": {
+        "arm_cand": "Arm4_FullCompiled_Marginal_XGB",
+        "arm_ctrl": "Arm3_AddPolicyRef_XGB",
+        "groups": 3762,
+        "delta_jaccard_pp": 2.7654,
+        "ci95_pp": [
+          1.3155,
+          4.3189
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 233,
+        "harmed_groups": 128,
+        "tied_groups": 3401,
+        "delta_exact_pp": 1.7863,
+        "ci95_exact_pp": [
+          0.2715,
+          3.3341
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 197,
+        "harmed_exact_groups": 127,
+        "tied_exact_groups": 3438
+      },
+      "Arm5_vs_Arm4_Module3AutoRegime": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm4_FullCompiled_Marginal_XGB",
+        "groups": 3762,
+        "delta_jaccard_pp": -0.1152,
+        "ci95_pp": [
+          -0.6813,
+          0.3961
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 59,
+        "harmed_groups": 61,
+        "tied_groups": 3642,
+        "delta_exact_pp": 0.9304,
+        "ci95_exact_pp": [
+          0.3019,
+          1.5715
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 59,
+        "harmed_exact_groups": 23,
+        "tied_exact_groups": 3680
+      },
+      "Arm5_vs_Arm1_FullFrameworkGain": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 3762,
+        "delta_jaccard_pp": 11.6241,
+        "ci95_pp": [
+          8.899,
+          14.3478
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 613,
+        "harmed_groups": 132,
+        "tied_groups": 3017,
+        "delta_exact_pp": 12.8252,
+        "ci95_exact_pp": [
+          10.024,
+          15.6155
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 610,
+        "harmed_exact_groups": 120,
+        "tied_exact_groups": 3032
+      },
+      "Arm5_vs_B0_PolicyOnly": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "B0_PolicyOnly",
+        "groups": 3762,
+        "delta_jaccard_pp": 10.8936,
+        "ci95_pp": [
+          8.7568,
+          13.0964
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 496,
+        "harmed_groups": 79,
+        "tied_groups": 3187,
+        "delta_exact_pp": 10.867,
+        "ci95_exact_pp": [
+          8.7227,
+          13.0757
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 494,
+        "harmed_exact_groups": 79,
+        "tied_exact_groups": 3189
+      }
+    },
+    "Hangzhou": {
+      "Arm2_vs_Arm1_RulesCoZone": {
+        "arm_cand": "Arm2_AddRulesCoZone_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 1762,
+        "delta_jaccard_pp": 3.2444,
+        "ci95_pp": [
+          1.0865,
+          5.4577
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 148,
+        "harmed_groups": 46,
+        "tied_groups": 1568,
+        "delta_exact_pp": 5.2213,
+        "ci95_exact_pp": [
+          2.4239,
+          8.1623
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 135,
+        "harmed_exact_groups": 43,
+        "tied_exact_groups": 1584
+      },
+      "Arm3_vs_Arm2_PolicyRefField": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm2_AddRulesCoZone_XGB",
+        "groups": 1762,
+        "delta_jaccard_pp": 2.2654,
+        "ci95_pp": [
+          0.3442,
+          4.3985
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 123,
+        "harmed_groups": 64,
+        "tied_groups": 1575,
+        "delta_exact_pp": 3.3485,
+        "ci95_exact_pp": [
+          1.1421,
+          5.6999
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 96,
+        "harmed_exact_groups": 37,
+        "tied_exact_groups": 1629
+      },
+      "Arm3_vs_Arm1_Module1Total": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 1762,
+        "delta_jaccard_pp": 5.5098,
+        "ci95_pp": [
+          2.4129,
+          8.7378
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 253,
+        "harmed_groups": 95,
+        "tied_groups": 1414,
+        "delta_exact_pp": 8.5698,
+        "ci95_exact_pp": [
+          4.9367,
+          12.2775
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 219,
+        "harmed_exact_groups": 68,
+        "tied_exact_groups": 1475
+      },
+      "Arm4_vs_Arm3_Module2AndFineBoundary": {
+        "arm_cand": "Arm4_FullCompiled_Marginal_XGB",
+        "arm_ctrl": "Arm3_AddPolicyRef_XGB",
+        "groups": 1762,
+        "delta_jaccard_pp": -1.0263,
+        "ci95_pp": [
+          -3.1644,
+          1.155
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 146,
+        "harmed_groups": 190,
+        "tied_groups": 1426,
+        "delta_exact_pp": -4.0295,
+        "ci95_exact_pp": [
+          -6.9964,
+          -1.0692
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 97,
+        "harmed_exact_groups": 168,
+        "tied_exact_groups": 1497
+      },
+      "Arm5_vs_Arm4_Module3AutoRegime": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm4_FullCompiled_Marginal_XGB",
+        "groups": 1762,
+        "delta_jaccard_pp": 0.752,
+        "ci95_pp": [
+          -1.0794,
+          2.4044
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 145,
+        "harmed_groups": 110,
+        "tied_groups": 1507,
+        "delta_exact_pp": 6.6969,
+        "ci95_exact_pp": [
+          4.2493,
+          9.1774
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 143,
+        "harmed_exact_groups": 25,
+        "tied_exact_groups": 1594
+      },
+      "Arm5_vs_Arm1_FullFrameworkGain": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 1762,
+        "delta_jaccard_pp": 5.2355,
+        "ci95_pp": [
+          1.3316,
+          9.3716
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 320,
+        "harmed_groups": 179,
+        "tied_groups": 1263,
+        "delta_exact_pp": 11.2372,
+        "ci95_exact_pp": [
+          6.817,
+          15.6908
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 306,
+        "harmed_exact_groups": 108,
+        "tied_exact_groups": 1348
+      },
+      "Arm5_vs_B0_PolicyOnly": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "B0_PolicyOnly",
+        "groups": 1762,
+        "delta_jaccard_pp": 6.328,
+        "ci95_pp": [
+          3.2974,
+          9.5363
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 170,
+        "harmed_groups": 58,
+        "tied_groups": 1534,
+        "delta_exact_pp": 6.2997,
+        "ci95_exact_pp": [
+          3.2551,
+          9.5003
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 167,
+        "harmed_exact_groups": 56,
+        "tied_exact_groups": 1539
+      }
+    },
+    "Pooled_7559g": {
+      "Arm2_vs_Arm1_RulesCoZone": {
+        "arm_cand": "Arm2_AddRulesCoZone_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 7559,
+        "delta_jaccard_pp": 14.2891,
+        "ci95_pp": [
+          12.7292,
+          15.9235
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1904,
+        "harmed_groups": 225,
+        "tied_groups": 5430,
+        "delta_exact_pp": 17.6467,
+        "ci95_exact_pp": [
+          15.7019,
+          19.6913
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 1430,
+        "harmed_exact_groups": 92,
+        "tied_exact_groups": 6037
+      },
+      "Arm3_vs_Arm2_PolicyRefField": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm2_AddRulesCoZone_XGB",
+        "groups": 7559,
+        "delta_jaccard_pp": 2.9765,
+        "ci95_pp": [
+          2.0334,
+          3.9591
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 657,
+        "harmed_groups": 311,
+        "tied_groups": 6591,
+        "delta_exact_pp": 4.1985,
+        "ci95_exact_pp": [
+          3.0991,
+          5.326
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 516,
+        "harmed_exact_groups": 199,
+        "tied_exact_groups": 6844
+      },
+      "Arm3_vs_Arm1_Module1Total": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 7559,
+        "delta_jaccard_pp": 17.2657,
+        "ci95_pp": [
+          15.2978,
+          19.3103
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 2292,
+        "harmed_groups": 433,
+        "tied_groups": 4834,
+        "delta_exact_pp": 21.8453,
+        "ci95_exact_pp": [
+          19.5238,
+          24.2403
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 1885,
+        "harmed_exact_groups": 230,
+        "tied_exact_groups": 5444
+      },
+      "Arm4_vs_Arm3_Module2AndFineBoundary": {
+        "arm_cand": "Arm4_FullCompiled_Marginal_XGB",
+        "arm_ctrl": "Arm3_AddPolicyRef_XGB",
+        "groups": 7559,
+        "delta_jaccard_pp": 1.4325,
+        "ci95_pp": [
+          0.4333,
+          2.4507
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 606,
+        "harmed_groups": 493,
+        "tied_groups": 6460,
+        "delta_exact_pp": 0.1217,
+        "ci95_exact_pp": [
+          -1.1458,
+          1.3867
+        ],
+        "statistically_significant_exact_95": false,
+        "improved_exact_groups": 424,
+        "harmed_exact_groups": 412,
+        "tied_exact_groups": 6723
+      },
+      "Arm5_vs_Arm4_Module3AutoRegime": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm4_FullCompiled_Marginal_XGB",
+        "groups": 7559,
+        "delta_jaccard_pp": 0.5997,
+        "ci95_pp": [
+          -0.0148,
+          1.2109
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 406,
+        "harmed_groups": 295,
+        "tied_groups": 6858,
+        "delta_exact_pp": 3.4793,
+        "ci95_exact_pp": [
+          2.5713,
+          4.4311
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 356,
+        "harmed_exact_groups": 92,
+        "tied_exact_groups": 7111
+      },
+      "Arm5_vs_Arm1_FullFrameworkGain": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 7559,
+        "delta_jaccard_pp": 19.2979,
+        "ci95_pp": [
+          17.1288,
+          21.5112
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 2484,
+        "harmed_groups": 535,
+        "tied_groups": 4540,
+        "delta_exact_pp": 25.4463,
+        "ci95_exact_pp": [
+          22.8926,
+          28.0566
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 2192,
+        "harmed_exact_groups": 261,
+        "tied_exact_groups": 5106
+      },
+      "Arm5_vs_B0_PolicyOnly": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "B0_PolicyOnly",
+        "groups": 7559,
+        "delta_jaccard_pp": 8.9828,
+        "ci95_pp": [
+          7.5425,
+          10.4911
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1007,
+        "harmed_groups": 231,
+        "tied_groups": 6321,
+        "delta_exact_pp": 9.3507,
+        "ci95_exact_pp": [
+          7.8629,
+          10.9058
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 896,
+        "harmed_exact_groups": 183,
+        "tied_exact_groups": 6480
+      }
+    }
+  },
+  "paired_bootstrap_10000_unknown": {
+    "Shenzhen": {
+      "Arm2_vs_Arm1_RulesCoZone": {
+        "arm_cand": "Arm2_AddRulesCoZone_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 1058,
+        "delta_jaccard_pp": 24.1271,
+        "ci95_pp": [
+          20.9241,
+          27.3555
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 638,
+        "harmed_groups": 94,
+        "tied_groups": 326,
+        "delta_exact_pp": 28.2609,
+        "ci95_exact_pp": [
+          23.3333,
+          33.1235
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 311,
+        "harmed_exact_groups": 12,
+        "tied_exact_groups": 735
+      },
+      "Arm3_vs_Arm2_PolicyRefField": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm2_AddRulesCoZone_XGB",
+        "groups": 1058,
+        "delta_jaccard_pp": 9.1034,
+        "ci95_pp": [
+          5.9165,
+          12.5935
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 317,
+        "harmed_groups": 123,
+        "tied_groups": 618,
+        "delta_exact_pp": 13.7051,
+        "ci95_exact_pp": [
+          9.2627,
+          18.5587
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 203,
+        "harmed_exact_groups": 58,
+        "tied_exact_groups": 797
+      },
+      "Arm3_vs_Arm1_Module1Total": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 1058,
+        "delta_jaccard_pp": 33.2305,
+        "ci95_pp": [
+          29.5109,
+          37.2112
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 708,
+        "harmed_groups": 132,
+        "tied_groups": 218,
+        "delta_exact_pp": 41.966,
+        "ci95_exact_pp": [
+          36.6093,
+          47.661
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 468,
+        "harmed_exact_groups": 24,
+        "tied_exact_groups": 566
+      },
+      "Arm4_vs_Arm3_Module2AndFineBoundary": {
+        "arm_cand": "Arm4_FullCompiled_Marginal_XGB",
+        "arm_ctrl": "Arm3_AddPolicyRef_XGB",
+        "groups": 1058,
+        "delta_jaccard_pp": 2.111,
+        "ci95_pp": [
+          -0.8185,
+          4.9208
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 227,
+        "harmed_groups": 175,
+        "tied_groups": 656,
+        "delta_exact_pp": 1.2287,
+        "ci95_exact_pp": [
+          -3.4801,
+          5.7493
+        ],
+        "statistically_significant_exact_95": false,
+        "improved_exact_groups": 130,
+        "harmed_exact_groups": 117,
+        "tied_exact_groups": 811
+      },
+      "Arm5_vs_Arm4_Module3AutoRegime": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm4_FullCompiled_Marginal_XGB",
+        "groups": 1058,
+        "delta_jaccard_pp": 3.1268,
+        "ci95_pp": [
+          0.494,
+          5.7408
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 195,
+        "harmed_groups": 123,
+        "tied_groups": 740,
+        "delta_exact_pp": 9.7353,
+        "ci95_exact_pp": [
+          5.6585,
+          13.7433
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 147,
+        "harmed_exact_groups": 44,
+        "tied_exact_groups": 867
+      },
+      "Arm5_vs_Arm1_FullFrameworkGain": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 1058,
+        "delta_jaccard_pp": 38.4683,
+        "ci95_pp": [
+          34.2479,
+          42.6862
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 726,
+        "harmed_groups": 161,
+        "tied_groups": 171,
+        "delta_exact_pp": 52.9301,
+        "ci95_exact_pp": [
+          47.3586,
+          58.415
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 577,
+        "harmed_exact_groups": 17,
+        "tied_exact_groups": 464
+      },
+      "Arm5_vs_B0_PolicyOnly": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "B0_PolicyOnly",
+        "groups": 1058,
+        "delta_jaccard_pp": 14.5897,
+        "ci95_pp": [
+          10.609,
+          18.6133
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 334,
+        "harmed_groups": 93,
+        "tied_groups": 631,
+        "delta_exact_pp": 17.0132,
+        "ci95_exact_pp": [
+          12.0879,
+          21.9704
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 228,
+        "harmed_exact_groups": 48,
+        "tied_exact_groups": 782
+      }
+    },
+    "Changsha": {
+      "Arm2_vs_Arm1_RulesCoZone": {
+        "arm_cand": "Arm2_AddRulesCoZone_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 2188,
+        "delta_jaccard_pp": 1.2873,
+        "ci95_pp": [
+          0.1995,
+          2.7401
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 32,
+        "harmed_groups": 3,
+        "tied_groups": 2153,
+        "delta_exact_pp": 1.3026,
+        "ci95_exact_pp": [
+          0.2106,
+          2.755
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 31,
+        "harmed_exact_groups": 3,
+        "tied_exact_groups": 2154
+      },
+      "Arm3_vs_Arm2_PolicyRefField": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm2_AddRulesCoZone_XGB",
+        "groups": 2188,
+        "delta_jaccard_pp": 4.057,
+        "ci95_pp": [
+          1.7122,
+          6.5012
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 217,
+        "harmed_groups": 124,
+        "tied_groups": 1847,
+        "delta_exact_pp": 5.1813,
+        "ci95_exact_pp": [
+          2.6864,
+          7.7391
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 217,
+        "harmed_exact_groups": 104,
+        "tied_exact_groups": 1867
+      },
+      "Arm3_vs_Arm1_Module1Total": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 2188,
+        "delta_jaccard_pp": 5.3443,
+        "ci95_pp": [
+          2.5858,
+          8.4349
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 245,
+        "harmed_groups": 124,
+        "tied_groups": 1819,
+        "delta_exact_pp": 6.4839,
+        "ci95_exact_pp": [
+          3.5555,
+          9.6986
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 245,
+        "harmed_exact_groups": 104,
+        "tied_exact_groups": 1839
+      },
+      "Arm4_vs_Arm3_Module2AndFineBoundary": {
+        "arm_cand": "Arm4_FullCompiled_Marginal_XGB",
+        "arm_ctrl": "Arm3_AddPolicyRef_XGB",
+        "groups": 2188,
+        "delta_jaccard_pp": 4.789,
+        "ci95_pp": [
+          2.3257,
+          7.2597
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 233,
+        "harmed_groups": 128,
+        "tied_groups": 1827,
+        "delta_exact_pp": 3.0941,
+        "ci95_exact_pp": [
+          0.5622,
+          5.6464
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 197,
+        "harmed_exact_groups": 127,
+        "tied_exact_groups": 1864
+      },
+      "Arm5_vs_Arm4_Module3AutoRegime": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm4_FullCompiled_Marginal_XGB",
+        "groups": 2188,
+        "delta_jaccard_pp": -0.1866,
+        "ci95_pp": [
+          -1.1489,
+          0.6761
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 59,
+        "harmed_groups": 61,
+        "tied_groups": 2068,
+        "delta_exact_pp": 1.6225,
+        "ci95_exact_pp": [
+          0.5709,
+          2.6649
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 59,
+        "harmed_exact_groups": 23,
+        "tied_exact_groups": 2106
+      },
+      "Arm5_vs_Arm1_FullFrameworkGain": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 2188,
+        "delta_jaccard_pp": 9.9467,
+        "ci95_pp": [
+          6.6889,
+          13.3222
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 350,
+        "harmed_groups": 113,
+        "tied_groups": 1725,
+        "delta_exact_pp": 11.2005,
+        "ci95_exact_pp": [
+          7.847,
+          14.6197
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 349,
+        "harmed_exact_groups": 102,
+        "tied_exact_groups": 1737
+      },
+      "Arm5_vs_B0_PolicyOnly": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "B0_PolicyOnly",
+        "groups": 2188,
+        "delta_jaccard_pp": 18.8216,
+        "ci95_pp": [
+          15.2661,
+          22.4941
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 496,
+        "harmed_groups": 79,
+        "tied_groups": 1613,
+        "delta_exact_pp": 18.7759,
+        "ci95_exact_pp": [
+          15.2222,
+          22.4596
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 494,
+        "harmed_exact_groups": 79,
+        "tied_exact_groups": 1615
+      }
+    },
+    "Hangzhou": {
+      "Arm2_vs_Arm1_RulesCoZone": {
+        "arm_cand": "Arm2_AddRulesCoZone_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 1296,
+        "delta_jaccard_pp": 0.2443,
+        "ci95_pp": [
+          -1.5846,
+          1.9433
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 52,
+        "harmed_groups": 30,
+        "tied_groups": 1214,
+        "delta_exact_pp": 0.9259,
+        "ci95_exact_pp": [
+          -1.5225,
+          3.5386
+        ],
+        "statistically_significant_exact_95": false,
+        "improved_exact_groups": 40,
+        "harmed_exact_groups": 28,
+        "tied_exact_groups": 1228
+      },
+      "Arm3_vs_Arm2_PolicyRefField": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm2_AddRulesCoZone_XGB",
+        "groups": 1296,
+        "delta_jaccard_pp": 3.08,
+        "ci95_pp": [
+          0.4645,
+          6.0238
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 123,
+        "harmed_groups": 64,
+        "tied_groups": 1109,
+        "delta_exact_pp": 4.5525,
+        "ci95_exact_pp": [
+          1.5748,
+          7.7933
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 96,
+        "harmed_exact_groups": 37,
+        "tied_exact_groups": 1163
+      },
+      "Arm3_vs_Arm1_Module1Total": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 1296,
+        "delta_jaccard_pp": 3.3243,
+        "ci95_pp": [
+          0.1656,
+          6.7164
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 157,
+        "harmed_groups": 79,
+        "tied_groups": 1060,
+        "delta_exact_pp": 5.4784,
+        "ci95_exact_pp": [
+          1.7137,
+          9.3248
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 124,
+        "harmed_exact_groups": 53,
+        "tied_exact_groups": 1119
+      },
+      "Arm4_vs_Arm3_Module2AndFineBoundary": {
+        "arm_cand": "Arm4_FullCompiled_Marginal_XGB",
+        "arm_ctrl": "Arm3_AddPolicyRef_XGB",
+        "groups": 1296,
+        "delta_jaccard_pp": -1.3953,
+        "ci95_pp": [
+          -4.2425,
+          1.6336
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 146,
+        "harmed_groups": 190,
+        "tied_groups": 960,
+        "delta_exact_pp": -5.4784,
+        "ci95_exact_pp": [
+          -9.4267,
+          -1.3416
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 97,
+        "harmed_exact_groups": 168,
+        "tied_exact_groups": 1031
+      },
+      "Arm5_vs_Arm4_Module3AutoRegime": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm4_FullCompiled_Marginal_XGB",
+        "groups": 1296,
+        "delta_jaccard_pp": 1.0224,
+        "ci95_pp": [
+          -1.4597,
+          3.3138
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 145,
+        "harmed_groups": 110,
+        "tied_groups": 1041,
+        "delta_exact_pp": 9.1049,
+        "ci95_exact_pp": [
+          5.7911,
+          12.4511
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 143,
+        "harmed_exact_groups": 25,
+        "tied_exact_groups": 1128
+      },
+      "Arm5_vs_Arm1_FullFrameworkGain": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 1296,
+        "delta_jaccard_pp": 2.9514,
+        "ci95_pp": [
+          -1.223,
+          7.4809
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 224,
+        "harmed_groups": 163,
+        "tied_groups": 909,
+        "delta_exact_pp": 9.1049,
+        "ci95_exact_pp": [
+          4.2623,
+          14.0048
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 211,
+        "harmed_exact_groups": 93,
+        "tied_exact_groups": 992
+      },
+      "Arm5_vs_B0_PolicyOnly": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "B0_PolicyOnly",
+        "groups": 1296,
+        "delta_jaccard_pp": 8.6034,
+        "ci95_pp": [
+          4.5349,
+          13.0955
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 170,
+        "harmed_groups": 58,
+        "tied_groups": 1068,
+        "delta_exact_pp": 8.5648,
+        "ci95_exact_pp": [
+          4.4962,
+          13.0502
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 167,
+        "harmed_exact_groups": 56,
+        "tied_exact_groups": 1073
+      }
+    },
+    "Pooled_7559g": {
+      "Arm2_vs_Arm1_RulesCoZone": {
+        "arm_cand": "Arm2_AddRulesCoZone_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 4542,
+        "delta_jaccard_pp": 6.31,
+        "ci95_pp": [
+          5.0518,
+          7.6566
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 722,
+        "harmed_groups": 127,
+        "tied_groups": 3693,
+        "delta_exact_pp": 7.4747,
+        "ci95_exact_pp": [
+          5.8935,
+          9.1417
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 382,
+        "harmed_exact_groups": 43,
+        "tied_exact_groups": 4117
+      },
+      "Arm3_vs_Arm2_PolicyRefField": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm2_AddRulesCoZone_XGB",
+        "groups": 4542,
+        "delta_jaccard_pp": 4.9537,
+        "ci95_pp": [
+          3.4114,
+          6.6077
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 657,
+        "harmed_groups": 311,
+        "tied_groups": 3574,
+        "delta_exact_pp": 6.9874,
+        "ci95_exact_pp": [
+          5.1813,
+          8.8899
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 516,
+        "harmed_exact_groups": 199,
+        "tied_exact_groups": 3827
+      },
+      "Arm3_vs_Arm1_Module1Total": {
+        "arm_cand": "Arm3_AddPolicyRef_XGB",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 4542,
+        "delta_jaccard_pp": 11.2637,
+        "ci95_pp": [
+          9.2475,
+          13.3884
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1110,
+        "harmed_groups": 335,
+        "tied_groups": 3097,
+        "delta_exact_pp": 14.4621,
+        "ci95_exact_pp": [
+          12.1264,
+          16.8808
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 837,
+        "harmed_exact_groups": 181,
+        "tied_exact_groups": 3524
+      },
+      "Arm4_vs_Arm3_Module2AndFineBoundary": {
+        "arm_cand": "Arm4_FullCompiled_Marginal_XGB",
+        "arm_ctrl": "Arm3_AddPolicyRef_XGB",
+        "groups": 4542,
+        "delta_jaccard_pp": 2.4006,
+        "ci95_pp": [
+          0.7353,
+          4.0501
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 606,
+        "harmed_groups": 493,
+        "tied_groups": 3443,
+        "delta_exact_pp": 0.2136,
+        "ci95_exact_pp": [
+          -1.8609,
+          2.2455
+        ],
+        "statistically_significant_exact_95": false,
+        "improved_exact_groups": 424,
+        "harmed_exact_groups": 412,
+        "tied_exact_groups": 3706
+      },
+      "Arm5_vs_Arm4_Module3AutoRegime": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm4_FullCompiled_Marginal_XGB",
+        "groups": 4542,
+        "delta_jaccard_pp": 0.9302,
+        "ci95_pp": [
+          -0.1131,
+          1.9684
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 399,
+        "harmed_groups": 294,
+        "tied_groups": 3849,
+        "delta_exact_pp": 5.6473,
+        "ci95_exact_pp": [
+          4.193,
+          7.1699
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 349,
+        "harmed_exact_groups": 92,
+        "tied_exact_groups": 4101
+      },
+      "Arm5_vs_Arm1_FullFrameworkGain": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "Arm1_DirectRaw_XGB",
+        "groups": 4542,
+        "delta_jaccard_pp": 14.5944,
+        "ci95_pp": [
+          12.187,
+          17.1297
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1300,
+        "harmed_groups": 437,
+        "tied_groups": 2805,
+        "delta_exact_pp": 20.3229,
+        "ci95_exact_pp": [
+          17.5851,
+          23.1675
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 1137,
+        "harmed_exact_groups": 212,
+        "tied_exact_groups": 3193
+      },
+      "Arm5_vs_B0_PolicyOnly": {
+        "arm_cand": "Arm5_FullFramework_XGB_Auto",
+        "arm_ctrl": "B0_PolicyOnly",
+        "groups": 4542,
+        "delta_jaccard_pp": 14.9202,
+        "ci95_pp": [
+          12.5847,
+          17.3575
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1000,
+        "harmed_groups": 230,
+        "tied_groups": 3312,
+        "delta_exact_pp": 15.4517,
+        "ci95_exact_pp": [
+          13.0156,
+          17.9864
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 889,
+        "harmed_exact_groups": 183,
+        "tied_exact_groups": 3470
+      }
+    }
+  },
+  "selective_aurc_arm5": {
+    "aurc_jaccard_risk_pct": 6.3186,
+    "aurc_exact_risk_pct": 8.3083
+  },
+  "elapsed_sec": 31.91
+}

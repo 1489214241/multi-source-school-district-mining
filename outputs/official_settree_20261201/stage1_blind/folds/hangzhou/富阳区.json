@@ -1,0 +1,7532 @@
+{
+  "tag": "974dc12942564448223538d8bba3387a399fb4a67eca9b3bbbb66dcf331e4a18",
+  "audit": {
+    "sources": [
+      "拱墅区",
+      "萧山区",
+      "临安区"
+    ],
+    "supervision": {
+      "拱墅区": "5df9cd0092d2e3d05fcf4fc7f16e5340e22c4d4c9c7f556e6940e05a5f49baed",
+      "萧山区": "a0f8cde29121668e61926ad5e7588f91b72bea2312b400c548f890765b1d5401",
+      "临安区": "ac448cfcb67588785ca2eb5bafa63097639607c88709496cb53b14aeda327ba5"
+    },
+    "inputs": {
+      "data/hangzhou/compiled_v13/拱墅区_pack.pkl.gz": "d52b07320927c2a5953e8571e28ba6de21dcdf2ec1f22a93d4c8c15642004217",
+      "data/hangzhou/compiled_v13/拱墅区_neural.npz": "a10038e24e2a841cea7aaa13bbea0cb0ed72261ccdbb7dbb477a884cb998a761",
+      "data/hangzhou/compiled_v13/萧山区_pack.pkl.gz": "489a907a320f8367b66a317d1add6fd86c57b7482ecdb3e2261180079d1a25f8",
+      "data/hangzhou/compiled_v13/萧山区_neural.npz": "eda3caa86a76090e4c5482686b26c7e1f012c26438297549cf6265cdd564b4d2",
+      "data/hangzhou/compiled_v13/富阳区_pack.pkl.gz": "a79603efef7d2f608b526d64b46ec11f6cafc33f289884d048e181a5453e1a9b",
+      "data/hangzhou/compiled_v13/富阳区_neural.npz": "9189040e4e652547ad8d69535f4de89c18fbf3e629012f98118011d672dd39f8",
+      "data/hangzhou/compiled_v13/临安区_pack.pkl.gz": "cde7772e276fcf95b39cf60cadeed3ba7ba01b581b1f9a457a7b38f5143b40a0",
+      "data/hangzhou/compiled_v13/临安区_neural.npz": "25b403bece1f5e5e0951b651cee7c4d38a34e83c66a5dfed24765399a162ff09",
+      "checkpoints/hangzhou/富阳区/fold_meta.json": "a9ad7d1718c755437f878efcfff3ca68f6156922909d2cc8c605dcd8bf4b4b45",
+      "checkpoints/hangzhou/富阳区/set_tabm_seed2026112201.pt": "7a6debff970c0e56505d4633fbbd4d2be0ab1f80aff327efae4db13bb96ad9a0",
+      "checkpoints/hangzhou/富阳区/set_tabm_seed2026112202.pt": "e4e36fc599e6fc523a0513999a65db2839bb420fabbc1ebe38eefbda27f92294",
+      "checkpoints/hangzhou/富阳区/set_tabm_seed2026112203.pt": "71d7268c1ee9d1274a16efb7c856c3f2423b728a4a134776f1e303ec89f086a0"
+    },
+    "train_focal_pairs": 152,
+    "positive_negative_pairs": 97,
+    "target_focal_pairs": 948,
+    "target_sites": 438,
+    "conditional_subset_nodes": {
+      "author": 47,
+      "group": 49
+    },
+    "checkpoint_hashes": {
+      "set_tabm_seed2026112201.pt": "7a6debff970c0e56505d4633fbbd4d2be0ab1f80aff327efae4db13bb96ad9a0",
+      "set_tabm_seed2026112202.pt": "e4e36fc599e6fc523a0513999a65db2839bb420fabbc1ebe38eefbda27f92294",
+      "set_tabm_seed2026112203.pt": "71d7268c1ee9d1274a16efb7c856c3f2423b728a4a134776f1e303ec89f086a0"
+    },
+    "policy": {
+      "BaseScore": {
+        "queries": 438,
+        "empty_predictions": 0,
+        "policy_violations": 0,
+        "multischool_predictions": 3,
+        "multischool_rate": 0.006849,
+        "rule_known_queries": 22,
+        "mean_unknown_pi_free_q": 0.009422
+      },
+      "AuthorGBeST": {
+        "queries": 438,
+        "empty_predictions": 0,
+        "policy_violations": 0,
+        "multischool_predictions": 2,
+        "multischool_rate": 0.004566,
+        "rule_known_queries": 22,
+        "mean_unknown_pi_free_q": 0.009422
+      },
+      "GroupGBeST": {
+        "queries": 438,
+        "empty_predictions": 0,
+        "policy_violations": 0,
+        "multischool_predictions": 3,
+        "multischool_rate": 0.006849,
+        "rule_known_queries": 22,
+        "mean_unknown_pi_free_q": 0.009422
+      }
+    },
+    "supervision_reads": [
+      "data/hangzhou/source_supervision/临安区.npz",
+      "data/hangzhou/source_supervision/拱墅区.npz",
+      "data/hangzhou/source_supervision/萧山区.npz"
+    ]
+  },
+  "rows": [
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f2c0d7e20c681c14",
+      "q": 0,
+      "group": "mask:fdc-bd09:f2c0d7e20c681c14",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:fa676ecfa4362eaa",
+      "q": 1,
+      "group": "mask:fdc-bd09:fa676ecfa4362eaa",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:95480878e316ae84",
+      "q": 2,
+      "group": "mask:fdc-bd09:95480878e316ae84",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d1e99725299df221",
+      "q": 3,
+      "group": "mask:fdc-bd09:d1e99725299df221",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:64589f8ac8d80af8",
+      "q": 4,
+      "group": "mask:fdc-bd09:64589f8ac8d80af8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d1e2f664c50dca98",
+      "q": 5,
+      "group": "mask:fdc-bd09:d1e2f664c50dca98",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4bf70f4d88d96ba7",
+      "q": 6,
+      "group": "mask:fdc-bd09:4bf70f4d88d96ba7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:3b9b39d056a2e77a",
+      "q": 7,
+      "group": "mask:fdc-bd09:3b9b39d056a2e77a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a3f698c970b8f97a",
+      "q": 8,
+      "group": "mask:fdc-bd09:a3f698c970b8f97a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:L000000810001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:L000000810001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:L000000810001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a595aae15d192723",
+      "q": 9,
+      "group": "mask:fdc-bd09:a595aae15d192723",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b760935da6a89ff7",
+      "q": 10,
+      "group": "mask:fdc-bd09:b760935da6a89ff7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d02018aaf20ec054",
+      "q": 11,
+      "group": "mask:fdc-bd09:d02018aaf20ec054",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:01a136ebfe6e9528",
+      "q": 12,
+      "group": "mask:fdc-bd09:01a136ebfe6e9528",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:85f61ddafa7d323c",
+      "q": 13,
+      "group": "mask:fdc-bd09:85f61ddafa7d323c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ad20d79eafbd7028",
+      "q": 14,
+      "group": "mask:fdc-bd09:ad20d79eafbd7028",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a5f5247c3141e097",
+      "q": 15,
+      "group": "mask:fdc-bd09:a5f5247c3141e097",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:L000000018001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:L000000018001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:L000000018001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0d21e73162c54972",
+      "q": 16,
+      "group": "mask:fdc-bd09:0d21e73162c54972",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:95f98948562242e3",
+      "q": 17,
+      "group": "mask:fdc-bd09:95f98948562242e3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5daf8e8709faa8de",
+      "q": 18,
+      "group": "mask:fdc-bd09:5daf8e8709faa8de",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0e2322671d949253",
+      "q": 19,
+      "group": "mask:fdc-bd09:0e2322671d949253",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:L000000810001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:L000000810001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:L000000810001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:11dae514ccaa0027",
+      "q": 20,
+      "group": "mask:fdc-bd09:11dae514ccaa0027",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:acf152278e8595dd",
+      "q": 21,
+      "group": "mask:fdc-bd09:acf152278e8595dd",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:L000000018001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:L000000018001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:L000000018001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:720514e28168142c",
+      "q": 22,
+      "group": "mask:fdc-bd09:720514e28168142c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:59ca7eac8e3fc770",
+      "q": 23,
+      "group": "mask:fdc-bd09:59ca7eac8e3fc770",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f11525eddd7f85b1",
+      "q": 24,
+      "group": "mask:fdc-bd09:f11525eddd7f85b1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7eb249521ba291ff",
+      "q": 25,
+      "group": "mask:fdc-bd09:7eb249521ba291ff",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:afce61c0b3353c2b",
+      "q": 26,
+      "group": "mask:fdc-bd09:afce61c0b3353c2b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e64a8b9771817ad6",
+      "q": 27,
+      "group": "mask:fdc-bd09:e64a8b9771817ad6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:77a1b1ed790dc131",
+      "q": 28,
+      "group": "mask:fdc-bd09:77a1b1ed790dc131",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:11cd4fef536eb4d6",
+      "q": 29,
+      "group": "mask:fdc-bd09:11cd4fef536eb4d6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:337d84c080087c58",
+      "q": 30,
+      "group": "mask:fdc-bd09:337d84c080087c58",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f097c2234bc76df2",
+      "q": 31,
+      "group": "mask:fdc-bd09:f097c2234bc76df2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a52b71327c04fc6c",
+      "q": 32,
+      "group": "mask:fdc-bd09:a52b71327c04fc6c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001555001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001555001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001555001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:378ac9ce6f5c8cbd",
+      "q": 33,
+      "group": "mask:fdc-bd09:378ac9ce6f5c8cbd",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003683001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003683001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003683001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2dbe4f69df1f0ef0",
+      "q": 34,
+      "group": "mask:fdc-bd09:2dbe4f69df1f0ef0",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6ab5babd7b30b6e6",
+      "q": 35,
+      "group": "mask:fdc-bd09:6ab5babd7b30b6e6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ba7fc7976acd7bca",
+      "q": 36,
+      "group": "mask:fdc-bd09:ba7fc7976acd7bca",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f0f7c844f4fc80cb",
+      "q": 37,
+      "group": "mask:fdc-bd09:f0f7c844f4fc80cb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:02ebf8ba4a1dc52c",
+      "q": 38,
+      "group": "mask:fdc-bd09:02ebf8ba4a1dc52c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2e32e8aa2149206d",
+      "q": 39,
+      "group": "mask:fdc-bd09:2e32e8aa2149206d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c44295c592ed48f8",
+      "q": 40,
+      "group": "mask:fdc-bd09:c44295c592ed48f8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:57e3cc3c1d233457",
+      "q": 41,
+      "group": "mask:fdc-bd09:57e3cc3c1d233457",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5f498491b8fae46c",
+      "q": 42,
+      "group": "mask:fdc-bd09:5f498491b8fae46c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:3aa7ca11db449ede",
+      "q": 43,
+      "group": "mask:fdc-bd09:3aa7ca11db449ede",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9f4fcc16f680463d",
+      "q": 44,
+      "group": "mask:fdc-bd09:9f4fcc16f680463d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d9600d40dbce2161",
+      "q": 45,
+      "group": "mask:fdc-bd09:d9600d40dbce2161",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:265d524fa134e2e0",
+      "q": 46,
+      "group": "mask:fdc-bd09:265d524fa134e2e0",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6b364c2cb62f8c61",
+      "q": 47,
+      "group": "mask:fdc-bd09:6b364c2cb62f8c61",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8c0a9dd6d44e85f3",
+      "q": 48,
+      "group": "mask:fdc-bd09:8c0a9dd6d44e85f3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:598b643a84fcb704",
+      "q": 49,
+      "group": "mask:fdc-bd09:598b643a84fcb704",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6195ffa61499ac33",
+      "q": 50,
+      "group": "mask:fdc-bd09:6195ffa61499ac33",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c5f4d893d1f04148",
+      "q": 51,
+      "group": "mask:fdc-bd09:c5f4d893d1f04148",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6a632e334ce5df2d",
+      "q": 52,
+      "group": "mask:fdc-bd09:6a632e334ce5df2d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4d1c93d5b2a7d2a2",
+      "q": 53,
+      "group": "mask:fdc-bd09:4d1c93d5b2a7d2a2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:db8b92023c0dc4a1",
+      "q": 54,
+      "group": "mask:fdc-bd09:db8b92023c0dc4a1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:62eafad4c9d93494",
+      "q": 55,
+      "group": "mask:fdc-bd09:62eafad4c9d93494",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2d2ce8d3a44de2a1",
+      "q": 56,
+      "group": "mask:fdc-bd09:2d2ce8d3a44de2a1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d558007872635e11",
+      "q": 57,
+      "group": "mask:fdc-bd09:d558007872635e11",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6a9baa1e5c953ca3",
+      "q": 58,
+      "group": "mask:fdc-bd09:6a9baa1e5c953ca3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0f946be121b31e2d",
+      "q": 59,
+      "group": "mask:fdc-bd09:0f946be121b31e2d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:L000000810001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:L000000810001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:L000000810001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f4234002475bf136",
+      "q": 60,
+      "group": "mask:fdc-bd09:f4234002475bf136",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:da44e92f0ccd689a",
+      "q": 61,
+      "group": "mask:fdc-bd09:da44e92f0ccd689a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9e5dac9cf87d3811",
+      "q": 62,
+      "group": "mask:fdc-bd09:9e5dac9cf87d3811",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003683001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003683001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003683001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:cae4ea4ad106b00a",
+      "q": 63,
+      "group": "mask:fdc-bd09:cae4ea4ad106b00a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:bf3c9d80038ae64a",
+      "q": 64,
+      "group": "mask:fdc-bd09:bf3c9d80038ae64a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:005620d6b9397573",
+      "q": 65,
+      "group": "mask:fdc-bd09:005620d6b9397573",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a3b619c0baa336dc",
+      "q": 66,
+      "group": "mask:fdc-bd09:a3b619c0baa336dc",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:754c872ffa1b95dd",
+      "q": 67,
+      "group": "mask:fdc-bd09:754c872ffa1b95dd",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e8c578679a9d54f3",
+      "q": 68,
+      "group": "mask:fdc-bd09:e8c578679a9d54f3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:47a84ad10aa99a46",
+      "q": 69,
+      "group": "mask:fdc-bd09:47a84ad10aa99a46",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:L000000810001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:L000000810001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:L000000810001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6bfab26a4847add3",
+      "q": 70,
+      "group": "mask:fdc-bd09:6bfab26a4847add3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:cfc80d7edce42efb",
+      "q": 71,
+      "group": "mask:fdc-bd09:cfc80d7edce42efb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6e60e59a3db783b3",
+      "q": 72,
+      "group": "mask:fdc-bd09:6e60e59a3db783b3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:afe7981626c87fee",
+      "q": 73,
+      "group": "mask:fdc-bd09:afe7981626c87fee",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2e87dbb78bd3368b",
+      "q": 74,
+      "group": "mask:fdc-bd09:2e87dbb78bd3368b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0eb55158bab3543c",
+      "q": 75,
+      "group": "mask:fdc-bd09:0eb55158bab3543c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e13fa570d28197f2",
+      "q": 76,
+      "group": "mask:fdc-bd09:e13fa570d28197f2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:fa2dec0205898fd9",
+      "q": 77,
+      "group": "mask:fdc-bd09:fa2dec0205898fd9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5da7b71decac22ee",
+      "q": 78,
+      "group": "mask:fdc-bd09:5da7b71decac22ee",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001386001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001386001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001386001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ee49fc89eef83f74",
+      "q": 79,
+      "group": "mask:fdc-bd09:ee49fc89eef83f74",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e5cd0c0331b184f8",
+      "q": 80,
+      "group": "mask:fdc-bd09:e5cd0c0331b184f8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0cf9b23136a6253b",
+      "q": 81,
+      "group": "mask:fdc-bd09:0cf9b23136a6253b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:57480dac66004fe3",
+      "q": 82,
+      "group": "mask:fdc-bd09:57480dac66004fe3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8af912c9c082d6ed",
+      "q": 83,
+      "group": "mask:fdc-bd09:8af912c9c082d6ed",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1aa3eedadc5b769b",
+      "q": 84,
+      "group": "mask:fdc-bd09:1aa3eedadc5b769b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ad49008161d08964",
+      "q": 85,
+      "group": "mask:fdc-bd09:ad49008161d08964",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9b9cc4bb7869c7c5",
+      "q": 86,
+      "group": "mask:fdc-bd09:9b9cc4bb7869c7c5",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:41a6c7f01b89c593",
+      "q": 87,
+      "group": "mask:fdc-bd09:41a6c7f01b89c593",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e83529c7edef07fd",
+      "q": 88,
+      "group": "mask:fdc-bd09:e83529c7edef07fd",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6028cbb80749c90c",
+      "q": 89,
+      "group": "mask:fdc-bd09:6028cbb80749c90c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7bfd9814beb767f7",
+      "q": 90,
+      "group": "mask:fdc-bd09:7bfd9814beb767f7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:61504327351358d9",
+      "q": 91,
+      "group": "mask:fdc-bd09:61504327351358d9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c9f461fcdf6b47f6",
+      "q": 92,
+      "group": "mask:fdc-bd09:c9f461fcdf6b47f6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:75c4aa09cd212e68",
+      "q": 93,
+      "group": "mask:fdc-bd09:75c4aa09cd212e68",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9865f60d9ea372fa",
+      "q": 94,
+      "group": "mask:fdc-bd09:9865f60d9ea372fa",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d68cb6f66d6b9928",
+      "q": 95,
+      "group": "mask:fdc-bd09:d68cb6f66d6b9928",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:50535c1bcfe0490b",
+      "q": 96,
+      "group": "mask:fdc-bd09:50535c1bcfe0490b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:L000000810001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:L000000810001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:L000000810001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2712adc8322d5f19",
+      "q": 97,
+      "group": "mask:fdc-bd09:2712adc8322d5f19",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001555001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001555001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001555001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2a3a297437eb1161",
+      "q": 98,
+      "group": "mask:fdc-bd09:2a3a297437eb1161",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f8dcfb4701f274c3",
+      "q": 99,
+      "group": "mask:fdc-bd09:f8dcfb4701f274c3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001555001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001555001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001555001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:95baf0c9f18da85f",
+      "q": 100,
+      "group": "mask:fdc-bd09:95baf0c9f18da85f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1b55827868065def",
+      "q": 101,
+      "group": "mask:fdc-bd09:1b55827868065def",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8c1ebbab6a9a3f3a",
+      "q": 102,
+      "group": "mask:fdc-bd09:8c1ebbab6a9a3f3a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001555001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001555001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001555001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7c5f1190ff288fa3",
+      "q": 103,
+      "group": "mask:fdc-bd09:7c5f1190ff288fa3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:40e74566b4d8e2b5",
+      "q": 104,
+      "group": "mask:fdc-bd09:40e74566b4d8e2b5",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:L000000810001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:L000000810001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:L000000810001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7985b2f068dc1251",
+      "q": 105,
+      "group": "mask:fdc-bd09:7985b2f068dc1251",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1b0b8c408237cae1",
+      "q": 106,
+      "group": "mask:fdc-bd09:1b0b8c408237cae1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001555001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001555001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001555001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ec405bcbf058abb2",
+      "q": 107,
+      "group": "mask:fdc-bd09:ec405bcbf058abb2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:L000000810001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:L000000810001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:L000000810001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:32d617a584dbb7b6",
+      "q": 108,
+      "group": "mask:fdc-bd09:32d617a584dbb7b6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001",
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8dbaa077b9b82227",
+      "q": 109,
+      "group": "mask:fdc-bd09:8dbaa077b9b82227",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001555001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001555001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001555001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e2cb4dae6c281b86",
+      "q": 110,
+      "group": "mask:fdc-bd09:e2cb4dae6c281b86",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002905001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002905001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002905001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c61ee31f61587b01",
+      "q": 111,
+      "group": "mask:fdc-bd09:c61ee31f61587b01",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4fed4fe6b78ce5de",
+      "q": 112,
+      "group": "mask:fdc-bd09:4fed4fe6b78ce5de",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e837c35fb84dad27",
+      "q": 113,
+      "group": "mask:fdc-bd09:e837c35fb84dad27",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c4c94a0f89ba5c93",
+      "q": 114,
+      "group": "mask:fdc-bd09:c4c94a0f89ba5c93",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8353caf43bd2856a",
+      "q": 115,
+      "group": "mask:fdc-bd09:8353caf43bd2856a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d4b4515f1c2af860",
+      "q": 116,
+      "group": "mask:fdc-bd09:d4b4515f1c2af860",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a6d866dc4c82601d",
+      "q": 117,
+      "group": "mask:fdc-bd09:a6d866dc4c82601d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:12bdbb4e3abef4c9",
+      "q": 118,
+      "group": "mask:fdc-bd09:12bdbb4e3abef4c9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:51a199f57e1e06ca",
+      "q": 119,
+      "group": "mask:fdc-bd09:51a199f57e1e06ca",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e2ce27692f63992f",
+      "q": 120,
+      "group": "mask:fdc-bd09:e2ce27692f63992f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:11d0bfb1b66af54b",
+      "q": 121,
+      "group": "mask:fdc-bd09:11d0bfb1b66af54b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:36a0c2f31236c5b6",
+      "q": 122,
+      "group": "mask:fdc-bd09:36a0c2f31236c5b6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:97998383483e16c8",
+      "q": 123,
+      "group": "mask:fdc-bd09:97998383483e16c8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f33058905499d8c8",
+      "q": 124,
+      "group": "mask:fdc-bd09:f33058905499d8c8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1e484ded4db6e13d",
+      "q": 125,
+      "group": "mask:fdc-bd09:1e484ded4db6e13d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b29995ea2b17ff3c",
+      "q": 126,
+      "group": "mask:fdc-bd09:b29995ea2b17ff3c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:caa907bded0c3bb2",
+      "q": 127,
+      "group": "mask:fdc-bd09:caa907bded0c3bb2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e4d10e2d76bee1bc",
+      "q": 128,
+      "group": "mask:fdc-bd09:e4d10e2d76bee1bc",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:3dfb8f424db71877",
+      "q": 129,
+      "group": "mask:fdc-bd09:3dfb8f424db71877",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b9589f262af71d47",
+      "q": 130,
+      "group": "mask:fdc-bd09:b9589f262af71d47",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2d0356bbd7c1f3b3",
+      "q": 131,
+      "group": "mask:fdc-bd09:2d0356bbd7c1f3b3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c3026c44188a54e6",
+      "q": 132,
+      "group": "mask:fdc-bd09:c3026c44188a54e6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:cf754cd45b7ed227",
+      "q": 133,
+      "group": "mask:fdc-bd09:cf754cd45b7ed227",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:177e441df39c78ff",
+      "q": 134,
+      "group": "mask:fdc-bd09:177e441df39c78ff",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5837ebad1d55f55e",
+      "q": 135,
+      "group": "mask:fdc-bd09:5837ebad1d55f55e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b2ee9946831e8866",
+      "q": 136,
+      "group": "mask:fdc-bd09:b2ee9946831e8866",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2f61d08b6a2e7fe2",
+      "q": 137,
+      "group": "mask:fdc-bd09:2f61d08b6a2e7fe2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:cfdac24580c77d3e",
+      "q": 138,
+      "group": "mask:fdc-bd09:cfdac24580c77d3e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0d475f5773c12e67",
+      "q": 139,
+      "group": "mask:fdc-bd09:0d475f5773c12e67",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5871f95277cf59ab",
+      "q": 140,
+      "group": "mask:fdc-bd09:5871f95277cf59ab",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f9769175d3b6b96c",
+      "q": 141,
+      "group": "mask:fdc-bd09:f9769175d3b6b96c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:396c30a80d051c1b",
+      "q": 142,
+      "group": "mask:fdc-bd09:396c30a80d051c1b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:83120d3423f00faf",
+      "q": 143,
+      "group": "mask:fdc-bd09:83120d3423f00faf",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b6885ed0f82fac7b",
+      "q": 144,
+      "group": "mask:fdc-bd09:b6885ed0f82fac7b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c062df4eb4673a20",
+      "q": 145,
+      "group": "mask:fdc-bd09:c062df4eb4673a20",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:65c3dac28f77ae15",
+      "q": 146,
+      "group": "mask:fdc-bd09:65c3dac28f77ae15",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2b12254aecaaac65",
+      "q": 147,
+      "group": "mask:fdc-bd09:2b12254aecaaac65",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5583c86298202dd2",
+      "q": 148,
+      "group": "mask:fdc-bd09:5583c86298202dd2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:86cd9cf5522b2778",
+      "q": 149,
+      "group": "mask:fdc-bd09:86cd9cf5522b2778",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2d0fa0b5483a243a",
+      "q": 150,
+      "group": "mask:fdc-bd09:2d0fa0b5483a243a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:546e6e58186a6446",
+      "q": 151,
+      "group": "mask:fdc-bd09:546e6e58186a6446",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:07acb7de8750c82c",
+      "q": 152,
+      "group": "mask:fdc-bd09:07acb7de8750c82c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4531fc052072eff4",
+      "q": 153,
+      "group": "mask:fdc-bd09:4531fc052072eff4",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ee7c8019ac1afbed",
+      "q": 154,
+      "group": "mask:fdc-bd09:ee7c8019ac1afbed",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:fc04e4d8c4a2ded0",
+      "q": 155,
+      "group": "mask:fdc-bd09:fc04e4d8c4a2ded0",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003473001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003473001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003473001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:335d0c1160fe1021",
+      "q": 156,
+      "group": "mask:fdc-bd09:335d0c1160fe1021",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8cc8795e53edae4c",
+      "q": 157,
+      "group": "mask:fdc-bd09:8cc8795e53edae4c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b11e2d61f055a882",
+      "q": 158,
+      "group": "mask:fdc-bd09:b11e2d61f055a882",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ab0a9761add80a26",
+      "q": 159,
+      "group": "mask:fdc-bd09:ab0a9761add80a26",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:de1ef228bd8c136e",
+      "q": 160,
+      "group": "mask:fdc-bd09:de1ef228bd8c136e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003473001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003473001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003473001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:546ece80575f5b91",
+      "q": 161,
+      "group": "mask:fdc-bd09:546ece80575f5b91",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9f686cb2cc7c4b9d",
+      "q": 162,
+      "group": "mask:fdc-bd09:9f686cb2cc7c4b9d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:447ce76033ea81b0",
+      "q": 163,
+      "group": "mask:fdc-bd09:447ce76033ea81b0",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:07ab77544940a1eb",
+      "q": 164,
+      "group": "mask:fdc-bd09:07ab77544940a1eb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d873e50c2e5ef5ae",
+      "q": 165,
+      "group": "mask:fdc-bd09:d873e50c2e5ef5ae",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d557b464da8d5118",
+      "q": 166,
+      "group": "mask:fdc-bd09:d557b464da8d5118",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ed083c0955df76fa",
+      "q": 167,
+      "group": "mask:fdc-bd09:ed083c0955df76fa",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b3d78e5faffa6091",
+      "q": 168,
+      "group": "mask:fdc-bd09:b3d78e5faffa6091",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0082321b22e9a291",
+      "q": 169,
+      "group": "mask:fdc-bd09:0082321b22e9a291",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:135f3456372f690b",
+      "q": 170,
+      "group": "mask:fdc-bd09:135f3456372f690b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0f505456a78c6f08",
+      "q": 171,
+      "group": "mask:fdc-bd09:0f505456a78c6f08",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6485ce44054790b3",
+      "q": 172,
+      "group": "mask:fdc-bd09:6485ce44054790b3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0afe57c410c7e3b7",
+      "q": 173,
+      "group": "mask:fdc-bd09:0afe57c410c7e3b7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:995100f000daccd9",
+      "q": 174,
+      "group": "mask:fdc-bd09:995100f000daccd9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f65580bdce5e2d7a",
+      "q": 175,
+      "group": "mask:fdc-bd09:f65580bdce5e2d7a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d8f206a0ea624b33",
+      "q": 176,
+      "group": "mask:fdc-bd09:d8f206a0ea624b33",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d78cfa37f5713f1c",
+      "q": 177,
+      "group": "mask:fdc-bd09:d78cfa37f5713f1c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7e03b2abd3acfc4c",
+      "q": 178,
+      "group": "mask:fdc-bd09:7e03b2abd3acfc4c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:3c761e8d2d7ccd9f",
+      "q": 179,
+      "group": "mask:fdc-bd09:3c761e8d2d7ccd9f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c3ad99c209fda2eb",
+      "q": 180,
+      "group": "mask:fdc-bd09:c3ad99c209fda2eb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a315da1b807477e5",
+      "q": 181,
+      "group": "mask:fdc-bd09:a315da1b807477e5",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b44fb0abc042ea98",
+      "q": 182,
+      "group": "mask:fdc-bd09:b44fb0abc042ea98",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a1afa632d9de7901",
+      "q": 183,
+      "group": "mask:fdc-bd09:a1afa632d9de7901",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e238b8cfc223b7a8",
+      "q": 184,
+      "group": "mask:fdc-bd09:e238b8cfc223b7a8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b25cc49f3b7ec072",
+      "q": 185,
+      "group": "mask:fdc-bd09:b25cc49f3b7ec072",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:009a63d1e8224438",
+      "q": 186,
+      "group": "mask:fdc-bd09:009a63d1e8224438",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:66c8f62f5abb194b",
+      "q": 187,
+      "group": "mask:fdc-bd09:66c8f62f5abb194b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001386001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001386001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001386001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8d30795c253a7099",
+      "q": 188,
+      "group": "mask:fdc-bd09:8d30795c253a7099",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:df005e555d8af4bb",
+      "q": 189,
+      "group": "mask:fdc-bd09:df005e555d8af4bb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:25e3ac55c5f94ff2",
+      "q": 190,
+      "group": "mask:fdc-bd09:25e3ac55c5f94ff2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:97545ce4ad3b385e",
+      "q": 191,
+      "group": "mask:fdc-bd09:97545ce4ad3b385e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8e55995864d3e1a6",
+      "q": 192,
+      "group": "mask:fdc-bd09:8e55995864d3e1a6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c01d5d400ace93c2",
+      "q": 193,
+      "group": "mask:fdc-bd09:c01d5d400ace93c2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:89ee80188313b66f",
+      "q": 194,
+      "group": "mask:fdc-bd09:89ee80188313b66f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:48973385f618597e",
+      "q": 195,
+      "group": "mask:fdc-bd09:48973385f618597e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:bfed4b18dfa7b9b7",
+      "q": 196,
+      "group": "mask:fdc-bd09:bfed4b18dfa7b9b7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2d746c53be943c3b",
+      "q": 197,
+      "group": "mask:fdc-bd09:2d746c53be943c3b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:881b269d333e0e02",
+      "q": 198,
+      "group": "mask:fdc-bd09:881b269d333e0e02",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0bf82ecbb58037b5",
+      "q": 199,
+      "group": "mask:fdc-bd09:0bf82ecbb58037b5",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d6e01b57cc5a76cb",
+      "q": 200,
+      "group": "mask:fdc-bd09:d6e01b57cc5a76cb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8fdea26585d91ff1",
+      "q": 201,
+      "group": "mask:fdc-bd09:8fdea26585d91ff1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5de3f26da722e377",
+      "q": 202,
+      "group": "mask:fdc-bd09:5de3f26da722e377",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:cc92093129adf024",
+      "q": 203,
+      "group": "mask:fdc-bd09:cc92093129adf024",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0aa2226d0e1bf246",
+      "q": 204,
+      "group": "mask:fdc-bd09:0aa2226d0e1bf246",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:aa72902117d2781d",
+      "q": 205,
+      "group": "mask:fdc-bd09:aa72902117d2781d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002350001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002350001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002350001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:dbb91dbf426cc7eb",
+      "q": 206,
+      "group": "mask:fdc-bd09:dbb91dbf426cc7eb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:96f5ddeea6361fa0",
+      "q": 207,
+      "group": "mask:fdc-bd09:96f5ddeea6361fa0",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:da6bfa12607bb10e",
+      "q": 208,
+      "group": "mask:fdc-bd09:da6bfa12607bb10e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8167af6024b85dd9",
+      "q": 209,
+      "group": "mask:fdc-bd09:8167af6024b85dd9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:548bd40b41eaa677",
+      "q": 210,
+      "group": "mask:fdc-bd09:548bd40b41eaa677",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b16013e58fd911f6",
+      "q": 211,
+      "group": "mask:fdc-bd09:b16013e58fd911f6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:984a2558de65204c",
+      "q": 212,
+      "group": "mask:fdc-bd09:984a2558de65204c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002350001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002350001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002350001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f91a4953ae65b625",
+      "q": 213,
+      "group": "mask:fdc-bd09:f91a4953ae65b625",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9ae5a9aca0d09c6e",
+      "q": 214,
+      "group": "mask:fdc-bd09:9ae5a9aca0d09c6e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:22a5503eaaa03483",
+      "q": 215,
+      "group": "mask:fdc-bd09:22a5503eaaa03483",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4e8d77169a8fe470",
+      "q": 216,
+      "group": "mask:fdc-bd09:4e8d77169a8fe470",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:dc8b5c0ecb9eb1f9",
+      "q": 217,
+      "group": "mask:fdc-bd09:dc8b5c0ecb9eb1f9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002350001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002350001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002350001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f4e0c15e904c4faa",
+      "q": 218,
+      "group": "mask:fdc-bd09:f4e0c15e904c4faa",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:597f0c4fd98c7671",
+      "q": 219,
+      "group": "mask:fdc-bd09:597f0c4fd98c7671",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7bdb1c1e96b8c79b",
+      "q": 220,
+      "group": "mask:fdc-bd09:7bdb1c1e96b8c79b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2d289468b50c6ec5",
+      "q": 221,
+      "group": "mask:fdc-bd09:2d289468b50c6ec5",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8687776e739e3a44",
+      "q": 222,
+      "group": "mask:fdc-bd09:8687776e739e3a44",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:11b3e499ffb17e56",
+      "q": 223,
+      "group": "mask:fdc-bd09:11b3e499ffb17e56",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0c9652bc1b764096",
+      "q": 224,
+      "group": "mask:fdc-bd09:0c9652bc1b764096",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a1ad1ec8b6352c31",
+      "q": 225,
+      "group": "mask:fdc-bd09:a1ad1ec8b6352c31",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:96902c043ce6b7f9",
+      "q": 226,
+      "group": "mask:fdc-bd09:96902c043ce6b7f9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0604ee970bf9ae8f",
+      "q": 227,
+      "group": "mask:fdc-bd09:0604ee970bf9ae8f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c07c49b87589dcdf",
+      "q": 228,
+      "group": "mask:fdc-bd09:c07c49b87589dcdf",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9207f47c28b84234",
+      "q": 229,
+      "group": "mask:fdc-bd09:9207f47c28b84234",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8fe4f317f069c9b5",
+      "q": 230,
+      "group": "mask:fdc-bd09:8fe4f317f069c9b5",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:615f15f99906da5a",
+      "q": 231,
+      "group": "mask:fdc-bd09:615f15f99906da5a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002350001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002350001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002350001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7300bc5fd6cf2663",
+      "q": 232,
+      "group": "mask:fdc-bd09:7300bc5fd6cf2663",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5595a9396edec406",
+      "q": 233,
+      "group": "mask:fdc-bd09:5595a9396edec406",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:429e390f48dcdbb8",
+      "q": 234,
+      "group": "mask:fdc-bd09:429e390f48dcdbb8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:cedfb8f2a165f401",
+      "q": 235,
+      "group": "mask:fdc-bd09:cedfb8f2a165f401",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2cef8efc1c111f77",
+      "q": 236,
+      "group": "mask:fdc-bd09:2cef8efc1c111f77",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:aed50fd5034a84f1",
+      "q": 237,
+      "group": "mask:fdc-bd09:aed50fd5034a84f1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:acf1da2a77bc6958",
+      "q": 238,
+      "group": "mask:fdc-bd09:acf1da2a77bc6958",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002350001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002350001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002350001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a45fb2ec0c129e6a",
+      "q": 239,
+      "group": "mask:fdc-bd09:a45fb2ec0c129e6a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:072b226a88fb63d8",
+      "q": 240,
+      "group": "mask:fdc-bd09:072b226a88fb63d8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:791522fa68cea08a",
+      "q": 241,
+      "group": "mask:fdc-bd09:791522fa68cea08a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:77190ff9d968eefe",
+      "q": 242,
+      "group": "mask:fdc-bd09:77190ff9d968eefe",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b2a4785a22375c2c",
+      "q": 243,
+      "group": "mask:fdc-bd09:b2a4785a22375c2c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:fecc9bf735b4eb13",
+      "q": 244,
+      "group": "mask:fdc-bd09:fecc9bf735b4eb13",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d4f9573be9fd332d",
+      "q": 245,
+      "group": "mask:fdc-bd09:d4f9573be9fd332d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7f3fb08c05757717",
+      "q": 246,
+      "group": "mask:fdc-bd09:7f3fb08c05757717",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e6fc0ae191c41024",
+      "q": 247,
+      "group": "mask:fdc-bd09:e6fc0ae191c41024",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ad2572e635179c34",
+      "q": 248,
+      "group": "mask:fdc-bd09:ad2572e635179c34",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:81ff034af65e6db4",
+      "q": 249,
+      "group": "mask:fdc-bd09:81ff034af65e6db4",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9383b6cf2e113dba",
+      "q": 250,
+      "group": "mask:fdc-bd09:9383b6cf2e113dba",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ab8556752f39214a",
+      "q": 251,
+      "group": "mask:fdc-bd09:ab8556752f39214a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:634d3c659ac9a729",
+      "q": 252,
+      "group": "mask:fdc-bd09:634d3c659ac9a729",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d4bd9757389a1142",
+      "q": 253,
+      "group": "mask:fdc-bd09:d4bd9757389a1142",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:fb19a0982f449fec",
+      "q": 254,
+      "group": "mask:fdc-bd09:fb19a0982f449fec",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:325a50da985a4028",
+      "q": 255,
+      "group": "mask:fdc-bd09:325a50da985a4028",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:da8bba511b0aae2a",
+      "q": 256,
+      "group": "mask:fdc-bd09:da8bba511b0aae2a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0b46f375ec705bc4",
+      "q": 257,
+      "group": "mask:fdc-bd09:0b46f375ec705bc4",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:be6794d3420de9fb",
+      "q": 258,
+      "group": "mask:fdc-bd09:be6794d3420de9fb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:cb13b50f1375424c",
+      "q": 259,
+      "group": "mask:fdc-bd09:cb13b50f1375424c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6317fc18825f3843",
+      "q": 260,
+      "group": "mask:fdc-bd09:6317fc18825f3843",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:76fa66a6ff246ba5",
+      "q": 261,
+      "group": "mask:fdc-bd09:76fa66a6ff246ba5",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6fe0c04323be62c3",
+      "q": 262,
+      "group": "mask:fdc-bd09:6fe0c04323be62c3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1b32e547ffb511a7",
+      "q": 263,
+      "group": "mask:fdc-bd09:1b32e547ffb511a7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003375001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003375001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003375001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:af3e9ff4d1deacd9",
+      "q": 264,
+      "group": "mask:fdc-bd09:af3e9ff4d1deacd9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:57050ba5b4b4fe06",
+      "q": 265,
+      "group": "mask:fdc-bd09:57050ba5b4b4fe06",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4a2d369ac2dfbe15",
+      "q": 266,
+      "group": "mask:fdc-bd09:4a2d369ac2dfbe15",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:009ed6dcae868218",
+      "q": 267,
+      "group": "mask:fdc-bd09:009ed6dcae868218",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0de0373812fe2a1d",
+      "q": 268,
+      "group": "mask:fdc-bd09:0de0373812fe2a1d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1134026767f44ed7",
+      "q": 269,
+      "group": "mask:fdc-bd09:1134026767f44ed7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e58ccdc1e6ffe0af",
+      "q": 270,
+      "group": "mask:fdc-bd09:e58ccdc1e6ffe0af",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002350001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002350001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002350001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:671f5eab5beeea28",
+      "q": 271,
+      "group": "mask:fdc-bd09:671f5eab5beeea28",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5bb8c94426ad4177",
+      "q": 272,
+      "group": "mask:fdc-bd09:5bb8c94426ad4177",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:83d9200a2e3fc761",
+      "q": 273,
+      "group": "mask:fdc-bd09:83d9200a2e3fc761",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4464a707acfa94fc",
+      "q": 274,
+      "group": "mask:fdc-bd09:4464a707acfa94fc",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:370eb6d310381147",
+      "q": 275,
+      "group": "mask:fdc-bd09:370eb6d310381147",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003375001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003375001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003375001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:723990d36282bc73",
+      "q": 276,
+      "group": "mask:fdc-bd09:723990d36282bc73",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001555001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001555001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001555001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8e1047db260d5fca",
+      "q": 277,
+      "group": "mask:fdc-bd09:8e1047db260d5fca",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002905001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002905001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002905001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0a23685051b53ecf",
+      "q": 278,
+      "group": "mask:fdc-bd09:0a23685051b53ecf",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:307453c488a99dbe",
+      "q": 279,
+      "group": "mask:fdc-bd09:307453c488a99dbe",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133006522001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133006522001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133006522001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:96a191dcdd3a5e9c",
+      "q": 280,
+      "group": "mask:fdc-bd09:96a191dcdd3a5e9c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7f956139abbdb300",
+      "q": 281,
+      "group": "mask:fdc-bd09:7f956139abbdb300",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:64f28a97775d411c",
+      "q": 282,
+      "group": "mask:fdc-bd09:64f28a97775d411c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:bd2c9db97f5f334b",
+      "q": 283,
+      "group": "mask:fdc-bd09:bd2c9db97f5f334b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9b9c9ffcc8227427",
+      "q": 284,
+      "group": "mask:fdc-bd09:9b9c9ffcc8227427",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6a877f05d7000482",
+      "q": 285,
+      "group": "mask:fdc-bd09:6a877f05d7000482",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:76d429eb3c21a6b3",
+      "q": 286,
+      "group": "mask:fdc-bd09:76d429eb3c21a6b3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:48d67a92f30d4d5f",
+      "q": 287,
+      "group": "mask:fdc-bd09:48d67a92f30d4d5f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4b7f42c567299701",
+      "q": 288,
+      "group": "mask:fdc-bd09:4b7f42c567299701",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7aba3157e15af2e7",
+      "q": 289,
+      "group": "mask:fdc-bd09:7aba3157e15af2e7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002905001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002905001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002905001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ecb668e609dff439",
+      "q": 290,
+      "group": "mask:fdc-bd09:ecb668e609dff439",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003533001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003533001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003533001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6f210064c503395c",
+      "q": 291,
+      "group": "mask:fdc-bd09:6f210064c503395c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c382cbb5bb5e25b2",
+      "q": 292,
+      "group": "mask:fdc-bd09:c382cbb5bb5e25b2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:07ef038466f58df8",
+      "q": 293,
+      "group": "mask:fdc-bd09:07ef038466f58df8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:fe86324b3d3afd60",
+      "q": 294,
+      "group": "mask:fdc-bd09:fe86324b3d3afd60",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d8b22c40cd413d50",
+      "q": 295,
+      "group": "mask:fdc-bd09:d8b22c40cd413d50",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9c5ad577d841ee66",
+      "q": 296,
+      "group": "mask:fdc-bd09:9c5ad577d841ee66",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ae15dcd4d9037036",
+      "q": 297,
+      "group": "mask:fdc-bd09:ae15dcd4d9037036",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9c3dff6f40166964",
+      "q": 298,
+      "group": "mask:fdc-bd09:9c3dff6f40166964",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:901edb1f4d12cdfc",
+      "q": 299,
+      "group": "mask:fdc-bd09:901edb1f4d12cdfc",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b828edf18dc4b3d0",
+      "q": 300,
+      "group": "mask:fdc-bd09:b828edf18dc4b3d0",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:32a6f2d6b5dc7eab",
+      "q": 301,
+      "group": "mask:fdc-bd09:32a6f2d6b5dc7eab",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:01b3d7fc03247b1f",
+      "q": 302,
+      "group": "mask:fdc-bd09:01b3d7fc03247b1f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a5af2a1fe1c69868",
+      "q": 303,
+      "group": "mask:fdc-bd09:a5af2a1fe1c69868",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:36ec22c507b769d2",
+      "q": 304,
+      "group": "mask:fdc-bd09:36ec22c507b769d2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:3a0e3c46372e84df",
+      "q": 305,
+      "group": "mask:fdc-bd09:3a0e3c46372e84df",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:75546c7bdd999e2d",
+      "q": 306,
+      "group": "mask:fdc-bd09:75546c7bdd999e2d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:be230815d13d2d09",
+      "q": 307,
+      "group": "mask:fdc-bd09:be230815d13d2d09",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:80c497d5cc2d80e6",
+      "q": 308,
+      "group": "mask:fdc-bd09:80c497d5cc2d80e6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:fa158aec6c64e2ba",
+      "q": 309,
+      "group": "mask:fdc-bd09:fa158aec6c64e2ba",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6c9fc60f17da0c7e",
+      "q": 310,
+      "group": "mask:fdc-bd09:6c9fc60f17da0c7e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a409d245f69f5529",
+      "q": 311,
+      "group": "mask:fdc-bd09:a409d245f69f5529",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6939bb301c91219f",
+      "q": 312,
+      "group": "mask:fdc-bd09:6939bb301c91219f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001",
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001",
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001",
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5185d07462b5e78a",
+      "q": 313,
+      "group": "mask:fdc-bd09:5185d07462b5e78a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4c5b1d57dc7eeef3",
+      "q": 314,
+      "group": "mask:fdc-bd09:4c5b1d57dc7eeef3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:166078bacca396e9",
+      "q": 315,
+      "group": "mask:fdc-bd09:166078bacca396e9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:53748df094efc616",
+      "q": 316,
+      "group": "mask:fdc-bd09:53748df094efc616",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:21c7988727daecae",
+      "q": 317,
+      "group": "mask:fdc-bd09:21c7988727daecae",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:91230e5718353e2d",
+      "q": 318,
+      "group": "mask:fdc-bd09:91230e5718353e2d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:dfb9b4b17ed8543f",
+      "q": 319,
+      "group": "mask:fdc-bd09:dfb9b4b17ed8543f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ed1a832226565a36",
+      "q": 320,
+      "group": "mask:fdc-bd09:ed1a832226565a36",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:857d2beaef263821",
+      "q": 321,
+      "group": "mask:fdc-bd09:857d2beaef263821",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:43dc8c6bed9fcf2c",
+      "q": 322,
+      "group": "mask:fdc-bd09:43dc8c6bed9fcf2c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7590ef64a97f95f4",
+      "q": 323,
+      "group": "mask:fdc-bd09:7590ef64a97f95f4",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c900f6471f34c0d5",
+      "q": 324,
+      "group": "mask:fdc-bd09:c900f6471f34c0d5",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9abe549e4c8db1aa",
+      "q": 325,
+      "group": "mask:fdc-bd09:9abe549e4c8db1aa",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:cf02d8d203a8a082",
+      "q": 326,
+      "group": "mask:fdc-bd09:cf02d8d203a8a082",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7c80c83086a36b0b",
+      "q": 327,
+      "group": "mask:fdc-bd09:7c80c83086a36b0b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b25885647ce74a98",
+      "q": 328,
+      "group": "mask:fdc-bd09:b25885647ce74a98",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:db279b9912cbf84e",
+      "q": 329,
+      "group": "mask:fdc-bd09:db279b9912cbf84e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:871981fc00aa6374",
+      "q": 330,
+      "group": "mask:fdc-bd09:871981fc00aa6374",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:50c5013cfbfdf394",
+      "q": 331,
+      "group": "mask:fdc-bd09:50c5013cfbfdf394",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ca7e1996ab97eb62",
+      "q": 332,
+      "group": "mask:fdc-bd09:ca7e1996ab97eb62",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:252ac591f6954dbb",
+      "q": 333,
+      "group": "mask:fdc-bd09:252ac591f6954dbb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:af8f214aa518ff1c",
+      "q": 334,
+      "group": "mask:fdc-bd09:af8f214aa518ff1c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2b25140cf6e4c6f9",
+      "q": 335,
+      "group": "mask:fdc-bd09:2b25140cf6e4c6f9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:503e408669beba66",
+      "q": 336,
+      "group": "mask:fdc-bd09:503e408669beba66",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c98362d8281a1812",
+      "q": 337,
+      "group": "mask:fdc-bd09:c98362d8281a1812",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001",
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:914e1d1ddb59fd55",
+      "q": 338,
+      "group": "mask:fdc-bd09:914e1d1ddb59fd55",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:048f0d2e33c4137f",
+      "q": 339,
+      "group": "mask:fdc-bd09:048f0d2e33c4137f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:4df66ac1a6d67e1c",
+      "q": 340,
+      "group": "mask:fdc-bd09:4df66ac1a6d67e1c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:68e4015d2ad15a2b",
+      "q": 341,
+      "group": "mask:fdc-bd09:68e4015d2ad15a2b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:27dbd068c18b1769",
+      "q": 342,
+      "group": "mask:fdc-bd09:27dbd068c18b1769",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1e2cddfb0894fb45",
+      "q": 343,
+      "group": "mask:fdc-bd09:1e2cddfb0894fb45",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:eb91115e28d09f3b",
+      "q": 344,
+      "group": "mask:fdc-bd09:eb91115e28d09f3b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002350001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002350001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002350001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c53f46d174cadaa2",
+      "q": 345,
+      "group": "mask:fdc-bd09:c53f46d174cadaa2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2bfbcc753c21afd0",
+      "q": 346,
+      "group": "mask:fdc-bd09:2bfbcc753c21afd0",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d692386f67cd54f1",
+      "q": 347,
+      "group": "mask:fdc-bd09:d692386f67cd54f1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b0f95a58e8f1ee99",
+      "q": 348,
+      "group": "mask:fdc-bd09:b0f95a58e8f1ee99",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6eee21f4a36ab392",
+      "q": 349,
+      "group": "mask:fdc-bd09:6eee21f4a36ab392",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:beedd171132058c6",
+      "q": 350,
+      "group": "mask:fdc-bd09:beedd171132058c6",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:3f30a6a396d090b1",
+      "q": 351,
+      "group": "mask:fdc-bd09:3f30a6a396d090b1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:12b6b4529c865874",
+      "q": 352,
+      "group": "mask:fdc-bd09:12b6b4529c865874",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b731fe2d5f0266d2",
+      "q": 353,
+      "group": "mask:fdc-bd09:b731fe2d5f0266d2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:59dd5c7531966ccb",
+      "q": 354,
+      "group": "mask:fdc-bd09:59dd5c7531966ccb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7d60fd168ad613e3",
+      "q": 355,
+      "group": "mask:fdc-bd09:7d60fd168ad613e3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:476601252a9f9bcf",
+      "q": 356,
+      "group": "mask:fdc-bd09:476601252a9f9bcf",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5d534906148e9787",
+      "q": 357,
+      "group": "mask:fdc-bd09:5d534906148e9787",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:df1ee648b6f22d0d",
+      "q": 358,
+      "group": "mask:fdc-bd09:df1ee648b6f22d0d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5b50947c108373bb",
+      "q": 359,
+      "group": "mask:fdc-bd09:5b50947c108373bb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b87b51f2586e90f9",
+      "q": 360,
+      "group": "mask:fdc-bd09:b87b51f2586e90f9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:bedabebe0d0f5f65",
+      "q": 361,
+      "group": "mask:fdc-bd09:bedabebe0d0f5f65",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:05bb9fe0c8dfd7df",
+      "q": 362,
+      "group": "mask:fdc-bd09:05bb9fe0c8dfd7df",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c9825d55088f4b13",
+      "q": 363,
+      "group": "mask:fdc-bd09:c9825d55088f4b13",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d0418323432766f4",
+      "q": 364,
+      "group": "mask:fdc-bd09:d0418323432766f4",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:543347f6ba4a45ed",
+      "q": 365,
+      "group": "mask:fdc-bd09:543347f6ba4a45ed",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ae1d06e84af50ed8",
+      "q": 366,
+      "group": "mask:fdc-bd09:ae1d06e84af50ed8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:30674be1f1271297",
+      "q": 367,
+      "group": "mask:fdc-bd09:30674be1f1271297",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:45a58000927c585c",
+      "q": 368,
+      "group": "mask:fdc-bd09:45a58000927c585c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a161ac959f78e711",
+      "q": 369,
+      "group": "mask:fdc-bd09:a161ac959f78e711",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5d3ba4b4dd040cab",
+      "q": 370,
+      "group": "mask:fdc-bd09:5d3ba4b4dd040cab",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d7b1592e8836ff87",
+      "q": 371,
+      "group": "mask:fdc-bd09:d7b1592e8836ff87",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f392e7107797ad8a",
+      "q": 372,
+      "group": "mask:fdc-bd09:f392e7107797ad8a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8e72b351e5421906",
+      "q": 373,
+      "group": "mask:fdc-bd09:8e72b351e5421906",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:3c672d006eb5b842",
+      "q": 374,
+      "group": "mask:fdc-bd09:3c672d006eb5b842",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d862a48b8e2612c0",
+      "q": 375,
+      "group": "mask:fdc-bd09:d862a48b8e2612c0",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:d504d8216980bf38",
+      "q": 376,
+      "group": "mask:fdc-bd09:d504d8216980bf38",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e164cd43eefdc48e",
+      "q": 377,
+      "group": "mask:fdc-bd09:e164cd43eefdc48e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c99c63a3b8186097",
+      "q": 378,
+      "group": "mask:fdc-bd09:c99c63a3b8186097",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:37ee62033b344267",
+      "q": 379,
+      "group": "mask:fdc-bd09:37ee62033b344267",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e13714b3901dc4da",
+      "q": 380,
+      "group": "mask:fdc-bd09:e13714b3901dc4da",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:822fc2d7cc444826",
+      "q": 381,
+      "group": "mask:fdc-bd09:822fc2d7cc444826",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:840853fc78988710",
+      "q": 382,
+      "group": "mask:fdc-bd09:840853fc78988710",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000705001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000705001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000705001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:edb8c98f41c6348e",
+      "q": 383,
+      "group": "mask:fdc-bd09:edb8c98f41c6348e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003473001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003473001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003473001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:354e6bce97dd1613",
+      "q": 384,
+      "group": "mask:fdc-bd09:354e6bce97dd1613",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:3b36082df0d5aa8b",
+      "q": 385,
+      "group": "mask:fdc-bd09:3b36082df0d5aa8b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003375001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003375001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003375001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c7305196da887fa7",
+      "q": 386,
+      "group": "mask:fdc-bd09:c7305196da887fa7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:a348a7382e4bfbb8",
+      "q": 387,
+      "group": "mask:fdc-bd09:a348a7382e4bfbb8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6d027eebd70b07f1",
+      "q": 388,
+      "group": "mask:fdc-bd09:6d027eebd70b07f1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ab0f45e43532ec4e",
+      "q": 389,
+      "group": "mask:fdc-bd09:ab0f45e43532ec4e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003473001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003473001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003473001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:95397635750a03c9",
+      "q": 390,
+      "group": "mask:fdc-bd09:95397635750a03c9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5714b6386e5d1fdf",
+      "q": 391,
+      "group": "mask:fdc-bd09:5714b6386e5d1fdf",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003683001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003683001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003683001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:52fe95253b1e649c",
+      "q": 392,
+      "group": "mask:fdc-bd09:52fe95253b1e649c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002905001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002905001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002905001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:75a7b18e99ba2679",
+      "q": 393,
+      "group": "mask:fdc-bd09:75a7b18e99ba2679",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:da7f8a60fa34932d",
+      "q": 394,
+      "group": "mask:fdc-bd09:da7f8a60fa34932d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:855c0a73ae6f5e5b",
+      "q": 395,
+      "group": "mask:fdc-bd09:855c0a73ae6f5e5b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7d7dabed19704535",
+      "q": 396,
+      "group": "mask:fdc-bd09:7d7dabed19704535",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:7e7c69c723787c29",
+      "q": 397,
+      "group": "mask:fdc-bd09:7e7c69c723787c29",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b1da429ce2d24d4b",
+      "q": 398,
+      "group": "mask:fdc-bd09:b1da429ce2d24d4b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ede331ed81dcdbed",
+      "q": 399,
+      "group": "mask:fdc-bd09:ede331ed81dcdbed",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:43b12abf6cebe98f",
+      "q": 400,
+      "group": "mask:fdc-bd09:43b12abf6cebe98f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002463001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002463001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002463001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:71ee53175e1008ed",
+      "q": 401,
+      "group": "mask:fdc-bd09:71ee53175e1008ed",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:c39930e0be0c4c41",
+      "q": 402,
+      "group": "mask:fdc-bd09:c39930e0be0c4c41",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:52cad6a40fb9fba9",
+      "q": 403,
+      "group": "mask:fdc-bd09:52cad6a40fb9fba9",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003375001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003375001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003375001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:f7cbf0e8f05634bc",
+      "q": 404,
+      "group": "mask:fdc-bd09:f7cbf0e8f05634bc",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:995461699e4524bf",
+      "q": 405,
+      "group": "mask:fdc-bd09:995461699e4524bf",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002350001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002350001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002350001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:0f11537529b58e44",
+      "q": 406,
+      "group": "mask:fdc-bd09:0f11537529b58e44",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:115bd39f38a9fa7f",
+      "q": 407,
+      "group": "mask:fdc-bd09:115bd39f38a9fa7f",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1a0fa4fe18d1686a",
+      "q": 408,
+      "group": "mask:fdc-bd09:1a0fa4fe18d1686a",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:99f2a7a12bddd2ac",
+      "q": 409,
+      "group": "mask:fdc-bd09:99f2a7a12bddd2ac",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1f58e8f64eeaf7e5",
+      "q": 410,
+      "group": "mask:fdc-bd09:1f58e8f64eeaf7e5",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003473001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003473001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003473001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:598da1ec10e24a4b",
+      "q": 411,
+      "group": "mask:fdc-bd09:598da1ec10e24a4b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e9554fd09bd14d2e",
+      "q": 412,
+      "group": "mask:fdc-bd09:e9554fd09bd14d2e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:ba1cfa689f7565b3",
+      "q": 413,
+      "group": "mask:fdc-bd09:ba1cfa689f7565b3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965001",
+          "hz:330111:2133000965002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965001",
+          "hz:330111:2133000965002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965001",
+          "hz:330111:2133000965002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e1b299166f834ed8",
+      "q": 414,
+      "group": "mask:fdc-bd09:e1b299166f834ed8",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003708001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003708001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003708001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:78064d4d8646557d",
+      "q": 415,
+      "group": "mask:fdc-bd09:78064d4d8646557d",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001152001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001152001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001152001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1f258a42b40bfcc2",
+      "q": 416,
+      "group": "mask:fdc-bd09:1f258a42b40bfcc2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:db773bae81f0e1bb",
+      "q": 417,
+      "group": "mask:fdc-bd09:db773bae81f0e1bb",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002864001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002864001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002864001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:b5af6b222c3bd2cf",
+      "q": 418,
+      "group": "mask:fdc-bd09:b5af6b222c3bd2cf",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:16cf7599f61382f3",
+      "q": 419,
+      "group": "mask:fdc-bd09:16cf7599f61382f3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:1afe5bf50fe48be1",
+      "q": 420,
+      "group": "mask:fdc-bd09:1afe5bf50fe48be1",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9d33e33d828aeb7b",
+      "q": 421,
+      "group": "mask:fdc-bd09:9d33e33d828aeb7b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001552001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001552001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001552001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:dbe227976af74bcd",
+      "q": 422,
+      "group": "mask:fdc-bd09:dbe227976af74bcd",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133002436001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133002436001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133002436001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6252b8c219e462e2",
+      "q": 423,
+      "group": "mask:fdc-bd09:6252b8c219e462e2",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:3f74038feb567893",
+      "q": 424,
+      "group": "mask:fdc-bd09:3f74038feb567893",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004032001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004032001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004032001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:70a314e627bc0ce7",
+      "q": 425,
+      "group": "mask:fdc-bd09:70a314e627bc0ce7",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:cc8808c28747f293",
+      "q": 426,
+      "group": "mask:fdc-bd09:cc8808c28747f293",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003481001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003481001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003481001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:e5499608049d0082",
+      "q": 427,
+      "group": "mask:fdc-bd09:e5499608049d0082",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000965001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000965001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000965001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:6cf0cf39d41c74dc",
+      "q": 428,
+      "group": "mask:fdc-bd09:6cf0cf39d41c74dc",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:32094ce5b003d201",
+      "q": 429,
+      "group": "mask:fdc-bd09:32094ce5b003d201",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004106001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004106001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004106001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:5cfc717e8307358e",
+      "q": 430,
+      "group": "mask:fdc-bd09:5cfc717e8307358e",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003171001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003171001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003171001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:eee46d8bfec7535c",
+      "q": 431,
+      "group": "mask:fdc-bd09:eee46d8bfec7535c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003379001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003379001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003379001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:40ee1fa30df26144",
+      "q": 432,
+      "group": "mask:fdc-bd09:40ee1fa30df26144",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003533001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003533001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003533001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:eb744b8fe8e0f73b",
+      "q": 433,
+      "group": "mask:fdc-bd09:eb744b8fe8e0f73b",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133000755001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133000755001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133000755001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:8176bd497d65c7a4",
+      "q": 434,
+      "group": "mask:fdc-bd09:8176bd497d65c7a4",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003440001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003440001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003440001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:9be297e1d5d74ac3",
+      "q": 435,
+      "group": "mask:fdc-bd09:9be297e1d5d74ac3",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133001386001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133001386001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133001386001"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:2fd9c4fb21656698",
+      "q": 436,
+      "group": "mask:fdc-bd09:2fd9c4fb21656698",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133004008002"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133004008002"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133004008002"
+        ]
+      }
+    },
+    {
+      "district": "富阳区",
+      "site_id": "fdc-bd09:630936ed2f8c460c",
+      "q": 437,
+      "group": "mask:fdc-bd09:630936ed2f8c460c",
+      "predictions": {
+        "BaseScore": [
+          "hz:330111:2133003140001"
+        ],
+        "AuthorGBeST": [
+          "hz:330111:2133003140001"
+        ],
+        "GroupGBeST": [
+          "hz:330111:2133003140001"
+        ]
+      }
+    }
+  ]
+}

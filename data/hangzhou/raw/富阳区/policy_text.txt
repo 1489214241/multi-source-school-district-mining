@@ -1,0 +1,193 @@
+# 杭州市富阳区 公办小学学区招生范围逐校政策文本（共 48 所）
+
+## 01. 杭州市富阳区胥口镇中心小学 (hz:330111:2133000642001) [2026年]
+【招生范围】学校所在教育服务区范围：葛溪村(包括七板桥自然村）、金慈村、胥口村、棠棣村、查岭村、新崤村、上练村、下练村、里坞村、高联村、平畈村、佛鲁村、灵苑村各行政村及所辖企事业单位。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000642001&source=undefined
+
+## 02. 杭州市富阳区银湖街道高桥小学 (hz:330111:2133000705001) [2026年]
+【招生范围】教育服务区范围：银湖街道高桥村，水稻所路→金桥北路→沪瑞线（320国道）以东区域。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000705001&source=undefined
+
+## 03. 杭州市富阳区春江中心小学（本部校区） (hz:330111:2133000755001) [2026年]
+【招生范围】春江街道范围内的户籍生、房产生（其中房产合同类在2025年招生中实行了分流）、务工经商类、居住证类及其他类
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000755001&source=undefined
+
+## 04. 杭州市富阳区常安镇中心小学 (hz:330111:2133000767001) [2026年]
+【招生范围】常安镇所辖各行政村及企事业单位
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000767001&source=undefined
+
+## 05. 杭州市富阳区新登镇中心小学（惠来校区） (hz:330111:2133000965001) [2026年]
+【招生范围】新登镇惠来社区、东安社区、古城社区、登云社区、双溪股份经济合作社、共和股份经济合作社、秉贤股份经济合作社、塔山村、湘河村、和山村、湘溪村、仙里村、马弓村、长兰村、湘主村、潘堰村和元村村以及所辖企事业单位。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000965001&source=undefined
+
+## 06. 杭州市富阳区新登镇中心小学（福光校区） (hz:330111:2133000965002) [2026年]
+【招生范围】新登镇惠来社区、东安社区、古城社区、登云社区、双溪股份经济合作社、共和股份经济合作社、秉贤股份经济合作社、塔山村、湘河村、和山村、湘溪村、仙里村、马弓村、长兰村、湘主村、潘堰村和元村村以及所辖企事业单位。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000965002&source=undefined
+
+## 07. 杭州市富阳区富春第八小学 (hz:330111:2133001152001) [2026年]
+【招生范围】金桥北路→凤浦路→五号渠→永兴路→西环北路→二号渠范围内的社区及股份经济合作社。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001152001&source=undefined
+
+## 08. 杭州市富阳区富春三桥小学 (hz:330111:2133001386001) [2026年]
+【招生范围】富春街道三桥片所辖各行政村、社区及企事业单位（包括金桥工业园区）。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001386001&source=undefined
+
+## 09. 杭州市富阳区富春第四小学 (hz:330111:2133001552001) [2026年]
+【招生范围】恩波大道→公望街→金桥北路→孙权路以内区域。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001552001&source=undefined
+
+## 10. 杭州市富阳区东吴小学（本部） (hz:330111:2133001555001) [2026年]
+【招生范围】鹿山街道各行政村，儒风街以南区域的小区、社区及股份经济合作社。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001555001&source=undefined
+
+## 11. 杭州市富阳区新桐乡中心小学 (hz:330111:2133001895001) [2026年]
+【招生范围】本校教育服务区范围：程浦村、新桐村、新中村、小桐洲村、春渚村、江洲村和俞家村各行政村。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001895001&source=undefined
+
+## 12. 杭州市富阳区富春大青小学（本部校区） (hz:330111:2133001943001) [2026年]
+【招生范围】富阳区富春街道大青片所辖各行政村及企事业单位
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001943001&source=undefined
+
+## 13. 杭州市富阳区永昌镇中心小学 (hz:330111:2133002126001) [2026年]
+【招生范围】永昌镇（包括永昌、长盘、青何、唐昌、昌岭各行政村）
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002126001&source=undefined
+
+## 14. 杭州市富阳区富春第六小学 (hz:330111:2133002350001) [2026年]
+【招生范围】大桥路城东市场段→恩波大道北段以东区域。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002350001&source=undefined
+
+## 15. 杭州市富阳区富春第九小学 (hz:330111:2133002436001) [2026年]
+【招生范围】恩波大道→公望街→金桥北路→水稻所路以内区域
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002436001&source=undefined
+
+## 16. 杭州银湖科技城硅谷小学 (hz:330111:2133002463001) [2026年]
+【招生范围】杭州市富阳区银湖街道东坞山村、梓树村、银湖村；320国道→上林南路（原科创西路）→九龙大道九龙山庄以北区域。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002463001&source=undefined
+
+## 17. 杭州市富阳区龙门镇中心小学 (hz:330111:2133002713001) [2026年]
+【招生范围】富阳区龙门镇所属各行政村：龙门一村、龙门三村、龙门五村、龙门七村。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002713001&source=undefined
+
+## 18. 杭州市富阳区富春第二小学 (hz:330111:2133002864001) [2026年]
+【招生范围】苋浦江口→苋浦江→新桥江→孙权桥→孙权路→春秋北路→春秋南路→秦望路→江滨西大道以内区域。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002864001&source=undefined
+
+## 19. 杭州市富阳区场口镇中心小学（场口校区） (hz:330111:2133002905001) [2026年]
+【招生范围】场口村、叶盛村、真佳溪村、马山村、华丰村、青江村、鸿丰村、红星村、百丈畈、上沙村、联群村、洋沙村、瓜桥埠村、徐家村、新元村各行政村及所辖企事业单位；
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002905001&source=undefined
+
+## 20. 杭州市富阳区场口镇中心小学（东图校区） (hz:330111:2133002905002) [2026年]
+【招生范围】东梓村（东梓、屠家）、赵欧村（赵家、欧家溪）、宋家溪村、洪家塘村、下图山村、上图山村、白石䂭村、上村、乌畴溪新村各行政村及所辖企事业单位；
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002905002&source=undefined
+
+## 21. 杭州市富阳区春建乡中心小学 (hz:330111:2133002908001) [2026年]
+【招生范围】富阳区春建乡
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002908001&source=undefined
+
+## 22. 杭州市富阳区湖源乡中心小学 (hz:330111:2133002924001) [2026年]
+【招生范围】湖源乡所辖各行政村及企事业单位
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002924001&source=undefined
+
+## 23. 杭州市富阳区施肩吾小学 (hz:330111:2133002958001) [2026年]
+【招生范围】洞桥镇
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002958001&source=undefined
+
+## 24. 杭州市富阳区环山乡中心小学 (hz:330111:2133003107001) [2026年]
+【招生范围】杭州市富阳区环山乡所属行政区域范围内户籍生源及企事业单位工作人员中符合招生条件的生源。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003107001&source=undefined
+
+## 25. 杭州市富阳区阳陂湖小学 (hz:330111:2133003140001) [2026年]
+【招生范围】观前村、泗洲村、勤丰村、勤乐村、郜村村、坑西村、唐家坞村、沈家坞村，东营头桥头至金桥北路至沪瑞线（320国道）以西以北区域。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003140001&source=undefined
+
+## 26. 杭州市富阳区富春第十小学 (hz:330111:2133003171001) [2026年]
+【招生范围】西环北路→二号渠→北环路→金秋大道→青云浦（四号渠）→春店段→305 省道→横凉亭路以内区域，秋丰村和春华村。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003171001&source=undefined
+
+## 27. 杭州市富阳区渌渚镇中心小学 (hz:330111:2133003337001) [2026年]
+【招生范围】渌渚镇所辖各行政村（新浦片除外）及企事业单位。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003337001&source=undefined
+
+## 28. 杭州市富阳区富春湾未来小学 (hz:330111:2133003375001) [2026年]
+【招生范围】富春湾大道→经纬路→亭山西路→望波南街以内区域。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003375001&source=undefined
+
+## 29. 杭州市富阳区东洲街道新民小学 (hz:330111:2133003379001) [2026年]
+【招生范围】东洲街道江滨东大道以北各行政村及该区域楼盘及五丰村、新沙村。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003379001&source=undefined
+
+## 30. 浙江省杭州市富阳区实验小学 (hz:330111:2133003440001) [2026年]
+【招生范围】恩波大道南段→ 桂花路→ 达夫路 →龙浦街→大桥路以内区域。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003440001&source=undefined
+
+## 31. 杭州市富阳区常绿镇中心小学 (hz:330111:2133003460001) [2026年]
+【招生范围】杭州市富阳区常绿镇所辖各行政村及企事业单位
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003460001&source=undefined
+
+## 32. 杭州市富阳区大源镇中心小学（本部） (hz:330111:2133003473001) [2026年]
+【招生范围】大源镇小：大源镇各行政村（亭山村、大源村、杨元坎村、蒋家村、东前村、稠溪村、大源农牧场、大源林场、新关村、大同村、觃口村、骆村村、青山村、勤功村、虹赤村、史家村、三岭村），以及所辖企事业单位。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003473001&source=undefined
+
+## 33. 杭州市富阳区东洲中心小学（公望校区） (hz:330111:2133003481001) [2026年]
+【招生范围】东洲街道东洲村、木桥头村、红旗村、富春江村、河埭村、逸城小区、水榭山居小区。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003481001&source=undefined
+
+## 34. 杭州市富阳区灵桥镇中心小学 (hz:330111:2133003533001) [2026年]
+【招生范围】教育服务区范围：灵桥镇外片，包括灵桥村、永丰村、王家宕村、外沙村、董家桥村、江丰村、光明村、山基村各行政村及所辖企事业单位。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003533001&source=undefined
+
+## 35. 杭州市富阳区万市镇中心小学 (hz:330111:2133003613001) [2026年]
+【招生范围】整个万市镇辖区范围
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003613001&source=undefined
+
+## 36. 杭州市富阳区里山镇中心小学 (hz:330111:2133003633001) [2026年]
+【招生范围】富阳区里山镇
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003633001&source=undefined
+
+## 37. 杭州市富阳区新登镇贤明小学 (hz:330111:2133003683001) [2026年]
+【招生范围】新登镇双江、双塔、双联、大山、半山、九儿、长垄、双庙、五里桥、南津村。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003683001&source=undefined
+
+## 38. 杭州市富阳区渔山乡中心小学 (hz:330111:2133003685001) [2026年]
+【招生范围】渔山乡所辖各行政村及企事业单位
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003685001&source=undefined
+
+## 39. 杭州市富阳区富春第三小学 (hz:330111:2133003708001) [2026年]
+【招生范围】孙权路--孙权桥--苋浦江--富春桥--恩波大道南段--桂花路--达夫路--龙蒲路--大桥路以内区域
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003708001&source=undefined
+
+## 40. 杭州市富阳区灵桥镇礼源小学（礼源校区） (hz:330111:2133003744001) [2026年]
+【招生范围】新华、利民、菖蒲、陈村、蔡家坞五个行政村及所辖企事业单位。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003744001&source=undefined
+
+## 41. 杭州市富阳区富春第七小学（本部） (hz:330111:2133004008001) [2026年]
+【招生范围】江滨西大道→秦望路→文教路→体育馆路→金桥南路→南渠，鸣翠桃源（新桃源）范围内的社区及股份经济合作社、鹿山经济股份合作社。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004008001&source=undefined
+
+## 42. 杭州市富阳区富春第七小学（青云校区） (hz:330111:2133004008002) [2026年]
+【招生范围】金桥南路→金桥北路→凤浦路→五号渠→永兴路→西环北路→南渠→湖南山桥→秦望路范围内的社区及股份经济合作社。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004008002&source=undefined
+
+## 43. 杭州市富阳区富春第五小学 (hz:330111:2133004032001) [2026年]
+【招生范围】孙权路→春秋北路→春秋南路→秦望路→文教路→体育馆路→金桥南路以内区域。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004032001&source=undefined
+
+## 44. 杭州市富阳区银湖街道受降小学 (hz:330111:2133004106001) [2026年]
+【招生范围】学区范围包括受降村、新常村、大庄村；320国道→科创西路→九龙大道九龙山庄以南区域
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004106001&source=undefined
+
+## 45. 杭州市富阳区上官乡中心小学 (hz:330111:2133004598001) [2026年]
+【招生范围】富阳区上官乡
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004598001&source=undefined
+
+## 46. 杭州市富阳区新登镇松溪小学 (hz:330111:2133006522001) [2026年]
+【招生范围】松溪村、昌东村、上山村、上旺村、包秦村、官山村、官塘村、乘庄村、庄泽社区、双清社区及各行政村社区所辖企事业单位。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133006522001&source=undefined
+
+## 47. 杭州市富阳区东洲街道江丰小学 (hz:330111:L000000018001) [2026年]
+【招生范围】杭州市富阳区东洲街道建华村、张家村、陆家浦村、紫铜村、学校沙村、民联村及改区域楼盘。
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=L000000018001&source=undefined
+
+## 48. 杭州市富阳区东吴实验学校 (hz:330111:L000000810001) [2026年]
+【招生范围】江滨西大道→南渠→鹿山大道→儒风街以内区域
+【来源】https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=L000000810001&source=undefined

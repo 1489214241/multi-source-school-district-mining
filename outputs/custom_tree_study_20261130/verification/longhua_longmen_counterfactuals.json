@@ -1,0 +1,309 @@
+{
+  "case": {
+    "city": "深圳",
+    "district": "龙华区",
+    "name": "珑门",
+    "site_id": "bd09:a8fef3a62a03af6fae773137",
+    "row_index": 113
+  },
+  "model_arm": "SA_SetTree_AutoRegime",
+  "fold_replay": "outputs/custom_tree_study_20261130/verification/longhua_longmen_case_trace.json",
+  "sealed_prediction_sha256": "ea7b87c57c61b679db90b8318bdfbbd8eb46cd7d7b08409f33aa864507fc9172",
+  "method": "仅对珑门的名单解码做事后对照。枚举条款给出社区线索的三所可选校，沿用必含、必排和共招闭包。第二个开关只取消龙澜与两所必含校的两项缺边扣分。",
+  "source_implementation": [
+    "src/multisource_zoning/decoder_candidates.py",
+    "src/multisource_zoning/decoder_posterior.py",
+    "src/multisource_zoning/policy_cnf.py"
+  ],
+  "bounds_method": "复用原名单打分函数和原重放的学校分。七份主要名单占原始权重的 1 − residual_mass。其余十份保留原总权重，按 [0,1] 界定其 Jaccard 贡献。它们都至少包含一所三校以外的额外学校。所有胜出名单的下界均大于各对手上界。数值边界外放 1e−10。",
+  "original_candidate_count": 17,
+  "original_focus_candidates": 7,
+  "expanded_focus_candidates": 8,
+  "catalog_school_count": 71,
+  "hard_excluded": 24,
+  "mandatory_school_indexes": [
+    10,
+    51
+  ],
+  "community_compatible_indexes": [
+    2,
+    50,
+    56
+  ],
+  "policy_facts": {
+    "named_project|珑门": 1
+  },
+  "focus_schools": {
+    "2": {
+      "name": "龙华区行知学校（小学部）",
+      "first_stage_score": 0.1137884239701517,
+      "size_calibrated_score": 0.3561836367471267
+    },
+    "10": {
+      "name": "龙华区第三外国语学校（小学部）",
+      "first_stage_score": 0.8002912080152995,
+      "size_calibrated_score": 0.9999
+    },
+    "50": {
+      "name": "龙华区福城实验学校（小学部）",
+      "first_stage_score": 0.06825738609905267,
+      "size_calibrated_score": 0.3030576872326655
+    },
+    "51": {
+      "name": "龙华区教育科学研究院附属学校（小学部）",
+      "first_stage_score": 0.9932620029593907,
+      "size_calibrated_score": 0.9999
+    },
+    "56": {
+      "name": "龙华区观澜第二中学教育集团龙澜学校（小学部）",
+      "first_stage_score": 0.14920231088635325,
+      "size_calibrated_score": 0.3284504200794515
+    }
+  },
+  "subset_entries": [
+    {
+      "indexes": [
+        10,
+        51
+      ],
+      "in_original_active_menu": true,
+      "exact_policy_satisfiable": true,
+      "log_score": 19.060480733951916,
+      "mass_on_original_normalizer": 0.4013361810872603
+    },
+    {
+      "indexes": [
+        2,
+        10,
+        51
+      ],
+      "in_original_active_menu": true,
+      "exact_policy_satisfiable": false,
+      "log_score": 18.526002539529582,
+      "mass_on_original_normalizer": 0.23517295883743242
+    },
+    {
+      "indexes": [
+        10,
+        50,
+        51
+      ],
+      "in_original_active_menu": true,
+      "exact_policy_satisfiable": false,
+      "log_score": 18.285190175326395,
+      "mass_on_original_normalizer": 0.1848433804366365
+    },
+    {
+      "indexes": [
+        10,
+        51,
+        56
+      ],
+      "in_original_active_menu": true,
+      "exact_policy_satisfiable": true,
+      "log_score": 13.64276769382268,
+      "mass_on_original_normalizer": 0.0017808421898590273
+    },
+    {
+      "indexes": [
+        2,
+        10,
+        50,
+        51
+      ],
+      "in_original_active_menu": true,
+      "exact_policy_satisfiable": true,
+      "log_score": 18.230711980904058,
+      "mass_on_original_normalizer": 0.17504282877889954
+    },
+    {
+      "indexes": [
+        2,
+        10,
+        51,
+        56
+      ],
+      "in_original_active_menu": true,
+      "exact_policy_satisfiable": false,
+      "log_score": 13.108289499400342,
+      "mass_on_original_normalizer": 0.0010435289583836946
+    },
+    {
+      "indexes": [
+        10,
+        50,
+        51,
+        56
+      ],
+      "in_original_active_menu": false,
+      "exact_policy_satisfiable": false,
+      "log_score": 12.867477135197156,
+      "mass_on_original_normalizer": 0.000820202378728851
+    },
+    {
+      "indexes": [
+        2,
+        10,
+        50,
+        51,
+        56
+      ],
+      "in_original_active_menu": true,
+      "exact_policy_satisfiable": true,
+      "log_score": 12.812998940774815,
+      "mass_on_original_normalizer": 0.0007767145580476723
+    }
+  ],
+  "residual_mass": 3.565153480766803e-06,
+  "residual_longlan_mass_numerical_upper_bound": 1e-13,
+  "scenarios": [
+    {
+      "expand_community_combinations": false,
+      "neutralize_two_missing_pairs": false,
+      "menu_size": 17,
+      "winner_indexes": [
+        10,
+        51
+      ],
+      "winner_expected_jaccard_bounds": [
+        0.770888166655073,
+        0.7708917320085538
+      ],
+      "runner_up_indexes": [
+        2,
+        10,
+        51
+      ],
+      "runner_up_expected_jaccard_bounds": [
+        0.7285733211466447,
+        0.7285768865001255
+      ],
+      "upper_bound_any_candidate_with_an_outside_school": 0.5577412358971773,
+      "four_school_expected_jaccard_bounds": null,
+      "four_school_posterior": null,
+      "longlan_posterior_inclusion": 0.003601085706290394,
+      "fucheng_posterior_inclusion": 0.3606629237735837
+    },
+    {
+      "expand_community_combinations": true,
+      "neutralize_two_missing_pairs": false,
+      "menu_size": 18,
+      "winner_indexes": [
+        10,
+        51
+      ],
+      "winner_expected_jaccard_bounds": [
+        0.7706661656221062,
+        0.770669728053836
+      ],
+      "runner_up_indexes": [
+        2,
+        10,
+        51
+      ],
+      "runner_up_expected_jaccard_bounds": [
+        0.7283040453875894,
+        0.7283076078193192
+      ],
+      "upper_bound_any_candidate_with_an_outside_school": 0.5575573268444134,
+      "four_school_expected_jaccard_bounds": [
+        0.5413548091137582,
+        0.541358371545488
+      ],
+      "four_school_posterior": 0.0008195301981109203,
+      "longlan_posterior_inclusion": 0.004417664705919023,
+      "fucheng_posterior_inclusion": 0.3611868798143232
+    },
+    {
+      "expand_community_combinations": false,
+      "neutralize_two_missing_pairs": true,
+      "menu_size": 17,
+      "winner_indexes": [
+        10,
+        51
+      ],
+      "winner_expected_jaccard_bounds": [
+        0.6980547702629486,
+        0.6980570993387293
+      ],
+      "runner_up_indexes": [
+        2,
+        10,
+        51
+      ],
+      "runner_up_expected_jaccard_bounds": [
+        0.6819127022003949,
+        0.6819150312761756
+      ],
+      "upper_bound_any_candidate_with_an_outside_school": 0.5306185110696846,
+      "four_school_expected_jaccard_bounds": null,
+      "four_school_posterior": null,
+      "longlan_posterior_inclusion": 0.3491193823958266,
+      "fucheng_posterior_inclusion": 0.31039074452347104
+    },
+    {
+      "expand_community_combinations": true,
+      "neutralize_two_missing_pairs": true,
+      "menu_size": 18,
+      "winner_indexes": [
+        10,
+        51
+      ],
+      "winner_expected_jaccard_bounds": [
+        0.6834660487077934,
+        0.6834682062384998
+      ],
+      "runner_up_indexes": [
+        2,
+        10,
+        51
+      ],
+      "runner_up_expected_jaccard_bounds": [
+        0.6611470023428002,
+        0.6611491598735066
+      ],
+      "upper_bound_any_candidate_with_an_outside_school": 0.5283263704972231,
+      "four_school_expected_jaccard_bounds": [
+        0.6314343637976486,
+        0.631436521328355
+      ],
+      "four_school_posterior": 0.07366003620321972,
+      "longlan_posterior_inclusion": 0.397063272252524,
+      "fucheng_posterior_inclusion": 0.3611873872479476
+    }
+  ],
+  "four_school_vs_two_school_log_score_terms": {
+    "school_likelihood": -1.147981417505811,
+    "extra_school_count": -0.7050221812489543,
+    "positive_community_evidence": 0.9,
+    "negative_policy_evidence": -0.0,
+    "exact_policy_compatibility": -0.24,
+    "missing_explicit_pairs": -5.0
+  },
+  "reference_rows": {
+    "rows": 150,
+    "both": 13,
+    "fucheng_only": 0,
+    "xingzhi_only": 0,
+    "neither": 137
+  },
+  "compiled_fucheng_xingzhi_mutual_implications_verified": true,
+  "official_map_check": {
+    "district_prediction_rows": 628,
+    "district_map_rows": 627,
+    "map_fucheng_only_vs_xingzhi": 18,
+    "sealed_fucheng_only_vs_xingzhi_on_split_cohort": 0,
+    "sealed_both_on_split_cohort": 14,
+    "sealed_neither_on_split_cohort": 4,
+    "sealed_xingzhi_only_on_split_cohort": 0,
+    "map_polygon_validity": {
+      "2": false,
+      "10": false,
+      "50": true,
+      "51": true,
+      "56": true
+    },
+    "fucheng_and_longlan_contain_site_interior": true,
+    "map_semantics": "采集到的官方图在所选学校名册内的点位归属。行知和第三外国语的原始多边形几何无效；福城、龙澜的原始多边形有效。"
+  }
+}

@@ -1,0 +1,3839 @@
+{
+  "seal_sha256": "622bbf6d340c5aa142a0520c4422b46408a731582e193a5d704985d209195f59",
+  "folds": {
+    "shenzhen_pure_policy/龙华区": {
+      "conditional_subset_nodes": {
+        "author": 45,
+        "group": 43
+      },
+      "positive_negative_pairs": 164,
+      "target_sites": 628
+    },
+    "shenzhen_pure_policy/龙岗区": {
+      "conditional_subset_nodes": {
+        "author": 54,
+        "group": 49
+      },
+      "positive_negative_pairs": 175,
+      "target_sites": 1174
+    },
+    "shenzhen_pure_policy/光明区": {
+      "conditional_subset_nodes": {
+        "author": 51,
+        "group": 52
+      },
+      "positive_negative_pairs": 279,
+      "target_sites": 167
+    },
+    "shenzhen_pure_policy/坪山区": {
+      "conditional_subset_nodes": {
+        "author": 44,
+        "group": 46
+      },
+      "positive_negative_pairs": 297,
+      "target_sites": 107
+    },
+    "changsha_pure_policy/天心区": {
+      "conditional_subset_nodes": {
+        "author": 62,
+        "group": 61
+      },
+      "positive_negative_pairs": 408,
+      "target_sites": 832
+    },
+    "changsha_pure_policy/芙蓉区": {
+      "conditional_subset_nodes": {
+        "author": 58,
+        "group": 54
+      },
+      "positive_negative_pairs": 315,
+      "target_sites": 880
+    },
+    "changsha_pure_policy/雨花区": {
+      "conditional_subset_nodes": {
+        "author": 53,
+        "group": 59
+      },
+      "positive_negative_pairs": 156,
+      "target_sites": 1297
+    },
+    "changsha_pure_policy/开福区": {
+      "conditional_subset_nodes": {
+        "author": 57,
+        "group": 54
+      },
+      "positive_negative_pairs": 369,
+      "target_sites": 922
+    },
+    "hangzhou_pure_policy/拱墅区": {
+      "conditional_subset_nodes": {
+        "author": 49,
+        "group": 50
+      },
+      "positive_negative_pairs": 104,
+      "target_sites": 1304
+    },
+    "hangzhou_pure_policy/萧山区": {
+      "conditional_subset_nodes": {
+        "author": 51,
+        "group": 58
+      },
+      "positive_negative_pairs": 113,
+      "target_sites": 1255
+    },
+    "hangzhou_pure_policy/富阳区": {
+      "conditional_subset_nodes": {
+        "author": 47,
+        "group": 49
+      },
+      "positive_negative_pairs": 97,
+      "target_sites": 438
+    },
+    "hangzhou_pure_policy/临安区": {
+      "conditional_subset_nodes": {
+        "author": 53,
+        "group": 52
+      },
+      "positive_negative_pairs": 84,
+      "target_sites": 768
+    }
+  },
+  "metrics": {
+    "Pooled": {
+      "DE_GBeST_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6084,
+        "multischool_pred_records": 1124,
+        "jaccard_pct": 84.1636,
+        "precision_pct": 86.4795,
+        "recall_pct": 84.8897,
+        "exact_pct": 80.5695,
+        "rational_jaccard": "81877949/97284330",
+        "rational_exact": "24361/30236"
+      },
+      "DE_GBeST_KnownRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6069,
+        "multischool_pred_records": 1143,
+        "jaccard_pct": 84.0864,
+        "precision_pct": 86.3604,
+        "recall_pct": 84.9509,
+        "exact_pct": 80.3711,
+        "rational_jaccard": "40901437/48642165",
+        "rational_exact": "24301/30236"
+      },
+      "DEGBeST_S1_DualSetAttn": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6067,
+        "multischool_pred_records": 1087,
+        "jaccard_pct": 83.9808,
+        "precision_pct": 86.4003,
+        "recall_pct": 84.712,
+        "exact_pct": 80.3446,
+        "rational_jaccard": "326800631/389137320",
+        "rational_exact": "24293/30236"
+      },
+      "DEGBeST_S1_ObliviousOnly": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6075,
+        "multischool_pred_records": 1117,
+        "jaccard_pct": 83.9784,
+        "precision_pct": 86.2413,
+        "recall_pct": 84.6837,
+        "exact_pct": 80.4505,
+        "rational_jaccard": "152502607/181597416",
+        "rational_exact": "24325/30236"
+      },
+      "DEGBeST_S1_SketchOnly": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6053,
+        "multischool_pred_records": 1090,
+        "jaccard_pct": 83.8106,
+        "precision_pct": 86.3005,
+        "recall_pct": 84.5122,
+        "exact_pct": 80.1605,
+        "rational_jaccard": "2282967083/2723961240",
+        "rational_exact": "18178/22677"
+      },
+      "DEGBeST_S1_BaseDualGeom": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6093,
+        "multischool_pred_records": 1105,
+        "jaccard_pct": 84.1035,
+        "precision_pct": 86.4315,
+        "recall_pct": 84.8302,
+        "exact_pct": 80.6886,
+        "rational_jaccard": "229094647/272396124",
+        "rational_exact": "24397/30236"
+      },
+      "DE_GBeST_Marginal": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5910,
+        "multischool_pred_records": 1477,
+        "jaccard_pct": 83.7806,
+        "precision_pct": 85.5315,
+        "recall_pct": 87.0406,
+        "exact_pct": 78.2566,
+        "rational_jaccard": "1141075777/1361980620",
+        "rational_exact": "70985/90708"
+      },
+      "GBeST_ICML21_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6016,
+        "multischool_pred_records": 1098,
+        "jaccard_pct": 83.0654,
+        "precision_pct": 85.2867,
+        "recall_pct": 83.8149,
+        "exact_pct": 79.6556,
+        "rational_jaccard": "754223479/907987080",
+        "rational_exact": "36127/45354"
+      },
+      "GBeST_ICML21_Marginal": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5781,
+        "multischool_pred_records": 1501,
+        "jaccard_pct": 82.4365,
+        "precision_pct": 84.1693,
+        "recall_pct": 86.2699,
+        "exact_pct": 76.5533,
+        "rational_jaccard": "2245537807/2723961240",
+        "rational_exact": "17360/22677"
+      },
+      "Hybrid_SetTabM_DEGBeST_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6106,
+        "multischool_pred_records": 1106,
+        "jaccard_pct": 84.155,
+        "precision_pct": 86.3082,
+        "recall_pct": 84.89,
+        "exact_pct": 80.8429,
+        "rational_jaccard": "2292349217/2723961240",
+        "rational_exact": "73331/90708"
+      },
+      "SetTabM_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6051,
+        "multischool_pred_records": 1096,
+        "jaccard_pct": 83.3884,
+        "precision_pct": 85.574,
+        "recall_pct": 84.0627,
+        "exact_pct": 80.1175,
+        "rational_jaccard": "2271466913/2723961240",
+        "rational_exact": "72673/90708"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6080,
+        "multischool_pred_records": 1122,
+        "jaccard_pct": 84.0729,
+        "precision_pct": 86.3379,
+        "recall_pct": 84.8436,
+        "exact_pct": 80.5078,
+        "rational_jaccard": "2290111961/2723961240",
+        "rational_exact": "73027/90708"
+      },
+      "SA_SetTree_KnownRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6071,
+        "multischool_pred_records": 1170,
+        "jaccard_pct": 84.2382,
+        "precision_pct": 86.5121,
+        "recall_pct": 85.2846,
+        "exact_pct": 80.3931,
+        "rational_jaccard": "2294616461/2723961240",
+        "rational_exact": "72923/90708"
+      },
+      "SetTree_S1_DualMonoODT": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6048,
+        "multischool_pred_records": 1087,
+        "jaccard_pct": 83.7296,
+        "precision_pct": 86.1923,
+        "recall_pct": 84.4105,
+        "exact_pct": 80.0844,
+        "rational_jaccard": "380126837/453993540",
+        "rational_exact": "72643/90708"
+      },
+      "SetTree_S1_CoupledNCSet": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6043,
+        "multischool_pred_records": 1118,
+        "jaccard_pct": 83.394,
+        "precision_pct": 85.547,
+        "recall_pct": 84.1715,
+        "exact_pct": 80.0172,
+        "rational_jaccard": "18028733/21618740",
+        "rational_exact": "12097/15118"
+      },
+      "SA_SetTree_Marginal": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5959,
+        "multischool_pred_records": 1358,
+        "jaccard_pct": 83.87,
+        "precision_pct": 85.8341,
+        "recall_pct": 86.3954,
+        "exact_pct": 78.9159,
+        "rational_jaccard": "2284585531/2723961240",
+        "rational_exact": "23861/30236"
+      },
+      "Fair_CatBoost_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6051,
+        "multischool_pred_records": 1081,
+        "jaccard_pct": 83.5909,
+        "precision_pct": 85.8929,
+        "recall_pct": 84.286,
+        "exact_pct": 80.1241,
+        "rational_jaccard": "2276984119/2723961240",
+        "rational_exact": "72679/90708"
+      },
+      "Fair_LGBM_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6066,
+        "multischool_pred_records": 1056,
+        "jaccard_pct": 83.6641,
+        "precision_pct": 86.093,
+        "recall_pct": 84.3223,
+        "exact_pct": 80.2994,
+        "rational_jaccard": "151931855/181597416",
+        "rational_exact": "36419/45354"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6090,
+        "multischool_pred_records": 1063,
+        "jaccard_pct": 83.9398,
+        "precision_pct": 86.2926,
+        "recall_pct": 84.5933,
+        "exact_pct": 80.6235,
+        "rational_jaccard": "2722010/3242811",
+        "rational_exact": "18283/22677"
+      },
+      "Fair_LambdaMART_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6065,
+        "multischool_pred_records": 1139,
+        "jaccard_pct": 83.835,
+        "precision_pct": 85.9912,
+        "recall_pct": 84.7127,
+        "exact_pct": 80.3193,
+        "rational_jaccard": "761210903/907987080",
+        "rational_exact": "18214/22677"
+      },
+      "Hybrid_SetTabM_SASetTree_AutoRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6108,
+        "multischool_pred_records": 1106,
+        "jaccard_pct": 84.1542,
+        "precision_pct": 86.3685,
+        "recall_pct": 84.8686,
+        "exact_pct": 80.8782,
+        "rational_jaccard": "254703231/302662360",
+        "rational_exact": "73363/90708"
+      },
+      "SetTabM_KnownRegime": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6035,
+        "multischool_pred_records": 1125,
+        "jaccard_pct": 83.3477,
+        "precision_pct": 85.4918,
+        "recall_pct": 84.2346,
+        "exact_pct": 79.9059,
+        "rational_jaccard": "2702809/3242811",
+        "rational_exact": "72481/90708"
+      },
+      "B3_HistGBDT": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5728,
+        "multischool_pred_records": 1591,
+        "jaccard_pct": 82.1658,
+        "precision_pct": 83.8882,
+        "recall_pct": 86.6852,
+        "exact_pct": 75.8588,
+        "rational_jaccard": "2238164393/2723961240",
+        "rational_exact": "34405/45354"
+      },
+      "B0_PolicyOnly": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 5379,
+        "multischool_pred_records": 854,
+        "jaccard_pct": 74.957,
+        "precision_pct": 79.0575,
+        "recall_pct": 75.3097,
+        "exact_pct": 71.2729,
+        "rational_jaccard": "39265399/52383870",
+        "rational_exact": "323251/453540"
+      },
+      "BaseScore": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6050,
+        "multischool_pred_records": 1100,
+        "jaccard_pct": 83.3495,
+        "precision_pct": 85.5392,
+        "recall_pct": 84.023,
+        "exact_pct": 80.1043,
+        "rational_jaccard": "454081571/544792248",
+        "rational_exact": "72661/90708"
+      },
+      "AuthorGBeST": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6041,
+        "multischool_pred_records": 1101,
+        "jaccard_pct": 83.1995,
+        "precision_pct": 85.3661,
+        "recall_pct": 83.8752,
+        "exact_pct": 79.9918,
+        "rational_jaccard": "755440669/907987080",
+        "rational_exact": "72559/90708"
+      },
+      "GroupGBeST": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6043,
+        "multischool_pred_records": 1100,
+        "jaccard_pct": 83.2393,
+        "precision_pct": 85.4124,
+        "recall_pct": 83.9149,
+        "exact_pct": 80.0183,
+        "rational_jaccard": "2267407273/2723961240",
+        "rational_exact": "72583/90708"
+      },
+      "Committee3": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6089,
+        "multischool_pred_records": 1110,
+        "jaccard_pct": 84.1615,
+        "precision_pct": 86.466,
+        "recall_pct": 84.8971,
+        "exact_pct": 80.6268,
+        "rational_jaccard": "764175553/907987080",
+        "rational_exact": "73135/90708"
+      },
+      "Committee4_BaseScore": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6098,
+        "multischool_pred_records": 1117,
+        "jaccard_pct": 84.2115,
+        "precision_pct": 86.4748,
+        "recall_pct": 84.9242,
+        "exact_pct": 80.7393,
+        "rational_jaccard": "114694451/136198062",
+        "rational_exact": "73237/90708"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6100,
+        "multischool_pred_records": 1118,
+        "jaccard_pct": 84.2446,
+        "precision_pct": 86.5024,
+        "recall_pct": 84.9683,
+        "exact_pct": 80.7724,
+        "rational_jaccard": "57369748/68099031",
+        "rational_exact": "73267/90708"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 7675,
+        "groups": 7559,
+        "exact_full_groups": 6100,
+        "multischool_pred_records": 1118,
+        "jaccard_pct": 84.2497,
+        "precision_pct": 86.5024,
+        "recall_pct": 84.9798,
+        "exact_pct": 80.7724,
+        "rational_jaccard": "114746503/136198062",
+        "rational_exact": "73267/90708"
+      }
+    },
+    "Unknown": {
+      "DE_GBeST_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3360,
+        "multischool_pred_records": 584,
+        "jaccard_pct": 77.7805,
+        "precision_pct": 80.2996,
+        "recall_pct": 78.5132,
+        "exact_pct": 74.0606,
+        "rational_jaccard": "53044813/68198130",
+        "rational_exact": "20183/27252"
+      },
+      "DE_GBeST_KnownRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3345,
+        "multischool_pred_records": 603,
+        "jaccard_pct": 77.652,
+        "precision_pct": 80.1015,
+        "recall_pct": 78.6152,
+        "exact_pct": 73.7304,
+        "rational_jaccard": "35304817/45465420",
+        "rational_exact": "20093/27252"
+      },
+      "DEGBeST_S1_DualSetAttn": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3351,
+        "multischool_pred_records": 556,
+        "jaccard_pct": 77.5827,
+        "precision_pct": 80.1678,
+        "recall_pct": 78.3385,
+        "exact_pct": 73.8625,
+        "rational_jaccard": "141093233/181861680",
+        "rational_exact": "20129/27252"
+      },
+      "DEGBeST_S1_ObliviousOnly": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3350,
+        "multischool_pred_records": 576,
+        "jaccard_pct": 77.4613,
+        "precision_pct": 79.9033,
+        "recall_pct": 78.1594,
+        "exact_pct": 73.8405,
+        "rational_jaccard": "36224339/46764432",
+        "rational_exact": "20123/27252"
+      },
+      "DEGBeST_S1_SketchOnly": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3336,
+        "multischool_pred_records": 558,
+        "jaccard_pct": 77.2884,
+        "precision_pct": 80.0017,
+        "recall_pct": 77.9951,
+        "exact_pct": 73.5341,
+        "rational_jaccard": "60239123/77940720",
+        "rational_exact": "40079/54504"
+      },
+      "DEGBeST_S1_BaseDualGeom": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3369,
+        "multischool_pred_records": 565,
+        "jaccard_pct": 77.6805,
+        "precision_pct": 80.2198,
+        "recall_pct": 78.4142,
+        "exact_pct": 74.2588,
+        "rational_jaccard": "127143941/163675512",
+        "rational_exact": "20237/27252"
+      },
+      "DE_GBeST_Marginal": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3193,
+        "multischool_pred_records": 945,
+        "jaccard_pct": 77.2239,
+        "precision_pct": 78.7182,
+        "recall_pct": 82.1847,
+        "exact_pct": 70.3655,
+        "rational_jaccard": "70220323/90930840",
+        "rational_exact": "1598/2271"
+      },
+      "GBeST_ICML21_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3291,
+        "multischool_pred_records": 557,
+        "jaccard_pct": 75.9419,
+        "precision_pct": 78.3146,
+        "recall_pct": 76.7135,
+        "exact_pct": 72.5176,
+        "rational_jaccard": "1242983197/1636755120",
+        "rational_exact": "13175/18168"
+      },
+      "GBeST_ICML21_Marginal": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3064,
+        "multischool_pred_records": 969,
+        "jaccard_pct": 74.9869,
+        "precision_pct": 76.4512,
+        "recall_pct": 80.9019,
+        "exact_pct": 67.5308,
+        "rational_jaccard": "1227352067/1636755120",
+        "rational_exact": "12269/18168"
+      },
+      "Hybrid_SetTabM_DEGBeST_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3382,
+        "multischool_pred_records": 566,
+        "jaccard_pct": 77.7809,
+        "precision_pct": 80.0293,
+        "recall_pct": 78.5285,
+        "exact_pct": 74.5303,
+        "rational_jaccard": "424360799/545585040",
+        "rational_exact": "20311/27252"
+      },
+      "SetTabM_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3327,
+        "multischool_pred_records": 556,
+        "jaccard_pct": 76.4904,
+        "precision_pct": 78.7927,
+        "recall_pct": 77.1369,
+        "exact_pct": 73.3084,
+        "rational_jaccard": "417319951/545585040",
+        "rational_exact": "9989/13626"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3355,
+        "multischool_pred_records": 581,
+        "jaccard_pct": 77.6075,
+        "precision_pct": 80.053,
+        "recall_pct": 78.4145,
+        "exact_pct": 73.9248,
+        "rational_jaccard": "423414847/545585040",
+        "rational_exact": "10073/13626"
+      },
+      "SA_SetTree_KnownRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3346,
+        "multischool_pred_records": 629,
+        "jaccard_pct": 77.8827,
+        "precision_pct": 80.3429,
+        "recall_pct": 79.1484,
+        "exact_pct": 73.734,
+        "rational_jaccard": "424916347/545585040",
+        "rational_exact": "3349/4542"
+      },
+      "SetTree_S1_DualMonoODT": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3331,
+        "multischool_pred_records": 555,
+        "jaccard_pct": 77.1426,
+        "precision_pct": 79.8107,
+        "recall_pct": 77.8148,
+        "exact_pct": 73.3964,
+        "rational_jaccard": "631317671/818377560",
+        "rational_exact": "10001/13626"
+      },
+      "SetTree_S1_CoupledNCSet": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3318,
+        "multischool_pred_records": 577,
+        "jaccard_pct": 76.4997,
+        "precision_pct": 78.7588,
+        "recall_pct": 77.318,
+        "exact_pct": 73.1304,
+        "rational_jaccard": "626056649/818377560",
+        "rational_exact": "39859/54504"
+      },
+      "SA_SetTree_Marginal": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3242,
+        "multischool_pred_records": 826,
+        "jaccard_pct": 77.3542,
+        "precision_pct": 79.2036,
+        "recall_pct": 81.0852,
+        "exact_pct": 71.4516,
+        "rational_jaccard": "1266099491/1636755120",
+        "rational_exact": "4868/6813"
+      },
+      "Fair_CatBoost_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3327,
+        "multischool_pred_records": 541,
+        "jaccard_pct": 76.8495,
+        "precision_pct": 79.3454,
+        "recall_pct": 77.5305,
+        "exact_pct": 73.3414,
+        "rational_jaccard": "1257837419/1636755120",
+        "rational_exact": "19987/27252"
+      },
+      "Fair_LGBM_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3343,
+        "multischool_pred_records": 517,
+        "jaccard_pct": 76.9823,
+        "precision_pct": 79.6785,
+        "recall_pct": 77.6019,
+        "exact_pct": 73.6551,
+        "rational_jaccard": "36000323/46764432",
+        "rational_exact": "40145/54504"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3366,
+        "multischool_pred_records": 523,
+        "jaccard_pct": 77.4448,
+        "precision_pct": 80.0253,
+        "recall_pct": 78.0567,
+        "exact_pct": 74.1872,
+        "rational_jaccard": "63379097/81837756",
+        "rational_exact": "40435/54504"
+      },
+      "Fair_LambdaMART_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3345,
+        "multischool_pred_records": 601,
+        "jaccard_pct": 77.3144,
+        "precision_pct": 79.531,
+        "recall_pct": 78.3067,
+        "exact_pct": 73.7432,
+        "rational_jaccard": "1265446969/1636755120",
+        "rational_exact": "40193/54504"
+      },
+      "Hybrid_SetTabM_SASetTree_AutoRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3384,
+        "multischool_pred_records": 566,
+        "jaccard_pct": 77.765,
+        "precision_pct": 80.1149,
+        "recall_pct": 78.4781,
+        "exact_pct": 74.5743,
+        "rational_jaccard": "181831717/233822160",
+        "rational_exact": "20323/27252"
+      },
+      "SetTabM_KnownRegime": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3312,
+        "multischool_pred_records": 586,
+        "jaccard_pct": 76.4337,
+        "precision_pct": 78.6558,
+        "recall_pct": 77.434,
+        "exact_pct": 72.9781,
+        "rational_jaccard": "31275817/40918878",
+        "rational_exact": "4972/6813"
+      },
+      "B3_HistGBDT": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3011,
+        "multischool_pred_records": 1059,
+        "jaccard_pct": 74.5291,
+        "precision_pct": 75.9761,
+        "recall_pct": 81.5784,
+        "exact_pct": 66.3749,
+        "rational_jaccard": "135539837/181861680",
+        "rational_exact": "12059/18168"
+      },
+      "B0_PolicyOnly": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 2662,
+        "multischool_pred_records": 322,
+        "jaccard_pct": 62.5246,
+        "precision_pct": 67.9293,
+        "recall_pct": 62.6395,
+        "exact_pct": 58.7355,
+        "rational_jaccard": "4920071/7869015",
+        "rational_exact": "80033/136260"
+      },
+      "BaseScore": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3326,
+        "multischool_pred_records": 560,
+        "jaccard_pct": 76.4257,
+        "precision_pct": 78.7347,
+        "recall_pct": 77.0708,
+        "exact_pct": 73.2864,
+        "rational_jaccard": "250180159/327351024",
+        "rational_exact": "4993/6813"
+      },
+      "AuthorGBeST": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3317,
+        "multischool_pred_records": 561,
+        "jaccard_pct": 76.176,
+        "precision_pct": 78.4467,
+        "recall_pct": 76.8249,
+        "exact_pct": 73.0992,
+        "rational_jaccard": "178116421/233822160",
+        "rational_exact": "19921/27252"
+      },
+      "GroupGBeST": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3319,
+        "multischool_pred_records": 560,
+        "jaccard_pct": 76.2423,
+        "precision_pct": 78.5237,
+        "recall_pct": 76.8909,
+        "exact_pct": 73.1433,
+        "rational_jaccard": "178271459/233822160",
+        "rational_exact": "19933/27252"
+      },
+      "Committee3": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3365,
+        "multischool_pred_records": 570,
+        "jaccard_pct": 77.777,
+        "precision_pct": 80.2772,
+        "recall_pct": 78.5256,
+        "exact_pct": 74.156,
+        "rational_jaccard": "1273019599/1636755120",
+        "rational_exact": "20209/27252"
+      },
+      "Committee4_BaseScore": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3374,
+        "multischool_pred_records": 577,
+        "jaccard_pct": 77.8603,
+        "precision_pct": 80.2919,
+        "recall_pct": 78.5706,
+        "exact_pct": 74.3432,
+        "rational_jaccard": "31859549/40918878",
+        "rational_exact": "5065/6813"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3376,
+        "multischool_pred_records": 578,
+        "jaccard_pct": 77.9153,
+        "precision_pct": 80.3378,
+        "recall_pct": 78.644,
+        "exact_pct": 74.3982,
+        "rational_jaccard": "63764143/81837756",
+        "rational_exact": "20275/27252"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 4604,
+        "groups": 4542,
+        "exact_full_groups": 3376,
+        "multischool_pred_records": 578,
+        "jaccard_pct": 77.9239,
+        "precision_pct": 80.3378,
+        "recall_pct": 78.6632,
+        "exact_pct": 74.3982,
+        "rational_jaccard": "10628525/13639626",
+        "rational_exact": "20275/27252"
+      }
+    },
+    "Shenzhen": {
+      "DE_GBeST_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1417,
+        "multischool_pred_records": 1106,
+        "jaccard_pct": 81.5564,
+        "precision_pct": 88.9058,
+        "recall_pct": 84.0815,
+        "exact_pct": 69.6314,
+        "rational_jaccard": "42719983/52380900",
+        "rational_exact": "1417/2035"
+      },
+      "DE_GBeST_KnownRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1396,
+        "multischool_pred_records": 1108,
+        "jaccard_pct": 80.6064,
+        "precision_pct": 87.8002,
+        "recall_pct": 83.2773,
+        "exact_pct": 68.5995,
+        "rational_jaccard": "42222343/52380900",
+        "rational_exact": "1396/2035"
+      },
+      "DEGBeST_S1_DualSetAttn": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1400,
+        "multischool_pred_records": 1069,
+        "jaccard_pct": 80.8776,
+        "precision_pct": 88.6116,
+        "recall_pct": 83.4215,
+        "exact_pct": 68.7961,
+        "rational_jaccard": "84728801/104761800",
+        "rational_exact": "280/407"
+      },
+      "DEGBeST_S1_ObliviousOnly": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1423,
+        "multischool_pred_records": 1100,
+        "jaccard_pct": 81.6303,
+        "precision_pct": 88.783,
+        "recall_pct": 84.1028,
+        "exact_pct": 69.9263,
+        "rational_jaccard": "7981625/9777768",
+        "rational_exact": "1423/2035"
+      },
+      "DEGBeST_S1_SketchOnly": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1391,
+        "multischool_pred_records": 1073,
+        "jaccard_pct": 80.5114,
+        "precision_pct": 88.5071,
+        "recall_pct": 82.9703,
+        "exact_pct": 68.3538,
+        "rational_jaccard": "590416223/733332600",
+        "rational_exact": "1391/2035"
+      },
+      "DEGBeST_S1_BaseDualGeom": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1420,
+        "multischool_pred_records": 1090,
+        "jaccard_pct": 81.1122,
+        "precision_pct": 88.5066,
+        "recall_pct": 83.7132,
+        "exact_pct": 69.7789,
+        "rational_jaccard": "14870551/18333315",
+        "rational_exact": "284/407"
+      },
+      "DE_GBeST_Marginal": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1334,
+        "multischool_pred_records": 1242,
+        "jaccard_pct": 80.0603,
+        "precision_pct": 85.4581,
+        "recall_pct": 87.0673,
+        "exact_pct": 65.5528,
+        "rational_jaccard": "146777051/183333150",
+        "rational_exact": "1334/2035"
+      },
+      "GBeST_ICML21_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1402,
+        "multischool_pred_records": 1082,
+        "jaccard_pct": 80.1843,
+        "precision_pct": 87.1822,
+        "recall_pct": 82.8452,
+        "exact_pct": 68.8943,
+        "rational_jaccard": "65335273/81481400",
+        "rational_exact": "1402/2035"
+      },
+      "GBeST_ICML21_Marginal": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1276,
+        "multischool_pred_records": 1253,
+        "jaccard_pct": 78.278,
+        "precision_pct": 83.6825,
+        "recall_pct": 87.124,
+        "exact_pct": 62.7027,
+        "rational_jaccard": "574037977/733332600",
+        "rational_exact": "116/185"
+      },
+      "Hybrid_SetTabM_DEGBeST_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1435,
+        "multischool_pred_records": 1091,
+        "jaccard_pct": 81.4918,
+        "precision_pct": 88.2615,
+        "recall_pct": 84.1239,
+        "exact_pct": 70.516,
+        "rational_jaccard": "597606167/733332600",
+        "rational_exact": "287/407"
+      },
+      "SetTabM_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1435,
+        "multischool_pred_records": 1079,
+        "jaccard_pct": 81.3142,
+        "precision_pct": 88.2042,
+        "recall_pct": 83.6961,
+        "exact_pct": 70.516,
+        "rational_jaccard": "596303423/733332600",
+        "rational_exact": "287/407"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1409,
+        "multischool_pred_records": 1106,
+        "jaccard_pct": 81.1049,
+        "precision_pct": 88.2653,
+        "recall_pct": 83.8449,
+        "exact_pct": 69.2383,
+        "rational_jaccard": "594768311/733332600",
+        "rational_exact": "1409/2035"
+      },
+      "SA_SetTree_KnownRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1408,
+        "multischool_pred_records": 1105,
+        "jaccard_pct": 81.0721,
+        "precision_pct": 88.2653,
+        "recall_pct": 83.8121,
+        "exact_pct": 69.1892,
+        "rational_jaccard": "594528071/733332600",
+        "rational_exact": "128/185"
+      },
+      "SetTree_S1_DualMonoODT": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1381,
+        "multischool_pred_records": 1072,
+        "jaccard_pct": 80.0263,
+        "precision_pct": 87.8964,
+        "recall_pct": 82.4572,
+        "exact_pct": 67.8624,
+        "rational_jaccard": "48904901/61111050",
+        "rational_exact": "1381/2035"
+      },
+      "SetTree_S1_CoupledNCSet": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1434,
+        "multischool_pred_records": 1099,
+        "jaccard_pct": 81.6832,
+        "precision_pct": 88.5504,
+        "recall_pct": 84.3747,
+        "exact_pct": 70.4668,
+        "rational_jaccard": "4754043/5820100",
+        "rational_exact": "1434/2035"
+      },
+      "SA_SetTree_Marginal": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1337,
+        "multischool_pred_records": 1194,
+        "jaccard_pct": 79.7124,
+        "precision_pct": 85.9272,
+        "recall_pct": 85.7025,
+        "exact_pct": 65.7002,
+        "rational_jaccard": "584557201/733332600",
+        "rational_exact": "1337/2035"
+      },
+      "Fair_CatBoost_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1400,
+        "multischool_pred_records": 1065,
+        "jaccard_pct": 80.2975,
+        "precision_pct": 87.5952,
+        "recall_pct": 82.7564,
+        "exact_pct": 68.7961,
+        "rational_jaccard": "588847669/733332600",
+        "rational_exact": "280/407"
+      },
+      "Fair_LGBM_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1413,
+        "multischool_pred_records": 1039,
+        "jaccard_pct": 80.6308,
+        "precision_pct": 88.449,
+        "recall_pct": 82.9772,
+        "exact_pct": 69.4349,
+        "rational_jaccard": "7883891/9777768",
+        "rational_exact": "1413/2035"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1419,
+        "multischool_pred_records": 1046,
+        "jaccard_pct": 80.6722,
+        "precision_pct": 88.183,
+        "recall_pct": 82.9522,
+        "exact_pct": 69.7297,
+        "rational_jaccard": "46952/58201",
+        "rational_exact": "129/185"
+      },
+      "Fair_LambdaMART_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1421,
+        "multischool_pred_records": 1122,
+        "jaccard_pct": 81.4621,
+        "precision_pct": 88.1936,
+        "recall_pct": 84.5749,
+        "exact_pct": 69.828,
+        "rational_jaccard": "66376461/81481400",
+        "rational_exact": "1421/2035"
+      },
+      "Hybrid_SetTabM_SASetTree_AutoRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1440,
+        "multischool_pred_records": 1090,
+        "jaccard_pct": 81.5792,
+        "precision_pct": 88.5753,
+        "recall_pct": 84.1097,
+        "exact_pct": 70.7617,
+        "rational_jaccard": "199415563/244444200",
+        "rational_exact": "288/407"
+      },
+      "SetTabM_KnownRegime": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1418,
+        "multischool_pred_records": 1086,
+        "jaccard_pct": 80.6063,
+        "precision_pct": 87.3336,
+        "recall_pct": 83.2782,
+        "exact_pct": 69.6806,
+        "rational_jaccard": "938273/1164020",
+        "rational_exact": "1418/2035"
+      },
+      "B3_HistGBDT": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1275,
+        "multischool_pred_records": 1246,
+        "jaccard_pct": 78.1718,
+        "precision_pct": 83.5378,
+        "recall_pct": 86.6273,
+        "exact_pct": 62.6536,
+        "rational_jaccard": "573259151/733332600",
+        "rational_exact": "255/407"
+      },
+      "B0_PolicyOnly": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1232,
+        "multischool_pred_records": 839,
+        "jaccard_pct": 72.9231,
+        "precision_pct": 86.9505,
+        "recall_pct": 74.1348,
+        "exact_pct": 60.5405,
+        "rational_jaccard": "20568047/28205100",
+        "rational_exact": "112/185"
+      },
+      "BaseScore": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1434,
+        "multischool_pred_records": 1083,
+        "jaccard_pct": 81.1698,
+        "precision_pct": 88.0748,
+        "recall_pct": 83.5487,
+        "exact_pct": 70.4668,
+        "rational_jaccard": "119048873/146666520",
+        "rational_exact": "1434/2035"
+      },
+      "AuthorGBeST": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1436,
+        "multischool_pred_records": 1085,
+        "jaccard_pct": 81.1286,
+        "precision_pct": 87.9479,
+        "recall_pct": 83.5156,
+        "exact_pct": 70.5651,
+        "rational_jaccard": "198314099/244444200",
+        "rational_exact": "1436/2035"
+      },
+      "GroupGBeST": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1436,
+        "multischool_pred_records": 1084,
+        "jaccard_pct": 81.1783,
+        "precision_pct": 88.0216,
+        "recall_pct": 83.5647,
+        "exact_pct": 70.5651,
+        "rational_jaccard": "595306843/733332600",
+        "rational_exact": "1436/2035"
+      },
+      "Committee3": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1416,
+        "multischool_pred_records": 1092,
+        "jaccard_pct": 81.2867,
+        "precision_pct": 88.5938,
+        "recall_pct": 83.8472,
+        "exact_pct": 69.5823,
+        "rational_jaccard": "198700643/244444200",
+        "rational_exact": "1416/2035"
+      },
+      "Committee4_BaseScore": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1426,
+        "multischool_pred_records": 1099,
+        "jaccard_pct": 81.5462,
+        "precision_pct": 88.7002,
+        "recall_pct": 84.0213,
+        "exact_pct": 70.0737,
+        "rational_jaccard": "59800483/73333260",
+        "rational_exact": "1426/2035"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1427,
+        "multischool_pred_records": 1100,
+        "jaccard_pct": 81.5953,
+        "precision_pct": 88.7289,
+        "recall_pct": 84.1114,
+        "exact_pct": 70.1229,
+        "rational_jaccard": "59836519/73333260",
+        "rational_exact": "1427/2035"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 2035,
+        "groups": 2035,
+        "exact_full_groups": 1427,
+        "multischool_pred_records": 1100,
+        "jaccard_pct": 81.6144,
+        "precision_pct": 88.7289,
+        "recall_pct": 84.1544,
+        "exact_pct": 70.1229,
+        "rational_jaccard": "59850533/73333260",
+        "rational_exact": "1427/2035"
+      }
+    },
+    "Changsha": {
+      "DE_GBeST_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3298,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.9386,
+        "precision_pct": 87.9918,
+        "recall_pct": 87.9918,
+        "exact_pct": 87.8323,
+        "rational_jaccard": "401/456",
+        "rational_exact": "13217/15048"
+      },
+      "DE_GBeST_KnownRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3301,
+        "multischool_pred_records": 16,
+        "jaccard_pct": 88.0449,
+        "precision_pct": 88.0981,
+        "recall_pct": 88.1247,
+        "exact_pct": 87.912,
+        "rational_jaccard": "13249/15048",
+        "rational_exact": "13229/15048"
+      },
+      "DEGBeST_S1_DualSetAttn": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3298,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.9386,
+        "precision_pct": 87.9918,
+        "recall_pct": 87.9918,
+        "exact_pct": 87.8323,
+        "rational_jaccard": "401/456",
+        "rational_exact": "13217/15048"
+      },
+      "DEGBeST_S1_ObliviousOnly": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3291,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.7525,
+        "precision_pct": 87.8057,
+        "recall_pct": 87.8057,
+        "exact_pct": 87.6462,
+        "rational_jaccard": "695/792",
+        "rational_exact": "1199/1368"
+      },
+      "DEGBeST_S1_SketchOnly": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3296,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.8876,
+        "precision_pct": 87.9408,
+        "recall_pct": 87.9408,
+        "exact_pct": 87.7813,
+        "rational_jaccard": "9919/11286",
+        "rational_exact": "9907/11286"
+      },
+      "DEGBeST_S1_BaseDualGeom": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0449,
+        "precision_pct": 88.0981,
+        "recall_pct": 88.0981,
+        "exact_pct": 87.9386,
+        "rational_jaccard": "13249/15048",
+        "rational_exact": "401/456"
+      },
+      "DE_GBeST_Marginal": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3283,
+        "multischool_pred_records": 58,
+        "jaccard_pct": 88.0449,
+        "precision_pct": 88.0981,
+        "recall_pct": 88.6253,
+        "exact_pct": 87.4114,
+        "rational_jaccard": "13249/15048",
+        "rational_exact": "39461/45144"
+      },
+      "GBeST_ICML21_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3264,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 86.9927,
+        "precision_pct": 87.0326,
+        "recall_pct": 87.0459,
+        "exact_pct": 86.8997,
+        "rational_jaccard": "4909/5643",
+        "rational_exact": "19615/22572"
+      },
+      "GBeST_ICML21_Marginal": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3246,
+        "multischool_pred_records": 45,
+        "jaccard_pct": 86.9329,
+        "precision_pct": 86.9861,
+        "recall_pct": 87.3782,
+        "exact_pct": 86.4345,
+        "rational_jaccard": "39245/45144",
+        "rational_exact": "9755/11286"
+      },
+      "Hybrid_SetTabM_DEGBeST_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3300,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.943,
+        "precision_pct": 87.9829,
+        "recall_pct": 87.9962,
+        "exact_pct": 87.85,
+        "rational_jaccard": "39701/45144",
+        "rational_exact": "39659/45144"
+      },
+      "SetTabM_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3284,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.5222,
+        "precision_pct": 87.562,
+        "recall_pct": 87.5753,
+        "exact_pct": 87.4291,
+        "rational_jaccard": "39511/45144",
+        "rational_exact": "39469/45144"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3307,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1601,
+        "precision_pct": 88.2133,
+        "recall_pct": 88.2133,
+        "exact_pct": 88.0538,
+        "rational_jaccard": "39799/45144",
+        "rational_exact": "39751/45144"
+      },
+      "SA_SetTree_KnownRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3290,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 88.0715,
+        "precision_pct": 88.1247,
+        "recall_pct": 88.4791,
+        "exact_pct": 87.6108,
+        "rational_jaccard": "13253/15048",
+        "rational_exact": "39551/45144"
+      },
+      "SetTree_S1_DualMonoODT": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3303,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0538,
+        "precision_pct": 88.1069,
+        "recall_pct": 88.1069,
+        "exact_pct": 87.9475,
+        "rational_jaccard": "39751/45144",
+        "rational_exact": "39703/45144"
+      },
+      "SetTree_S1_CoupledNCSet": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3247,
+        "multischool_pred_records": 14,
+        "jaccard_pct": 86.5763,
+        "precision_pct": 86.6295,
+        "recall_pct": 86.6427,
+        "exact_pct": 86.4567,
+        "rational_jaccard": "3257/3762",
+        "rational_exact": "6505/7524"
+      },
+      "SA_SetTree_Marginal": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3306,
+        "multischool_pred_records": 17,
+        "jaccard_pct": 88.1956,
+        "precision_pct": 88.2487,
+        "recall_pct": 88.293,
+        "exact_pct": 88.0449,
+        "rational_jaccard": "39815/45144",
+        "rational_exact": "13249/15048"
+      },
+      "Fair_CatBoost_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3297,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.8943,
+        "precision_pct": 87.9475,
+        "recall_pct": 87.9475,
+        "exact_pct": 87.788,
+        "rational_jaccard": "39679/45144",
+        "rational_exact": "39631/45144"
+      },
+      "Fair_LGBM_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3299,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.9009,
+        "precision_pct": 87.9541,
+        "recall_pct": 87.9541,
+        "exact_pct": 87.7946,
+        "rational_jaccard": "19841/22572",
+        "rational_exact": "1043/1188"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 14,
+        "jaccard_pct": 88.0073,
+        "precision_pct": 88.0604,
+        "recall_pct": 88.0737,
+        "exact_pct": 87.8876,
+        "rational_jaccard": "19865/22572",
+        "rational_exact": "9919/11286"
+      },
+      "Fair_LambdaMART_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3289,
+        "multischool_pred_records": 14,
+        "jaccard_pct": 87.7149,
+        "precision_pct": 87.768,
+        "recall_pct": 87.7813,
+        "exact_pct": 87.5953,
+        "rational_jaccard": "19799/22572",
+        "rational_exact": "4943/5643"
+      },
+      "Hybrid_SetTabM_SASetTree_AutoRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3301,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.9873,
+        "precision_pct": 88.0272,
+        "recall_pct": 88.0405,
+        "exact_pct": 87.8943,
+        "rational_jaccard": "3611/4104",
+        "rational_exact": "39679/45144"
+      },
+      "SetTabM_KnownRegime": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3284,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.5222,
+        "precision_pct": 87.562,
+        "recall_pct": 87.5753,
+        "exact_pct": 87.4291,
+        "rational_jaccard": "39511/45144",
+        "rational_exact": "39469/45144"
+      },
+      "B3_HistGBDT": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3267,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.0858,
+        "precision_pct": 87.1256,
+        "recall_pct": 87.1389,
+        "exact_pct": 86.9927,
+        "rational_jaccard": "1787/2052",
+        "rational_exact": "4909/5643"
+      },
+      "B0_PolicyOnly": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 2889,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 77.1137,
+        "precision_pct": 77.1536,
+        "recall_pct": 77.1668,
+        "exact_pct": 77.0206,
+        "rational_jaccard": "174061/225720",
+        "rational_exact": "173851/225720"
+      },
+      "BaseScore": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3284,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.5222,
+        "precision_pct": 87.562,
+        "recall_pct": 87.5753,
+        "exact_pct": 87.4291,
+        "rational_jaccard": "39511/45144",
+        "rational_exact": "39469/45144"
+      },
+      "AuthorGBeST": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3273,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.243,
+        "precision_pct": 87.2829,
+        "recall_pct": 87.2962,
+        "exact_pct": 87.15,
+        "rational_jaccard": "39385/45144",
+        "rational_exact": "39343/45144"
+      },
+      "GroupGBeST": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3274,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.2696,
+        "precision_pct": 87.3095,
+        "recall_pct": 87.3228,
+        "exact_pct": 87.1766,
+        "rational_jaccard": "39397/45144",
+        "rational_exact": "39355/45144"
+      },
+      "Committee3": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3304,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0804,
+        "precision_pct": 88.1335,
+        "recall_pct": 88.1335,
+        "exact_pct": 87.974,
+        "rational_jaccard": "39763/45144",
+        "rational_exact": "39715/45144"
+      },
+      "Committee4_BaseScore": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0139,
+        "precision_pct": 88.0671,
+        "recall_pct": 88.0671,
+        "exact_pct": 87.9076,
+        "rational_jaccard": "39733/45144",
+        "rational_exact": "39685/45144"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0272,
+        "precision_pct": 88.0804,
+        "recall_pct": 88.0804,
+        "exact_pct": 87.9209,
+        "rational_jaccard": "39739/45144",
+        "rational_exact": "2089/2376"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0272,
+        "precision_pct": 88.0804,
+        "recall_pct": 88.0804,
+        "exact_pct": 87.9209,
+        "rational_jaccard": "39739/45144",
+        "rational_exact": "2089/2376"
+      }
+    },
+    "Hangzhou": {
+      "DE_GBeST_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1369,
+        "multischool_pred_records": 5,
+        "jaccard_pct": 79.1146,
+        "precision_pct": 80.4484,
+        "recall_pct": 79.1998,
+        "exact_pct": 77.6958,
+        "rational_jaccard": "697/881",
+        "rational_exact": "1369/1762"
+      },
+      "DE_GBeST_KnownRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1372,
+        "multischool_pred_records": 19,
+        "jaccard_pct": 79.6538,
+        "precision_pct": 80.9875,
+        "recall_pct": 80.1078,
+        "exact_pct": 77.8661,
+        "rational_jaccard": "2807/3524",
+        "rational_exact": "686/881"
+      },
+      "DEGBeST_S1_DualSetAttn": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1369,
+        "multischool_pred_records": 5,
+        "jaccard_pct": 79.1146,
+        "precision_pct": 80.4484,
+        "recall_pct": 79.1998,
+        "exact_pct": 77.6958,
+        "rational_jaccard": "697/881",
+        "rational_exact": "1369/1762"
+      },
+      "DEGBeST_S1_ObliviousOnly": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1361,
+        "multischool_pred_records": 4,
+        "jaccard_pct": 78.6322,
+        "precision_pct": 79.9659,
+        "recall_pct": 78.689,
+        "exact_pct": 77.2418,
+        "rational_jaccard": "2771/3524",
+        "rational_exact": "1361/1762"
+      },
+      "DEGBeST_S1_SketchOnly": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1366,
+        "multischool_pred_records": 4,
+        "jaccard_pct": 78.916,
+        "precision_pct": 80.2497,
+        "recall_pct": 78.9728,
+        "exact_pct": 77.5255,
+        "rational_jaccard": "2781/3524",
+        "rational_exact": "683/881"
+      },
+      "DEGBeST_S1_BaseDualGeom": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1371,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 79.143,
+        "precision_pct": 80.4767,
+        "recall_pct": 79.143,
+        "exact_pct": 77.8093,
+        "rational_jaccard": "2789/3524",
+        "rational_exact": "1371/1762"
+      },
+      "DE_GBeST_Marginal": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1293,
+        "multischool_pred_records": 177,
+        "jaccard_pct": 78.9728,
+        "precision_pct": 80.1362,
+        "recall_pct": 83.6266,
+        "exact_pct": 73.3825,
+        "rational_jaccard": "2783/3524",
+        "rational_exact": "1293/1762"
+      },
+      "GBeST_ICML21_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1350,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 78.0079,
+        "precision_pct": 79.37,
+        "recall_pct": 78.0363,
+        "exact_pct": 76.6175,
+        "rational_jaccard": "2749/3524",
+        "rational_exact": "675/881"
+      },
+      "GBeST_ICML21_Marginal": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1259,
+        "multischool_pred_records": 203,
+        "jaccard_pct": 77.639,
+        "precision_pct": 78.7174,
+        "recall_pct": 82.9171,
+        "exact_pct": 71.4529,
+        "rational_jaccard": "684/881",
+        "rational_exact": "1259/1762"
+      },
+      "Hybrid_SetTabM_DEGBeST_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1371,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 79.143,
+        "precision_pct": 80.4767,
+        "recall_pct": 79.143,
+        "exact_pct": 77.8093,
+        "rational_jaccard": "2789/3524",
+        "rational_exact": "1371/1762"
+      },
+      "SetTabM_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1332,
+        "multischool_pred_records": 4,
+        "jaccard_pct": 76.958,
+        "precision_pct": 78.2917,
+        "recall_pct": 76.9864,
+        "exact_pct": 75.5959,
+        "rational_jaccard": "678/881",
+        "rational_exact": "666/881"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1364,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 78.7741,
+        "precision_pct": 80.1078,
+        "recall_pct": 78.8025,
+        "exact_pct": 77.412,
+        "rational_jaccard": "694/881",
+        "rational_exact": "682/881"
+      },
+      "SA_SetTree_KnownRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1373,
+        "multischool_pred_records": 18,
+        "jaccard_pct": 79.7106,
+        "precision_pct": 81.0443,
+        "recall_pct": 80.1646,
+        "exact_pct": 77.9228,
+        "rational_jaccard": "2809/3524",
+        "rational_exact": "1373/1762"
+      },
+      "SetTree_S1_DualMonoODT": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1364,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 78.7741,
+        "precision_pct": 80.1362,
+        "recall_pct": 78.7741,
+        "exact_pct": 77.412,
+        "rational_jaccard": "694/881",
+        "rational_exact": "682/881"
+      },
+      "SetTree_S1_CoupledNCSet": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1362,
+        "multischool_pred_records": 5,
+        "jaccard_pct": 78.5755,
+        "precision_pct": 79.7673,
+        "recall_pct": 78.6606,
+        "exact_pct": 77.2985,
+        "rational_jaccard": "2769/3524",
+        "rational_exact": "681/881"
+      },
+      "SA_SetTree_Marginal": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1316,
+        "multischool_pred_records": 147,
+        "jaccard_pct": 79.4362,
+        "precision_pct": 80.5713,
+        "recall_pct": 83.1442,
+        "exact_pct": 74.6879,
+        "rational_jaccard": "4199/5286",
+        "rational_exact": "658/881"
+      },
+      "Fair_CatBoost_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1354,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 78.2066,
+        "precision_pct": 79.5403,
+        "recall_pct": 78.235,
+        "exact_pct": 76.8445,
+        "rational_jaccard": "689/881",
+        "rational_exact": "677/881"
+      },
+      "Fair_LGBM_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1354,
+        "multischool_pred_records": 4,
+        "jaccard_pct": 78.1215,
+        "precision_pct": 79.3984,
+        "recall_pct": 78.1215,
+        "exact_pct": 76.8445,
+        "rational_jaccard": "2753/3524",
+        "rational_exact": "677/881"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1369,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 79.0295,
+        "precision_pct": 80.3348,
+        "recall_pct": 79.0579,
+        "exact_pct": 77.6958,
+        "rational_jaccard": "2785/3524",
+        "rational_exact": "1369/1762"
+      },
+      "Fair_LambdaMART_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1355,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 78.2917,
+        "precision_pct": 79.6538,
+        "recall_pct": 78.3201,
+        "exact_pct": 76.9012,
+        "rational_jaccard": "2759/3524",
+        "rational_exact": "1355/1762"
+      },
+      "Hybrid_SetTabM_SASetTree_AutoRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1367,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 78.9444,
+        "precision_pct": 80.2781,
+        "recall_pct": 78.9728,
+        "exact_pct": 77.5823,
+        "rational_jaccard": "1391/1762",
+        "rational_exact": "1367/1762"
+      },
+      "SetTabM_KnownRegime": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1333,
+        "multischool_pred_records": 26,
+        "jaccard_pct": 77.6012,
+        "precision_pct": 78.9444,
+        "recall_pct": 78.2066,
+        "exact_pct": 75.6527,
+        "rational_jaccard": "2051/2643",
+        "rational_exact": "1333/1762"
+      },
+      "B3_HistGBDT": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1186,
+        "multischool_pred_records": 332,
+        "jaccard_pct": 76.2741,
+        "precision_pct": 77.3808,
+        "recall_pct": 85.7832,
+        "exact_pct": 67.3383,
+        "rational_jaccard": "26879/35240",
+        "rational_exact": "2373/3524"
+      },
+      "B0_PolicyOnly": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1258,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 72.7015,
+        "precision_pct": 74.0068,
+        "recall_pct": 72.7015,
+        "exact_pct": 71.3961,
+        "rational_jaccard": "1281/1762",
+        "rational_exact": "629/881"
+      },
+      "BaseScore": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1332,
+        "multischool_pred_records": 4,
+        "jaccard_pct": 76.958,
+        "precision_pct": 78.2917,
+        "recall_pct": 76.9864,
+        "exact_pct": 75.5959,
+        "rational_jaccard": "678/881",
+        "rational_exact": "666/881"
+      },
+      "AuthorGBeST": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1332,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 76.958,
+        "precision_pct": 78.2917,
+        "recall_pct": 76.9864,
+        "exact_pct": 75.5959,
+        "rational_jaccard": "678/881",
+        "rational_exact": "666/881"
+      },
+      "GroupGBeST": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1333,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 77.0148,
+        "precision_pct": 78.3485,
+        "recall_pct": 77.0431,
+        "exact_pct": 75.6527,
+        "rational_jaccard": "1357/1762",
+        "rational_exact": "1333/1762"
+      },
+      "Committee3": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1369,
+        "multischool_pred_records": 5,
+        "jaccard_pct": 79.1146,
+        "precision_pct": 80.4484,
+        "recall_pct": 79.1998,
+        "exact_pct": 77.6958,
+        "rational_jaccard": "697/881",
+        "rational_exact": "1369/1762"
+      },
+      "Committee4_BaseScore": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1370,
+        "multischool_pred_records": 5,
+        "jaccard_pct": 79.1714,
+        "precision_pct": 80.5051,
+        "recall_pct": 79.2565,
+        "exact_pct": 77.7526,
+        "rational_jaccard": "1395/1762",
+        "rational_exact": "685/881"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1371,
+        "multischool_pred_records": 5,
+        "jaccard_pct": 79.2281,
+        "precision_pct": 80.5619,
+        "recall_pct": 79.3133,
+        "exact_pct": 77.8093,
+        "rational_jaccard": "698/881",
+        "rational_exact": "1371/1762"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 1776,
+        "groups": 1762,
+        "exact_full_groups": 1371,
+        "multischool_pred_records": 5,
+        "jaccard_pct": 79.2281,
+        "precision_pct": 80.5619,
+        "recall_pct": 79.3133,
+        "exact_pct": 77.8093,
+        "rational_jaccard": "698/881",
+        "rational_exact": "1371/1762"
+      }
+    }
+  },
+  "paired": [
+    {
+      "arm_cand": "AuthorGBeST",
+      "arm_ctrl": "BaseScore",
+      "groups": 7559,
+      "delta_jaccard_pp": -0.15,
+      "ci95_pp": [
+        -0.331,
+        0.0369
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 18,
+      "harmed_groups": 30,
+      "tied_groups": 7511
+    },
+    {
+      "arm_cand": "GroupGBeST",
+      "arm_ctrl": "BaseScore",
+      "groups": 7559,
+      "delta_jaccard_pp": -0.1102,
+      "ci95_pp": [
+        -0.321,
+        0.1028
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 26,
+      "harmed_groups": 34,
+      "tied_groups": 7499
+    },
+    {
+      "arm_cand": "GroupGBeST",
+      "arm_ctrl": "AuthorGBeST",
+      "groups": 7559,
+      "delta_jaccard_pp": 0.0398,
+      "ci95_pp": [
+        -0.0832,
+        0.1747
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 15,
+      "harmed_groups": 10,
+      "tied_groups": 7534
+    },
+    {
+      "arm_cand": "GroupGBeST",
+      "arm_ctrl": "DE_GBeST_AutoRegime",
+      "groups": 7559,
+      "delta_jaccard_pp": -0.9242,
+      "ci95_pp": [
+        -1.5519,
+        -0.328
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 154,
+      "harmed_groups": 212,
+      "tied_groups": 7193
+    },
+    {
+      "arm_cand": "GroupGBeST",
+      "arm_ctrl": "SA_SetTree_AutoRegime",
+      "groups": 7559,
+      "delta_jaccard_pp": -0.8335,
+      "ci95_pp": [
+        -1.4513,
+        -0.244
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 182,
+      "harmed_groups": 243,
+      "tied_groups": 7134
+    },
+    {
+      "arm_cand": "GroupGBeST",
+      "arm_ctrl": "Fair_XGBoost_AutoRegime",
+      "groups": 7559,
+      "delta_jaccard_pp": -0.7005,
+      "ci95_pp": [
+        -1.3979,
+        -0.0409
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 171,
+      "harmed_groups": 224,
+      "tied_groups": 7164
+    },
+    {
+      "arm_cand": "Committee3",
+      "arm_ctrl": "DE_GBeST_AutoRegime",
+      "groups": 7559,
+      "delta_jaccard_pp": -0.0021,
+      "ci95_pp": [
+        -0.1874,
+        0.1782
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 41,
+      "harmed_groups": 34,
+      "tied_groups": 7484
+    },
+    {
+      "arm_cand": "Committee4_BaseScore",
+      "arm_ctrl": "Committee3",
+      "groups": 7559,
+      "delta_jaccard_pp": 0.05,
+      "ci95_pp": [
+        -0.0931,
+        0.1939
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 27,
+      "harmed_groups": 19,
+      "tied_groups": 7513
+    },
+    {
+      "arm_cand": "Committee4_AuthorGBeST",
+      "arm_ctrl": "Committee3",
+      "groups": 7559,
+      "delta_jaccard_pp": 0.0831,
+      "ci95_pp": [
+        -0.0509,
+        0.223
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 28,
+      "harmed_groups": 16,
+      "tied_groups": 7515
+    },
+    {
+      "arm_cand": "Committee4_GroupGBeST",
+      "arm_ctrl": "Committee3",
+      "groups": 7559,
+      "delta_jaccard_pp": 0.0882,
+      "ci95_pp": [
+        -0.0475,
+        0.2302
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 28,
+      "harmed_groups": 16,
+      "tied_groups": 7515
+    },
+    {
+      "arm_cand": "Committee4_GroupGBeST",
+      "arm_ctrl": "Committee4_AuthorGBeST",
+      "groups": 7559,
+      "delta_jaccard_pp": 0.0051,
+      "ci95_pp": [
+        -0.0043,
+        0.0203
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 1,
+      "harmed_groups": 1,
+      "tied_groups": 7557
+    },
+    {
+      "arm_cand": "Committee4_GroupGBeST",
+      "arm_ctrl": "Committee4_BaseScore",
+      "groups": 7559,
+      "delta_jaccard_pp": 0.0382,
+      "ci95_pp": [
+        -0.0176,
+        0.1026
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 7,
+      "harmed_groups": 3,
+      "tied_groups": 7549
+    },
+    {
+      "arm_cand": "Committee4_GroupGBeST",
+      "arm_ctrl": "DE_GBeST_AutoRegime",
+      "groups": 7559,
+      "delta_jaccard_pp": 0.0862,
+      "ci95_pp": [
+        -0.0323,
+        0.2073
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 30,
+      "harmed_groups": 12,
+      "tied_groups": 7517
+    },
+    {
+      "arm_cand": "Committee4_GroupGBeST",
+      "arm_ctrl": "Hybrid_SetTabM_DEGBeST_AutoRegime",
+      "groups": 7559,
+      "delta_jaccard_pp": 0.0947,
+      "ci95_pp": [
+        -0.2695,
+        0.4622
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 110,
+      "harmed_groups": 124,
+      "tied_groups": 7325
+    },
+    {
+      "arm_cand": "Committee4_GroupGBeST",
+      "arm_ctrl": "SA_SetTree_KnownRegime",
+      "groups": 7559,
+      "delta_jaccard_pp": 0.0115,
+      "ci95_pp": [
+        -0.2815,
+        0.293
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 86,
+      "harmed_groups": 85,
+      "tied_groups": 7388
+    }
+  ],
+  "diagnostics": {
+    "DE_GBeST_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.15198728562784,
+      "true_single_records_predicting_multiple": 77
+    },
+    "DE_GBeST_KnownRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 78.58619107467034,
+      "true_single_records_predicting_multiple": 105
+    },
+    "DEGBeST_S1_DualSetAttn": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 77.58281188004689,
+      "true_single_records_predicting_multiple": 78
+    },
+    "DEGBeST_S1_ObliviousOnly": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.26198289677554,
+      "true_single_records_predicting_multiple": 78
+    },
+    "DEGBeST_S1_SketchOnly": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 77.33841043748878,
+      "true_single_records_predicting_multiple": 81
+    },
+    "DEGBeST_S1_BaseDualGeom": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 78.26911589008364,
+      "true_single_records_predicting_multiple": 81
+    },
+    "DE_GBeST_Marginal": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 82.82022551607805,
+      "true_single_records_predicting_multiple": 391
+    },
+    "GBeST_ICML21_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 78.06449396311147,
+      "true_single_records_predicting_multiple": 85
+    },
+    "GBeST_ICML21_Marginal": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 82.64006368269042,
+      "true_single_records_predicting_multiple": 416
+    },
+    "Hybrid_SetTabM_DEGBeST_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.41028953125726,
+      "true_single_records_predicting_multiple": 81
+    },
+    "SetTabM_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.58641439632223,
+      "true_single_records_predicting_multiple": 73
+    },
+    "SA_SetTree_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 78.70536060628227,
+      "true_single_records_predicting_multiple": 86
+    },
+    "SA_SetTree_KnownRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 78.65415732927254,
+      "true_single_records_predicting_multiple": 135
+    },
+    "SetTree_S1_DualMonoODT": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 77.34289072422713,
+      "true_single_records_predicting_multiple": 76
+    },
+    "SetTree_S1_CoupledNCSet": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.03424468516634,
+      "true_single_records_predicting_multiple": 87
+    },
+    "SA_SetTree_Marginal": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 81.26318595212605,
+      "true_single_records_predicting_multiple": 295
+    },
+    "Fair_CatBoost_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 77.84895254941337,
+      "true_single_records_predicting_multiple": 74
+    },
+    "Fair_LGBM_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 77.27233659837346,
+      "true_single_records_predicting_multiple": 67
+    },
+    "Fair_XGBoost_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 77.65568511536253,
+      "true_single_records_predicting_multiple": 67
+    },
+    "Fair_LambdaMART_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.19349020155471,
+      "true_single_records_predicting_multiple": 96
+    },
+    "Hybrid_SetTabM_SASetTree_AutoRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.31125496793699,
+      "true_single_records_predicting_multiple": 78
+    },
+    "SetTabM_KnownRegime": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 78.9717035396759,
+      "true_single_records_predicting_multiple": 107
+    },
+    "B3_HistGBDT": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 82.47815271432782,
+      "true_single_records_predicting_multiple": 509
+    },
+    "B0_PolicyOnly": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 67.29204487269003,
+      "true_single_records_predicting_multiple": 83
+    },
+    "BaseScore": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.35599964977844,
+      "true_single_records_predicting_multiple": 76
+    },
+    "AuthorGBeST": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.38119398948892,
+      "true_single_records_predicting_multiple": 77
+    },
+    "GroupGBeST": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.30421451734816,
+      "true_single_records_predicting_multiple": 76
+    },
+    "Committee3": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 78.63209115513263,
+      "true_single_records_predicting_multiple": 79
+    },
+    "Committee4_BaseScore": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.21154157329273,
+      "true_single_records_predicting_multiple": 77
+    },
+    "Committee4_AuthorGBeST": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.27554566955489,
+      "true_single_records_predicting_multiple": 78
+    },
+    "Committee4_GroupGBeST": {
+      "true_multi_records": 1302,
+      "true_single_records": 6373,
+      "true_multi_record_macro_recall_pct": 79.26594505511557,
+      "true_single_records_predicting_multiple": 79
+    }
+  },
+  "districts": {
+    "Shenzhen/光明区": {
+      "BaseScore": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 113,
+        "multischool_pred_records": 165,
+        "jaccard_pct": 88.7188,
+        "precision_pct": 96.1111,
+        "recall_pct": 90.4382,
+        "exact_pct": 67.6647,
+        "rational_jaccard": "53391053/60180120",
+        "rational_exact": "113/167"
+      },
+      "AuthorGBeST": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 112,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.2468,
+        "precision_pct": 95.4125,
+        "recall_pct": 90.2953,
+        "exact_pct": 67.0659,
+        "rational_jaccard": "53107003/60180120",
+        "rational_exact": "112/167"
+      },
+      "GroupGBeST": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 112,
+        "multischool_pred_records": 167,
+        "jaccard_pct": 88.4932,
+        "precision_pct": 95.7119,
+        "recall_pct": 90.5335,
+        "exact_pct": 67.0659,
+        "rational_jaccard": "53255333/60180120",
+        "rational_exact": "112/167"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 92,
+        "multischool_pred_records": 167,
+        "jaccard_pct": 84.914,
+        "precision_pct": 97.0459,
+        "recall_pct": 86.1929,
+        "exact_pct": 55.0898,
+        "rational_jaccard": "730019/859716",
+        "rational_exact": "92/167"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 86.7268,
+        "precision_pct": 96.636,
+        "recall_pct": 88.0402,
+        "exact_pct": 58.6826,
+        "rational_jaccard": "52192277/60180120",
+        "rational_exact": "98/167"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 111,
+        "multischool_pred_records": 165,
+        "jaccard_pct": 86.994,
+        "precision_pct": 96.2026,
+        "recall_pct": 88.4793,
+        "exact_pct": 66.4671,
+        "rational_jaccard": "13088267/15045030",
+        "rational_exact": "111/167"
+      },
+      "Committee3": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 101,
+        "multischool_pred_records": 165,
+        "jaccard_pct": 86.7173,
+        "precision_pct": 96.7465,
+        "recall_pct": 87.9879,
+        "exact_pct": 60.479,
+        "rational_jaccard": "17395519/20060040",
+        "rational_exact": "101/167"
+      },
+      "Committee4_BaseScore": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 104,
+        "multischool_pred_records": 167,
+        "jaccard_pct": 87.3044,
+        "precision_pct": 97.0459,
+        "recall_pct": 88.5834,
+        "exact_pct": 62.2754,
+        "rational_jaccard": "5253991/6018012",
+        "rational_exact": "104/167"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 104,
+        "multischool_pred_records": 167,
+        "jaccard_pct": 87.3044,
+        "precision_pct": 97.0459,
+        "recall_pct": 88.5834,
+        "exact_pct": 62.2754,
+        "rational_jaccard": "5253991/6018012",
+        "rational_exact": "104/167"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 104,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 87.2379,
+        "precision_pct": 96.7465,
+        "recall_pct": 88.5085,
+        "exact_pct": 62.2754,
+        "rational_jaccard": "5249987/6018012",
+        "rational_exact": "104/167"
+      }
+    },
+    "Shenzhen/坪山区": {
+      "BaseScore": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 93.7695,
+        "precision_pct": 96.2617,
+        "recall_pct": 93.9564,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "301/321",
+        "rational_exact": "98/107"
+      },
+      "AuthorGBeST": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 97,
+        "multischool_pred_records": 99,
+        "jaccard_pct": 93.3022,
+        "precision_pct": 96.2617,
+        "recall_pct": 93.4891,
+        "exact_pct": 90.6542,
+        "rational_jaccard": "599/642",
+        "rational_exact": "97/107"
+      },
+      "GroupGBeST": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 97,
+        "multischool_pred_records": 99,
+        "jaccard_pct": 93.3022,
+        "precision_pct": 96.2617,
+        "recall_pct": 93.4891,
+        "exact_pct": 90.6542,
+        "rational_jaccard": "599/642",
+        "rational_exact": "97/107"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 93,
+        "multischool_pred_records": 99,
+        "jaccard_pct": 89.8442,
+        "precision_pct": 92.5234,
+        "recall_pct": 90.0312,
+        "exact_pct": 86.9159,
+        "rational_jaccard": "1442/1605",
+        "rational_exact": "93/107"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 99,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 94.0587,
+        "precision_pct": 95.514,
+        "recall_pct": 94.4237,
+        "exact_pct": 92.5234,
+        "rational_jaccard": "1409/1498",
+        "rational_exact": "99/107"
+      },
+      "Committee3": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 90.4984,
+        "precision_pct": 92.5234,
+        "recall_pct": 90.6854,
+        "exact_pct": 88.785,
+        "rational_jaccard": "581/642",
+        "rational_exact": "95/107"
+      },
+      "Committee4_BaseScore": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 94,
+        "multischool_pred_records": 99,
+        "jaccard_pct": 90.0312,
+        "precision_pct": 92.5234,
+        "recall_pct": 90.2181,
+        "exact_pct": 87.8505,
+        "rational_jaccard": "289/321",
+        "rational_exact": "94/107"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 94,
+        "multischool_pred_records": 99,
+        "jaccard_pct": 90.0312,
+        "precision_pct": 92.5234,
+        "recall_pct": 90.2181,
+        "exact_pct": 87.8505,
+        "rational_jaccard": "289/321",
+        "rational_exact": "94/107"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 94,
+        "multischool_pred_records": 99,
+        "jaccard_pct": 90.0312,
+        "precision_pct": 92.5234,
+        "recall_pct": 90.2181,
+        "exact_pct": 87.8505,
+        "rational_jaccard": "289/321",
+        "rational_exact": "94/107"
+      }
+    },
+    "Shenzhen/龙华区": {
+      "BaseScore": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 417,
+        "multischool_pred_records": 367,
+        "jaccard_pct": 75.3526,
+        "precision_pct": 82.5066,
+        "recall_pct": 78.1871,
+        "exact_pct": 66.5072,
+        "rational_jaccard": "85043/112860",
+        "rational_exact": "139/209"
+      },
+      "AuthorGBeST": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 419,
+        "multischool_pred_records": 366,
+        "jaccard_pct": 75.3633,
+        "precision_pct": 82.4535,
+        "recall_pct": 78.0914,
+        "exact_pct": 66.8262,
+        "rational_jaccard": "17011/22572",
+        "rational_exact": "419/627"
+      },
+      "GroupGBeST": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 417,
+        "multischool_pred_records": 365,
+        "jaccard_pct": 75.14,
+        "precision_pct": 82.294,
+        "recall_pct": 77.8682,
+        "exact_pct": 66.5072,
+        "rational_jaccard": "84803/112860",
+        "rational_exact": "139/209"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 428,
+        "multischool_pred_records": 369,
+        "jaccard_pct": 77.4508,
+        "precision_pct": 84.8884,
+        "recall_pct": 79.9229,
+        "exact_pct": 68.2616,
+        "rational_jaccard": "29137/37620",
+        "rational_exact": "428/627"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 421,
+        "multischool_pred_records": 369,
+        "jaccard_pct": 76.4806,
+        "precision_pct": 83.7826,
+        "recall_pct": 79.0962,
+        "exact_pct": 67.1451,
+        "rational_jaccard": "7193/9405",
+        "rational_exact": "421/627"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 426,
+        "multischool_pred_records": 342,
+        "jaccard_pct": 76.431,
+        "precision_pct": 83.8517,
+        "recall_pct": 78.6736,
+        "exact_pct": 67.9426,
+        "rational_jaccard": "227/297",
+        "rational_exact": "142/209"
+      },
+      "Committee3": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 424,
+        "multischool_pred_records": 362,
+        "jaccard_pct": 76.7145,
+        "precision_pct": 84.1015,
+        "recall_pct": 79.1042,
+        "exact_pct": 67.6236,
+        "rational_jaccard": "481/627",
+        "rational_exact": "424/627"
+      },
+      "Committee4_BaseScore": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 427,
+        "multischool_pred_records": 367,
+        "jaccard_pct": 77.2275,
+        "precision_pct": 84.4737,
+        "recall_pct": 79.7236,
+        "exact_pct": 68.1021,
+        "rational_jaccard": "29053/37620",
+        "rational_exact": "427/627"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 427,
+        "multischool_pred_records": 367,
+        "jaccard_pct": 77.2275,
+        "precision_pct": 84.4737,
+        "recall_pct": 79.7236,
+        "exact_pct": 68.1021,
+        "rational_jaccard": "29053/37620",
+        "rational_exact": "427/627"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 627,
+        "groups": 627,
+        "exact_full_groups": 427,
+        "multischool_pred_records": 367,
+        "jaccard_pct": 77.2275,
+        "precision_pct": 84.4737,
+        "recall_pct": 79.7236,
+        "exact_pct": 68.1021,
+        "rational_jaccard": "29053/37620",
+        "rational_exact": "427/627"
+      }
+    },
+    "Shenzhen/龙岗区": {
+      "BaseScore": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 806,
+        "multischool_pred_records": 451,
+        "jaccard_pct": 82.0855,
+        "precision_pct": 89.1975,
+        "recall_pct": 84.5165,
+        "exact_pct": 71.0758,
+        "rational_jaccard": "18617/22680",
+        "rational_exact": "403/567"
+      },
+      "AuthorGBeST": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 808,
+        "multischool_pred_records": 454,
+        "jaccard_pct": 82.1193,
+        "precision_pct": 89.102,
+        "recall_pct": 84.5752,
+        "exact_pct": 71.2522,
+        "rational_jaccard": "3991/4860",
+        "rational_exact": "404/567"
+      },
+      "GroupGBeST": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 810,
+        "multischool_pred_records": 453,
+        "jaccard_pct": 82.2957,
+        "precision_pct": 89.2784,
+        "recall_pct": 84.7516,
+        "exact_pct": 71.4286,
+        "rational_jaccard": "27997/34020",
+        "rational_exact": "5/7"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 804,
+        "multischool_pred_records": 471,
+        "jaccard_pct": 82.55,
+        "precision_pct": 89.587,
+        "recall_pct": 85.5085,
+        "exact_pct": 70.8995,
+        "rational_jaccard": "56167/68040",
+        "rational_exact": "134/189"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 795,
+        "multischool_pred_records": 470,
+        "jaccard_pct": 81.9768,
+        "precision_pct": 89.1975,
+        "recall_pct": 85.2366,
+        "exact_pct": 70.1058,
+        "rational_jaccard": "55777/68040",
+        "rational_exact": "265/378"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 437,
+        "jaccard_pct": 80.823,
+        "precision_pct": 88.7052,
+        "recall_pct": 83.4215,
+        "exact_pct": 69.0476,
+        "rational_jaccard": "982/1215",
+        "rational_exact": "29/42"
+      },
+      "Committee3": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 796,
+        "multischool_pred_records": 465,
+        "jaccard_pct": 82.1458,
+        "precision_pct": 89.5062,
+        "recall_pct": 85.2146,
+        "exact_pct": 70.194,
+        "rational_jaccard": "13973/17010",
+        "rational_exact": "398/567"
+      },
+      "Committee4_BaseScore": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 801,
+        "multischool_pred_records": 466,
+        "jaccard_pct": 82.2854,
+        "precision_pct": 89.4474,
+        "recall_pct": 85.1411,
+        "exact_pct": 70.6349,
+        "rational_jaccard": "55987/68040",
+        "rational_exact": "89/126"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 802,
+        "multischool_pred_records": 467,
+        "jaccard_pct": 82.3736,
+        "precision_pct": 89.4988,
+        "recall_pct": 85.3028,
+        "exact_pct": 70.7231,
+        "rational_jaccard": "56047/68040",
+        "rational_exact": "401/567"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 1134,
+        "groups": 1134,
+        "exact_full_groups": 802,
+        "multischool_pred_records": 468,
+        "jaccard_pct": 82.4177,
+        "precision_pct": 89.5429,
+        "recall_pct": 85.3909,
+        "exact_pct": 70.7231,
+        "rational_jaccard": "8011/9720",
+        "rational_exact": "401/567"
+      }
+    },
+    "Changsha/天心区": {
+      "BaseScore": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 727,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.2053,
+        "precision_pct": 92.2053,
+        "recall_pct": 92.2053,
+        "exact_pct": 92.2053,
+        "rational_jaccard": "485/526",
+        "rational_exact": "485/526"
+      },
+      "AuthorGBeST": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 726,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.0786,
+        "precision_pct": 92.0786,
+        "recall_pct": 92.0786,
+        "exact_pct": 92.0786,
+        "rational_jaccard": "1453/1578",
+        "rational_exact": "1453/1578"
+      },
+      "GroupGBeST": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 725,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 91.9518,
+        "precision_pct": 91.9518,
+        "recall_pct": 91.9518,
+        "exact_pct": 91.9518,
+        "rational_jaccard": "1451/1578",
+        "rational_exact": "1451/1578"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 740,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.853,
+        "precision_pct": 93.853,
+        "recall_pct": 93.853,
+        "exact_pct": 93.853,
+        "rational_jaccard": "1481/1578",
+        "rational_exact": "1481/1578"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 739,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.7896,
+        "precision_pct": 93.7896,
+        "recall_pct": 93.7896,
+        "exact_pct": 93.7896,
+        "rational_jaccard": "740/789",
+        "rational_exact": "740/789"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 737,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.4728,
+        "precision_pct": 93.4728,
+        "recall_pct": 93.4728,
+        "exact_pct": 93.4728,
+        "rational_jaccard": "1475/1578",
+        "rational_exact": "1475/1578"
+      },
+      "Committee3": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 740,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.853,
+        "precision_pct": 93.853,
+        "recall_pct": 93.853,
+        "exact_pct": 93.853,
+        "rational_jaccard": "1481/1578",
+        "rational_exact": "1481/1578"
+      },
+      "Committee4_BaseScore": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 740,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.853,
+        "precision_pct": 93.853,
+        "recall_pct": 93.853,
+        "exact_pct": 93.853,
+        "rational_jaccard": "1481/1578",
+        "rational_exact": "1481/1578"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 740,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.853,
+        "precision_pct": 93.853,
+        "recall_pct": 93.853,
+        "exact_pct": 93.853,
+        "rational_jaccard": "1481/1578",
+        "rational_exact": "1481/1578"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 740,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.853,
+        "precision_pct": 93.853,
+        "recall_pct": 93.853,
+        "exact_pct": 93.853,
+        "rational_jaccard": "1481/1578",
+        "rational_exact": "1481/1578"
+      }
+    },
+    "Changsha/开福区": {
+      "BaseScore": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "AuthorGBeST": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "GroupGBeST": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 786,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.798,
+        "precision_pct": 88.798,
+        "recall_pct": 88.798,
+        "exact_pct": 88.798,
+        "rational_jaccard": "3147/3544",
+        "rational_exact": "3147/3544"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 782,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4217,
+        "precision_pct": 88.4217,
+        "recall_pct": 88.4217,
+        "exact_pct": 88.4217,
+        "rational_jaccard": "9401/10632",
+        "rational_exact": "9401/10632"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 782,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 88.4029,
+        "precision_pct": 88.4029,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.3465,
+        "rational_jaccard": "3133/3544",
+        "rational_exact": "3131/3544"
+      },
+      "Committee3": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "Committee4_BaseScore": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      }
+    },
+    "Changsha/芙蓉区": {
+      "BaseScore": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 791,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.4349,
+        "precision_pct": 92.4349,
+        "recall_pct": 92.4349,
+        "exact_pct": 92.4349,
+        "rational_jaccard": "4753/5142",
+        "rational_exact": "4753/5142"
+      },
+      "AuthorGBeST": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 790,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.3182,
+        "precision_pct": 92.3182,
+        "recall_pct": 92.3182,
+        "exact_pct": 92.3182,
+        "rational_jaccard": "4747/5142",
+        "rational_exact": "4747/5142"
+      },
+      "GroupGBeST": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 789,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.2015,
+        "precision_pct": 92.2015,
+        "recall_pct": 92.2015,
+        "exact_pct": 92.2015,
+        "rational_jaccard": "4741/5142",
+        "rational_exact": "4741/5142"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 797,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.1155,
+        "precision_pct": 93.1155,
+        "recall_pct": 93.1155,
+        "exact_pct": 93.1155,
+        "rational_jaccard": "798/857",
+        "rational_exact": "798/857"
+      },
+      "Committee3": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "Committee4_BaseScore": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      }
+    },
+    "Changsha/雨花区": {
+      "BaseScore": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 983,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.4201,
+        "precision_pct": 80.542,
+        "recall_pct": 80.5827,
+        "exact_pct": 80.1355,
+        "rational_jaccard": "1187/1476",
+        "rational_exact": "2957/3690"
+      },
+      "AuthorGBeST": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 974,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 79.729,
+        "precision_pct": 79.8509,
+        "recall_pct": 79.8916,
+        "exact_pct": 79.4444,
+        "rational_jaccard": "1471/1845",
+        "rational_exact": "143/180"
+      },
+      "GroupGBeST": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 974,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 79.729,
+        "precision_pct": 79.8509,
+        "recall_pct": 79.8916,
+        "exact_pct": 79.4444,
+        "rational_jaccard": "1471/1845",
+        "rational_exact": "143/180"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 977,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.0136,
+        "precision_pct": 80.1762,
+        "recall_pct": 80.1762,
+        "exact_pct": 79.6883,
+        "rational_jaccard": "1181/1476",
+        "rational_exact": "5881/7380"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.6572,
+        "precision_pct": 80.8198,
+        "recall_pct": 80.8198,
+        "exact_pct": 80.332,
+        "rational_jaccard": "2381/2952",
+        "rational_exact": "11857/14760"
+      },
+      "Committee3": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 982,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.4201,
+        "precision_pct": 80.5827,
+        "recall_pct": 80.5827,
+        "exact_pct": 80.0949,
+        "rational_jaccard": "1187/1476",
+        "rational_exact": "5911/7380"
+      },
+      "Committee4_BaseScore": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 980,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2168,
+        "precision_pct": 80.3794,
+        "recall_pct": 80.3794,
+        "exact_pct": 79.8916,
+        "rational_jaccard": "296/369",
+        "rational_exact": "1474/1845"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 980,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2575,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4201,
+        "exact_pct": 79.9322,
+        "rational_jaccard": "5923/7380",
+        "rational_exact": "5899/7380"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 980,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2575,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4201,
+        "exact_pct": 79.9322,
+        "rational_jaccard": "5923/7380",
+        "rational_exact": "5899/7380"
+      }
+    },
+    "Hangzhou/临安区": {
+      "BaseScore": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 135,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 52.1127,
+        "precision_pct": 56.6901,
+        "recall_pct": 52.1127,
+        "exact_pct": 47.5352,
+        "rational_jaccard": "37/71",
+        "rational_exact": "135/284"
+      },
+      "AuthorGBeST": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 135,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 52.1127,
+        "precision_pct": 56.6901,
+        "recall_pct": 52.1127,
+        "exact_pct": 47.5352,
+        "rational_jaccard": "37/71",
+        "rational_exact": "135/284"
+      },
+      "GroupGBeST": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 138,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 53.169,
+        "precision_pct": 57.7465,
+        "recall_pct": 53.169,
+        "exact_pct": 48.5915,
+        "rational_jaccard": "151/284",
+        "rational_exact": "69/142"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 141,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 54.2254,
+        "precision_pct": 58.8028,
+        "recall_pct": 54.2254,
+        "exact_pct": 49.6479,
+        "rational_jaccard": "77/142",
+        "rational_exact": "141/284"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 135,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 52.2887,
+        "precision_pct": 56.8662,
+        "recall_pct": 52.4648,
+        "exact_pct": 47.5352,
+        "rational_jaccard": "297/568",
+        "rational_exact": "135/284"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 146,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 55.8099,
+        "precision_pct": 60.2113,
+        "recall_pct": 55.8099,
+        "exact_pct": 51.4085,
+        "rational_jaccard": "317/568",
+        "rational_exact": "73/142"
+      },
+      "Committee3": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 142,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 54.5775,
+        "precision_pct": 59.1549,
+        "recall_pct": 54.5775,
+        "exact_pct": 50.0,
+        "rational_jaccard": "155/284",
+        "rational_exact": "1/2"
+      },
+      "Committee4_BaseScore": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 140,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 53.8732,
+        "precision_pct": 58.4507,
+        "recall_pct": 53.8732,
+        "exact_pct": 49.2958,
+        "rational_jaccard": "153/284",
+        "rational_exact": "35/71"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 141,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 54.2254,
+        "precision_pct": 58.8028,
+        "recall_pct": 54.2254,
+        "exact_pct": 49.6479,
+        "rational_jaccard": "77/142",
+        "rational_exact": "141/284"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 285,
+        "groups": 284,
+        "exact_full_groups": 141,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 54.2254,
+        "precision_pct": 58.8028,
+        "recall_pct": 54.2254,
+        "exact_pct": 49.6479,
+        "rational_jaccard": "77/142",
+        "rational_exact": "141/284"
+      }
+    },
+    "Hangzhou/富阳区": {
+      "BaseScore": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 246,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 71.3467,
+        "precision_pct": 72.063,
+        "recall_pct": 71.49,
+        "exact_pct": 70.4871,
+        "rational_jaccard": "249/349",
+        "rational_exact": "246/349"
+      },
+      "AuthorGBeST": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 248,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 71.9198,
+        "precision_pct": 72.6361,
+        "recall_pct": 72.063,
+        "exact_pct": 71.0602,
+        "rational_jaccard": "251/349",
+        "rational_exact": "248/349"
+      },
+      "GroupGBeST": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 247,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 71.6332,
+        "precision_pct": 72.3496,
+        "recall_pct": 71.7765,
+        "exact_pct": 70.7736,
+        "rational_jaccard": "250/349",
+        "rational_exact": "247/349"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 252,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 73.3524,
+        "precision_pct": 74.0688,
+        "recall_pct": 73.7822,
+        "exact_pct": 72.2063,
+        "rational_jaccard": "256/349",
+        "rational_exact": "252/349"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 257,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 74.3553,
+        "precision_pct": 75.0716,
+        "recall_pct": 74.3553,
+        "exact_pct": 73.639,
+        "rational_jaccard": "519/698",
+        "rational_exact": "257/349"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 250,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 72.4928,
+        "precision_pct": 73.2092,
+        "recall_pct": 72.6361,
+        "exact_pct": 71.6332,
+        "rational_jaccard": "253/349",
+        "rational_exact": "250/349"
+      },
+      "Committee3": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 252,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 73.3524,
+        "precision_pct": 74.0688,
+        "recall_pct": 73.7822,
+        "exact_pct": 72.2063,
+        "rational_jaccard": "256/349",
+        "rational_exact": "252/349"
+      },
+      "Committee4_BaseScore": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 254,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 73.9255,
+        "precision_pct": 74.6418,
+        "recall_pct": 74.3553,
+        "exact_pct": 72.7794,
+        "rational_jaccard": "258/349",
+        "rational_exact": "254/349"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 254,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 73.9255,
+        "precision_pct": 74.6418,
+        "recall_pct": 74.3553,
+        "exact_pct": 72.7794,
+        "rational_jaccard": "258/349",
+        "rational_exact": "254/349"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 357,
+        "groups": 349,
+        "exact_full_groups": 254,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 73.9255,
+        "precision_pct": 74.6418,
+        "recall_pct": 74.3553,
+        "exact_pct": 72.7794,
+        "rational_jaccard": "258/349",
+        "rational_exact": "254/349"
+      }
+    },
+    "Hangzhou/拱墅区": {
+      "BaseScore": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 535,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 86.1514,
+        "precision_pct": 86.1514,
+        "recall_pct": 86.1514,
+        "exact_pct": 86.1514,
+        "rational_jaccard": "535/621",
+        "rational_exact": "535/621"
+      },
+      "AuthorGBeST": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 534,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 85.9903,
+        "precision_pct": 85.9903,
+        "recall_pct": 85.9903,
+        "exact_pct": 85.9903,
+        "rational_jaccard": "178/207",
+        "rational_exact": "178/207"
+      },
+      "GroupGBeST": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 533,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 85.8293,
+        "precision_pct": 85.8293,
+        "recall_pct": 85.8293,
+        "exact_pct": 85.8293,
+        "rational_jaccard": "533/621",
+        "rational_exact": "533/621"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 561,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.3382,
+        "precision_pct": 90.3382,
+        "recall_pct": 90.3382,
+        "exact_pct": 90.3382,
+        "rational_jaccard": "187/207",
+        "rational_exact": "187/207"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 560,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.1771,
+        "precision_pct": 90.1771,
+        "recall_pct": 90.1771,
+        "exact_pct": 90.1771,
+        "rational_jaccard": "560/621",
+        "rational_exact": "560/621"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 560,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.1771,
+        "precision_pct": 90.1771,
+        "recall_pct": 90.1771,
+        "exact_pct": 90.1771,
+        "rational_jaccard": "560/621",
+        "rational_exact": "560/621"
+      },
+      "Committee3": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 561,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.3382,
+        "precision_pct": 90.3382,
+        "recall_pct": 90.3382,
+        "exact_pct": 90.3382,
+        "rational_jaccard": "187/207",
+        "rational_exact": "187/207"
+      },
+      "Committee4_BaseScore": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 561,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.3382,
+        "precision_pct": 90.3382,
+        "recall_pct": 90.3382,
+        "exact_pct": 90.3382,
+        "rational_jaccard": "187/207",
+        "rational_exact": "187/207"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 561,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.3382,
+        "precision_pct": 90.3382,
+        "recall_pct": 90.3382,
+        "exact_pct": 90.3382,
+        "rational_jaccard": "187/207",
+        "rational_exact": "187/207"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 622,
+        "groups": 621,
+        "exact_full_groups": 561,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.3382,
+        "precision_pct": 90.3382,
+        "recall_pct": 90.3382,
+        "exact_pct": 90.3382,
+        "rational_jaccard": "187/207",
+        "rational_exact": "187/207"
+      }
+    },
+    "Hangzhou/萧山区": {
+      "BaseScore": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 416,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.4646,
+        "precision_pct": 85.0394,
+        "recall_pct": 83.4646,
+        "exact_pct": 81.8898,
+        "rational_jaccard": "106/127",
+        "rational_exact": "104/127"
+      },
+      "AuthorGBeST": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 415,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.2677,
+        "precision_pct": 84.8425,
+        "recall_pct": 83.2677,
+        "exact_pct": 81.6929,
+        "rational_jaccard": "423/508",
+        "rational_exact": "415/508"
+      },
+      "GroupGBeST": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 415,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.2677,
+        "precision_pct": 84.8425,
+        "recall_pct": 83.2677,
+        "exact_pct": 81.6929,
+        "rational_jaccard": "423/508",
+        "rational_exact": "415/508"
+      },
+      "DE_GBeST_AutoRegime": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 415,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.2677,
+        "precision_pct": 84.8425,
+        "recall_pct": 83.2677,
+        "exact_pct": 81.6929,
+        "rational_jaccard": "423/508",
+        "rational_exact": "415/508"
+      },
+      "SA_SetTree_AutoRegime": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 412,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 82.6772,
+        "precision_pct": 84.252,
+        "recall_pct": 82.6772,
+        "exact_pct": 81.1024,
+        "rational_jaccard": "105/127",
+        "rational_exact": "103/127"
+      },
+      "Fair_XGBoost_AutoRegime": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 413,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 82.874,
+        "precision_pct": 84.4488,
+        "recall_pct": 82.874,
+        "exact_pct": 81.2992,
+        "rational_jaccard": "421/508",
+        "rational_exact": "413/508"
+      },
+      "Committee3": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 414,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.0709,
+        "precision_pct": 84.6457,
+        "recall_pct": 83.0709,
+        "exact_pct": 81.4961,
+        "rational_jaccard": "211/254",
+        "rational_exact": "207/254"
+      },
+      "Committee4_BaseScore": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 415,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.2677,
+        "precision_pct": 84.8425,
+        "recall_pct": 83.2677,
+        "exact_pct": 81.6929,
+        "rational_jaccard": "423/508",
+        "rational_exact": "415/508"
+      },
+      "Committee4_AuthorGBeST": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 415,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.2677,
+        "precision_pct": 84.8425,
+        "recall_pct": 83.2677,
+        "exact_pct": 81.6929,
+        "rational_jaccard": "423/508",
+        "rational_exact": "415/508"
+      },
+      "Committee4_GroupGBeST": {
+        "records": 512,
+        "groups": 508,
+        "exact_full_groups": 415,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 83.2677,
+        "precision_pct": 84.8425,
+        "recall_pct": 83.2677,
+        "exact_pct": 81.6929,
+        "rational_jaccard": "423/508",
+        "rational_exact": "415/508"
+      }
+    }
+  }
+}

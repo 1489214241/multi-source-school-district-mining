@@ -1,0 +1,3126 @@
+{
+  "type": "FeatureCollection",
+  "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133000127001",
+        "school_name": "杭州市临安区太湖源镇东天目小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133000127001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000127001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:17.992470+00:00",
+          "http_status": 200,
+          "sha256": "e3a78ba873627c3588edad1a90e7d78f8a644ce922d4b410b8f6ba2021e16736"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.530171,
+              30.280943
+            ],
+            [
+              119.50588,
+              30.303157
+            ],
+            [
+              119.511524,
+              30.322157
+            ],
+            [
+              119.523741,
+              30.330506
+            ],
+            [
+              119.536082,
+              30.331841
+            ],
+            [
+              119.55325,
+              30.318924
+            ],
+            [
+              119.569419,
+              30.30626
+            ],
+            [
+              119.563679,
+              30.297209
+            ],
+            [
+              119.560951,
+              30.289745
+            ],
+            [
+              119.548785,
+              30.283725
+            ],
+            [
+              119.530171,
+              30.280943
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133000997001",
+        "school_name": "杭州市临安区太湖源镇杨岭小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133000997001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000997001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:18.356072+00:00",
+          "http_status": 200,
+          "sha256": "646f3fc34cbae595d4ae5c3ae55bed372f31883290c96d62af7908542bd313ed"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.617797,
+              30.306275
+            ],
+            [
+              119.603564,
+              30.296805
+            ],
+            [
+              119.623692,
+              30.283397
+            ],
+            [
+              119.628053,
+              30.315588
+            ],
+            [
+              119.567548,
+              30.426968
+            ],
+            [
+              119.578042,
+              30.36166
+            ],
+            [
+              119.617797,
+              30.306275
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001140001",
+        "school_name": "杭州市临安区城东小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001140001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001140001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:18.529284+00:00",
+          "http_status": 200,
+          "sha256": "a11197f6384e6c562ea08ee718ccaa25470379b746bf02c36dbc48332557acfe"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.771667,
+              30.224948
+            ],
+            [
+              119.775602,
+              30.23161
+            ],
+            [
+              119.777675,
+              30.235321
+            ],
+            [
+              119.775405,
+              30.240423
+            ],
+            [
+              119.759739,
+              30.240918
+            ],
+            [
+              119.753555,
+              30.239442
+            ],
+            [
+              119.748261,
+              30.239675
+            ],
+            [
+              119.74567,
+              30.235588
+            ],
+            [
+              119.742791,
+              30.2302
+            ],
+            [
+              119.742499,
+              30.233449
+            ],
+            [
+              119.740332,
+              30.236414
+            ],
+            [
+              119.740256,
+              30.239847
+            ],
+            [
+              119.736753,
+              30.242401
+            ],
+            [
+              119.732673,
+              30.243722
+            ],
+            [
+              119.730716,
+              30.242843
+            ],
+            [
+              119.730329,
+              30.240897
+            ],
+            [
+              119.730259,
+              30.238839
+            ],
+            [
+              119.731637,
+              30.233199
+            ],
+            [
+              119.730047,
+              30.22364
+            ],
+            [
+              119.732495,
+              30.219816
+            ],
+            [
+              119.73589,
+              30.216321
+            ],
+            [
+              119.743414,
+              30.209786
+            ],
+            [
+              119.745271,
+              30.210509
+            ],
+            [
+              119.744549,
+              30.213125
+            ],
+            [
+              119.739514,
+              30.222702
+            ],
+            [
+              119.744419,
+              30.223002
+            ],
+            [
+              119.749033,
+              30.222322
+            ],
+            [
+              119.753642,
+              30.222409
+            ],
+            [
+              119.763346,
+              30.224266
+            ],
+            [
+              119.768728,
+              30.225045
+            ],
+            [
+              119.769911,
+              30.225056
+            ],
+            [
+              119.771667,
+              30.224948
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001206001",
+        "school_name": "杭州市临安区城南小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001206001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001206001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:19.045237+00:00",
+          "http_status": 200,
+          "sha256": "a60b95b3fbfb7777aea24e04315e321d633e561f8cfcbc4a6603df9f91fd0a6e"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.731426,
+              30.232302
+            ],
+            [
+              119.731471,
+              30.231401
+            ],
+            [
+              119.732059,
+              30.230119
+            ],
+            [
+              119.731726,
+              30.229095
+            ],
+            [
+              119.729949,
+              30.227982
+            ],
+            [
+              119.727621,
+              30.227168
+            ],
+            [
+              119.728778,
+              30.225774
+            ],
+            [
+              119.729645,
+              30.224478
+            ],
+            [
+              119.730205,
+              30.223017
+            ],
+            [
+              119.731217,
+              30.221485
+            ],
+            [
+              119.733024,
+              30.218955
+            ],
+            [
+              119.734649,
+              30.217662
+            ],
+            [
+              119.731251,
+              30.217222
+            ],
+            [
+              119.729626,
+              30.217127
+            ],
+            [
+              119.723653,
+              30.214171
+            ],
+            [
+              119.722552,
+              30.215103
+            ],
+            [
+              119.721667,
+              30.216015
+            ],
+            [
+              119.721703,
+              30.21745
+            ],
+            [
+              119.721269,
+              30.218659
+            ],
+            [
+              119.721864,
+              30.219865
+            ],
+            [
+              119.721981,
+              30.220448
+            ],
+            [
+              119.721976,
+              30.221045
+            ],
+            [
+              119.722088,
+              30.2224
+            ],
+            [
+              119.722101,
+              30.22334
+            ],
+            [
+              119.72215,
+              30.224342
+            ],
+            [
+              119.722118,
+              30.225348
+            ],
+            [
+              119.721887,
+              30.226093
+            ],
+            [
+              119.721706,
+              30.226837
+            ],
+            [
+              119.721354,
+              30.228029
+            ],
+            [
+              119.717463,
+              30.226757
+            ],
+            [
+              119.717209,
+              30.227868
+            ],
+            [
+              119.71701,
+              30.228971
+            ],
+            [
+              119.719336,
+              30.22977
+            ],
+            [
+              119.721672,
+              30.230659
+            ],
+            [
+              119.720579,
+              30.23219
+            ],
+            [
+              119.720163,
+              30.233032
+            ],
+            [
+              119.720027,
+              30.233482
+            ],
+            [
+              119.719946,
+              30.233936
+            ],
+            [
+              119.720762,
+              30.233747
+            ],
+            [
+              119.72166,
+              30.233486
+            ],
+            [
+              119.722039,
+              30.233371
+            ],
+            [
+              119.72249,
+              30.233382
+            ],
+            [
+              119.723293,
+              30.233415
+            ],
+            [
+              119.724398,
+              30.233466
+            ],
+            [
+              119.725066,
+              30.233699
+            ],
+            [
+              119.725806,
+              30.23406
+            ],
+            [
+              119.726613,
+              30.234373
+            ],
+            [
+              119.72881,
+              30.235264
+            ],
+            [
+              119.731124,
+              30.236113
+            ],
+            [
+              119.731636,
+              30.23426
+            ],
+            [
+              119.731528,
+              30.233669
+            ],
+            [
+              119.731511,
+              30.233045
+            ],
+            [
+              119.73147,
+              30.232555
+            ],
+            [
+              119.731426,
+              30.232302
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001390001",
+        "school_name": "杭州市临安区横畈小学（南校区）",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001390001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001390001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:18.996940+00:00",
+          "http_status": 200,
+          "sha256": "d37e9878e0f75f981f67237f78d6d1bcbfaa2d59cbe2d0d8dcd907314fe6be8a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.746562,
+              30.329339
+            ],
+            [
+              119.742363,
+              30.324001
+            ],
+            [
+              119.745534,
+              30.318221
+            ],
+            [
+              119.754317,
+              30.310654
+            ],
+            [
+              119.784876,
+              30.321502
+            ],
+            [
+              119.780584,
+              30.335641
+            ],
+            [
+              119.778864,
+              30.340475
+            ],
+            [
+              119.772525,
+              30.342787
+            ],
+            [
+              119.736016,
+              30.375611
+            ],
+            [
+              119.742905,
+              30.379267
+            ],
+            [
+              119.743337,
+              30.382344
+            ],
+            [
+              119.726661,
+              30.385658
+            ],
+            [
+              119.719624,
+              30.383289
+            ],
+            [
+              119.714398,
+              30.375951
+            ],
+            [
+              119.746562,
+              30.329339
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001459001",
+        "school_name": "杭州市临安区锦南小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001459001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001459001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:18.982534+00:00",
+          "http_status": 200,
+          "sha256": "c7d8f2edc69b0f4c0bf51b167bacec19dbb80aa1b819b6842d51e8e24dd7d358"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.737322,
+              30.188802
+            ],
+            [
+              119.736726,
+              30.169889
+            ],
+            [
+              119.737295,
+              30.164746
+            ],
+            [
+              119.738303,
+              30.160107
+            ],
+            [
+              119.732959,
+              30.156955
+            ],
+            [
+              119.729494,
+              30.14153
+            ],
+            [
+              119.705885,
+              30.132756
+            ],
+            [
+              119.688075,
+              30.128355
+            ],
+            [
+              119.684298,
+              30.130256
+            ],
+            [
+              119.68637,
+              30.137527
+            ],
+            [
+              119.696724,
+              30.173802
+            ],
+            [
+              119.697408,
+              30.175646
+            ],
+            [
+              119.697697,
+              30.177208
+            ],
+            [
+              119.69957,
+              30.182066
+            ],
+            [
+              119.700111,
+              30.184065
+            ],
+            [
+              119.700256,
+              30.185095
+            ],
+            [
+              119.701984,
+              30.187794
+            ],
+            [
+              119.713761,
+              30.202149
+            ],
+            [
+              119.723647,
+              30.208426
+            ],
+            [
+              119.740073,
+              30.200369
+            ],
+            [
+              119.749065,
+              30.193786
+            ],
+            [
+              119.746837,
+              30.185837
+            ],
+            [
+              119.737322,
+              30.188802
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001537001",
+        "school_name": "杭州市临安区城北小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001537001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001537001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:19.083786+00:00",
+          "http_status": 200,
+          "sha256": "dfe4aaab5962574b33d19d8801e64b0f37641c5d67aebbc39f92218b524dc0f8"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.699314,
+              30.245497
+            ],
+            [
+              119.680967,
+              30.23657
+            ],
+            [
+              119.680712,
+              30.231582
+            ],
+            [
+              119.704726,
+              30.235178
+            ],
+            [
+              119.701299,
+              30.245699
+            ],
+            [
+              119.699314,
+              30.245497
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001563001",
+        "school_name": "杭州市临安区西林小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001563001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001563001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:19.160088+00:00",
+          "http_status": 200,
+          "sha256": "ef453336ce083aade6f4323bcaa269f02c8fd230ad5d5979e01ffdd5c637a6ff"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.701182,
+              30.245312
+            ],
+            [
+              119.704897,
+              30.234758
+            ],
+            [
+              119.7117,
+              30.235921
+            ],
+            [
+              119.719628,
+              30.239992
+            ],
+            [
+              119.713489,
+              30.249468
+            ],
+            [
+              119.712369,
+              30.251913
+            ],
+            [
+              119.707461,
+              30.252848
+            ],
+            [
+              119.70708,
+              30.257482
+            ],
+            [
+              119.706501,
+              30.262164
+            ],
+            [
+              119.701107,
+              30.260314
+            ],
+            [
+              119.702469,
+              30.253949
+            ],
+            [
+              119.705568,
+              30.247324
+            ],
+            [
+              119.701182,
+              30.245312
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001631001",
+        "school_name": "杭州市临安区太湖源镇青云小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001631001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001631001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:19.288377+00:00",
+          "http_status": 200,
+          "sha256": "659d7968e91af37cd37bec343935d4372e6ea4797ce8e56e0cf0203b6cdf7b8b"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.609711,
+              30.267422
+            ],
+            [
+              119.621513,
+              30.270271
+            ],
+            [
+              119.618988,
+              30.264011
+            ],
+            [
+              119.603869,
+              30.254399
+            ],
+            [
+              119.590642,
+              30.244641
+            ],
+            [
+              119.522949,
+              30.226765
+            ],
+            [
+              119.519696,
+              30.247472
+            ],
+            [
+              119.559686,
+              30.267031
+            ],
+            [
+              119.559295,
+              30.331388
+            ],
+            [
+              119.589293,
+              30.31782
+            ],
+            [
+              119.595972,
+              30.291361
+            ],
+            [
+              119.600867,
+              30.272883
+            ],
+            [
+              119.610794,
+              30.271488
+            ],
+            [
+              119.609711,
+              30.267422
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001636001",
+        "school_name": "杭州市临安区於潜镇第二小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001636001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001636001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:19.435628+00:00",
+          "http_status": 200,
+          "sha256": "614fb74cca68698f5ecf15c4533bce198395cfecb968a57921e216cfd39ff3e8"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.397131,
+              30.229959
+            ],
+            [
+              119.395901,
+              30.210353
+            ],
+            [
+              119.407589,
+              30.229833
+            ],
+            [
+              119.343979,
+              30.27748
+            ],
+            [
+              119.379773,
+              30.23856
+            ],
+            [
+              119.397131,
+              30.229959
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001846001",
+        "school_name": "杭州市临安区板桥镇板桥小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001846001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001846001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:19.587543+00:00",
+          "http_status": 200,
+          "sha256": "24391fcd261d515d230193bb10b492972f550eedbfdca28d79486f11291a5720"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.782593,
+              30.205528
+            ],
+            [
+              119.78245,
+              30.205526
+            ],
+            [
+              119.834235,
+              30.211796
+            ],
+            [
+              119.837392,
+              30.183282
+            ],
+            [
+              119.840256,
+              30.152384
+            ],
+            [
+              119.83668,
+              30.107596
+            ],
+            [
+              119.773565,
+              30.108217
+            ],
+            [
+              119.753577,
+              30.136133
+            ],
+            [
+              119.751704,
+              30.161191
+            ],
+            [
+              119.74828,
+              30.202376
+            ],
+            [
+              119.782593,
+              30.205528
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001933001",
+        "school_name": "杭州市临安区昌化镇第二小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001933001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001933001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:19.995567+00:00",
+          "http_status": 200,
+          "sha256": "8e587535d8eec81cec3792588d64b66cf6cc630307b79eefd4fa19fb3f68161b"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.22981,
+              30.152532
+            ],
+            [
+              119.231821,
+              30.231784
+            ],
+            [
+              119.261152,
+              30.246679
+            ],
+            [
+              119.265695,
+              30.194544
+            ],
+            [
+              119.237127,
+              30.15164
+            ],
+            [
+              119.22981,
+              30.152532
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001966001",
+        "school_name": "杭州市临安区河桥镇小学（中心校区）",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001966001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001966001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:19.703402+00:00",
+          "http_status": 200,
+          "sha256": "6c275f918898666b088b7aa5c5a7c1413fbcf5c8667b1e46c33c7dbdb95c6d39"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.211883,
+              30.065222
+            ],
+            [
+              119.247034,
+              30.082642
+            ],
+            [
+              119.269114,
+              30.081537
+            ],
+            [
+              119.263173,
+              30.131963
+            ],
+            [
+              119.050504,
+              30.096843
+            ],
+            [
+              119.026343,
+              30.073255
+            ],
+            [
+              119.027202,
+              30.066992
+            ],
+            [
+              119.211883,
+              30.065222
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001990001",
+        "school_name": "杭州市临安区潜川镇潜川小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001990001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001990001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:20.784683+00:00",
+          "http_status": 200,
+          "sha256": "aa59b43f2eb4a006dfff33c3434ce8dd8a8b71b6b93ec1a95994b14b50c7c45b"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.397727,
+              30.103763
+            ],
+            [
+              119.415211,
+              30.130851
+            ],
+            [
+              119.483539,
+              30.124725
+            ],
+            [
+              119.493089,
+              30.103062
+            ],
+            [
+              119.499153,
+              30.077708
+            ],
+            [
+              119.484682,
+              30.040204
+            ],
+            [
+              119.432948,
+              30.025905
+            ],
+            [
+              119.372904,
+              30.012788
+            ],
+            [
+              119.312512,
+              30.01264
+            ],
+            [
+              119.255631,
+              30.016491
+            ],
+            [
+              119.282159,
+              30.063262
+            ],
+            [
+              119.397727,
+              30.103763
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002122001",
+        "school_name": "杭州市临安区潜川镇乐平小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002122001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002122001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:20.042287+00:00",
+          "http_status": 200,
+          "sha256": "2bbaf7faedf29f1420f1dfabb4a09116d7bbcf7bdef886f5a93418d7e314a41c"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.38416,
+              30.004578
+            ],
+            [
+              119.384016,
+              30.004455
+            ],
+            [
+              119.380841,
+              30.006378
+            ],
+            [
+              119.363937,
+              30.021751
+            ],
+            [
+              119.387247,
+              30.035491
+            ],
+            [
+              119.400848,
+              30.029599
+            ],
+            [
+              119.424144,
+              30.041041
+            ],
+            [
+              119.43616,
+              30.0387
+            ],
+            [
+              119.446182,
+              30.021222
+            ],
+            [
+              119.435668,
+              30.008739
+            ],
+            [
+              119.426596,
+              29.996251
+            ],
+            [
+              119.406112,
+              29.996036
+            ],
+            [
+              119.401803,
+              29.997334
+            ],
+            [
+              119.391732,
+              29.999617
+            ],
+            [
+              119.38416,
+              30.004578
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002131003",
+        "school_name": "杭州市临安区天目山镇藻溪小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002131003.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002131003&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:20.450851+00:00",
+          "http_status": 200,
+          "sha256": "c381ec4b4a2b440e15d41f5bfea3707a97bc731ba706f017c1574ff5297d1911"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.474155,
+              30.23069
+            ],
+            [
+              119.459693,
+              30.222954
+            ],
+            [
+              119.448963,
+              30.223396
+            ],
+            [
+              119.441499,
+              30.216606
+            ],
+            [
+              119.42001,
+              30.188864
+            ],
+            [
+              119.462848,
+              30.169554
+            ],
+            [
+              119.509596,
+              30.161235
+            ],
+            [
+              119.557882,
+              30.206669
+            ],
+            [
+              119.518731,
+              30.221864
+            ],
+            [
+              119.497721,
+              30.230223
+            ],
+            [
+              119.488615,
+              30.23092
+            ],
+            [
+              119.474155,
+              30.23069
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002241001",
+        "school_name": "杭州市临安区湍口镇小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002241001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002241001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:20.911703+00:00",
+          "http_status": 200,
+          "sha256": "e3c19a0637e14ccd93d26a377db429c9a3f7043424074104c1130a8dabc53cee"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.127601,
+              30.071348
+            ],
+            [
+              119.101651,
+              30.070659
+            ],
+            [
+              119.083287,
+              30.072033
+            ],
+            [
+              119.064683,
+              30.069204
+            ],
+            [
+              119.05408,
+              30.060534
+            ],
+            [
+              119.046036,
+              30.045452
+            ],
+            [
+              119.044595,
+              30.034188
+            ],
+            [
+              119.03223,
+              30.023203
+            ],
+            [
+              119.026186,
+              30.010257
+            ],
+            [
+              119.044035,
+              30.004421
+            ],
+            [
+              119.061807,
+              30.004372
+            ],
+            [
+              119.086413,
+              30.016048
+            ],
+            [
+              119.103061,
+              30.022882
+            ],
+            [
+              119.118624,
+              30.019978
+            ],
+            [
+              119.114304,
+              30.010034
+            ],
+            [
+              119.111719,
+              30.00006
+            ],
+            [
+              119.11058,
+              29.983811
+            ],
+            [
+              119.13165,
+              29.981475
+            ],
+            [
+              119.152713,
+              29.973668
+            ],
+            [
+              119.163929,
+              29.972897
+            ],
+            [
+              119.174251,
+              29.982743
+            ],
+            [
+              119.190563,
+              29.988522
+            ],
+            [
+              119.190563,
+              29.988522
+            ],
+            [
+              119.202591,
+              29.976971
+            ],
+            [
+              119.212338,
+              29.965568
+            ],
+            [
+              119.22469,
+              29.957074
+            ],
+            [
+              119.232248,
+              29.952382
+            ],
+            [
+              119.24054,
+              29.950387
+            ],
+            [
+              119.248045,
+              29.947438
+            ],
+            [
+              119.258733,
+              29.951313
+            ],
+            [
+              119.261409,
+              29.95997
+            ],
+            [
+              119.251522,
+              29.973658
+            ],
+            [
+              119.242923,
+              29.98814
+            ],
+            [
+              119.236997,
+              29.997804
+            ],
+            [
+              119.243053,
+              30.002897
+            ],
+            [
+              119.247381,
+              30.007258
+            ],
+            [
+              119.253437,
+              30.017526
+            ],
+            [
+              119.261447,
+              30.020202
+            ],
+            [
+              119.261228,
+              30.028335
+            ],
+            [
+              119.261228,
+              30.028335
+            ],
+            [
+              119.239215,
+              30.040416
+            ],
+            [
+              119.232585,
+              30.048137
+            ],
+            [
+              119.209585,
+              30.051538
+            ],
+            [
+              119.209585,
+              30.051538
+            ],
+            [
+              119.204724,
+              30.063363
+            ],
+            [
+              119.1975,
+              30.06894
+            ],
+            [
+              119.183333,
+              30.065553
+            ],
+            [
+              119.127601,
+              30.071348
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002279001",
+        "school_name": "杭州市临安区天目山镇西天目小学（本部）",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002279001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002279001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:21.413038+00:00",
+          "http_status": 200,
+          "sha256": "33a90e0bcf6b65c2a80d15ded0ad59396ccc3c1e3cf17a9d7793fa056011ea08"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.473735,
+              30.237401
+            ],
+            [
+              119.463936,
+              30.242099
+            ],
+            [
+              119.45696,
+              30.246095
+            ],
+            [
+              119.451072,
+              30.249243
+            ],
+            [
+              119.449921,
+              30.254582
+            ],
+            [
+              119.445114,
+              30.265193
+            ],
+            [
+              119.442535,
+              30.271832
+            ],
+            [
+              119.44225,
+              30.275258
+            ],
+            [
+              119.438324,
+              30.292412
+            ],
+            [
+              119.429252,
+              30.304159
+            ],
+            [
+              119.417526,
+              30.313434
+            ],
+            [
+              119.405634,
+              30.322538
+            ],
+            [
+              119.396294,
+              30.327331
+            ],
+            [
+              119.398377,
+              30.340166
+            ],
+            [
+              119.411294,
+              30.345834
+            ],
+            [
+              119.399652,
+              30.362037
+            ],
+            [
+              119.417218,
+              30.368838
+            ],
+            [
+              119.440538,
+              30.372988
+            ],
+            [
+              119.478772,
+              30.368324
+            ],
+            [
+              119.489985,
+              30.340711
+            ],
+            [
+              119.490707,
+              30.318629
+            ],
+            [
+              119.4925,
+              30.303503
+            ],
+            [
+              119.495735,
+              30.289284
+            ],
+            [
+              119.504322,
+              30.289022
+            ],
+            [
+              119.494932,
+              30.268277
+            ],
+            [
+              119.497316,
+              30.259689
+            ],
+            [
+              119.494073,
+              30.252262
+            ],
+            [
+              119.489748,
+              30.244233
+            ],
+            [
+              119.487009,
+              30.23973
+            ],
+            [
+              119.481525,
+              30.237832
+            ],
+            [
+              119.473735,
+              30.237401
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002419001",
+        "school_name": "杭州市临安区锦南新城小学（中国传媒大学附属临安小学）",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002419001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002419001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:21.413038+00:00",
+          "http_status": 200,
+          "sha256": "4417914dba177d0b74f35dea3fce8cd8343c68611a853b83d7945c2df532f50f"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.71841,
+              30.221195
+            ],
+            [
+              119.71841,
+              30.221199
+            ],
+            [
+              119.71901,
+              30.220488
+            ],
+            [
+              119.719845,
+              30.220572
+            ],
+            [
+              119.720075,
+              30.219808
+            ],
+            [
+              119.719367,
+              30.219718
+            ],
+            [
+              119.718547,
+              30.219434
+            ],
+            [
+              119.717064,
+              30.218716
+            ],
+            [
+              119.717975,
+              30.21683
+            ],
+            [
+              119.716059,
+              30.216171
+            ],
+            [
+              119.717592,
+              30.215069
+            ],
+            [
+              119.718256,
+              30.212469
+            ],
+            [
+              119.718062,
+              30.209827
+            ],
+            [
+              119.716416,
+              30.20641
+            ],
+            [
+              119.713013,
+              30.205557
+            ],
+            [
+              119.711176,
+              30.20692
+            ],
+            [
+              119.710059,
+              30.207212
+            ],
+            [
+              119.708042,
+              30.204732
+            ],
+            [
+              119.708906,
+              30.203321
+            ],
+            [
+              119.708617,
+              30.202418
+            ],
+            [
+              119.706602,
+              30.203494
+            ],
+            [
+              119.703327,
+              30.200357
+            ],
+            [
+              119.705124,
+              30.19804
+            ],
+            [
+              119.70167,
+              30.196303
+            ],
+            [
+              119.69955,
+              30.197148
+            ],
+            [
+              119.699048,
+              30.198302
+            ],
+            [
+              119.691725,
+              30.195741
+            ],
+            [
+              119.686205,
+              30.195779
+            ],
+            [
+              119.685671,
+              30.200017
+            ],
+            [
+              119.690078,
+              30.200503
+            ],
+            [
+              119.693055,
+              30.201183
+            ],
+            [
+              119.703472,
+              30.204196
+            ],
+            [
+              119.703077,
+              30.205602
+            ],
+            [
+              119.701064,
+              30.2052
+            ],
+            [
+              119.699267,
+              30.206418
+            ],
+            [
+              119.700453,
+              30.208884
+            ],
+            [
+              119.699986,
+              30.209789
+            ],
+            [
+              119.693989,
+              30.205886
+            ],
+            [
+              119.693308,
+              30.207848
+            ],
+            [
+              119.692196,
+              30.208059
+            ],
+            [
+              119.692806,
+              30.209187
+            ],
+            [
+              119.691909,
+              30.209961
+            ],
+            [
+              119.693308,
+              30.21125
+            ],
+            [
+              119.698082,
+              30.213361
+            ],
+            [
+              119.700094,
+              30.213206
+            ],
+            [
+              119.702286,
+              30.214202
+            ],
+            [
+              119.701459,
+              30.215733
+            ],
+            [
+              119.71841,
+              30.221195
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002507001",
+        "school_name": "杭州市临安区玲珑小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002507001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002507001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:21.412038+00:00",
+          "http_status": 200,
+          "sha256": "116c8cd07e7e3b72e8f81e6a233272aaffdd68e6112edc0daf515d793f5f9e99"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.65448,
+              30.192634
+            ],
+            [
+              119.654766,
+              30.192014
+            ],
+            [
+              119.6592,
+              30.185709
+            ],
+            [
+              119.652964,
+              30.180251
+            ],
+            [
+              119.647577,
+              30.169395
+            ],
+            [
+              119.636653,
+              30.162316
+            ],
+            [
+              119.620799,
+              30.156544
+            ],
+            [
+              119.604632,
+              30.162956
+            ],
+            [
+              119.591222,
+              30.172398
+            ],
+            [
+              119.580142,
+              30.175582
+            ],
+            [
+              119.576412,
+              30.180572
+            ],
+            [
+              119.580954,
+              30.199061
+            ],
+            [
+              119.596146,
+              30.196318
+            ],
+            [
+              119.609278,
+              30.190474
+            ],
+            [
+              119.622994,
+              30.192421
+            ],
+            [
+              119.635602,
+              30.192921
+            ],
+            [
+              119.642718,
+              30.192728
+            ],
+            [
+              119.65448,
+              30.192634
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002870001",
+        "school_name": "杭州市临安区龙岗镇龙岗小学（本部）",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002870001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002870001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:21.618431+00:00",
+          "http_status": 200,
+          "sha256": "d14733184632e824889f3f2ab3e67640457bc2cda09f73ab5bff6b11090e9b98"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.142841,
+              30.14287
+            ],
+            [
+              119.169175,
+              30.169005
+            ],
+            [
+              119.169175,
+              30.169005
+            ],
+            [
+              119.148265,
+              30.241191
+            ],
+            [
+              119.055105,
+              30.283148
+            ],
+            [
+              119.038851,
+              30.202437
+            ],
+            [
+              119.034508,
+              30.16998
+            ],
+            [
+              119.079499,
+              30.151507
+            ],
+            [
+              119.079526,
+              30.112785
+            ],
+            [
+              119.104494,
+              30.108713
+            ],
+            [
+              119.143706,
+              30.142607
+            ],
+            [
+              119.142841,
+              30.14287
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002870002",
+        "school_name": "杭州市临安区龙岗镇龙岗小学（上溪校区）",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002870002.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002870002&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:22.136008+00:00",
+          "http_status": 200,
+          "sha256": "3ebe7c456cc97e645785a504a426832e37c25fed67829f7450d09029c28c1c11"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.032663,
+              30.200216
+            ],
+            [
+              118.928149,
+              30.174244
+            ],
+            [
+              118.932584,
+              30.257168
+            ],
+            [
+              118.932584,
+              30.257168
+            ],
+            [
+              118.987058,
+              30.241814
+            ],
+            [
+              119.032663,
+              30.200216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:3133000938001",
+        "school_name": "杭州市临安区戚家桥学校",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_3133000938001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=3133000938001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:23.516975+00:00",
+          "http_status": 200,
+          "sha256": "c8db56df2e72f5e83f5c45b6eec3994b8c2c8753ae41ec483bd5a2e9e750bf1c"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.692401,
+              30.218323
+            ],
+            [
+              119.691028,
+              30.2213
+            ],
+            [
+              119.689849,
+              30.220935
+            ],
+            [
+              119.689186,
+              30.220835
+            ],
+            [
+              119.688559,
+              30.220914
+            ],
+            [
+              119.689161,
+              30.224812
+            ],
+            [
+              119.689719,
+              30.228152
+            ],
+            [
+              119.687595,
+              30.228383
+            ],
+            [
+              119.677659,
+              30.230624
+            ],
+            [
+              119.690513,
+              30.231782
+            ],
+            [
+              119.698734,
+              30.23313
+            ],
+            [
+              119.705052,
+              30.234038
+            ],
+            [
+              119.705847,
+              30.230049
+            ],
+            [
+              119.707327,
+              30.230387
+            ],
+            [
+              119.71076,
+              30.231152
+            ],
+            [
+              119.712123,
+              30.227718
+            ],
+            [
+              119.706799,
+              30.226292
+            ],
+            [
+              119.707602,
+              30.22358
+            ],
+            [
+              119.692401,
+              30.218323
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:3133000947001",
+        "school_name": "杭州市临安区钱锦学校",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_3133000947001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=3133000947001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:23.655738+00:00",
+          "http_status": 200,
+          "sha256": "d216649658d2570233c44fe6547e9e89761f495cee55d150024b0c543dbda9ad"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.730735,
+              30.24309
+            ],
+            [
+              119.730731,
+              30.242252
+            ],
+            [
+              119.730493,
+              30.241449
+            ],
+            [
+              119.730137,
+              30.24063
+            ],
+            [
+              119.730093,
+              30.239656
+            ],
+            [
+              119.731633,
+              30.234391
+            ],
+            [
+              119.731464,
+              30.231711
+            ],
+            [
+              119.731523,
+              30.231215
+            ],
+            [
+              119.731798,
+              30.230777
+            ],
+            [
+              119.731993,
+              30.230364
+            ],
+            [
+              119.732151,
+              30.22992
+            ],
+            [
+              119.731678,
+              30.228849
+            ],
+            [
+              119.73065,
+              30.228315
+            ],
+            [
+              119.728575,
+              30.227472
+            ],
+            [
+              119.727663,
+              30.227146
+            ],
+            [
+              119.729163,
+              30.225316
+            ],
+            [
+              119.729777,
+              30.224307
+            ],
+            [
+              119.730211,
+              30.223253
+            ],
+            [
+              119.745445,
+              30.192506
+            ],
+            [
+              119.764537,
+              30.210473
+            ],
+            [
+              119.76051,
+              30.224317
+            ],
+            [
+              119.759471,
+              30.240725
+            ],
+            [
+              119.748641,
+              30.239431
+            ],
+            [
+              119.742248,
+              30.233182
+            ],
+            [
+              119.74167,
+              30.23422
+            ],
+            [
+              119.740515,
+              30.235143
+            ],
+            [
+              119.73981,
+              30.236355
+            ],
+            [
+              119.74006,
+              30.238908
+            ],
+            [
+              119.739554,
+              30.239993
+            ],
+            [
+              119.738362,
+              30.240964
+            ],
+            [
+              119.736412,
+              30.242089
+            ],
+            [
+              119.734426,
+              30.243092
+            ],
+            [
+              119.733632,
+              30.24345
+            ],
+            [
+              119.732675,
+              30.24367
+            ],
+            [
+              119.731538,
+              30.243582
+            ],
+            [
+              119.730735,
+              30.24309
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002279002",
+        "school_name": "杭州市临安区天目山镇西天目小学（告岭校区）",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002279002.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002279002&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:21.123189+00:00",
+          "http_status": 200,
+          "sha256": "a531c2713a7ad4f6b861de6408ad723292c36e091a3aa73f1aeaa11a975c6276"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                119.557453,
+                30.37562800000001
+              ],
+              [
+                119.535703,
+                30.376243
+              ],
+              [
+                119.505807,
+                30.388185999999994
+              ],
+              [
+                119.495437,
+                30.420247
+              ],
+              [
+                119.51045300000001,
+                30.434984000000004
+              ],
+              [
+                119.564332,
+                30.41361599999999
+              ],
+              [
+                119.56635820599737,
+                30.41349593302772
+              ],
+              [
+                119.564331,
+                30.367762
+              ],
+              [
+                119.557453,
+                30.37562800000001
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.56663,
+                30.419625999999987
+              ],
+              [
+                119.57925,
+                30.412732000000005
+              ],
+              [
+                119.56635820599737,
+                30.41349593302772
+              ],
+              [
+                119.56663,
+                30.419625999999987
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002124001",
+        "school_name": "杭州市临安区太阳镇太阳小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002124001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002124001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:20.194522+00:00",
+          "http_status": 200,
+          "sha256": "7d3e9535c529796f6da795abde6cc74ca56241765c961b9e203b72074f8d08f8"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                119.31577299999998,
+                30.174678000000004
+              ],
+              [
+                119.31634500000001,
+                30.174687999999993
+              ],
+              [
+                119.31604499999999,
+                30.15144900000001
+              ],
+              [
+                119.322797,
+                30.11499300000001
+              ],
+              [
+                119.282792,
+                30.169531999999986
+              ],
+              [
+                119.28797923959551,
+                30.17169577606546
+              ],
+              [
+                119.31531278971399,
+                30.174863516839906
+              ],
+              [
+                119.31577299999998,
+                30.174678000000004
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.31577299999998,
+                30.174678000000004
+              ],
+              [
+                119.31542318716234,
+                30.174876310818483
+              ],
+              [
+                119.31531278971399,
+                30.174863516839906
+              ],
+              [
+                119.30436900000001,
+                30.179275000000015
+              ],
+              [
+                119.294702,
+                30.174499999999988
+              ],
+              [
+                119.28797923959551,
+                30.17169577606546
+              ],
+              [
+                119.28756700000001,
+                30.17164800000001
+              ],
+              [
+                119.27404476602672,
+                30.187305263085698
+              ],
+              [
+                119.265581,
+                30.196074000000003
+              ],
+              [
+                119.263132,
+                30.21745499999999
+              ],
+              [
+                119.28785800000001,
+                30.243556999999996
+              ],
+              [
+                119.31536900000002,
+                30.207919999999998
+              ],
+              [
+                119.31652500000001,
+                30.175003999999998
+              ],
+              [
+                119.31546684660454,
+                30.17488137051805
+              ],
+              [
+                119.31577299999998,
+                30.174678000000004
+              ]
+            ],
+            [
+              [
+                119.30091368308969,
+                30.18454821141587
+              ],
+              [
+                119.30216704217986,
+                30.183715713403593
+              ],
+              [
+                119.305591,
+                30.18491800000001
+              ],
+              [
+                119.30091368308969,
+                30.18454821141587
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133002142001",
+        "school_name": "杭州市临安区太阳镇横路小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133002142001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002142001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:20.523479+00:00",
+          "http_status": 200,
+          "sha256": "c69d141b804d220a5c81ccf5a776cbeb55c57c9f58f6e4b1e8fc203f8e8e50ef"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                119.27742869049106,
+                30.304174384280408
+              ],
+              [
+                119.272346,
+                30.304330999999998
+              ],
+              [
+                119.27748631289325,
+                30.30565980358524
+              ],
+              [
+                119.279182,
+                30.349361999999992
+              ],
+              [
+                119.32002619887393,
+                30.317856817288174
+              ],
+              [
+                119.31239140930772,
+                30.313728038572755
+              ],
+              [
+                119.32833253698908,
+                30.311448481185888
+              ],
+              [
+                119.34027,
+                30.302237999999992
+              ],
+              [
+                119.29379399367168,
+                30.3036701095507
+              ],
+              [
+                119.27705800000001,
+                30.29461799999999
+              ],
+              [
+                119.27742869049106,
+                30.304174384280408
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.32833253698908,
+                30.311448481185888
+              ],
+              [
+                119.32002619887393,
+                30.317856817288174
+              ],
+              [
+                119.338403,
+                30.327794
+              ],
+              [
+                119.33913999999999,
+                30.309902999999995
+              ],
+              [
+                119.32833253698908,
+                30.311448481185888
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001244001",
+        "school_name": "杭州市临安区昌化镇第一小学",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001244001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001244001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:18.732370+00:00",
+          "http_status": 200,
+          "sha256": "a02755132f4058c70b228c9dd1b84a714cabff4a25cb5380056b31cb8568725a"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                119.22109,
+                30.161250000000013
+              ],
+              [
+                119.219077,
+                30.161125000000002
+              ],
+              [
+                119.22101862721797,
+                30.161726875568778
+              ],
+              [
+                119.22109,
+                30.161250000000013
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.22101757715802,
+                30.16173389150242
+              ],
+              [
+                119.22109,
+                30.161749
+              ],
+              [
+                119.22101862721797,
+                30.161726875568778
+              ],
+              [
+                119.22101757715802,
+                30.16173389150242
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.21419300000001,
+                30.158111999999996
+              ],
+              [
+                119.21290100000002,
+                30.158354000000013
+              ],
+              [
+                119.212471,
+                30.158600999999997
+              ],
+              [
+                119.213761,
+                30.145728000000013
+              ],
+              [
+                119.18941900000002,
+                30.138882000000017
+              ],
+              [
+                119.166791,
+                30.138807
+              ],
+              [
+                119.16061400000001,
+                30.153040999999995
+              ],
+              [
+                119.154161,
+                30.180022999999995
+              ],
+              [
+                119.14582399999999,
+                30.208572000000007
+              ],
+              [
+                119.140914,
+                30.225117999999988
+              ],
+              [
+                119.157614,
+                30.239679000000006
+              ],
+              [
+                119.196592,
+                30.236161999999993
+              ],
+              [
+                119.20863599999998,
+                30.207133999999993
+              ],
+              [
+                119.214366,
+                30.192696000000005
+              ],
+              [
+                119.217505,
+                30.172114999999998
+              ],
+              [
+                119.21979900000001,
+                30.166746999999994
+              ],
+              [
+                119.22066000000001,
+                30.164123
+              ],
+              [
+                119.22101757715802,
+                30.16173389150242
+              ],
+              [
+                119.215055,
+                30.16049000000001
+              ],
+              [
+                119.21419300000001,
+                30.158111999999996
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330112:2133001982001",
+        "school_name": "杭州市临安区清凉峰镇颊口小学（本部）",
+        "district": "临安区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330112_2133001982001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001982001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:19.972979+00:00",
+          "http_status": 200,
+          "sha256": "5527a2aa711b2b04f01ce822a4b974d7f46fef350b00755d12446f898bc901f4"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                119.00784000000002,
+                30.108434000000003
+              ],
+              [
+                119.093112,
+                30.142330999999988
+              ],
+              [
+                119.01008699999998,
+                30.092897999999995
+              ],
+              [
+                118.96188500000001,
+                30.089233000000007
+              ],
+              [
+                118.96946700000001,
+                30.112196999999995
+              ],
+              [
+                118.972762,
+                30.115597000000005
+              ],
+              [
+                118.972901,
+                30.120594999999994
+              ],
+              [
+                118.98439100000002,
+                30.125105999999995
+              ],
+              [
+                119.0224037723003,
+                30.13480089425901
+              ],
+              [
+                118.971555,
+                30.099846000000014
+              ],
+              [
+                119.00784000000002,
+                30.108434000000003
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.0224037723003,
+                30.13480089425901
+              ],
+              [
+                119.02809,
+                30.13870899999999
+              ],
+              [
+                119.04448079530906,
+                30.140431048972687
+              ],
+              [
+                119.0224037723003,
+                30.13480089425901
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.04635500000002,
+                30.140909000000015
+              ],
+              [
+                119.048219,
+                30.143294999999984
+              ],
+              [
+                119.04951,
+                30.14467900000001
+              ],
+              [
+                119.05209000000002,
+                30.145455000000002
+              ],
+              [
+                119.0572609147426,
+                30.147195756699006
+              ],
+              [
+                119.05366600000002,
+                30.146847000000008
+              ],
+              [
+                119.06139800000001,
+                30.149085000000003
+              ],
+              [
+                119.06520629596682,
+                30.14987046064602
+              ],
+              [
+                119.06883800000001,
+                30.151093000000003
+              ],
+              [
+                119.06883800000001,
+                30.152216999999997
+              ],
+              [
+                119.071127,
+                30.152634999999993
+              ],
+              [
+                119.074704,
+                30.15157700000001
+              ],
+              [
+                119.083291,
+                30.149721
+              ],
+              [
+                119.06998907211639,
+                30.1484305549739
+              ],
+              [
+                119.07298800000001,
+                30.14342599999999
+              ],
+              [
+                119.04448079530906,
+                30.140431048972687
+              ],
+              [
+                119.04635500000002,
+                30.140909000000015
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

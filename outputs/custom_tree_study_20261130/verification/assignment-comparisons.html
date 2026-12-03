@@ -1,0 +1,25 @@
+<section id="assignment-comparisons" aria-label="完整 SA-SetTree 方案与四个对照的配对差值">
+  <style>
+    #assignment-comparisons { display:grid; gap:6px; }
+    #assignment-comparisons h3 { margin:0; font-weight:500; }
+    #assignment-comparisons figure { margin:0; }
+    #assignment-comparisons .row { display:grid; grid-template-columns:minmax(126px,1fr) minmax(100px,2.4fr) 3.9em; gap:8px; align-items:center; min-height:30px; }
+    #assignment-comparisons .value { text-align:right; font-variant-numeric:tabular-nums; }
+    #assignment-comparisons .track { height:30px; position:relative; }
+    #assignment-comparisons .track::before { content:""; position:absolute; top:0; bottom:0; left:8.33333%; border-left:1px dashed var(--muted-foreground); }
+    #assignment-comparisons .band { position:absolute; height:3px; top:14px; background:var(--chart-1); }
+    #assignment-comparisons .point { position:absolute; transform:translateX(-50%); height:9px; width:9px; top:11px; border-radius:50%; background:var(--foreground); }
+    #assignment-comparisons .axis { position:relative; height:18px; }
+    #assignment-comparisons .axis span { position:absolute; transform:translateX(-50%); }
+    #assignment-comparisons .caption { color:var(--muted-foreground); }
+  </style>
+  <h3>同一批 7,559 组小区，完整方案比各对照高多少</h3>
+  <div class="caption text-small">Jaccard 差值（百分点）· 点为估计值，横线为配对 95% 区间</div>
+  <figure role="img" aria-label="对政策加最近学校高 9.12，95% 区间 7.74 至 10.56。对常规直方图提升树高 1.91，区间 1.12 至 2.69。对同分逐校阈值高 0.20，区间负 0.28 至正 0.71。对同框架 XGBoost 高 0.13，区间负 0.34 至正 0.60。">
+    <div class="row"><span>政策＋最近学校</span><div class="track"><i class="band" style="left:72.86%;width:23.51%"></i><i class="point" style="left:84.30%"></i></div><span class="value">+9.12</span></div>
+    <div class="row"><span>常规直方图提升树</span><div class="track"><i class="band" style="left:17.64%;width:13.12%"></i><i class="point" style="left:24.23%"></i></div><span class="value">+1.91</span></div>
+    <div class="row"><span>同一打分，按阈值选校</span><div class="track"><i class="band" style="left:5.97%;width:8.26%"></i><i class="point" style="left:10.02%"></i></div><span class="value">+0.20</span></div>
+    <div class="row"><span>同一框架，换 XGBoost</span><div class="track"><i class="band" style="left:5.54%;width:7.80%"></i><i class="point" style="left:9.44%"></i></div><span class="value">+0.13</span></div>
+    <div class="row text-small caption"><span></span><div class="axis"><span style="left:8.3333%">0</span><span style="left:50%">+5</span><span style="left:91.6667%">+10</span></div><span></span></div>
+  </figure>
+</section>

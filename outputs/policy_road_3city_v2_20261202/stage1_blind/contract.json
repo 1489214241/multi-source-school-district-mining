@@ -1,0 +1,77 @@
+{
+  "schema": "policy_road_3city_v2_stage1_contract_v1",
+  "protocol": "pure_policy_full_cohort_12fold_lodo_gold_blind_controlled",
+  "arms": [
+    "SASetTree_Frozen_Orig",
+    "SASetTree_Orig_OldChain",
+    "SASetTree_Orig_V1Chain",
+    "SASetTree_Orig_V2Chain",
+    "SASetTree_StreetBlock_R1",
+    "SASetTree_StreetBlock_R1_V2Chain",
+    "SASetTree_StreetBlock_DivFix_V2Chain",
+    "Hybrid_Frozen_Orig",
+    "Hybrid_Orig_OldChain",
+    "Hybrid_Orig_V1Chain",
+    "Hybrid_Orig_V2Chain",
+    "Hybrid_StreetBlock_R1",
+    "Hybrid_StreetBlock_R1_V2Chain",
+    "Hybrid_StreetBlock_DivFix_V2Chain",
+    "B0_PolicyOnly"
+  ],
+  "fixed_hyperparameters": {
+    "StreetBlock_Joint_alpha_grid": [
+      0.55,
+      0.75,
+      0.95
+    ],
+    "fixed_road_strength": 1.2,
+    "fixed_face_kappa": 0.9,
+    "fixed_chain_weight": 1.5
+  },
+  "seeds": [
+    2026112201,
+    2026112202,
+    2026112203
+  ],
+  "device": "cuda",
+  "target_label_access": false,
+  "code_hashes": {
+    "scripts/run_policy_road_3city_v2_stage1.py": "2ee42d21d960e9698c2b9af84657ec87ac411f424509e6e7f19681777ea198ac",
+    "scripts/prepare_policy_road_3city_v2.py": "c9c74ab792594f4a9e141593d6e511034592ccf66348ad3acbb652d45ff5bad8",
+    "src/multisource_zoning/policy_road_resolver.py": "6a2cb9f78a8d0b7d790f6c6835c615497b3dc0b0e1bb8e0f1d9f6996fb982d20",
+    "src/multisource_zoning/street_block_joint.py": "08756d246c5fffb9b3d1bf14626154619de3714e5be534fb055571f7ad8dfb9f",
+    "src/multisource_zoning/road_chain.py": "04aeec0f4ba2c01fdbcdf6c9ad9a552469a6c0acb4c738dc78bec8490ae221ab",
+    "src/multisource_zoning/spatial_barrier.py": "12ef84af456576d6c6829152111aa3dd908caf760e4ae568d3cf51f008f3fa1c",
+    "src/multisource_zoning/decoder.py": "3191f8902dabfd1a2577d023e4098b52c30faaac4e626234582fac3be8a5da88",
+    "src/multisource_zoning/set_tabm.py": "5a27a30d31e5db003948c026057a9d5b9e367a5523f34f4546f427963490283f",
+    "src/multisource_zoning/v13_data.py": "b540466d261d401b05a0c130ea742e17192e9583fb4b0ad51d2ef20926586c6d",
+    "src/multisource_zoning/audit_guard.py": "6e0a90e56339d02d3d75e61ae2f8ad7f25151cbb1d5e02789a787dce2bedaea5",
+    "src/multisource_zoning/registry.json": "10ff192abc606045a2870c04f6cd82fde1f3fbd8d2eff790d35ee1e1b245ec69"
+  },
+  "prior_and_cache_seals": {
+    "outputs/street_block_joint_20261202/stage1_blind/seal_stage1.json": "91475684639beee78b99ba3bf7f4df6a1b05c37e59f97eb5c13d7a85c4cfc4cb",
+    "outputs/street_block_joint_20261202/stage1_blind/opened_files_audit.json": "756fc2d758ebd9e7a8aeb99ab2b15573372a30e57fa56efe6cdaede9591d66b2",
+    "outputs/policy_road_3city_v2_20261202/public_geometry/policy_road_audit.json": "82ecc617a6a20963af6903eda3ada55cad788a82dd950267ebb4a9ecfec91ed7",
+    "outputs/street_block_joint_20261202/stage1_blind/predictions/predictions_shenzhen_pure_policy.json": "877df11a454464676552228a72665b5b76d0027ebbd3e9f76735c3427039a1fa",
+    "outputs/street_block_joint_20261202/stage1_blind/predictions/predictions_changsha_pure_policy.json": "7d90a941e566f1d6a81ec4c9f2ea9662e1eb9fa505e88a22c18a1d047bd1eaa6",
+    "outputs/street_block_joint_20261202/stage1_blind/predictions/predictions_hangzhou_pure_policy.json": "e006301033bde5e7e564fa025ff027ceb2db841724fceed8ca59f2fba5923703",
+    "outputs/policy_road_fix_20261202/stage1_blind/seal_stage1.json": "e50f7fb6d438a4d08b587acd6f42bed5d0bfe9ee9e70231bf6b2bff745872519",
+    "outputs/policy_road_fix_20261202/public_geometry/policy_road_audit.json": "56d52994f686960e548c2d084d763301763f639761ae3e7c4b84092516bfe1d2",
+    "outputs/policy_road_fix_20261202/stage1_blind/predictions/predictions_shenzhen_pure_policy.json": "7d04bde7c781d914e8ff45d752969fa9b43b376166a509b3fa7569324917d6cd",
+    "outputs/policy_road_fix_20261202/stage1_blind/predictions/predictions_changsha_pure_policy.json": "b45b059d42ebbdd52a03ec2a59b48a4de799ab1a75d05920c590c12a22765e5b",
+    "outputs/policy_road_fix_20261202/stage1_blind/predictions/predictions_hangzhou_pure_policy.json": "a872001e2d6dd91e52827333b7993a14fcb0dc05759d610add2940629b56cbe3",
+    "outputs/street_block_joint_20261202/base_cache/cache_manifest.json": "e7309454fb02ac8b5d65caf882fdcf67a7081b019b7200d1896d0fb38fe02fff",
+    "outputs/street_block_joint_20261202/base_cache/shenzhen/fold_龙华区.pkl": "ec09e210bb26e01ba13ac2d0b868bd6aec286ee597ea764863b3dfd6393e3c53",
+    "outputs/street_block_joint_20261202/base_cache/shenzhen/fold_龙岗区.pkl": "aa9cd29c5e5f93f11e5ab8c585891c6074095d7c84cf98ef9f4be924d349db98",
+    "outputs/street_block_joint_20261202/base_cache/shenzhen/fold_光明区.pkl": "f917b826795530e3e017bc8375da72481f7475b72437a9a7318d80bb81869e62",
+    "outputs/street_block_joint_20261202/base_cache/shenzhen/fold_坪山区.pkl": "d440d98b571f608e50ee52865438a2b82064f72ab25fd39a5ae3836ae8c52527",
+    "outputs/street_block_joint_20261202/base_cache/changsha/fold_天心区.pkl": "fd0af594568ae2b970273221d210c45ac091557a1f3929a7f8529365d0ebc3df",
+    "outputs/street_block_joint_20261202/base_cache/changsha/fold_芙蓉区.pkl": "f061fd1f9e0ffd4a2343b5e2d91b9601e3646803034b3a453d7a9afd0bd38eae",
+    "outputs/street_block_joint_20261202/base_cache/changsha/fold_雨花区.pkl": "2256b69839610e5d7c2581866fdfb8eb4b2c7ac833a6aa324a7f1fbfa70fdc0a",
+    "outputs/street_block_joint_20261202/base_cache/changsha/fold_开福区.pkl": "183efd573dc7ccaa497263dffa1748bd70dc578b11d32e7af76acff841494cb8",
+    "outputs/street_block_joint_20261202/base_cache/hangzhou/fold_拱墅区.pkl": "3ad2ec417e8b805d9c89b0516f4f5ab7333e02f62affa94af2dbb624d2a94eef",
+    "outputs/street_block_joint_20261202/base_cache/hangzhou/fold_萧山区.pkl": "7edbde8045f3eb90fb0dc8d9893517ea96bc9a9fea9a5e7798edbf3878cbd100",
+    "outputs/street_block_joint_20261202/base_cache/hangzhou/fold_富阳区.pkl": "4c188d3610653d7764f31e1fd272cbc0f4ca1f99eb8c6625920f02e414648374",
+    "outputs/street_block_joint_20261202/base_cache/hangzhou/fold_临安区.pkl": "2af2303bf157447fef15c453eea8a40742af777eac89882d7df7c10ce23b43f5"
+  }
+}

@@ -1,0 +1,1962 @@
+[
+  {
+    "city": "Shenzhen",
+    "district": "龙华区",
+    "site_id": "bd09:e252fc8d5bf42b189a6813d6",
+    "site_name": "bd09:e252fc8d5bf42b189a6813d6",
+    "group": "bd09:e252fc8d5bf42b189a6813d6",
+    "rule_known": false,
+    "gold": [
+      "龙华区行知实验小学"
+    ],
+    "SA_Orig": [
+      "龙华区行知实验小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "龙华区行知实验小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "龙华区行知实验小学"
+    ],
+    "SA_R1": [
+      "龙华区行知实验小学"
+    ],
+    "SA_R1_V2Chain": [
+      "龙华区行知实验小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "龙华区行知实验小学",
+      "龙华区龙飞小学"
+    ],
+    "HYB_R1": [
+      "龙华区龙飞小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "龙华区龙飞小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 1.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 1.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 0.5,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Shenzhen",
+    "district": "龙华区",
+    "site_id": "bd09:908e860b30b631c643207f8d",
+    "site_name": "bd09:908e860b30b631c643207f8d",
+    "group": "bd09:908e860b30b631c643207f8d",
+    "rule_known": false,
+    "gold": [
+      "龙华区书香小学",
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_Orig": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_Orig_V1Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_Orig_V2Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_R1": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_R1_V2Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_DivFix_V2Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "HYB_R1": [
+      "龙华区民治中学教育集团民新学校（小学部）"
+    ],
+    "HYB_R1_V2Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.6667,
+      "SA_Orig_V1Chain": 0.6667,
+      "SA_Orig_V2Chain": 0.6667,
+      "SA_R1": 0.6667,
+      "SA_R1_V2Chain": 0.6667,
+      "SA_DivFix_V2Chain": 0.6667,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.6667
+    }
+  },
+  {
+    "city": "Shenzhen",
+    "district": "龙华区",
+    "site_id": "bd09:ff9be87650451260ed7b224f",
+    "site_name": "bd09:ff9be87650451260ed7b224f",
+    "group": "bd09:ff9be87650451260ed7b224f",
+    "rule_known": false,
+    "gold": [
+      "龙华区书香小学",
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_Orig": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_Orig_V1Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_Orig_V2Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_R1": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_R1_V2Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "SA_DivFix_V2Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "HYB_R1": [
+      "龙华区民治中学教育集团民新学校（小学部）"
+    ],
+    "HYB_R1_V2Chain": [
+      "龙华区龙腾学校（小学部）",
+      "格致中学民治校区（小学部）"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.6667,
+      "SA_Orig_V1Chain": 0.6667,
+      "SA_Orig_V2Chain": 0.6667,
+      "SA_R1": 0.6667,
+      "SA_R1_V2Chain": 0.6667,
+      "SA_DivFix_V2Chain": 0.6667,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.6667
+    }
+  },
+  {
+    "city": "Shenzhen",
+    "district": "龙华区",
+    "site_id": "bd09:3cf8a0bfec454eed9187398f",
+    "site_name": "bd09:3cf8a0bfec454eed9187398f",
+    "group": "bd09:3cf8a0bfec454eed9187398f",
+    "rule_known": false,
+    "gold": [
+      "龙华区清湖小学"
+    ],
+    "SA_Orig": [
+      "龙华区清湖小学",
+      "龙华区清泉外国语学校（小学部）"
+    ],
+    "SA_Orig_V1Chain": [
+      "龙华区清湖小学",
+      "龙华区清泉外国语学校（小学部）"
+    ],
+    "SA_Orig_V2Chain": [
+      "龙华区清湖小学"
+    ],
+    "SA_R1": [
+      "龙华区清湖小学",
+      "龙华区清泉外国语学校（小学部）"
+    ],
+    "SA_R1_V2Chain": [
+      "龙华区清湖小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "龙华区清湖小学"
+    ],
+    "HYB_R1": [
+      "龙华区清湖小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "龙华区清湖小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.5,
+      "SA_Orig_V1Chain": 0.5,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.5,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 1.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Changsha",
+    "district": "天心区",
+    "site_id": "天心区:q:759",
+    "site_name": "天剑廉租房",
+    "group": "project:759",
+    "rule_known": false,
+    "gold": [
+      "仰天湖小学"
+    ],
+    "SA_Orig": [
+      "仰天湖小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "仰天湖小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "曙光小学"
+    ],
+    "SA_R1": [
+      "仰天湖小学"
+    ],
+    "SA_R1_V2Chain": [
+      "曙光小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "曙光小学"
+    ],
+    "HYB_R1": [
+      "曙光小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "曙光小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 1.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 1.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Changsha",
+    "district": "芙蓉区",
+    "site_id": "芙蓉区:q:184",
+    "site_name": "德政园综合楼",
+    "group": "project:1017",
+    "rule_known": false,
+    "gold": [
+      "芙蓉区朝阳小学"
+    ],
+    "SA_Orig": [
+      "东晖小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "东晖小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "东郡小学"
+    ],
+    "SA_R1": [
+      "东晖小学"
+    ],
+    "SA_R1_V2Chain": [
+      "东郡小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "东郡小学"
+    ],
+    "HYB_R1": [
+      "东晖小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "东郡小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "拱墅区",
+    "site_id": "fdc-bd09:e01cda8cff546ea4",
+    "site_name": "登云路195号",
+    "group": "mask:fdc-bd09:e01cda8cff546ea4",
+    "rule_known": false,
+    "gold": [
+      "杭州市小河小学"
+    ],
+    "SA_Orig": [
+      "杭州市育才京杭小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市小河小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市小河小学"
+    ],
+    "SA_R1": [
+      "杭州市育才京杭小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市小河小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市小河小学"
+    ],
+    "HYB_R1": [
+      "杭州市小河小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市小河小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 1.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "拱墅区",
+    "site_id": "fdc-bd09:7bcea9bb6dbd62b2",
+    "site_name": "登云路213号",
+    "group": "mask:fdc-bd09:7bcea9bb6dbd62b2",
+    "rule_known": false,
+    "gold": [
+      "杭州市小河小学"
+    ],
+    "SA_Orig": [
+      "杭州市育才京杭小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市育才京杭小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市育才京杭小学"
+    ],
+    "SA_R1": [
+      "杭州市育才京杭小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市小河小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市小河小学"
+    ],
+    "HYB_R1": [
+      "杭州市小河小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市小河小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 1.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:7eb249521ba291ff",
+    "site_name": "金色家园",
+    "group": "mask:fdc-bd09:7eb249521ba291ff",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第八小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第八小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第八小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第八小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 1.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:5f498491b8fae46c",
+    "site_name": "飞虹丁香花园",
+    "group": "mask:fdc-bd09:5f498491b8fae46c",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:32d617a584dbb7b6",
+    "site_name": "百合蓝鸟苑",
+    "group": "mask:fdc-bd09:32d617a584dbb7b6",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:cf754cd45b7ed227",
+    "site_name": "丁香紫庭",
+    "group": "mask:fdc-bd09:cf754cd45b7ed227",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:b6885ed0f82fac7b",
+    "site_name": "凤凰小区",
+    "group": "mask:fdc-bd09:b6885ed0f82fac7b",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:2d0fa0b5483a243a",
+    "site_name": "永兴学校教师公寓",
+    "group": "mask:fdc-bd09:2d0fa0b5483a243a",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:d78cfa37f5713f1c",
+    "site_name": "富辰锦苑",
+    "group": "mask:fdc-bd09:d78cfa37f5713f1c",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第十小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 1.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 1.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:a315da1b807477e5",
+    "site_name": "世纪大厦",
+    "group": "mask:fdc-bd09:a315da1b807477e5",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第二小学",
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.5,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 1.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:df005e555d8af4bb",
+    "site_name": "山水诚庐",
+    "group": "mask:fdc-bd09:df005e555d8af4bb",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第七小学（青云校区）"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第十小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 1.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 1.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:c01d5d400ace93c2",
+    "site_name": "凤浦小区",
+    "group": "mask:fdc-bd09:c01d5d400ace93c2",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:8167af6024b85dd9",
+    "site_name": "公元名家",
+    "group": "mask:fdc-bd09:8167af6024b85dd9",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 1.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 1.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:22a5503eaaa03483",
+    "site_name": "金汇首府",
+    "group": "mask:fdc-bd09:22a5503eaaa03483",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第六小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第六小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第六小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第六小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第六小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第六小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:0604ee970bf9ae8f",
+    "site_name": "锦华园",
+    "group": "mask:fdc-bd09:0604ee970bf9ae8f",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第六小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第六小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第六小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:072b226a88fb63d8",
+    "site_name": "新汇社区",
+    "group": "mask:fdc-bd09:072b226a88fb63d8",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:fb19a0982f449fec",
+    "site_name": "富春金茂星外滩·秦望府",
+    "group": "mask:fdc-bd09:fb19a0982f449fec",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:6a877f05d7000482",
+    "site_name": "凤浦新村东区",
+    "group": "mask:fdc-bd09:6a877f05d7000482",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:5b50947c108373bb",
+    "site_name": "后周社区孙权路",
+    "group": "mask:fdc-bd09:5b50947c108373bb",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第四小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:7e7c69c723787c29",
+    "site_name": "文心苑",
+    "group": "mask:fdc-bd09:7e7c69c723787c29",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第九小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:1f258a42b40bfcc2",
+    "site_name": "山水阳珀别院",
+    "group": "mask:fdc-bd09:1f258a42b40bfcc2",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区阳陂湖小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区阳陂湖小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区阳陂湖小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区阳陂湖小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区银湖街道高桥小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 1.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 1.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:b5af6b222c3bd2cf",
+    "site_name": "秦望府南一区",
+    "group": "mask:fdc-bd09:b5af6b222c3bd2cf",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第七小学（本部）"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第七小学（本部）"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第七小学（本部）"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第七小学（本部）"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第七小学（本部）"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第七小学（本部）"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:1afe5bf50fe48be1",
+    "site_name": "秦望府南二区、秦望府北一区",
+    "group": "mask:fdc-bd09:1afe5bf50fe48be1",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "富阳区",
+    "site_id": "fdc-bd09:1afe5bf50fe48be1",
+    "site_name": "秦望府南二区、秦望府北一区",
+    "group": "mask:fdc-bd09:1afe5bf50fe48be1",
+    "rule_known": false,
+    "gold": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_Orig": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "HYB_R1": [
+      "杭州市富阳区富春第五小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市富阳区富春第二小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:ad3be5440344438c",
+    "site_name": "海天商厦",
+    "group": "mask:fdc-bd09:ad3be5440344438c",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城南小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 1.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 1.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:92c41cd54d216aec",
+    "site_name": "锦溪街127号",
+    "group": "mask:fdc-bd09:92c41cd54d216aec",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城东小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:9ee8561887e4deaa",
+    "site_name": "畔湖路55/57号",
+    "group": "mask:fdc-bd09:9ee8561887e4deaa",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城南小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 1.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 1.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:d7f06b742009dda7",
+    "site_name": "锦龙公寓",
+    "group": "mask:fdc-bd09:d7f06b742009dda7",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城东小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:40e2e1a982637b8a",
+    "site_name": "天阳大厦",
+    "group": "mask:fdc-bd09:40e2e1a982637b8a",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区衣锦小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:dfd637dacd01407b",
+    "site_name": "畔湖路121号",
+    "group": "mask:fdc-bd09:dfd637dacd01407b",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城东小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:064b007948b4f35e",
+    "site_name": "天工商厦",
+    "group": "mask:fdc-bd09:064b007948b4f35e",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区衣锦小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区衣锦小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:aaf57724e57524f5",
+    "site_name": "汇锦畔湖苑",
+    "group": "mask:fdc-bd09:aaf57724e57524f5",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区城东小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城东小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:fc57c8eb6b99398e",
+    "site_name": "临东小区",
+    "group": "mask:fdc-bd09:fc57c8eb6b99398e",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城东小学",
+      "杭州市临安区钱锦学校"
+    ],
+    "SA_Orig": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "浙江农林大学附属小学（本部）"
+    ],
+    "SA_Orig_V2Chain": [
+      "浙江农林大学附属小学（本部）"
+    ],
+    "SA_R1": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_R1_V2Chain": [
+      "浙江农林大学附属小学（本部）"
+    ],
+    "SA_DivFix_V2Chain": [
+      "浙江农林大学附属小学（本部）"
+    ],
+    "HYB_R1": [
+      "浙江农林大学附属小学（本部）"
+    ],
+    "HYB_R1_V2Chain": [
+      "浙江农林大学附属小学（本部）"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:9e7d9a4e2e25a9e0",
+    "site_name": "供电所宿舍",
+    "group": "mask:fdc-bd09:9e7d9a4e2e25a9e0",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城南小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 1.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 1.0,
+      "SA_R1_V2Chain": 1.0,
+      "SA_DivFix_V2Chain": 1.0,
+      "HYB_R1": 1.0,
+      "HYB_R1_V2Chain": 1.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:9160ac8021dcac90",
+    "site_name": "锦溪路76号",
+    "group": "mask:fdc-bd09:9160ac8021dcac90",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城东小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:01b0bcd993039a89",
+    "site_name": "桃李望湖里",
+    "group": "mask:fdc-bd09:01b0bcd993039a89",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城东小学",
+      "杭州市临安区钱锦学校"
+    ],
+    "SA_Orig": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区衣锦小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城南小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城南小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  },
+  {
+    "city": "Hangzhou",
+    "district": "临安区",
+    "site_id": "fdc-bd09:357856b560610910",
+    "site_name": "天管局宿舍",
+    "group": "mask:fdc-bd09:357856b560610910",
+    "rule_known": false,
+    "gold": [
+      "杭州市临安区城南小学"
+    ],
+    "SA_Orig": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_Orig_V1Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "SA_Orig_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_R1_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "SA_DivFix_V2Chain": [
+      "杭州市临安区石镜小学"
+    ],
+    "HYB_R1": [
+      "杭州市临安区城东小学"
+    ],
+    "HYB_R1_V2Chain": [
+      "杭州市临安区城东小学"
+    ],
+    "jaccard": {
+      "SA_Orig": 0.0,
+      "SA_Orig_V1Chain": 0.0,
+      "SA_Orig_V2Chain": 0.0,
+      "SA_R1": 0.0,
+      "SA_R1_V2Chain": 0.0,
+      "SA_DivFix_V2Chain": 0.0,
+      "HYB_R1": 0.0,
+      "HYB_R1_V2Chain": 0.0
+    }
+  }
+]

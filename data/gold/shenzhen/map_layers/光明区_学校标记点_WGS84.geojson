@@ -1,0 +1,725 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0145",
+        "school_name": "深圳市光明区实验学校同心小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.91965134266472,
+          22.730099779240867
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0127",
+        "school_name": "深圳市光明区教育科学研究院附属楼村小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.92594645378325,
+          22.784211779459625
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0122",
+        "school_name": "深圳市光明区李松蓢学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.89063998245618,
+          22.78833597937482
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0125",
+        "school_name": "深圳理工大学附属光明实验小学（原宝滨小学）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.89702323855873,
+          22.791548035412784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0152",
+        "school_name": "深圳市光明区理创实验学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.87159610188017,
+          22.77924794766626
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0123",
+        "school_name": "深圳外国语学校光明学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.88642690514881,
+          22.80539412846093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0131",
+        "school_name": "深圳小学光明学校狮山校区",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.93376091332081,
+          22.771905277014454
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0157",
+        "school_name": "深圳外国语光明星耀学校（原薯田埔第二学校）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.86471222025652,
+          22.786123853393192
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0147",
+        "school_name": "深圳市光明区长育学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.9137466108012,
+          22.725290849463253
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0114",
+        "school_name": "华南师范大学附属光明星河小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.93577862678234,
+          22.762375365332435
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0158",
+        "school_name": "深圳市光明区龙豪小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.90129186849886,
+          22.764781352310482
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0135",
+        "school_name": "深圳中学光明科学城学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.92045475551218,
+          22.733410889194424
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0116",
+        "school_name": "深圳小学光明学校曙光校区",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.93623471905784,
+          22.765867487984465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0126",
+        "school_name": "深圳市光明区东宝纪念小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.88202232410077,
+          22.792242075439223
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0150",
+        "school_name": "深圳市光明区红花山小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.87979652850856,
+          22.780657851117663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0151",
+        "school_name": "深圳理工大学附属光明知行学校（原合水口实验学校）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.87153845666859,
+          22.790508874684193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0134",
+        "school_name": "深圳实验光明科林学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.94593714440454,
+          22.739456182980714
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0133",
+        "school_name": "深圳市光明区外国语学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.95326532559774,
+          22.73265694934709
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0120",
+        "school_name": "深圳市光明区公明中学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.89372851946045,
+          22.783313554350652
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0149",
+        "school_name": "深圳市光明区公明第一小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.88185435640281,
+          22.784766536070546
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0141",
+        "school_name": "深圳市光明区玉律学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.8884497115724,
+          22.72181193758414
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0148",
+        "school_name": "深圳大学附属光明学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.919636437711,
+          22.725525301962833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0144",
+        "school_name": "深圳中学光明科学城学校西校区",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.91268511145928,
+          22.72373931239536
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0128",
+        "school_name": "深圳市教育科学研究院实验学校（光明）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.91535744771627,
+          22.783759176966928
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0143",
+        "school_name": "深圳市光明区长圳学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.91402705887222,
+          22.72164988008017
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0117",
+        "school_name": "南方科技大学附属光明凤凰学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.94233880927823,
+          22.74264996558154
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0146",
+        "school_name": "深圳市光明区尚美小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.92453999395407,
+          22.720641878358077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0138",
+        "school_name": "深圳实验光明明湖学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.90678998125466,
+          22.753934086277194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0154",
+        "school_name": "深圳市教育科学研究院实验小学（光明）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.88725672431833,
+          22.769954424701986
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0111",
+        "school_name": "深圳市光明区百花实验学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.98936366477068,
+          22.7396718299987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0129",
+        "school_name": "深圳理工大学附属光明实验学校（原楼村第二学校）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.92711393738368,
+          22.77084755455354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0124",
+        "school_name": "深圳市光明区公明第二小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.88870857125413,
+          22.79148462107024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0130",
+        "school_name": "中山大学深圳附属学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.95428781716082,
+          22.79507140715974
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0155",
+        "school_name": "深圳市光明区马田小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.87287377986448,
+          22.78399189545401
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0140",
+        "school_name": "深圳市光明区田寮小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.89605206997405,
+          22.731341165562768
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0137",
+        "school_name": "深圳市光明区实验学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.90552646245857,
+          22.75889084383428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0132",
+        "school_name": "楼村第四学校（暂定名）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.93074672535096,
+          22.77153453015742
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0121",
+        "school_name": "深圳市光明区明达小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.89527054576605,
+          22.779129215887224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0119",
+        "school_name": "深圳实验光明学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.9328849458554,
+          22.752814135131448
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0115",
+        "school_name": "深圳市光明区修远小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.935142693469,
+          22.766257662154153
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0156",
+        "school_name": "深圳市光明区科育学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.86414331029644,
+          22.788206438173173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0139",
+        "school_name": "塘尾第二学校（暂定名）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.90418973426688,
+          22.75246710388408
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0113",
+        "school_name": "深圳市光明区东周小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.93382305240249,
+          22.7616908713361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0118",
+        "school_name": "深圳市光明区光明小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.94275552908084,
+          22.758560499727807
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0153",
+        "school_name": "深圳市光明区秋硕小学",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.89475437615323,
+          22.766457228966086
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0142",
+        "school_name": "玉成小学（暂定名）",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.88787681259751,
+          22.716734226628326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0136",
+        "school_name": "深圳北理莫斯科大学附属光明凤凰城实验学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.93231340818795,
+          22.7385781294905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "sz:guangming:school:sz_2026_primary_scope_0112",
+        "school_name": "南方科技大学附属光明荔园学校",
+        "point_role": "官方地图标记点或核验校址"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.93692420840208,
+          22.770351249387595
+        ]
+      }
+    }
+  ]
+}

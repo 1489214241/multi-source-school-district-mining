@@ -1,0 +1,1717 @@
+{
+  "stage1_sha256": "f9a587cfeb2d05ffb9f8f2a992b416d83afb54b3e57c0a793438c8adf0e51c4a",
+  "metrics": {
+    "两城全量": {
+      "MGeo_End2End": {
+        "records": 5909,
+        "groups": 5807,
+        "exact_full_groups": 2452,
+        "multischool_pred_records": 1686,
+        "jaccard_pct": 52.1098,
+        "precision_pct": 56.6216,
+        "recall_pct": 67.4707,
+        "exact_pct": 42.4132,
+        "rational_jaccard": "311558893/597888720",
+        "rational_exact": "36944/87105"
+      },
+      "MGeo_RuleFiltered": {
+        "records": 5909,
+        "groups": 5807,
+        "exact_full_groups": 3910,
+        "multischool_pred_records": 1346,
+        "jaccard_pct": 73.8695,
+        "precision_pct": 76.7603,
+        "recall_pct": 79.3362,
+        "exact_pct": 67.4706,
+        "rational_jaccard": "1030533619/1395073680",
+        "rational_exact": "235081/348420"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 5909,
+        "groups": 5807,
+        "exact_full_groups": 4737,
+        "multischool_pred_records": 1123,
+        "jaccard_pct": 85.8232,
+        "precision_pct": 88.4258,
+        "recall_pct": 86.7547,
+        "exact_pct": 81.6701,
+        "rational_jaccard": "1795945597/2092610520",
+        "rational_exact": "56911/69684"
+      },
+      "B0_PolicyOnly": {
+        "records": 5909,
+        "groups": 5807,
+        "exact_full_groups": 4138,
+        "multischool_pred_records": 853,
+        "jaccard_pct": 75.7105,
+        "precision_pct": 80.7151,
+        "recall_pct": 76.1148,
+        "exact_pct": 71.4055,
+        "rational_jaccard": "105621755/139507368",
+        "rational_exact": "248791/348420"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 5909,
+        "groups": 5807,
+        "exact_full_groups": 2990,
+        "multischool_pred_records": 1446,
+        "jaccard_pct": 61.8203,
+        "precision_pct": 67.7866,
+        "recall_pct": 75.4474,
+        "exact_pct": 51.6764,
+        "rational_jaccard": "184808209/298944360",
+        "rational_exact": "60017/116140"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 5909,
+        "groups": 5807,
+        "exact_full_groups": 4738,
+        "multischool_pred_records": 1063,
+        "jaccard_pct": 85.4781,
+        "precision_pct": 88.2258,
+        "recall_pct": 86.2695,
+        "exact_pct": 81.6658,
+        "rational_jaccard": "198747049/232512280",
+        "rational_exact": "14227/17421"
+      }
+    },
+    "长沙全量": {
+      "MGeo_End2End": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 2330,
+        "multischool_pred_records": 31,
+        "jaccard_pct": 62.7087,
+        "precision_pct": 62.8416,
+        "recall_pct": 63.0764,
+        "exact_pct": 62.2258,
+        "rational_jaccard": "23591/37620",
+        "rational_exact": "17557/28215"
+      },
+      "MGeo_RuleFiltered": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 2877,
+        "multischool_pred_records": 28,
+        "jaccard_pct": 76.9586,
+        "precision_pct": 76.9985,
+        "recall_pct": 77.2067,
+        "exact_pct": 76.6884,
+        "rational_jaccard": "173711/225720",
+        "rational_exact": "173101/225720"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3307,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1601,
+        "precision_pct": 88.2133,
+        "recall_pct": 88.2133,
+        "exact_pct": 88.0538,
+        "rational_jaccard": "39799/45144",
+        "rational_exact": "39751/45144"
+      },
+      "B0_PolicyOnly": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 2889,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 77.1137,
+        "precision_pct": 77.1536,
+        "recall_pct": 77.1668,
+        "exact_pct": 77.0206,
+        "rational_jaccard": "174061/225720",
+        "rational_exact": "173851/225720"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 2813,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 76.3831,
+        "precision_pct": 76.5426,
+        "recall_pct": 77.5797,
+        "exact_pct": 75.0625,
+        "rational_jaccard": "43103/56430",
+        "rational_exact": "56477/75240"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 14,
+        "jaccard_pct": 88.0073,
+        "precision_pct": 88.0604,
+        "recall_pct": 88.0737,
+        "exact_pct": 87.8876,
+        "rational_jaccard": "19865/22572",
+        "rational_exact": "9919/11286"
+      }
+    },
+    "深圳全量": {
+      "MGeo_End2End": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 122,
+        "multischool_pred_records": 1655,
+        "jaccard_pct": 32.6122,
+        "precision_pct": 45.1794,
+        "recall_pct": 75.5544,
+        "exact_pct": 5.9658,
+        "rational_jaccard": "68665957/210553200",
+        "rational_exact": "122/2045"
+      },
+      "MGeo_RuleFiltered": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1033,
+        "multischool_pred_records": 1318,
+        "jaccard_pct": 68.1867,
+        "precision_pct": 76.3222,
+        "recall_pct": 83.2536,
+        "exact_pct": 50.5134,
+        "rational_jaccard": "4466597/6550544",
+        "rational_exact": "1033/2045"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1430,
+        "multischool_pred_records": 1110,
+        "jaccard_pct": 81.5242,
+        "precision_pct": 88.8166,
+        "recall_pct": 84.0714,
+        "exact_pct": 69.9267,
+        "rational_jaccard": "600781627/736936200",
+        "rational_exact": "286/409"
+      },
+      "B0_PolicyOnly": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1249,
+        "multischool_pred_records": 840,
+        "jaccard_pct": 73.1293,
+        "precision_pct": 87.2669,
+        "recall_pct": 74.1793,
+        "exact_pct": 61.0758,
+        "rational_jaccard": "59879551/81881800",
+        "rational_exact": "1249/2045"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 177,
+        "multischool_pred_records": 1346,
+        "jaccard_pct": 35.0303,
+        "precision_pct": 51.679,
+        "recall_pct": 71.5246,
+        "exact_pct": 8.6553,
+        "rational_jaccard": "36878713/105276600",
+        "rational_exact": "177/2045"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1436,
+        "multischool_pred_records": 1049,
+        "jaccard_pct": 80.8254,
+        "precision_pct": 88.5302,
+        "recall_pct": 82.9505,
+        "exact_pct": 70.22,
+        "rational_jaccard": "198543847/245645400",
+        "rational_exact": "1436/2045"
+      }
+    },
+    "长沙政策未决": {
+      "MGeo_End2End": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1328,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 61.2934,
+        "precision_pct": 61.362,
+        "recall_pct": 61.5753,
+        "exact_pct": 60.9583,
+        "rational_jaccard": "13411/21880",
+        "rational_exact": "40013/65640"
+      },
+      "MGeo_RuleFiltered": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1360,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 62.794,
+        "precision_pct": 62.8626,
+        "recall_pct": 63.1292,
+        "exact_pct": 62.4208,
+        "rational_jaccard": "20609/32820",
+        "rational_exact": "40973/65640"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1790,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.0232,
+        "precision_pct": 82.1146,
+        "recall_pct": 82.0232,
+        "exact_pct": 81.9317,
+        "rational_jaccard": "1346/1641",
+        "rational_exact": "2689/3282"
+      },
+      "B0_PolicyOnly": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1372,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 63.0378,
+        "precision_pct": 63.1063,
+        "recall_pct": 63.0378,
+        "exact_pct": 62.9692,
+        "rational_jaccard": "20689/32820",
+        "rational_exact": "41333/65640"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1539,
+        "multischool_pred_records": 62,
+        "jaccard_pct": 71.9127,
+        "precision_pct": 72.0041,
+        "recall_pct": 73.2503,
+        "exact_pct": 70.5446,
+        "rational_jaccard": "31469/43760",
+        "rational_exact": "92611/131280"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1785,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 81.8594,
+        "precision_pct": 81.9508,
+        "recall_pct": 81.8822,
+        "exact_pct": 81.7451,
+        "rational_jaccard": "21493/26256",
+        "rational_exact": "21463/26256"
+      }
+    },
+    "深圳政策未决": {
+      "MGeo_End2End": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 52,
+        "multischool_pred_records": 835,
+        "jaccard_pct": 32.5165,
+        "precision_pct": 45.6192,
+        "recall_pct": 74.0667,
+        "exact_pct": 4.8872,
+        "rational_jaccard": "249351721/766846080",
+        "rational_exact": "13/266"
+      },
+      "MGeo_RuleFiltered": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 258,
+        "multischool_pred_records": 800,
+        "jaccard_pct": 49.3009,
+        "precision_pct": 59.0004,
+        "recall_pct": 76.7314,
+        "exact_pct": 24.2481,
+        "rational_jaccard": "29081669/58988160",
+        "rational_exact": "129/532"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 647,
+        "multischool_pred_records": 583,
+        "jaccard_pct": 74.5753,
+        "precision_pct": 83.0616,
+        "recall_pct": 77.9273,
+        "exact_pct": 60.8083,
+        "rational_jaccard": "40848419/54774720",
+        "rational_exact": "647/1064"
+      },
+      "B0_PolicyOnly": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 474,
+        "multischool_pred_records": 322,
+        "jaccard_pct": 58.8005,
+        "precision_pct": 80.036,
+        "recall_pct": 59.2908,
+        "exact_pct": 44.5489,
+        "rational_jaccard": "3468533/5898816",
+        "rational_exact": "237/532"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 93,
+        "multischool_pred_records": 631,
+        "jaccard_pct": 34.9859,
+        "precision_pct": 53.0107,
+        "recall_pct": 67.6118,
+        "exact_pct": 8.7406,
+        "rational_jaccard": "10318769/29494080",
+        "rational_exact": "93/1064"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 654,
+        "multischool_pred_records": 523,
+        "jaccard_pct": 73.2791,
+        "precision_pct": 82.511,
+        "recall_pct": 75.8199,
+        "exact_pct": 61.4662,
+        "rational_jaccard": "280969027/383423040",
+        "rational_exact": "327/532"
+      }
+    },
+    "深圳多校": {
+      "MGeo_End2End": {
+        "records": 1235,
+        "groups": 1235,
+        "exact_full_groups": 45,
+        "multischool_pred_records": 959,
+        "jaccard_pct": 36.8751,
+        "precision_pct": 57.6847,
+        "recall_pct": 66.2419,
+        "exact_pct": 3.6437,
+        "rational_jaccard": "65644253/178017840",
+        "rational_exact": "9/247"
+      },
+      "MGeo_RuleFiltered": {
+        "records": 1235,
+        "groups": 1235,
+        "exact_full_groups": 565,
+        "multischool_pred_records": 1011,
+        "jaccard_pct": 68.1677,
+        "precision_pct": 81.6391,
+        "recall_pct": 78.5859,
+        "exact_pct": 45.749,
+        "rational_jaccard": "2626639/3853200",
+        "rational_exact": "113/247"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 1235,
+        "groups": 1235,
+        "exact_full_groups": 768,
+        "multischool_pred_records": 1031,
+        "jaccard_pct": 79.0017,
+        "precision_pct": 91.0769,
+        "recall_pct": 80.6689,
+        "exact_pct": 62.1862,
+        "rational_jaccard": "351592687/445044600",
+        "rational_exact": "768/1235"
+      },
+      "B0_PolicyOnly": {
+        "records": 1235,
+        "groups": 1235,
+        "exact_full_groups": 604,
+        "multischool_pred_records": 763,
+        "jaccard_pct": 67.7457,
+        "precision_pct": 91.1559,
+        "recall_pct": 68.3374,
+        "exact_pct": 48.9069,
+        "rational_jaccard": "100499593/148348200",
+        "rational_exact": "604/1235"
+      },
+      "Arm1_DirectRaw_XGB": {
+        "records": 1235,
+        "groups": 1235,
+        "exact_full_groups": 52,
+        "multischool_pred_records": 737,
+        "jaccard_pct": 36.7462,
+        "precision_pct": 64.3144,
+        "recall_pct": 60.7836,
+        "exact_pct": 4.2105,
+        "rational_jaccard": "27256189/74174100",
+        "rational_exact": "4/95"
+      },
+      "Arm5_FullFramework_XGB_Auto": {
+        "records": 1235,
+        "groups": 1235,
+        "exact_full_groups": 763,
+        "multischool_pred_records": 989,
+        "jaccard_pct": 77.5611,
+        "precision_pct": 90.3192,
+        "recall_pct": 79.2176,
+        "exact_pct": 61.7814,
+        "rational_jaccard": "6055813/7807800",
+        "rational_exact": "763/1235"
+      }
+    }
+  },
+  "comparisons": {
+    "两城全量": {
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_End2End": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 5807,
+        "delta_jaccard_pp": 33.7134,
+        "ci95_pp": [
+          31.2603,
+          36.269
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 2714,
+        "harmed_groups": 309,
+        "tied_groups": 2784,
+        "delta_exact_pp": 39.2569,
+        "ci95_exact_pp": [
+          36.4107,
+          42.2898
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 2404,
+        "harmed_exact_groups": 118,
+        "tied_exact_groups": 3285,
+        "newly_exact": 2402,
+        "lost_exact": 117,
+        "net_exact_groups": 2285
+      },
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_RuleFiltered": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_RuleFiltered",
+        "groups": 5807,
+        "delta_jaccard_pp": 11.9537,
+        "ci95_pp": [
+          10.475,
+          13.488
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1065,
+        "harmed_groups": 186,
+        "tied_groups": 4556,
+        "delta_exact_pp": 14.1995,
+        "ci95_exact_pp": [
+          12.5308,
+          15.9495
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 909,
+        "harmed_exact_groups": 83,
+        "tied_exact_groups": 4815,
+        "newly_exact": 909,
+        "lost_exact": 82,
+        "net_exact_groups": 827
+      },
+      "MGeo_RuleFiltered vs MGeo_End2End": {
+        "arm_cand": "MGeo_RuleFiltered",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 5807,
+        "delta_jaccard_pp": 21.7596,
+        "ci95_pp": [
+          19.7974,
+          23.849
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 2052,
+        "harmed_groups": 218,
+        "tied_groups": 3537,
+        "delta_exact_pp": 25.0574,
+        "ci95_exact_pp": [
+          22.7594,
+          27.5276
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 1512,
+        "harmed_exact_groups": 52,
+        "tied_exact_groups": 4243,
+        "newly_exact": 1510,
+        "lost_exact": 52,
+        "net_exact_groups": 1458
+      }
+    },
+    "长沙全量": {
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_End2End": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 3762,
+        "delta_jaccard_pp": 25.4514,
+        "ci95_pp": [
+          22.3626,
+          28.5979
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1074,
+        "harmed_groups": 96,
+        "tied_groups": 2592,
+        "delta_exact_pp": 25.828,
+        "ci95_exact_pp": [
+          22.7072,
+          28.9741
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 1070,
+        "harmed_exact_groups": 92,
+        "tied_exact_groups": 2600,
+        "newly_exact": 1068,
+        "lost_exact": 91,
+        "net_exact_groups": 977
+      },
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_RuleFiltered": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_RuleFiltered",
+        "groups": 3762,
+        "delta_jaccard_pp": 11.2015,
+        "ci95_pp": [
+          9.1662,
+          13.2707
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 497,
+        "harmed_groups": 69,
+        "tied_groups": 3196,
+        "delta_exact_pp": 11.3654,
+        "ci95_exact_pp": [
+          9.3283,
+          13.4316
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 496,
+        "harmed_exact_groups": 67,
+        "tied_exact_groups": 3199,
+        "newly_exact": 496,
+        "lost_exact": 66,
+        "net_exact_groups": 430
+      },
+      "MGeo_RuleFiltered vs MGeo_End2End": {
+        "arm_cand": "MGeo_RuleFiltered",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 3762,
+        "delta_jaccard_pp": 14.25,
+        "ci95_pp": [
+          12.1649,
+          16.5055
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 582,
+        "harmed_groups": 30,
+        "tied_groups": 3150,
+        "delta_exact_pp": 14.4626,
+        "ci95_exact_pp": [
+          12.362,
+          16.7395
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 577,
+        "harmed_exact_groups": 28,
+        "tied_exact_groups": 3157,
+        "newly_exact": 575,
+        "lost_exact": 28,
+        "net_exact_groups": 547
+      }
+    },
+    "深圳全量": {
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_End2End": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 2045,
+        "delta_jaccard_pp": 48.9121,
+        "ci95_pp": [
+          45.3521,
+          52.3988
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1640,
+        "harmed_groups": 213,
+        "tied_groups": 192,
+        "delta_exact_pp": 63.9609,
+        "ci95_exact_pp": [
+          59.4484,
+          68.3895
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 1334,
+        "harmed_exact_groups": 26,
+        "tied_exact_groups": 685,
+        "newly_exact": 1334,
+        "lost_exact": 26,
+        "net_exact_groups": 1308
+      },
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_RuleFiltered": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_RuleFiltered",
+        "groups": 2045,
+        "delta_jaccard_pp": 13.3376,
+        "ci95_pp": [
+          11.2312,
+          15.5879
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 568,
+        "harmed_groups": 117,
+        "tied_groups": 1360,
+        "delta_exact_pp": 19.4132,
+        "ci95_exact_pp": [
+          16.4676,
+          22.5122
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 413,
+        "harmed_exact_groups": 16,
+        "tied_exact_groups": 1616,
+        "newly_exact": 413,
+        "lost_exact": 16,
+        "net_exact_groups": 397
+      },
+      "MGeo_RuleFiltered vs MGeo_End2End": {
+        "arm_cand": "MGeo_RuleFiltered",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 2045,
+        "delta_jaccard_pp": 35.5745,
+        "ci95_pp": [
+          32.2683,
+          38.8828
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 1470,
+        "harmed_groups": 188,
+        "tied_groups": 387,
+        "delta_exact_pp": 44.5477,
+        "ci95_exact_pp": [
+          40.4815,
+          48.6631
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 935,
+        "harmed_exact_groups": 24,
+        "tied_exact_groups": 1086,
+        "newly_exact": 935,
+        "lost_exact": 24,
+        "net_exact_groups": 911
+      }
+    },
+    "长沙政策未决": {
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_End2End": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 2188,
+        "delta_jaccard_pp": 20.7297,
+        "ci95_pp": [
+          17.1642,
+          24.4156
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 536,
+        "harmed_groups": 76,
+        "tied_groups": 1576,
+        "delta_exact_pp": 20.9735,
+        "ci95_exact_pp": [
+          17.4109,
+          24.6563
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 535,
+        "harmed_exact_groups": 74,
+        "tied_exact_groups": 1579,
+        "newly_exact": 535,
+        "lost_exact": 73,
+        "net_exact_groups": 462
+      },
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_RuleFiltered": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_RuleFiltered",
+        "groups": 2188,
+        "delta_jaccard_pp": 19.2291,
+        "ci95_pp": [
+          15.8029,
+          22.84
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 497,
+        "harmed_groups": 69,
+        "tied_groups": 1622,
+        "delta_exact_pp": 19.511,
+        "ci95_exact_pp": [
+          16.1297,
+          23.1238
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 496,
+        "harmed_exact_groups": 67,
+        "tied_exact_groups": 1625,
+        "newly_exact": 496,
+        "lost_exact": 66,
+        "net_exact_groups": 430
+      },
+      "MGeo_RuleFiltered vs MGeo_End2End": {
+        "arm_cand": "MGeo_RuleFiltered",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 2188,
+        "delta_jaccard_pp": 1.5006,
+        "ci95_pp": [
+          0.4332,
+          2.7134
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 44,
+        "harmed_groups": 10,
+        "tied_groups": 2134,
+        "delta_exact_pp": 1.4625,
+        "ci95_exact_pp": [
+          0.3726,
+          2.6879
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 42,
+        "harmed_exact_groups": 10,
+        "tied_exact_groups": 2136,
+        "newly_exact": 42,
+        "lost_exact": 10,
+        "net_exact_groups": 32
+      }
+    },
+    "深圳政策未决": {
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_End2End": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 1064,
+        "delta_jaccard_pp": 42.0588,
+        "ci95_pp": [
+          37.5859,
+          46.4847
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 796,
+        "harmed_groups": 155,
+        "tied_groups": 113,
+        "delta_exact_pp": 55.9211,
+        "ci95_exact_pp": [
+          50.0,
+          61.8529
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 610,
+        "harmed_exact_groups": 15,
+        "tied_exact_groups": 439,
+        "newly_exact": 610,
+        "lost_exact": 15,
+        "net_exact_groups": 595
+      },
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_RuleFiltered": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_RuleFiltered",
+        "groups": 1064,
+        "delta_jaccard_pp": 25.2745,
+        "ci95_pp": [
+          21.5331,
+          28.9905
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 560,
+        "harmed_groups": 116,
+        "tied_groups": 388,
+        "delta_exact_pp": 36.5602,
+        "ci95_exact_pp": [
+          31.4371,
+          41.6896
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 405,
+        "harmed_exact_groups": 16,
+        "tied_exact_groups": 643,
+        "newly_exact": 405,
+        "lost_exact": 16,
+        "net_exact_groups": 389
+      },
+      "MGeo_RuleFiltered vs MGeo_End2End": {
+        "arm_cand": "MGeo_RuleFiltered",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 1064,
+        "delta_jaccard_pp": 16.7843,
+        "ci95_pp": [
+          13.3289,
+          20.2276
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 626,
+        "harmed_groups": 130,
+        "tied_groups": 308,
+        "delta_exact_pp": 19.3609,
+        "ci95_exact_pp": [
+          14.7461,
+          24.215
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 219,
+        "harmed_exact_groups": 13,
+        "tied_exact_groups": 832,
+        "newly_exact": 219,
+        "lost_exact": 13,
+        "net_exact_groups": 206
+      }
+    },
+    "深圳多校": {
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_End2End": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 1235,
+        "delta_jaccard_pp": 42.1266,
+        "ci95_pp": [
+          37.8529,
+          46.2678
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 994,
+        "harmed_groups": 133,
+        "tied_groups": 108,
+        "delta_exact_pp": 58.5425,
+        "ci95_exact_pp": [
+          52.5176,
+          64.28
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 735,
+        "harmed_exact_groups": 12,
+        "tied_exact_groups": 488,
+        "newly_exact": 735,
+        "lost_exact": 12,
+        "net_exact_groups": 723
+      },
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_RuleFiltered": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "MGeo_RuleFiltered",
+        "groups": 1235,
+        "delta_jaccard_pp": 10.8339,
+        "ci95_pp": [
+          8.3642,
+          13.3761
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 352,
+        "harmed_groups": 75,
+        "tied_groups": 808,
+        "delta_exact_pp": 16.4372,
+        "ci95_exact_pp": [
+          12.5822,
+          20.4226
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 217,
+        "harmed_exact_groups": 14,
+        "tied_exact_groups": 1004,
+        "newly_exact": 217,
+        "lost_exact": 14,
+        "net_exact_groups": 203
+      },
+      "MGeo_RuleFiltered vs MGeo_End2End": {
+        "arm_cand": "MGeo_RuleFiltered",
+        "arm_ctrl": "MGeo_End2End",
+        "groups": 1235,
+        "delta_jaccard_pp": 31.2926,
+        "ci95_pp": [
+          27.8466,
+          34.6299
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 860,
+        "harmed_groups": 137,
+        "tied_groups": 238,
+        "delta_exact_pp": 42.1053,
+        "ci95_exact_pp": [
+          37.4723,
+          46.8469
+        ],
+        "statistically_significant_exact_95": true,
+        "improved_exact_groups": 531,
+        "harmed_exact_groups": 11,
+        "tied_exact_groups": 693,
+        "newly_exact": 531,
+        "lost_exact": 11,
+        "net_exact_groups": 520
+      }
+    }
+  },
+  "cases": {
+    "长沙全量": {
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_End2End": {
+        "gain": [
+          {
+            "city": "Changsha",
+            "district": "天心区",
+            "group": "project:0",
+            "site_id": "天心区:q:0",
+            "site": "湘中海上林国际",
+            "rule_known": true,
+            "SASetTree_StreetBlock_R1_V2Chain": [
+              "青园井岗小学"
+            ],
+            "MGeo_End2End": [
+              "湖南师大附中双语海棠小学"
+            ],
+            "official": [
+              "青园井岗小学"
+            ]
+          },
+          {
+            "city": "Changsha",
+            "district": "天心区",
+            "group": "project:1",
+            "site_id": "天心区:q:1",
+            "site": "满庭芳",
+            "rule_known": true,
+            "SASetTree_StreetBlock_R1_V2Chain": [
+              "青园小学"
+            ],
+            "MGeo_End2End": [
+              "青园友谊小学"
+            ],
+            "official": [
+              "青园小学"
+            ]
+          }
+        ],
+        "loss": [
+          {
+            "city": "Changsha",
+            "district": "天心区",
+            "group": "project:106",
+            "site_id": "天心区:q:106",
+            "site": "北辰中央公园",
+            "rule_known": false,
+            "SASetTree_StreetBlock_R1_V2Chain": [
+              "湘府英才小学"
+            ],
+            "MGeo_End2End": [
+              "仰天湖实验学校"
+            ],
+            "official": [
+              "仰天湖实验学校"
+            ]
+          },
+          {
+            "city": "Changsha",
+            "district": "天心区",
+            "group": "project:239",
+            "site_id": "天心区:q:239",
+            "site": "长运锦园",
+            "rule_known": false,
+            "SASetTree_StreetBlock_R1_V2Chain": [
+              "新天小学"
+            ],
+            "MGeo_End2End": [
+              "天心区实验小学"
+            ],
+            "official": [
+              "天心区实验小学"
+            ]
+          }
+        ]
+      },
+      "MGeo_RuleFiltered vs MGeo_End2End": {
+        "gain": [
+          {
+            "city": "Changsha",
+            "district": "天心区",
+            "group": "project:0",
+            "site_id": "天心区:q:0",
+            "site": "湘中海上林国际",
+            "rule_known": true,
+            "MGeo_RuleFiltered": [
+              "青园井岗小学"
+            ],
+            "MGeo_End2End": [
+              "湖南师大附中双语海棠小学"
+            ],
+            "official": [
+              "青园井岗小学"
+            ]
+          },
+          {
+            "city": "Changsha",
+            "district": "天心区",
+            "group": "project:1",
+            "site_id": "天心区:q:1",
+            "site": "满庭芳",
+            "rule_known": true,
+            "MGeo_RuleFiltered": [
+              "青园小学"
+            ],
+            "MGeo_End2End": [
+              "青园友谊小学"
+            ],
+            "official": [
+              "青园小学"
+            ]
+          }
+        ],
+        "loss": [
+          {
+            "city": "Changsha",
+            "district": "天心区",
+            "group": "project:274",
+            "site_id": "天心区:q:274",
+            "site": "肠衣厂宿舍",
+            "rule_known": false,
+            "MGeo_RuleFiltered": [
+              "仰天湖实验学校"
+            ],
+            "MGeo_End2End": [
+              "青园实验小学"
+            ],
+            "official": [
+              "青园实验小学"
+            ]
+          },
+          {
+            "city": "Changsha",
+            "district": "天心区",
+            "group": "project:417",
+            "site_id": "天心区:q:417",
+            "site": "书院花园",
+            "rule_known": false,
+            "MGeo_RuleFiltered": [
+              "沙湖桥小学"
+            ],
+            "MGeo_End2End": [
+              "青园南湖小学"
+            ],
+            "official": [
+              "青园南湖小学"
+            ]
+          }
+        ]
+      }
+    },
+    "深圳全量": {
+      "SASetTree_StreetBlock_R1_V2Chain vs MGeo_End2End": {
+        "gain": [
+          {
+            "city": "Shenzhen",
+            "district": "光明区",
+            "group": "bd09:06538b797b9843c230fb1913",
+            "site_id": "bd09:06538b797b9843c230fb1913",
+            "site": "花润里花园",
+            "rule_known": false,
+            "SASetTree_StreetBlock_R1_V2Chain": [
+              "深圳实验光明科林学校",
+              "深圳市光明区外国语学校",
+              "深圳市光明区百花实验学校"
+            ],
+            "MGeo_End2End": [
+              "深圳市光明区百花实验学校"
+            ],
+            "official": [
+              "深圳市光明区百花实验学校",
+              "深圳市光明区外国语学校",
+              "深圳实验光明科林学校"
+            ]
+          },
+          {
+            "city": "Shenzhen",
+            "district": "光明区",
+            "group": "bd09:0baa7544b1c3547e29f7f086",
+            "site_id": "bd09:0baa7544b1c3547e29f7f086",
+            "site": "中海寰宇时代花园",
+            "rule_known": true,
+            "SASetTree_StreetBlock_R1_V2Chain": [
+              "华南师范大学附属光明星河小学",
+              "深圳小学光明学校曙光校区",
+              "深圳实验光明科林学校",
+              "深圳市光明区外国语学校",
+              "南方科技大学附属光明凤凰学校",
+              "深圳实验光明学校",
+              "深圳市光明区修远小学",
+              "深圳市光明区东周小学",
+              "深圳市光明区光明小学",
+              "南方科技大学附属光明荔园学校"
+            ],
+            "MGeo_End2End": [
+              "南方科技大学附属光明凤凰学校",
+              "深圳实验光明学校"
+            ],
+            "official": [
+              "南方科技大学附属光明荔园学校",
+              "深圳市光明区东周小学",
+              "华南师范大学附属光明星河小学",
+              "深圳市光明区修远小学",
+              "深圳小学光明学校曙光校区",
+              "南方科技大学附属光明凤凰学校",
+              "深圳市光明区光明小学",
+              "深圳实验光明学校",
+              "深圳市光明区外国语学校",
+              "深圳实验光明科林学校"
+            ]
+          }
+        ],
+        "loss": [
+          {
+            "city": "Shenzhen",
+            "district": "龙华区",
+            "group": "bd09:1054ec51c3499ff76e30ef7e",
+            "site_id": "bd09:1054ec51c3499ff76e30ef7e",
+            "site": "金地梅陇镇三期",
+            "rule_known": false,
+            "SASetTree_StreetBlock_R1_V2Chain": [
+              "龙华区民治中学教育集团民新学校（小学部）",
+              "龙华区民治小学"
+            ],
+            "MGeo_End2End": [
+              "龙华区民治中学教育集团民新学校（小学部）"
+            ],
+            "official": [
+              "龙华区民治中学教育集团民新学校（小学部）"
+            ]
+          },
+          {
+            "city": "Shenzhen",
+            "district": "龙华区",
+            "group": "bd09:1d0df02fe7f15d95f69a169b",
+            "site_id": "bd09:1d0df02fe7f15d95f69a169b",
+            "site": "美丽365花园",
+            "rule_known": false,
+            "SASetTree_StreetBlock_R1_V2Chain": [
+              "龙华区新华中学教育集团龙为小学",
+              "龙华区清泉外国语学校（小学部）"
+            ],
+            "MGeo_End2End": [
+              "龙华区新华中学教育集团龙为小学"
+            ],
+            "official": [
+              "龙华区新华中学教育集团龙为小学"
+            ]
+          }
+        ]
+      },
+      "MGeo_RuleFiltered vs MGeo_End2End": {
+        "gain": [
+          {
+            "city": "Shenzhen",
+            "district": "光明区",
+            "group": "bd09:0baa7544b1c3547e29f7f086",
+            "site_id": "bd09:0baa7544b1c3547e29f7f086",
+            "site": "中海寰宇时代花园",
+            "rule_known": true,
+            "MGeo_RuleFiltered": [
+              "华南师范大学附属光明星河小学",
+              "深圳小学光明学校曙光校区",
+              "深圳实验光明科林学校",
+              "深圳市光明区外国语学校",
+              "南方科技大学附属光明凤凰学校",
+              "深圳实验光明学校",
+              "深圳市光明区修远小学",
+              "深圳市光明区东周小学",
+              "深圳市光明区光明小学",
+              "南方科技大学附属光明荔园学校"
+            ],
+            "MGeo_End2End": [
+              "南方科技大学附属光明凤凰学校",
+              "深圳实验光明学校"
+            ],
+            "official": [
+              "南方科技大学附属光明荔园学校",
+              "深圳市光明区东周小学",
+              "华南师范大学附属光明星河小学",
+              "深圳市光明区修远小学",
+              "深圳小学光明学校曙光校区",
+              "南方科技大学附属光明凤凰学校",
+              "深圳市光明区光明小学",
+              "深圳实验光明学校",
+              "深圳市光明区外国语学校",
+              "深圳实验光明科林学校"
+            ]
+          },
+          {
+            "city": "Shenzhen",
+            "district": "光明区",
+            "group": "bd09:0d1f35fd359853ffa1518c29",
+            "site_id": "bd09:0d1f35fd359853ffa1518c29",
+            "site": "红星创智广场",
+            "rule_known": true,
+            "MGeo_RuleFiltered": [
+              "深圳市光明区实验学校同心小学",
+              "深圳市光明区长育学校",
+              "深圳市光明区玉律学校",
+              "深圳大学附属光明学校",
+              "深圳中学光明科学城学校西校区",
+              "深圳市光明区长圳学校",
+              "深圳市光明区尚美小学",
+              "深圳实验光明明湖学校",
+              "塘尾第二学校（暂定名）"
+            ],
+            "MGeo_End2End": [
+              "深圳市光明区实验学校同心小学",
+              "深圳市光明区长育学校",
+              "深圳中学光明科学城学校",
+              "深圳大学附属光明学校",
+              "深圳中学光明科学城学校西校区",
+              "深圳市光明区长圳学校"
+            ],
+            "official": [
+              "深圳实验光明明湖学校",
+              "塘尾第二学校（暂定名）",
+              "深圳市光明区玉律学校",
+              "深圳市光明区长圳学校",
+              "深圳中学光明科学城学校西校区",
+              "深圳市光明区实验学校同心小学",
+              "深圳市光明区尚美小学",
+              "深圳市光明区长育学校",
+              "深圳大学附属光明学校"
+            ]
+          }
+        ],
+        "loss": [
+          {
+            "city": "Shenzhen",
+            "district": "龙华区",
+            "group": "bd09:1054ec51c3499ff76e30ef7e",
+            "site_id": "bd09:1054ec51c3499ff76e30ef7e",
+            "site": "金地梅陇镇三期",
+            "rule_known": false,
+            "MGeo_RuleFiltered": [
+              "龙华区民治中学教育集团民新学校（小学部）",
+              "龙华区民治小学"
+            ],
+            "MGeo_End2End": [
+              "龙华区民治中学教育集团民新学校（小学部）"
+            ],
+            "official": [
+              "龙华区民治中学教育集团民新学校（小学部）"
+            ]
+          },
+          {
+            "city": "Shenzhen",
+            "district": "龙华区",
+            "group": "bd09:1d0df02fe7f15d95f69a169b",
+            "site_id": "bd09:1d0df02fe7f15d95f69a169b",
+            "site": "美丽365花园",
+            "rule_known": false,
+            "MGeo_RuleFiltered": [
+              "龙华区新华中学教育集团龙为小学",
+              "龙华区清泉外国语学校（小学部）"
+            ],
+            "MGeo_End2End": [
+              "龙华区新华中学教育集团龙为小学"
+            ],
+            "official": [
+              "龙华区新华中学教育集团龙为小学"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "public_violations": {
+    "MGeo_End2End": {
+      "total_rows": 5978,
+      "violating_rows": 2217,
+      "any_issue_rows": 2378,
+      "rule_known_mismatch": 586,
+      "excluded_school_predicted": 1443,
+      "missing_mandatory_include": 746,
+      "broken_cozoning_closure": 684,
+      "empty_rows": 0
+    },
+    "MGeo_RuleFiltered": {
+      "total_rows": 5978,
+      "violating_rows": 0,
+      "any_issue_rows": 0,
+      "rule_known_mismatch": 0,
+      "excluded_school_predicted": 0,
+      "missing_mandatory_include": 0,
+      "broken_cozoning_closure": 0,
+      "empty_rows": 0
+    },
+    "SASetTree_StreetBlock_R1_V2Chain": {
+      "total_rows": 5978,
+      "violating_rows": 0,
+      "any_issue_rows": 0,
+      "rule_known_mismatch": 0,
+      "excluded_school_predicted": 0,
+      "missing_mandatory_include": 0,
+      "broken_cozoning_closure": 0,
+      "empty_rows": 0
+    },
+    "B0_PolicyOnly": {
+      "total_rows": 5978,
+      "violating_rows": 0,
+      "any_issue_rows": 0,
+      "rule_known_mismatch": 0,
+      "excluded_school_predicted": 0,
+      "missing_mandatory_include": 0,
+      "broken_cozoning_closure": 0,
+      "empty_rows": 0
+    },
+    "Arm1_DirectRaw_XGB": {
+      "total_rows": 5978,
+      "violating_rows": 1859,
+      "any_issue_rows": 1986,
+      "rule_known_mismatch": 296,
+      "excluded_school_predicted": 1273,
+      "missing_mandatory_include": 507,
+      "broken_cozoning_closure": 453,
+      "empty_rows": 0
+    },
+    "Arm5_FullFramework_XGB_Auto": {
+      "total_rows": 5978,
+      "violating_rows": 0,
+      "any_issue_rows": 0,
+      "rule_known_mismatch": 0,
+      "excluded_school_predicted": 0,
+      "missing_mandatory_include": 0,
+      "broken_cozoning_closure": 0,
+      "empty_rows": 0
+    }
+  },
+  "id_alignment": {
+    "changsha": {
+      "public_rows": 3931,
+      "extra_archived_xgb_rows": 0,
+      "reproduced_lists_from_same_logits": 7862,
+      "retained_xgb_row_numbers_changed": 0,
+      "road_row_numbers_changed": 0
+    },
+    "shenzhen": {
+      "public_rows": 2047,
+      "extra_archived_xgb_rows": 29,
+      "reproduced_lists_from_same_logits": 4094,
+      "retained_xgb_row_numbers_changed": 1064,
+      "road_row_numbers_changed": 0
+    }
+  },
+  "folds": {
+    "changsha/天心区": {
+      "pairs": 208832,
+      "seconds": 254.7,
+      "pairs_per_second": 819.9,
+      "selected_epoch": 1,
+      "source_smoke": {
+        "fold": "changsha/天心区",
+        "source_examples": 12,
+        "max_abs_gis_cls_change": 4.41796875,
+        "max_abs_joint_logit_change": 0.095947265625,
+        "weights": {
+          "loaded_parameters": 275,
+          "loaded_elements": 129142272,
+          "initialized_for_task": [
+            "gis_type.weight",
+            "myclassifier.weight",
+            "myclassifier.bias",
+            "spatial_head.0.weight",
+            "spatial_head.0.bias",
+            "spatial_head.2.weight",
+            "spatial_head.2.bias"
+          ]
+        }
+      },
+      "calibration": {
+        "MGeo_End2End": [
+          false,
+          0.5,
+          0.7073
+        ],
+        "MGeo_RuleFiltered": [
+          false,
+          0.5,
+          0.726584
+        ]
+      }
+    },
+    "changsha/开福区": {
+      "pairs": 231422,
+      "seconds": 291.77,
+      "pairs_per_second": 793.18,
+      "selected_epoch": 2,
+      "source_smoke": {
+        "fold": "changsha/开福区",
+        "source_examples": 12,
+        "max_abs_gis_cls_change": 2.81640625,
+        "max_abs_joint_logit_change": 0.041015625,
+        "weights": {
+          "loaded_parameters": 275,
+          "loaded_elements": 129142272,
+          "initialized_for_task": [
+            "gis_type.weight",
+            "myclassifier.weight",
+            "myclassifier.bias",
+            "spatial_head.0.weight",
+            "spatial_head.0.bias",
+            "spatial_head.2.weight",
+            "spatial_head.2.bias"
+          ]
+        }
+      },
+      "calibration": {
+        "MGeo_End2End": [
+          true,
+          0.72,
+          0.706576
+        ],
+        "MGeo_RuleFiltered": [
+          true,
+          0.65,
+          0.741215
+        ]
+      }
+    },
+    "changsha/芙蓉区": {
+      "pairs": 220880,
+      "seconds": 269.98,
+      "pairs_per_second": 818.12,
+      "selected_epoch": 2,
+      "source_smoke": {
+        "fold": "changsha/芙蓉区",
+        "source_examples": 12,
+        "max_abs_gis_cls_change": 2.81640625,
+        "max_abs_joint_logit_change": 0.041015625,
+        "weights": {
+          "loaded_parameters": 275,
+          "loaded_elements": 129142272,
+          "initialized_for_task": [
+            "gis_type.weight",
+            "myclassifier.weight",
+            "myclassifier.bias",
+            "spatial_head.0.weight",
+            "spatial_head.0.bias",
+            "spatial_head.2.weight",
+            "spatial_head.2.bias"
+          ]
+        }
+      },
+      "calibration": {
+        "MGeo_End2End": [
+          false,
+          0.5,
+          0.720867
+        ],
+        "MGeo_RuleFiltered": [
+          true,
+          0.72,
+          0.754291
+        ]
+      }
+    },
+    "changsha/雨花区": {
+      "pairs": 325547,
+      "seconds": 392.86,
+      "pairs_per_second": 828.66,
+      "selected_epoch": 1,
+      "source_smoke": {
+        "fold": "changsha/雨花区",
+        "source_examples": 12,
+        "max_abs_gis_cls_change": 2.81640625,
+        "max_abs_joint_logit_change": 0.041015625,
+        "weights": {
+          "loaded_parameters": 275,
+          "loaded_elements": 129142272,
+          "initialized_for_task": [
+            "gis_type.weight",
+            "myclassifier.weight",
+            "myclassifier.bias",
+            "spatial_head.0.weight",
+            "spatial_head.0.bias",
+            "spatial_head.2.weight",
+            "spatial_head.2.bias"
+          ]
+        }
+      },
+      "calibration": {
+        "MGeo_End2End": [
+          false,
+          0.5,
+          0.664207
+        ],
+        "MGeo_RuleFiltered": [
+          false,
+          0.5,
+          0.752768
+        ]
+      }
+    },
+    "shenzhen/光明区": {
+      "pairs": 8016,
+      "seconds": 7.05,
+      "pairs_per_second": 1137.51,
+      "selected_epoch": 2,
+      "source_smoke": {
+        "fold": "shenzhen/光明区",
+        "source_examples": 12,
+        "max_abs_gis_cls_change": 7.12890625,
+        "max_abs_joint_logit_change": 0.0859375,
+        "weights": {
+          "loaded_parameters": 275,
+          "loaded_elements": 129142272,
+          "initialized_for_task": [
+            "gis_type.weight",
+            "myclassifier.weight",
+            "myclassifier.bias",
+            "spatial_head.0.weight",
+            "spatial_head.0.bias",
+            "spatial_head.2.weight",
+            "spatial_head.2.bias"
+          ]
+        }
+      },
+      "calibration": {
+        "MGeo_End2End": [
+          true,
+          0.72,
+          0.598464
+        ],
+        "MGeo_RuleFiltered": [
+          true,
+          0.72,
+          0.715988
+        ]
+      }
+    },
+    "shenzhen/坪山区": {
+      "pairs": 3317,
+      "seconds": 3.5,
+      "pairs_per_second": 947.71,
+      "selected_epoch": 1,
+      "source_smoke": {
+        "fold": "shenzhen/坪山区",
+        "source_examples": 12,
+        "max_abs_gis_cls_change": 7.12890625,
+        "max_abs_joint_logit_change": 0.0859375,
+        "weights": {
+          "loaded_parameters": 275,
+          "loaded_elements": 129142272,
+          "initialized_for_task": [
+            "gis_type.weight",
+            "myclassifier.weight",
+            "myclassifier.bias",
+            "spatial_head.0.weight",
+            "spatial_head.0.bias",
+            "spatial_head.2.weight",
+            "spatial_head.2.bias"
+          ]
+        }
+      },
+      "calibration": {
+        "MGeo_End2End": [
+          true,
+          0.34,
+          0.599564
+        ],
+        "MGeo_RuleFiltered": [
+          true,
+          0.28,
+          0.683429
+        ]
+      }
+    },
+    "shenzhen/龙华区": {
+      "pairs": 44588,
+      "seconds": 47.73,
+      "pairs_per_second": 934.09,
+      "selected_epoch": 2,
+      "source_smoke": {
+        "fold": "shenzhen/龙华区",
+        "source_examples": 12,
+        "max_abs_gis_cls_change": 5.31640625,
+        "max_abs_joint_logit_change": 0.146484375,
+        "weights": {
+          "loaded_parameters": 275,
+          "loaded_elements": 129142272,
+          "initialized_for_task": [
+            "gis_type.weight",
+            "myclassifier.weight",
+            "myclassifier.bias",
+            "spatial_head.0.weight",
+            "spatial_head.0.bias",
+            "spatial_head.2.weight",
+            "spatial_head.2.bias"
+          ]
+        }
+      },
+      "calibration": {
+        "MGeo_End2End": [
+          true,
+          0.46,
+          0.638746
+        ],
+        "MGeo_RuleFiltered": [
+          true,
+          0.65,
+          0.780762
+        ]
+      }
+    },
+    "shenzhen/龙岗区": {
+      "pairs": 149995,
+      "seconds": 171.5,
+      "pairs_per_second": 874.61,
+      "selected_epoch": 2,
+      "source_smoke": {
+        "fold": "shenzhen/龙岗区",
+        "source_examples": 12,
+        "max_abs_gis_cls_change": 7.12890625,
+        "max_abs_joint_logit_change": 0.0859375,
+        "weights": {
+          "loaded_parameters": 275,
+          "loaded_elements": 129142272,
+          "initialized_for_task": [
+            "gis_type.weight",
+            "myclassifier.weight",
+            "myclassifier.bias",
+            "spatial_head.0.weight",
+            "spatial_head.0.bias",
+            "spatial_head.2.weight",
+            "spatial_head.2.bias"
+          ]
+        }
+      },
+      "calibration": {
+        "MGeo_End2End": [
+          true,
+          0.22,
+          0.54395
+        ],
+        "MGeo_RuleFiltered": [
+          true,
+          0.28,
+          0.620605
+        ]
+      }
+    }
+  },
+  "first_fold_trained_map_check": {
+    "source_district": "芙蓉区",
+    "pairs": 32,
+    "selected_epoch": 1,
+    "max_abs_logit_change": 0.4694538116455078,
+    "median_abs_logit_change": 0.13944625854492188,
+    "changed_above_1e-5": 32,
+    "device": "CPU float32 with frozen GIS cache"
+  },
+  "public_map_coverage": {
+    "changsha": {
+      "query": {
+        "locations": 3931,
+        "with_road": 3931,
+        "with_named_road": 3848,
+        "masked_object_tokens": 22966
+      },
+      "school": {
+        "locations": 251,
+        "with_road": 251,
+        "with_named_road": 224,
+        "masked_object_tokens": 1343
+      }
+    },
+    "shenzhen": {
+      "query": {
+        "locations": 2047,
+        "with_road": 2047,
+        "with_named_road": 2033,
+        "with_area": 2047,
+        "masked_object_tokens": 12256
+      },
+      "school": {
+        "locations": 281,
+        "with_road": 281,
+        "with_named_road": 278,
+        "with_area": 281,
+        "masked_object_tokens": 1665
+      }
+    }
+  }
+}

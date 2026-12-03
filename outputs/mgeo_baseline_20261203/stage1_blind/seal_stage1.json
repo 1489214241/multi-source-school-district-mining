@@ -1,0 +1,33 @@
+{
+  "contract_sha256": "d26172b3728c1ad2417a5ead312bfcbad6ecf60fb5d4ed4d1056fefd87006428",
+  "access_sha256": "f0b1bef3f4e4db7abd2a5b52779860aeb4c3047a9f9b6a0f5de39966f3813e59",
+  "views": [
+    {
+      "city": "changsha",
+      "pred_file": "predictions/predictions_changsha_pure_policy.json",
+      "rows": 3931,
+      "sha256": "ee27a9dcdee74ca401bdfc1519c2ec1fdcd7ee1c796908ec8307c8a6528f3f81",
+      "folds": {
+        "天心区": "a8d4b09d71f6211e9b51f23b3ce61b02900122e8c86b73082aea36a9c96bdff8",
+        "芙蓉区": "31544c3aad06062ee1c42f6af64b2ed4e30e6c5c2b0b8b3d476319f361efb000",
+        "开福区": "f99e8531b2222ec34d0dd832cf09ae0fbe6e11345e2e70749fa570cd1a126ce1",
+        "雨花区": "cc7f321e23ee27195a9ef8b0c6b4d7c421cbcee322bde61f71d194598082e0be"
+      }
+    },
+    {
+      "city": "shenzhen",
+      "pred_file": "predictions/predictions_shenzhen_pure_policy.json",
+      "rows": 2047,
+      "sha256": "f91ad9638f037f35f5fb0ab2b66e5eefd27870b1537aef4e104f1e448b3777d0",
+      "folds": {
+        "坪山区": "262c65238431b73c7a2a7987f295448eb1a85db49836b0c6d2665a133fa81c3f",
+        "光明区": "324483e3706c31ebd8185876f9cd21b03ce88a9b4fe8fb6905819939d3355304",
+        "龙华区": "42664ca77e87d6873d970d542e6a19001e4b2aa191f587fccdb33d422afbe464",
+        "龙岗区": "8f8ff9d799387b88abce75edabef07eb0cc87c64340c79e9dad3f54da554854c"
+      }
+    }
+  ],
+  "seed": 2026112201,
+  "folds": 8,
+  "public_rows": 5978
+}

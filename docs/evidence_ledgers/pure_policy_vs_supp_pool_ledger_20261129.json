@@ -1,0 +1,2211 @@
+{
+  "schema": "pure_policy_no_pool_dual_cohort_ledger_v1",
+  "scored_utc": "2026-11-29T14:05:49Z",
+  "public_packs_blindness_audit": {
+    "passed": true,
+    "public_packs_opened_files_checked": 136,
+    "zero_gold_supervision_platform_leaks": true
+  },
+  "gate_a": {
+    "schema": "multisource_zoning_gate_a_audit_v1",
+    "audited_utc": "2026-11-29T14:05:39Z",
+    "passed": true,
+    "issues": [],
+    "stage1_mode": "retrain",
+    "stage1_seal_sha256": "cbeacded476f7738af26b2e4d1bfde150b7d4272e9ce12af0a4643bcfdb84cbe",
+    "opened_files_checked": 79,
+    "checkpoints_verified": 36,
+    "max_reload_err": 0.0,
+    "zero_policy_and_empty_violations": true,
+    "stage1_elapsed_sec": 2341.0
+  },
+  "same_cohort_5010g": {
+    "metrics_by_scope": {
+      "Shenzhen": {
+        "Official_AutoRegime": {
+          "records": 1344,
+          "groups": 1344,
+          "exact_full_groups": 1016,
+          "multischool_pred_records": 810,
+          "jaccard_pct": 85.2785,
+          "precision_pct": 89.4804,
+          "recall_pct": 88.779,
+          "exact_pct": 75.5952,
+          "rational_jaccard": "1290701/1513512",
+          "rational_exact": "127/168"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 1344,
+          "groups": 1344,
+          "exact_full_groups": 963,
+          "multischool_pred_records": 732,
+          "jaccard_pct": 82.1383,
+          "precision_pct": 88.9079,
+          "recall_pct": 84.4852,
+          "exact_pct": 71.6518,
+          "rational_jaccard": "49726907/60540480",
+          "rational_exact": "321/448"
+        },
+        "Official_KnownRegime": {
+          "records": 1344,
+          "groups": 1344,
+          "exact_full_groups": 1016,
+          "multischool_pred_records": 810,
+          "jaccard_pct": 85.2785,
+          "precision_pct": 89.4804,
+          "recall_pct": 88.779,
+          "exact_pct": 75.5952,
+          "rational_jaccard": "1290701/1513512",
+          "rational_exact": "127/168"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 1344,
+          "groups": 1344,
+          "exact_full_groups": 953,
+          "multischool_pred_records": 730,
+          "jaccard_pct": 81.5835,
+          "precision_pct": 88.361,
+          "recall_pct": 84.1337,
+          "exact_pct": 70.9077,
+          "rational_jaccard": "39512839/48432384",
+          "rational_exact": "953/1344"
+        },
+        "B0_PolicyOnly": {
+          "records": 1344,
+          "groups": 1344,
+          "exact_full_groups": 812,
+          "multischool_pred_records": 586,
+          "jaccard_pct": 73.3149,
+          "precision_pct": 86.9438,
+          "recall_pct": 74.863,
+          "exact_pct": 60.4167,
+          "rational_jaccard": "853561/1164240",
+          "rational_exact": "29/48"
+        }
+      },
+      "Changsha": {
+        "Official_AutoRegime": {
+          "records": 2606,
+          "groups": 2526,
+          "exact_full_groups": 2224,
+          "multischool_pred_records": 9,
+          "jaccard_pct": 88.3116,
+          "precision_pct": 88.3709,
+          "recall_pct": 88.3709,
+          "exact_pct": 88.1928,
+          "rational_jaccard": "8923/10104",
+          "rational_exact": "8911/10104"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 2606,
+          "groups": 2526,
+          "exact_full_groups": 2208,
+          "multischool_pred_records": 8,
+          "jaccard_pct": 87.665,
+          "precision_pct": 87.7045,
+          "recall_pct": 87.7045,
+          "exact_pct": 87.5858,
+          "rational_jaccard": "26573/30312",
+          "rational_exact": "26549/30312"
+        },
+        "Official_KnownRegime": {
+          "records": 2606,
+          "groups": 2526,
+          "exact_full_groups": 2217,
+          "multischool_pred_records": 27,
+          "jaccard_pct": 88.2885,
+          "precision_pct": 88.3478,
+          "recall_pct": 88.6085,
+          "exact_pct": 87.9091,
+          "rational_jaccard": "13381/15156",
+          "rational_exact": "26647/30312"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 2606,
+          "groups": 2526,
+          "exact_full_groups": 2208,
+          "multischool_pred_records": 8,
+          "jaccard_pct": 87.665,
+          "precision_pct": 87.7045,
+          "recall_pct": 87.7045,
+          "exact_pct": 87.5858,
+          "rational_jaccard": "26573/30312",
+          "rational_exact": "26549/30312"
+        },
+        "B0_PolicyOnly": {
+          "records": 2606,
+          "groups": 2526,
+          "exact_full_groups": 1932,
+          "multischool_pred_records": 8,
+          "jaccard_pct": 76.8811,
+          "precision_pct": 76.9207,
+          "recall_pct": 76.9207,
+          "exact_pct": 76.8019,
+          "rational_jaccard": "116521/151560",
+          "rational_exact": "116401/151560"
+        }
+      },
+      "Hangzhou": {
+        "Official_AutoRegime": {
+          "records": 1150,
+          "groups": 1140,
+          "exact_full_groups": 923,
+          "multischool_pred_records": 18,
+          "jaccard_pct": 82.4123,
+          "precision_pct": 83.5526,
+          "recall_pct": 82.7193,
+          "exact_pct": 80.9649,
+          "rational_jaccard": "1879/2280",
+          "rational_exact": "923/1140"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 1150,
+          "groups": 1140,
+          "exact_full_groups": 861,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 77.0175,
+          "precision_pct": 78.4649,
+          "recall_pct": 77.0614,
+          "exact_pct": 75.5263,
+          "rational_jaccard": "439/570",
+          "rational_exact": "287/380"
+        },
+        "Official_KnownRegime": {
+          "records": 1150,
+          "groups": 1140,
+          "exact_full_groups": 920,
+          "multischool_pred_records": 23,
+          "jaccard_pct": 82.3684,
+          "precision_pct": 83.5088,
+          "recall_pct": 82.8947,
+          "exact_pct": 80.7018,
+          "rational_jaccard": "313/380",
+          "rational_exact": "46/57"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 1150,
+          "groups": 1140,
+          "exact_full_groups": 862,
+          "multischool_pred_records": 15,
+          "jaccard_pct": 77.6316,
+          "precision_pct": 79.0789,
+          "recall_pct": 78.2018,
+          "exact_pct": 75.614,
+          "rational_jaccard": "59/76",
+          "rational_exact": "431/570"
+        },
+        "B0_PolicyOnly": {
+          "records": 1150,
+          "groups": 1140,
+          "exact_full_groups": 807,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 72.1491,
+          "precision_pct": 73.5088,
+          "recall_pct": 72.1491,
+          "exact_pct": 70.7895,
+          "rational_jaccard": "329/456",
+          "rational_exact": "269/380"
+        }
+      },
+      "Pooled_5010g": {
+        "Official_AutoRegime": {
+          "records": 5100,
+          "groups": 5010,
+          "exact_full_groups": 4163,
+          "multischool_pred_records": 837,
+          "jaccard_pct": 86.1556,
+          "precision_pct": 87.5722,
+          "recall_pct": 87.1944,
+          "exact_pct": 83.1687,
+          "rational_jaccard": "155545561/180540360",
+          "rational_exact": "16667/20040"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 5100,
+          "groups": 5010,
+          "exact_full_groups": 4032,
+          "multischool_pred_records": 742,
+          "jaccard_pct": 83.7596,
+          "precision_pct": 85.9249,
+          "recall_pct": 84.4191,
+          "exact_pct": 80.5672,
+          "rational_jaccard": "756099263/902701800",
+          "rational_exact": "48437/60120"
+        },
+        "Official_KnownRegime": {
+          "records": 5100,
+          "groups": 5010,
+          "exact_full_groups": 4153,
+          "multischool_pred_records": 860,
+          "jaccard_pct": 86.1339,
+          "precision_pct": 87.5506,
+          "recall_pct": 87.3541,
+          "exact_pct": 82.9657,
+          "rational_jaccard": "77753261/90270180",
+          "rational_exact": "49879/60120"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 5100,
+          "groups": 5010,
+          "exact_full_groups": 4023,
+          "multischool_pred_records": 753,
+          "jaccard_pct": 83.7505,
+          "precision_pct": 85.9179,
+          "recall_pct": 84.5843,
+          "exact_pct": 80.3876,
+          "rational_jaccard": "75601709/90270180",
+          "rational_exact": "48329/60120"
+        },
+        "B0_PolicyOnly": {
+          "records": 5100,
+          "groups": 5010,
+          "exact_full_groups": 3551,
+          "multischool_pred_records": 594,
+          "jaccard_pct": 74.8477,
+          "precision_pct": 78.8332,
+          "recall_pct": 75.2829,
+          "exact_pct": 71.0383,
+          "rational_jaccard": "51973177/69438600",
+          "rational_exact": "213541/300600"
+        }
+      }
+    },
+    "macro_3city": {
+      "Official_AutoRegime": {
+        "macro_jaccard_pct": 85.3341,
+        "macro_exact_pct": 81.5843
+      },
+      "PurePolicy_AutoRegime": {
+        "macro_jaccard_pct": 82.2736,
+        "macro_exact_pct": 78.2546
+      },
+      "Official_KnownRegime": {
+        "macro_jaccard_pct": 85.3118,
+        "macro_exact_pct": 81.402
+      },
+      "PurePolicy_KnownRegime": {
+        "macro_jaccard_pct": 82.2934,
+        "macro_exact_pct": 78.0358
+      },
+      "B0_PolicyOnly": {
+        "macro_jaccard_pct": 74.115,
+        "macro_exact_pct": 69.336
+      }
+    },
+    "paired_bootstrap_10000": {
+      "Shenzhen": {
+        "PurePolicy_vs_Official_AutoRegime": {
+          "arm_cand": "PurePolicy_AutoRegime",
+          "arm_ctrl": "Official_AutoRegime",
+          "groups": 1344,
+          "delta_jaccard_pp": -3.1403,
+          "ci95_pp": [
+            -4.9778,
+            -1.4665
+          ],
+          "statistically_significant_95": true,
+          "improved_groups": 48,
+          "harmed_groups": 114,
+          "tied_groups": 1182
+        },
+        "PurePolicy_vs_Official_KnownRegime": {
+          "arm_cand": "PurePolicy_KnownRegime",
+          "arm_ctrl": "Official_KnownRegime",
+          "groups": 1344,
+          "delta_jaccard_pp": -3.695,
+          "ci95_pp": [
+            -5.7362,
+            -1.8493
+          ],
+          "statistically_significant_95": true,
+          "improved_groups": 52,
+          "harmed_groups": 119,
+          "tied_groups": 1173
+        }
+      },
+      "Changsha": {
+        "PurePolicy_vs_Official_AutoRegime": {
+          "arm_cand": "PurePolicy_AutoRegime",
+          "arm_ctrl": "Official_AutoRegime",
+          "groups": 2526,
+          "delta_jaccard_pp": -0.6466,
+          "ci95_pp": [
+            -1.6973,
+            0.4623
+          ],
+          "statistically_significant_95": false,
+          "improved_groups": 45,
+          "harmed_groups": 63,
+          "tied_groups": 2418
+        },
+        "PurePolicy_vs_Official_KnownRegime": {
+          "arm_cand": "PurePolicy_KnownRegime",
+          "arm_ctrl": "Official_KnownRegime",
+          "groups": 2526,
+          "delta_jaccard_pp": -0.6235,
+          "ci95_pp": [
+            -1.6821,
+            0.4918
+          ],
+          "statistically_significant_95": false,
+          "improved_groups": 47,
+          "harmed_groups": 64,
+          "tied_groups": 2415
+        }
+      },
+      "Hangzhou": {
+        "PurePolicy_vs_Official_AutoRegime": {
+          "arm_cand": "PurePolicy_AutoRegime",
+          "arm_ctrl": "Official_AutoRegime",
+          "groups": 1140,
+          "delta_jaccard_pp": -5.3947,
+          "ci95_pp": [
+            -10.0404,
+            -1.3513
+          ],
+          "statistically_significant_95": true,
+          "improved_groups": 38,
+          "harmed_groups": 105,
+          "tied_groups": 997
+        },
+        "PurePolicy_vs_Official_KnownRegime": {
+          "arm_cand": "PurePolicy_KnownRegime",
+          "arm_ctrl": "Official_KnownRegime",
+          "groups": 1140,
+          "delta_jaccard_pp": -4.7368,
+          "ci95_pp": [
+            -9.2593,
+            -0.9276
+          ],
+          "statistically_significant_95": true,
+          "improved_groups": 39,
+          "harmed_groups": 100,
+          "tied_groups": 1001
+        }
+      },
+      "Pooled_5010g": {
+        "PurePolicy_vs_Official_AutoRegime": {
+          "arm_cand": "PurePolicy_AutoRegime",
+          "arm_ctrl": "Official_AutoRegime",
+          "groups": 5010,
+          "delta_jaccard_pp": -2.396,
+          "ci95_pp": [
+            -3.7336,
+            -1.2237
+          ],
+          "statistically_significant_95": true,
+          "improved_groups": 131,
+          "harmed_groups": 282,
+          "tied_groups": 4597
+        },
+        "PurePolicy_vs_Official_KnownRegime": {
+          "arm_cand": "PurePolicy_KnownRegime",
+          "arm_ctrl": "Official_KnownRegime",
+          "groups": 5010,
+          "delta_jaccard_pp": -2.3835,
+          "ci95_pp": [
+            -3.726,
+            -1.2303
+          ],
+          "statistically_significant_95": true,
+          "improved_groups": 138,
+          "harmed_groups": 283,
+          "tied_groups": 4589
+        }
+      }
+    },
+    "rule_unknown_subset": {
+      "Shenzhen": {
+        "Official_AutoRegime": {
+          "records": 681,
+          "groups": 681,
+          "exact_full_groups": 495,
+          "multischool_pred_records": 440,
+          "jaccard_pct": 82.0492,
+          "precision_pct": 84.8764,
+          "recall_pct": 86.3677,
+          "exact_pct": 72.6872,
+          "rational_jaccard": "201353003/245405160",
+          "rational_exact": "165/227"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 681,
+          "groups": 681,
+          "exact_full_groups": 443,
+          "multischool_pred_records": 370,
+          "jaccard_pct": 76.1384,
+          "precision_pct": 83.8689,
+          "recall_pct": 78.6156,
+          "exact_pct": 65.0514,
+          "rational_jaccard": "186847499/245405160",
+          "rational_exact": "443/681"
+        },
+        "Official_KnownRegime": {
+          "records": 681,
+          "groups": 681,
+          "exact_full_groups": 495,
+          "multischool_pred_records": 440,
+          "jaccard_pct": 82.0492,
+          "precision_pct": 84.8764,
+          "recall_pct": 86.3677,
+          "exact_pct": 72.6872,
+          "rational_jaccard": "201353003/245405160",
+          "rational_exact": "165/227"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 681,
+          "groups": 681,
+          "exact_full_groups": 434,
+          "multischool_pred_records": 369,
+          "jaccard_pct": 75.1169,
+          "precision_pct": 82.7896,
+          "recall_pct": 77.9953,
+          "exact_pct": 63.7298,
+          "rational_jaccard": "184340813/245405160",
+          "rational_exact": "434/681"
+        },
+        "B0_PolicyOnly": {
+          "records": 681,
+          "groups": 681,
+          "exact_full_groups": 299,
+          "multischool_pred_records": 232,
+          "jaccard_pct": 59.2142,
+          "precision_pct": 79.9192,
+          "recall_pct": 60.1394,
+          "exact_pct": 43.906,
+          "rational_jaccard": "1242007/2097480",
+          "rational_exact": "299/681"
+        }
+      },
+      "Changsha": {
+        "Official_AutoRegime": {
+          "records": 1496,
+          "groups": 1453,
+          "exact_full_groups": 1189,
+          "multischool_pred_records": 1,
+          "jaccard_pct": 82.1404,
+          "precision_pct": 82.2436,
+          "recall_pct": 82.1748,
+          "exact_pct": 82.0028,
+          "rational_jaccard": "2387/2906",
+          "rational_exact": "2383/2906"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 1496,
+          "groups": 1453,
+          "exact_full_groups": 1173,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 80.9819,
+          "precision_pct": 81.0507,
+          "recall_pct": 80.9819,
+          "exact_pct": 80.9131,
+          "rational_jaccard": "3530/4359",
+          "rational_exact": "3527/4359"
+        },
+        "Official_KnownRegime": {
+          "records": 1496,
+          "groups": 1453,
+          "exact_full_groups": 1182,
+          "multischool_pred_records": 19,
+          "jaccard_pct": 82.1003,
+          "precision_pct": 82.2035,
+          "recall_pct": 82.5877,
+          "exact_pct": 81.5095,
+          "rational_jaccard": "14315/17436",
+          "rational_exact": "3553/4359"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 1496,
+          "groups": 1453,
+          "exact_full_groups": 1173,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 80.9819,
+          "precision_pct": 81.0507,
+          "recall_pct": 80.9819,
+          "exact_pct": 80.9131,
+          "rational_jaccard": "3530/4359",
+          "rational_exact": "3527/4359"
+        },
+        "B0_PolicyOnly": {
+          "records": 1496,
+          "groups": 1453,
+          "exact_full_groups": 897,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 62.2,
+          "precision_pct": 62.2689,
+          "recall_pct": 62.2,
+          "exact_pct": 62.1312,
+          "rational_jaccard": "27113/43590",
+          "rational_exact": "27083/43590"
+        }
+      },
+      "Hangzhou": {
+        "Official_AutoRegime": {
+          "records": 894,
+          "groups": 886,
+          "exact_full_groups": 681,
+          "multischool_pred_records": 18,
+          "jaccard_pct": 78.6682,
+          "precision_pct": 80.079,
+          "recall_pct": 79.0632,
+          "exact_pct": 76.8623,
+          "rational_jaccard": "697/886",
+          "rational_exact": "681/886"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 894,
+          "groups": 886,
+          "exact_full_groups": 619,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 71.7269,
+          "precision_pct": 73.5327,
+          "recall_pct": 71.7833,
+          "exact_pct": 69.8646,
+          "rational_jaccard": "1271/1772",
+          "rational_exact": "619/886"
+        },
+        "Official_KnownRegime": {
+          "records": 894,
+          "groups": 886,
+          "exact_full_groups": 678,
+          "multischool_pred_records": 23,
+          "jaccard_pct": 78.6117,
+          "precision_pct": 80.0226,
+          "recall_pct": 79.2889,
+          "exact_pct": 76.5237,
+          "rational_jaccard": "1393/1772",
+          "rational_exact": "339/443"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 894,
+          "groups": 886,
+          "exact_full_groups": 620,
+          "multischool_pred_records": 15,
+          "jaccard_pct": 72.5169,
+          "precision_pct": 74.3228,
+          "recall_pct": 73.2506,
+          "exact_pct": 69.9774,
+          "rational_jaccard": "1285/1772",
+          "rational_exact": "310/443"
+        },
+        "B0_PolicyOnly": {
+          "records": 894,
+          "groups": 886,
+          "exact_full_groups": 565,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 65.4628,
+          "precision_pct": 67.1558,
+          "recall_pct": 65.4628,
+          "exact_pct": 63.7698,
+          "rational_jaccard": "290/443",
+          "rational_exact": "565/886"
+        }
+      },
+      "Pooled_5010g": {
+        "Official_AutoRegime": {
+          "records": 3071,
+          "groups": 3020,
+          "exact_full_groups": 2365,
+          "multischool_pred_records": 459,
+          "jaccard_pct": 81.1012,
+          "precision_pct": 82.2023,
+          "recall_pct": 82.2074,
+          "exact_pct": 78.394,
+          "rational_jaccard": "882613583/1088287200",
+          "rational_exact": "947/1208"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 3071,
+          "groups": 3020,
+          "exact_full_groups": 2235,
+          "multischool_pred_records": 372,
+          "jaccard_pct": 77.1745,
+          "precision_pct": 79.4806,
+          "recall_pct": 77.7496,
+          "exact_pct": 74.0949,
+          "rational_jaccard": "839879879/1088287200",
+          "rational_exact": "6713/9060"
+        },
+        "Official_KnownRegime": {
+          "records": 3071,
+          "groups": 3020,
+          "exact_full_groups": 2355,
+          "multischool_pred_records": 482,
+          "jaccard_pct": 81.0653,
+          "precision_pct": 82.1664,
+          "recall_pct": 82.4723,
+          "exact_pct": 78.0574,
+          "rational_jaccard": "882223193/1088287200",
+          "rational_exact": "1768/2265"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 3071,
+          "groups": 3020,
+          "exact_full_groups": 2227,
+          "multischool_pred_records": 384,
+          "jaccard_pct": 77.1759,
+          "precision_pct": 79.469,
+          "recall_pct": 78.0402,
+          "exact_pct": 73.83,
+          "rational_jaccard": "839895713/1088287200",
+          "rational_exact": "6689/9060"
+        },
+        "B0_PolicyOnly": {
+          "records": 3071,
+          "groups": 3020,
+          "exact_full_groups": 1761,
+          "multischool_pred_records": 232,
+          "jaccard_pct": 62.484,
+          "precision_pct": 67.6827,
+          "recall_pct": 62.6926,
+          "exact_pct": 58.5022,
+          "rational_jaccard": "697441/1116192",
+          "rational_exact": "53003/90600"
+        }
+      }
+    },
+    "by_district": {
+      "Shenzhen::龙华区": {
+        "Official_AutoRegime": {
+          "records": 417,
+          "groups": 417,
+          "exact_full_groups": 317,
+          "multischool_pred_records": 291,
+          "jaccard_pct": 81.3149,
+          "precision_pct": 82.7978,
+          "recall_pct": 86.1431,
+          "exact_pct": 76.0192,
+          "rational_jaccard": "854489/1050840",
+          "rational_exact": "317/417"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 417,
+          "groups": 417,
+          "exact_full_groups": 280,
+          "multischool_pred_records": 248,
+          "jaccard_pct": 75.5556,
+          "precision_pct": 82.4061,
+          "recall_pct": 78.4732,
+          "exact_pct": 67.1463,
+          "rational_jaccard": "34/45",
+          "rational_exact": "280/417"
+        },
+        "Official_KnownRegime": {
+          "records": 417,
+          "groups": 417,
+          "exact_full_groups": 317,
+          "multischool_pred_records": 291,
+          "jaccard_pct": 81.3149,
+          "precision_pct": 82.7978,
+          "recall_pct": 86.1431,
+          "exact_pct": 76.0192,
+          "rational_jaccard": "854489/1050840",
+          "rational_exact": "317/417"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 417,
+          "groups": 417,
+          "exact_full_groups": 274,
+          "multischool_pred_records": 248,
+          "jaccard_pct": 73.9395,
+          "precision_pct": 80.7554,
+          "recall_pct": 76.9944,
+          "exact_pct": 65.7074,
+          "rational_jaccard": "55499/75060",
+          "rational_exact": "274/417"
+        },
+        "B0_PolicyOnly": {
+          "records": 417,
+          "groups": 417,
+          "exact_full_groups": 215,
+          "multischool_pred_records": 201,
+          "jaccard_pct": 64.2646,
+          "precision_pct": 78.5771,
+          "recall_pct": 65.8273,
+          "exact_pct": 51.5588,
+          "rational_jaccard": "16079/25020",
+          "rational_exact": "215/417"
+        }
+      },
+      "Shenzhen::龙岗区": {
+        "Official_AutoRegime": {
+          "records": 745,
+          "groups": 745,
+          "exact_full_groups": 562,
+          "multischool_pred_records": 338,
+          "jaccard_pct": 86.3065,
+          "precision_pct": 91.8456,
+          "recall_pct": 89.6532,
+          "exact_pct": 75.4362,
+          "rational_jaccard": "38579/44700",
+          "rational_exact": "562/745"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 745,
+          "groups": 745,
+          "exact_full_groups": 543,
+          "multischool_pred_records": 307,
+          "jaccard_pct": 83.8054,
+          "precision_pct": 90.7047,
+          "recall_pct": 86.1633,
+          "exact_pct": 72.8859,
+          "rational_jaccard": "12487/14900",
+          "rational_exact": "543/745"
+        },
+        "Official_KnownRegime": {
+          "records": 745,
+          "groups": 745,
+          "exact_full_groups": 562,
+          "multischool_pred_records": 338,
+          "jaccard_pct": 86.3065,
+          "precision_pct": 91.8456,
+          "recall_pct": 89.6532,
+          "exact_pct": 75.4362,
+          "rational_jaccard": "38579/44700",
+          "rational_exact": "562/745"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 745,
+          "groups": 745,
+          "exact_full_groups": 536,
+          "multischool_pred_records": 304,
+          "jaccard_pct": 83.5078,
+          "precision_pct": 90.906,
+          "recall_pct": 86.1074,
+          "exact_pct": 71.9463,
+          "rational_jaccard": "9332/11175",
+          "rational_exact": "536/745"
+        },
+        "B0_PolicyOnly": {
+          "records": 745,
+          "groups": 745,
+          "exact_full_groups": 490,
+          "multischool_pred_records": 252,
+          "jaccard_pct": 78.6801,
+          "precision_pct": 89.34,
+          "recall_pct": 80.4698,
+          "exact_pct": 65.7718,
+          "rational_jaccard": "3517/4470",
+          "rational_exact": "98/149"
+        }
+      },
+      "Shenzhen::光明区": {
+        "Official_AutoRegime": {
+          "records": 118,
+          "groups": 118,
+          "exact_full_groups": 78,
+          "multischool_pred_records": 118,
+          "jaccard_pct": 88.5038,
+          "precision_pct": 95.678,
+          "recall_pct": 89.85,
+          "exact_pct": 66.1017,
+          "rational_jaccard": "12544673/14174160",
+          "rational_exact": "39/59"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 118,
+          "groups": 118,
+          "exact_full_groups": 82,
+          "multischool_pred_records": 116,
+          "jaccard_pct": 88.4648,
+          "precision_pct": 96.2194,
+          "recall_pct": 89.8287,
+          "exact_pct": 69.4915,
+          "rational_jaccard": "18808709/21261240",
+          "rational_exact": "41/59"
+        },
+        "Official_KnownRegime": {
+          "records": 118,
+          "groups": 118,
+          "exact_full_groups": 78,
+          "multischool_pred_records": 118,
+          "jaccard_pct": 88.5038,
+          "precision_pct": 95.678,
+          "recall_pct": 89.85,
+          "exact_pct": 66.1017,
+          "rational_jaccard": "12544673/14174160",
+          "rational_exact": "39/59"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 118,
+          "groups": 118,
+          "exact_full_groups": 85,
+          "multischool_pred_records": 118,
+          "jaccard_pct": 90.4135,
+          "precision_pct": 95.4002,
+          "recall_pct": 92.0824,
+          "exact_pct": 72.0339,
+          "rational_jaccard": "2402879/2657655",
+          "rational_exact": "85/118"
+        },
+        "B0_PolicyOnly": {
+          "records": 118,
+          "groups": 118,
+          "exact_full_groups": 58,
+          "multischool_pred_records": 80,
+          "jaccard_pct": 64.7473,
+          "precision_pct": 98.1144,
+          "recall_pct": 65.4165,
+          "exact_pct": 49.1525,
+          "rational_jaccard": "1058929/1635480",
+          "rational_exact": "29/59"
+        }
+      },
+      "Shenzhen::坪山区": {
+        "Official_AutoRegime": {
+          "records": 64,
+          "groups": 64,
+          "exact_full_groups": 59,
+          "multischool_pred_records": 63,
+          "jaccard_pct": 93.192,
+          "precision_pct": 94.0625,
+          "recall_pct": 93.8021,
+          "exact_pct": 92.1875,
+          "rational_jaccard": "835/896",
+          "rational_exact": "59/64"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 64,
+          "groups": 64,
+          "exact_full_groups": 58,
+          "multischool_pred_records": 61,
+          "jaccard_pct": 93.9583,
+          "precision_pct": 96.875,
+          "recall_pct": 94.2708,
+          "exact_pct": 90.625,
+          "rational_jaccard": "451/480",
+          "rational_exact": "29/32"
+        },
+        "Official_KnownRegime": {
+          "records": 64,
+          "groups": 64,
+          "exact_full_groups": 59,
+          "multischool_pred_records": 63,
+          "jaccard_pct": 93.192,
+          "precision_pct": 94.0625,
+          "recall_pct": 93.8021,
+          "exact_pct": 92.1875,
+          "rational_jaccard": "835/896",
+          "rational_exact": "59/64"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 64,
+          "groups": 64,
+          "exact_full_groups": 58,
+          "multischool_pred_records": 60,
+          "jaccard_pct": 92.7083,
+          "precision_pct": 95.3125,
+          "recall_pct": 93.0208,
+          "exact_pct": 90.625,
+          "rational_jaccard": "89/96",
+          "rational_exact": "29/32"
+        },
+        "B0_PolicyOnly": {
+          "records": 64,
+          "groups": 64,
+          "exact_full_groups": 49,
+          "multischool_pred_records": 53,
+          "jaccard_pct": 85.625,
+          "precision_pct": 92.9688,
+          "recall_pct": 85.8854,
+          "exact_pct": 76.5625,
+          "rational_jaccard": "137/160",
+          "rational_exact": "49/64"
+        }
+      },
+      "Changsha::天心区": {
+        "Official_AutoRegime": {
+          "records": 566,
+          "groups": 550,
+          "exact_full_groups": 511,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 93.0,
+          "precision_pct": 93.0,
+          "recall_pct": 93.0,
+          "exact_pct": 93.0,
+          "rational_jaccard": "93/100",
+          "rational_exact": "93/100"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 566,
+          "groups": 550,
+          "exact_full_groups": 507,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 92.2727,
+          "precision_pct": 92.2727,
+          "recall_pct": 92.2727,
+          "exact_pct": 92.2727,
+          "rational_jaccard": "203/220",
+          "rational_exact": "203/220"
+        },
+        "Official_KnownRegime": {
+          "records": 566,
+          "groups": 550,
+          "exact_full_groups": 508,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 92.6364,
+          "precision_pct": 92.6364,
+          "recall_pct": 92.8182,
+          "exact_pct": 92.4545,
+          "rational_jaccard": "1019/1100",
+          "rational_exact": "1017/1100"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 566,
+          "groups": 550,
+          "exact_full_groups": 507,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 92.2727,
+          "precision_pct": 92.2727,
+          "recall_pct": 92.2727,
+          "exact_pct": 92.2727,
+          "rational_jaccard": "203/220",
+          "rational_exact": "203/220"
+        },
+        "B0_PolicyOnly": {
+          "records": 566,
+          "groups": 550,
+          "exact_full_groups": 455,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 82.9273,
+          "precision_pct": 82.9273,
+          "recall_pct": 82.9273,
+          "exact_pct": 82.9273,
+          "rational_jaccard": "4561/5500",
+          "rational_exact": "4561/5500"
+        }
+      },
+      "Changsha::芙蓉区": {
+        "Official_AutoRegime": {
+          "records": 581,
+          "groups": 571,
+          "exact_full_groups": 531,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 93.0823,
+          "precision_pct": 93.0823,
+          "recall_pct": 93.0823,
+          "exact_pct": 93.0823,
+          "rational_jaccard": "1063/1142",
+          "rational_exact": "1063/1142"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 581,
+          "groups": 571,
+          "exact_full_groups": 527,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 92.3818,
+          "precision_pct": 92.3818,
+          "recall_pct": 92.3818,
+          "exact_pct": 92.3818,
+          "rational_jaccard": "1055/1142",
+          "rational_exact": "1055/1142"
+        },
+        "Official_KnownRegime": {
+          "records": 581,
+          "groups": 571,
+          "exact_full_groups": 529,
+          "multischool_pred_records": 3,
+          "jaccard_pct": 92.9072,
+          "precision_pct": 92.9072,
+          "recall_pct": 93.0823,
+          "exact_pct": 92.732,
+          "rational_jaccard": "1061/1142",
+          "rational_exact": "1059/1142"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 581,
+          "groups": 571,
+          "exact_full_groups": 527,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 92.3818,
+          "precision_pct": 92.3818,
+          "recall_pct": 92.3818,
+          "exact_pct": 92.3818,
+          "rational_jaccard": "1055/1142",
+          "rational_exact": "1055/1142"
+        },
+        "B0_PolicyOnly": {
+          "records": 581,
+          "groups": 571,
+          "exact_full_groups": 472,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 82.8371,
+          "precision_pct": 82.8371,
+          "recall_pct": 82.8371,
+          "exact_pct": 82.8371,
+          "rational_jaccard": "473/571",
+          "rational_exact": "473/571"
+        }
+      },
+      "Changsha::雨花区": {
+        "Official_AutoRegime": {
+          "records": 864,
+          "groups": 829,
+          "exact_full_groups": 663,
+          "multischool_pred_records": 8,
+          "jaccard_pct": 80.5187,
+          "precision_pct": 80.6996,
+          "recall_pct": 80.6393,
+          "exact_pct": 80.2171,
+          "rational_jaccard": "1335/1658",
+          "rational_exact": "665/829"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 864,
+          "groups": 829,
+          "exact_full_groups": 660,
+          "multischool_pred_records": 8,
+          "jaccard_pct": 80.1769,
+          "precision_pct": 80.2975,
+          "recall_pct": 80.2975,
+          "exact_pct": 79.9357,
+          "rational_jaccard": "1994/2487",
+          "rational_exact": "1988/2487"
+        },
+        "Official_KnownRegime": {
+          "records": 864,
+          "groups": 829,
+          "exact_full_groups": 661,
+          "multischool_pred_records": 19,
+          "jaccard_pct": 80.7499,
+          "precision_pct": 80.9308,
+          "recall_pct": 81.3631,
+          "exact_pct": 79.9558,
+          "rational_jaccard": "8033/9948",
+          "rational_exact": "3977/4974"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 864,
+          "groups": 829,
+          "exact_full_groups": 660,
+          "multischool_pred_records": 8,
+          "jaccard_pct": 80.1769,
+          "precision_pct": 80.2975,
+          "recall_pct": 80.2975,
+          "exact_pct": 79.9357,
+          "rational_jaccard": "1994/2487",
+          "rational_exact": "1988/2487"
+        },
+        "B0_PolicyOnly": {
+          "records": 864,
+          "groups": 829,
+          "exact_full_groups": 552,
+          "multischool_pred_records": 8,
+          "jaccard_pct": 67.3904,
+          "precision_pct": 67.5111,
+          "recall_pct": 67.5111,
+          "exact_pct": 67.1492,
+          "rational_jaccard": "1676/2487",
+          "rational_exact": "1670/2487"
+        }
+      },
+      "Changsha::开福区": {
+        "Official_AutoRegime": {
+          "records": 595,
+          "groups": 576,
+          "exact_full_groups": 519,
+          "multischool_pred_records": 1,
+          "jaccard_pct": 90.3212,
+          "precision_pct": 90.3212,
+          "recall_pct": 90.408,
+          "exact_pct": 90.2344,
+          "rational_jaccard": "2081/2304",
+          "rational_exact": "231/256"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 595,
+          "groups": 576,
+          "exact_full_groups": 514,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 89.3663,
+          "precision_pct": 89.3663,
+          "recall_pct": 89.3663,
+          "exact_pct": 89.3663,
+          "rational_jaccard": "2059/2304",
+          "rational_exact": "2059/2304"
+        },
+        "Official_KnownRegime": {
+          "records": 595,
+          "groups": 576,
+          "exact_full_groups": 519,
+          "multischool_pred_records": 3,
+          "jaccard_pct": 90.408,
+          "precision_pct": 90.408,
+          "recall_pct": 90.5816,
+          "exact_pct": 90.2344,
+          "rational_jaccard": "2083/2304",
+          "rational_exact": "231/256"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 595,
+          "groups": 576,
+          "exact_full_groups": 514,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 89.3663,
+          "precision_pct": 89.3663,
+          "recall_pct": 89.3663,
+          "exact_pct": 89.3663,
+          "rational_jaccard": "2059/2304",
+          "rational_exact": "2059/2304"
+        },
+        "B0_PolicyOnly": {
+          "records": 595,
+          "groups": 576,
+          "exact_full_groups": 453,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 78.8628,
+          "precision_pct": 78.8628,
+          "recall_pct": 78.8628,
+          "exact_pct": 78.8628,
+          "rational_jaccard": "1817/2304",
+          "rational_exact": "1817/2304"
+        }
+      },
+      "Hangzhou::拱墅区": {
+        "Official_AutoRegime": {
+          "records": 420,
+          "groups": 419,
+          "exact_full_groups": 365,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 87.1122,
+          "precision_pct": 87.1122,
+          "recall_pct": 87.1122,
+          "exact_pct": 87.1122,
+          "rational_jaccard": "365/419",
+          "rational_exact": "365/419"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 420,
+          "groups": 419,
+          "exact_full_groups": 360,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 85.9189,
+          "precision_pct": 85.9189,
+          "recall_pct": 85.9189,
+          "exact_pct": 85.9189,
+          "rational_jaccard": "360/419",
+          "rational_exact": "360/419"
+        },
+        "Official_KnownRegime": {
+          "records": 420,
+          "groups": 419,
+          "exact_full_groups": 365,
+          "multischool_pred_records": 1,
+          "jaccard_pct": 87.2315,
+          "precision_pct": 87.2315,
+          "recall_pct": 87.3508,
+          "exact_pct": 87.1122,
+          "rational_jaccard": "731/838",
+          "rational_exact": "365/419"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 420,
+          "groups": 419,
+          "exact_full_groups": 360,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 85.9189,
+          "precision_pct": 85.9189,
+          "recall_pct": 85.9189,
+          "exact_pct": 85.9189,
+          "rational_jaccard": "360/419",
+          "rational_exact": "360/419"
+        },
+        "B0_PolicyOnly": {
+          "records": 420,
+          "groups": 419,
+          "exact_full_groups": 326,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 77.8043,
+          "precision_pct": 77.8043,
+          "recall_pct": 77.8043,
+          "exact_pct": 77.8043,
+          "rational_jaccard": "326/419",
+          "rational_exact": "326/419"
+        }
+      },
+      "Hangzhou::萧山区": {
+        "Official_AutoRegime": {
+          "records": 283,
+          "groups": 281,
+          "exact_full_groups": 235,
+          "multischool_pred_records": 1,
+          "jaccard_pct": 85.0534,
+          "precision_pct": 86.2989,
+          "recall_pct": 85.2313,
+          "exact_pct": 83.6299,
+          "rational_jaccard": "239/281",
+          "rational_exact": "235/281"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 283,
+          "groups": 281,
+          "exact_full_groups": 230,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 83.0961,
+          "precision_pct": 84.3416,
+          "recall_pct": 83.0961,
+          "exact_pct": 81.8505,
+          "rational_jaccard": "467/562",
+          "rational_exact": "230/281"
+        },
+        "Official_KnownRegime": {
+          "records": 283,
+          "groups": 281,
+          "exact_full_groups": 233,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 84.5196,
+          "precision_pct": 85.7651,
+          "recall_pct": 84.8754,
+          "exact_pct": 82.9181,
+          "rational_jaccard": "475/562",
+          "rational_exact": "233/281"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 283,
+          "groups": 281,
+          "exact_full_groups": 233,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 84.5196,
+          "precision_pct": 85.7651,
+          "recall_pct": 84.8754,
+          "exact_pct": 82.9181,
+          "rational_jaccard": "475/562",
+          "rational_exact": "233/281"
+        },
+        "B0_PolicyOnly": {
+          "records": 283,
+          "groups": 281,
+          "exact_full_groups": 218,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 78.6477,
+          "precision_pct": 79.7153,
+          "recall_pct": 78.6477,
+          "exact_pct": 77.5801,
+          "rational_jaccard": "221/281",
+          "rational_exact": "218/281"
+        }
+      },
+      "Hangzhou::富阳区": {
+        "Official_AutoRegime": {
+          "records": 257,
+          "groups": 250,
+          "exact_full_groups": 192,
+          "multischool_pred_records": 1,
+          "jaccard_pct": 77.8,
+          "precision_pct": 78.6,
+          "recall_pct": 78.0,
+          "exact_pct": 76.8,
+          "rational_jaccard": "389/500",
+          "rational_exact": "96/125"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 257,
+          "groups": 250,
+          "exact_full_groups": 179,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 72.6,
+          "precision_pct": 73.4,
+          "recall_pct": 72.8,
+          "exact_pct": 71.6,
+          "rational_jaccard": "363/500",
+          "rational_exact": "179/250"
+        },
+        "Official_KnownRegime": {
+          "records": 257,
+          "groups": 250,
+          "exact_full_groups": 191,
+          "multischool_pred_records": 4,
+          "jaccard_pct": 78.0,
+          "precision_pct": 78.8,
+          "recall_pct": 78.8,
+          "exact_pct": 76.4,
+          "rational_jaccard": "39/50",
+          "rational_exact": "191/250"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 257,
+          "groups": 250,
+          "exact_full_groups": 178,
+          "multischool_pred_records": 10,
+          "jaccard_pct": 73.6,
+          "precision_pct": 74.4,
+          "recall_pct": 75.2,
+          "exact_pct": 71.2,
+          "rational_jaccard": "92/125",
+          "rational_exact": "89/125"
+        },
+        "B0_PolicyOnly": {
+          "records": 257,
+          "groups": 250,
+          "exact_full_groups": 189,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 76.4,
+          "precision_pct": 77.2,
+          "recall_pct": 76.4,
+          "exact_pct": 75.6,
+          "rational_jaccard": "191/250",
+          "rational_exact": "189/250"
+        }
+      },
+      "Hangzhou::临安区": {
+        "Official_AutoRegime": {
+          "records": 190,
+          "groups": 190,
+          "exact_full_groups": 131,
+          "multischool_pred_records": 16,
+          "jaccard_pct": 74.2105,
+          "precision_pct": 78.1579,
+          "recall_pct": 75.5263,
+          "exact_pct": 68.9474,
+          "rational_jaccard": "141/190",
+          "rational_exact": "131/190"
+        },
+        "PurePolicy_AutoRegime": {
+          "records": 190,
+          "groups": 190,
+          "exact_full_groups": 92,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 54.2105,
+          "precision_pct": 60.0,
+          "recall_pct": 54.2105,
+          "exact_pct": 48.4211,
+          "rational_jaccard": "103/190",
+          "rational_exact": "46/95"
+        },
+        "Official_KnownRegime": {
+          "records": 190,
+          "groups": 190,
+          "exact_full_groups": 131,
+          "multischool_pred_records": 16,
+          "jaccard_pct": 74.2105,
+          "precision_pct": 78.1579,
+          "recall_pct": 75.5263,
+          "exact_pct": 68.9474,
+          "rational_jaccard": "141/190",
+          "rational_exact": "131/190"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 190,
+          "groups": 190,
+          "exact_full_groups": 91,
+          "multischool_pred_records": 3,
+          "jaccard_pct": 54.4737,
+          "precision_pct": 60.2632,
+          "recall_pct": 55.2632,
+          "exact_pct": 47.8947,
+          "rational_jaccard": "207/380",
+          "rational_exact": "91/190"
+        },
+        "B0_PolicyOnly": {
+          "records": 190,
+          "groups": 190,
+          "exact_full_groups": 74,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 44.4737,
+          "precision_pct": 50.0,
+          "recall_pct": 44.4737,
+          "exact_pct": 38.9474,
+          "rational_jaccard": "169/380",
+          "rational_exact": "37/95"
+        }
+      }
+    }
+  },
+  "full_cohort_7560g": {
+    "metrics_by_scope": {
+      "Shenzhen": {
+        "PurePolicy_AutoRegime": {
+          "records": 2035,
+          "groups": 2035,
+          "exact_full_groups": 1435,
+          "multischool_pred_records": 1079,
+          "jaccard_pct": 81.3142,
+          "precision_pct": 88.2042,
+          "recall_pct": 83.6961,
+          "exact_pct": 70.516,
+          "rational_jaccard": "596303423/733332600",
+          "rational_exact": "287/407"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 2035,
+          "groups": 2035,
+          "exact_full_groups": 1418,
+          "multischool_pred_records": 1086,
+          "jaccard_pct": 80.6063,
+          "precision_pct": 87.3336,
+          "recall_pct": 83.2782,
+          "exact_pct": 69.6806,
+          "rational_jaccard": "938273/1164020",
+          "rational_exact": "1418/2035"
+        },
+        "B0_PolicyOnly": {
+          "records": 2035,
+          "groups": 2035,
+          "exact_full_groups": 1234,
+          "multischool_pred_records": 890,
+          "jaccard_pct": 73.3212,
+          "precision_pct": 86.4058,
+          "recall_pct": 74.7572,
+          "exact_pct": 60.6388,
+          "rational_jaccard": "20680313/28205100",
+          "rational_exact": "1234/2035"
+        }
+      },
+      "Changsha": {
+        "PurePolicy_AutoRegime": {
+          "records": 3864,
+          "groups": 3762,
+          "exact_full_groups": 3284,
+          "multischool_pred_records": 13,
+          "jaccard_pct": 87.5222,
+          "precision_pct": 87.562,
+          "recall_pct": 87.5753,
+          "exact_pct": 87.4291,
+          "rational_jaccard": "39511/45144",
+          "rational_exact": "39469/45144"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 3864,
+          "groups": 3762,
+          "exact_full_groups": 3284,
+          "multischool_pred_records": 13,
+          "jaccard_pct": 87.5222,
+          "precision_pct": 87.562,
+          "recall_pct": 87.5753,
+          "exact_pct": 87.4291,
+          "rational_jaccard": "39511/45144",
+          "rational_exact": "39469/45144"
+        },
+        "B0_PolicyOnly": {
+          "records": 3864,
+          "groups": 3762,
+          "exact_full_groups": 2889,
+          "multischool_pred_records": 13,
+          "jaccard_pct": 77.1137,
+          "precision_pct": 77.1536,
+          "recall_pct": 77.1668,
+          "exact_pct": 77.0206,
+          "rational_jaccard": "174061/225720",
+          "rational_exact": "173851/225720"
+        }
+      },
+      "Hangzhou": {
+        "PurePolicy_AutoRegime": {
+          "records": 1776,
+          "groups": 1762,
+          "exact_full_groups": 1332,
+          "multischool_pred_records": 4,
+          "jaccard_pct": 76.958,
+          "precision_pct": 78.2917,
+          "recall_pct": 76.9864,
+          "exact_pct": 75.5959,
+          "rational_jaccard": "678/881",
+          "rational_exact": "666/881"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 1776,
+          "groups": 1762,
+          "exact_full_groups": 1333,
+          "multischool_pred_records": 26,
+          "jaccard_pct": 77.6012,
+          "precision_pct": 78.9444,
+          "recall_pct": 78.2066,
+          "exact_pct": 75.6527,
+          "rational_jaccard": "2051/2643",
+          "rational_exact": "1333/1762"
+        },
+        "B0_PolicyOnly": {
+          "records": 1776,
+          "groups": 1762,
+          "exact_full_groups": 1258,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 72.7015,
+          "precision_pct": 74.0068,
+          "recall_pct": 72.7015,
+          "exact_pct": 71.3961,
+          "rational_jaccard": "1281/1762",
+          "rational_exact": "629/881"
+        }
+      },
+      "Pooled_7560g": {
+        "PurePolicy_AutoRegime": {
+          "records": 7675,
+          "groups": 7559,
+          "exact_full_groups": 6051,
+          "multischool_pred_records": 1096,
+          "jaccard_pct": 83.3884,
+          "precision_pct": 85.574,
+          "recall_pct": 84.0627,
+          "exact_pct": 80.1175,
+          "rational_jaccard": "2271466913/2723961240",
+          "rational_exact": "72673/90708"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 7675,
+          "groups": 7559,
+          "exact_full_groups": 6035,
+          "multischool_pred_records": 1125,
+          "jaccard_pct": 83.3477,
+          "precision_pct": 85.4918,
+          "recall_pct": 84.2346,
+          "exact_pct": 79.9059,
+          "rational_jaccard": "2702809/3242811",
+          "rational_exact": "72481/90708"
+        },
+        "B0_PolicyOnly": {
+          "records": 7675,
+          "groups": 7559,
+          "exact_full_groups": 5381,
+          "multischool_pred_records": 905,
+          "jaccard_pct": 75.0642,
+          "precision_pct": 78.9109,
+          "recall_pct": 75.4773,
+          "exact_pct": 71.2993,
+          "rational_jaccard": "19660766/26191935",
+          "rational_exact": "323371/453540"
+        }
+      }
+    },
+    "macro_3city": {
+      "PurePolicy_AutoRegime": {
+        "macro_jaccard_pct": 81.9315,
+        "macro_exact_pct": 77.847
+      },
+      "PurePolicy_KnownRegime": {
+        "macro_jaccard_pct": 81.9099,
+        "macro_exact_pct": 77.5875
+      },
+      "B0_PolicyOnly": {
+        "macro_jaccard_pct": 74.3788,
+        "macro_exact_pct": 69.6852
+      }
+    },
+    "rule_unknown_subset": {
+      "Shenzhen": {
+        "PurePolicy_AutoRegime": {
+          "records": 1058,
+          "groups": 1058,
+          "exact_full_groups": 668,
+          "multischool_pred_records": 554,
+          "jaccard_pct": 74.6716,
+          "precision_pct": 82.4761,
+          "recall_pct": 77.3999,
+          "exact_pct": 63.138,
+          "rational_jaccard": "31632617/42362320",
+          "rational_exact": "334/529"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 1058,
+          "groups": 1058,
+          "exact_full_groups": 652,
+          "multischool_pred_records": 562,
+          "jaccard_pct": 73.3572,
+          "precision_pct": 80.8016,
+          "recall_pct": 76.6434,
+          "exact_pct": 61.6257,
+          "rational_jaccard": "26435/36036",
+          "rational_exact": "326/529"
+        },
+        "B0_PolicyOnly": {
+          "records": 1058,
+          "groups": 1058,
+          "exact_full_groups": 474,
+          "multischool_pred_records": 373,
+          "jaccard_pct": 59.6126,
+          "precision_pct": 78.9698,
+          "recall_pct": 60.5373,
+          "exact_pct": 44.8015,
+          "rational_jaccard": "190033/318780",
+          "rational_exact": "237/529"
+        }
+      },
+      "Changsha": {
+        "PurePolicy_AutoRegime": {
+          "records": 2238,
+          "groups": 2188,
+          "exact_full_groups": 1767,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 80.9491,
+          "precision_pct": 81.0177,
+          "recall_pct": 80.9491,
+          "exact_pct": 80.8806,
+          "rational_jaccard": "10627/13128",
+          "rational_exact": "5309/6564"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 2238,
+          "groups": 2188,
+          "exact_full_groups": 1767,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 80.9491,
+          "precision_pct": 81.0177,
+          "recall_pct": 80.9491,
+          "exact_pct": 80.8806,
+          "rational_jaccard": "10627/13128",
+          "rational_exact": "5309/6564"
+        },
+        "B0_PolicyOnly": {
+          "records": 2238,
+          "groups": 2188,
+          "exact_full_groups": 1372,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 63.0378,
+          "precision_pct": 63.1063,
+          "recall_pct": 63.0378,
+          "exact_pct": 62.9692,
+          "rational_jaccard": "20689/32820",
+          "rational_exact": "41333/65640"
+        }
+      },
+      "Hangzhou": {
+        "PurePolicy_AutoRegime": {
+          "records": 1308,
+          "groups": 1296,
+          "exact_full_groups": 892,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 70.4475,
+          "precision_pct": 72.0293,
+          "recall_pct": 70.4861,
+          "exact_pct": 68.8272,
+          "rational_jaccard": "913/1296",
+          "rational_exact": "223/324"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 1308,
+          "groups": 1296,
+          "exact_full_groups": 893,
+          "multischool_pred_records": 24,
+          "jaccard_pct": 71.322,
+          "precision_pct": 72.9167,
+          "recall_pct": 72.1451,
+          "exact_pct": 68.9043,
+          "rational_jaccard": "2773/3888",
+          "rational_exact": "893/1296"
+        },
+        "B0_PolicyOnly": {
+          "records": 1308,
+          "groups": 1296,
+          "exact_full_groups": 818,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 64.6605,
+          "precision_pct": 66.2037,
+          "recall_pct": 64.6605,
+          "exact_pct": 63.1173,
+          "rational_jaccard": "419/648",
+          "rational_exact": "409/648"
+        }
+      },
+      "Pooled_7560g": {
+        "PurePolicy_AutoRegime": {
+          "records": 4604,
+          "groups": 4542,
+          "exact_full_groups": 3327,
+          "multischool_pred_records": 556,
+          "jaccard_pct": 76.4904,
+          "precision_pct": 78.7927,
+          "recall_pct": 77.1369,
+          "exact_pct": 73.3084,
+          "rational_jaccard": "417319951/545585040",
+          "rational_exact": "9989/13626"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 4604,
+          "groups": 4542,
+          "exact_full_groups": 3312,
+          "multischool_pred_records": 586,
+          "jaccard_pct": 76.4337,
+          "precision_pct": 78.6558,
+          "recall_pct": 77.434,
+          "exact_pct": 72.9781,
+          "rational_jaccard": "31275817/40918878",
+          "rational_exact": "4972/6813"
+        },
+        "B0_PolicyOnly": {
+          "records": 4604,
+          "groups": 4542,
+          "exact_full_groups": 2664,
+          "multischool_pred_records": 373,
+          "jaccard_pct": 62.7029,
+          "precision_pct": 67.6853,
+          "recall_pct": 62.9183,
+          "exact_pct": 58.7795,
+          "rational_jaccard": "19736417/31476060",
+          "rational_exact": "80093/136260"
+        }
+      }
+    },
+    "by_district": {
+      "Shenzhen::龙华区": {
+        "PurePolicy_AutoRegime": {
+          "records": 627,
+          "groups": 627,
+          "exact_full_groups": 419,
+          "multischool_pred_records": 363,
+          "jaccard_pct": 75.8533,
+          "precision_pct": 82.9266,
+          "recall_pct": 78.6975,
+          "exact_pct": 66.8262,
+          "rational_jaccard": "2378/3135",
+          "rational_exact": "419/627"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 627,
+          "groups": 627,
+          "exact_full_groups": 412,
+          "multischool_pred_records": 369,
+          "jaccard_pct": 74.2903,
+          "precision_pct": 81.1005,
+          "recall_pct": 77.3365,
+          "exact_pct": 65.7097,
+          "rational_jaccard": "2329/3135",
+          "rational_exact": "412/627"
+        },
+        "B0_PolicyOnly": {
+          "records": 627,
+          "groups": 627,
+          "exact_full_groups": 331,
+          "multischool_pred_records": 313,
+          "jaccard_pct": 65.2658,
+          "precision_pct": 78.4024,
+          "recall_pct": 66.773,
+          "exact_pct": 52.7911,
+          "rational_jaccard": "24553/37620",
+          "rational_exact": "331/627"
+        }
+      },
+      "Shenzhen::龙岗区": {
+        "PurePolicy_AutoRegime": {
+          "records": 1134,
+          "groups": 1134,
+          "exact_full_groups": 806,
+          "multischool_pred_records": 451,
+          "jaccard_pct": 82.0855,
+          "precision_pct": 89.1975,
+          "recall_pct": 84.5165,
+          "exact_pct": 71.0758,
+          "rational_jaccard": "18617/22680",
+          "rational_exact": "403/567"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 1134,
+          "groups": 1134,
+          "exact_full_groups": 793,
+          "multischool_pred_records": 450,
+          "jaccard_pct": 81.552,
+          "precision_pct": 88.9771,
+          "recall_pct": 84.318,
+          "exact_pct": 69.9295,
+          "rational_jaccard": "2312/2835",
+          "rational_exact": "793/1134"
+        },
+        "B0_PolicyOnly": {
+          "records": 1134,
+          "groups": 1134,
+          "exact_full_groups": 742,
+          "multischool_pred_records": 374,
+          "jaccard_pct": 77.963,
+          "precision_pct": 88.7125,
+          "recall_pct": 79.5782,
+          "exact_pct": 65.4321,
+          "rational_jaccard": "421/540",
+          "rational_exact": "53/81"
+        }
+      },
+      "Shenzhen::光明区": {
+        "PurePolicy_AutoRegime": {
+          "records": 167,
+          "groups": 167,
+          "exact_full_groups": 113,
+          "multischool_pred_records": 165,
+          "jaccard_pct": 88.7188,
+          "precision_pct": 96.1111,
+          "recall_pct": 90.4382,
+          "exact_pct": 67.6647,
+          "rational_jaccard": "53391053/60180120",
+          "rational_exact": "113/167"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 167,
+          "groups": 167,
+          "exact_full_groups": 116,
+          "multischool_pred_records": 167,
+          "jaccard_pct": 90.3617,
+          "precision_pct": 95.0532,
+          "recall_pct": 92.5818,
+          "exact_pct": 69.4611,
+          "rational_jaccard": "1294757/1432860",
+          "rational_exact": "116/167"
+        },
+        "B0_PolicyOnly": {
+          "records": 167,
+          "groups": 167,
+          "exact_full_groups": 80,
+          "multischool_pred_records": 114,
+          "jaccard_pct": 65.5505,
+          "precision_pct": 98.3683,
+          "recall_pct": 66.3228,
+          "exact_pct": 47.9042,
+          "rational_jaccard": "758623/1157310",
+          "rational_exact": "80/167"
+        }
+      },
+      "Shenzhen::坪山区": {
+        "PurePolicy_AutoRegime": {
+          "records": 107,
+          "groups": 107,
+          "exact_full_groups": 97,
+          "multischool_pred_records": 100,
+          "jaccard_pct": 93.5826,
+          "precision_pct": 96.2617,
+          "recall_pct": 93.7695,
+          "exact_pct": 90.6542,
+          "rational_jaccard": "1502/1605",
+          "rational_exact": "97/107"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 107,
+          "groups": 107,
+          "exact_full_groups": 97,
+          "multischool_pred_records": 100,
+          "jaccard_pct": 92.3676,
+          "precision_pct": 94.3925,
+          "recall_pct": 92.5545,
+          "exact_pct": 90.6542,
+          "rational_jaccard": "593/642",
+          "rational_exact": "97/107"
+        },
+        "B0_PolicyOnly": {
+          "records": 107,
+          "groups": 107,
+          "exact_full_groups": 81,
+          "multischool_pred_records": 89,
+          "jaccard_pct": 83.4579,
+          "precision_pct": 90.1869,
+          "recall_pct": 83.6137,
+          "exact_pct": 75.7009,
+          "rational_jaccard": "893/1070",
+          "rational_exact": "81/107"
+        }
+      },
+      "Changsha::天心区": {
+        "PurePolicy_AutoRegime": {
+          "records": 813,
+          "groups": 789,
+          "exact_full_groups": 727,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 92.2053,
+          "precision_pct": 92.2053,
+          "recall_pct": 92.2053,
+          "exact_pct": 92.2053,
+          "rational_jaccard": "485/526",
+          "rational_exact": "485/526"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 813,
+          "groups": 789,
+          "exact_full_groups": 727,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 92.2053,
+          "precision_pct": 92.2053,
+          "recall_pct": 92.2053,
+          "exact_pct": 92.2053,
+          "rational_jaccard": "485/526",
+          "rational_exact": "485/526"
+        },
+        "B0_PolicyOnly": {
+          "records": 813,
+          "groups": 789,
+          "exact_full_groups": 651,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 82.7123,
+          "precision_pct": 82.7123,
+          "recall_pct": 82.7123,
+          "exact_pct": 82.7123,
+          "rational_jaccard": "3263/3945",
+          "rational_exact": "3263/3945"
+        }
+      },
+      "Changsha::芙蓉区": {
+        "PurePolicy_AutoRegime": {
+          "records": 869,
+          "groups": 857,
+          "exact_full_groups": 791,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 92.4349,
+          "precision_pct": 92.4349,
+          "recall_pct": 92.4349,
+          "exact_pct": 92.4349,
+          "rational_jaccard": "4753/5142",
+          "rational_exact": "4753/5142"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 869,
+          "groups": 857,
+          "exact_full_groups": 791,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 92.4349,
+          "precision_pct": 92.4349,
+          "recall_pct": 92.4349,
+          "exact_pct": 92.4349,
+          "rational_jaccard": "4753/5142",
+          "rational_exact": "4753/5142"
+        },
+        "B0_PolicyOnly": {
+          "records": 869,
+          "groups": 857,
+          "exact_full_groups": 705,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 82.3804,
+          "precision_pct": 82.3804,
+          "recall_pct": 82.3804,
+          "exact_pct": 82.3804,
+          "rational_jaccard": "706/857",
+          "rational_exact": "706/857"
+        }
+      },
+      "Changsha::雨花区": {
+        "PurePolicy_AutoRegime": {
+          "records": 1269,
+          "groups": 1230,
+          "exact_full_groups": 983,
+          "multischool_pred_records": 13,
+          "jaccard_pct": 80.4201,
+          "precision_pct": 80.542,
+          "recall_pct": 80.5827,
+          "exact_pct": 80.1355,
+          "rational_jaccard": "1187/1476",
+          "rational_exact": "2957/3690"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 1269,
+          "groups": 1230,
+          "exact_full_groups": 983,
+          "multischool_pred_records": 13,
+          "jaccard_pct": 80.4201,
+          "precision_pct": 80.542,
+          "recall_pct": 80.5827,
+          "exact_pct": 80.1355,
+          "rational_jaccard": "1187/1476",
+          "rational_exact": "2957/3690"
+        },
+        "B0_PolicyOnly": {
+          "records": 1269,
+          "groups": 1230,
+          "exact_full_groups": 836,
+          "multischool_pred_records": 13,
+          "jaccard_pct": 68.6314,
+          "precision_pct": 68.7534,
+          "recall_pct": 68.794,
+          "exact_pct": 68.3469,
+          "rational_jaccard": "1013/1476",
+          "rational_exact": "1261/1845"
+        }
+      },
+      "Changsha::开福区": {
+        "PurePolicy_AutoRegime": {
+          "records": 913,
+          "groups": 886,
+          "exact_full_groups": 783,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 88.4594,
+          "precision_pct": 88.4594,
+          "recall_pct": 88.4594,
+          "exact_pct": 88.4594,
+          "rational_jaccard": "3135/3544",
+          "rational_exact": "3135/3544"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 913,
+          "groups": 886,
+          "exact_full_groups": 783,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 88.4594,
+          "precision_pct": 88.4594,
+          "recall_pct": 88.4594,
+          "exact_pct": 88.4594,
+          "rational_jaccard": "3135/3544",
+          "rational_exact": "3135/3544"
+        },
+        "B0_PolicyOnly": {
+          "records": 913,
+          "groups": 886,
+          "exact_full_groups": 697,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 78.8093,
+          "precision_pct": 78.8093,
+          "recall_pct": 78.8093,
+          "exact_pct": 78.8093,
+          "rational_jaccard": "2793/3544",
+          "rational_exact": "2793/3544"
+        }
+      },
+      "Hangzhou::拱墅区": {
+        "PurePolicy_AutoRegime": {
+          "records": 622,
+          "groups": 621,
+          "exact_full_groups": 535,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 86.1514,
+          "precision_pct": 86.1514,
+          "recall_pct": 86.1514,
+          "exact_pct": 86.1514,
+          "rational_jaccard": "535/621",
+          "rational_exact": "535/621"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 622,
+          "groups": 621,
+          "exact_full_groups": 535,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 86.1514,
+          "precision_pct": 86.1514,
+          "recall_pct": 86.1514,
+          "exact_pct": 86.1514,
+          "rational_jaccard": "535/621",
+          "rational_exact": "535/621"
+        },
+        "B0_PolicyOnly": {
+          "records": 622,
+          "groups": 621,
+          "exact_full_groups": 491,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 79.066,
+          "precision_pct": 79.066,
+          "recall_pct": 79.066,
+          "exact_pct": 79.066,
+          "rational_jaccard": "491/621",
+          "rational_exact": "491/621"
+        }
+      },
+      "Hangzhou::萧山区": {
+        "PurePolicy_AutoRegime": {
+          "records": 512,
+          "groups": 508,
+          "exact_full_groups": 416,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 83.4646,
+          "precision_pct": 85.0394,
+          "recall_pct": 83.4646,
+          "exact_pct": 81.8898,
+          "rational_jaccard": "106/127",
+          "rational_exact": "104/127"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 512,
+          "groups": 508,
+          "exact_full_groups": 420,
+          "multischool_pred_records": 5,
+          "jaccard_pct": 84.5472,
+          "precision_pct": 86.122,
+          "recall_pct": 84.8425,
+          "exact_pct": 82.6772,
+          "rational_jaccard": "859/1016",
+          "rational_exact": "105/127"
+        },
+        "B0_PolicyOnly": {
+          "records": 512,
+          "groups": 508,
+          "exact_full_groups": 395,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 79.3307,
+          "precision_pct": 80.9055,
+          "recall_pct": 79.3307,
+          "exact_pct": 77.7559,
+          "rational_jaccard": "403/508",
+          "rational_exact": "395/508"
+        }
+      },
+      "Hangzhou::富阳区": {
+        "PurePolicy_AutoRegime": {
+          "records": 357,
+          "groups": 349,
+          "exact_full_groups": 246,
+          "multischool_pred_records": 2,
+          "jaccard_pct": 71.3467,
+          "precision_pct": 72.063,
+          "recall_pct": 71.49,
+          "exact_pct": 70.4871,
+          "rational_jaccard": "249/349",
+          "rational_exact": "246/349"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 357,
+          "groups": 349,
+          "exact_full_groups": 245,
+          "multischool_pred_records": 14,
+          "jaccard_pct": 72.6361,
+          "precision_pct": 73.3524,
+          "recall_pct": 74.3553,
+          "exact_pct": 70.2006,
+          "rational_jaccard": "507/698",
+          "rational_exact": "245/349"
+        },
+        "B0_PolicyOnly": {
+          "records": 357,
+          "groups": 349,
+          "exact_full_groups": 258,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 74.6418,
+          "precision_pct": 75.3582,
+          "recall_pct": 74.6418,
+          "exact_pct": 73.9255,
+          "rational_jaccard": "521/698",
+          "rational_exact": "258/349"
+        }
+      },
+      "Hangzhou::临安区": {
+        "PurePolicy_AutoRegime": {
+          "records": 285,
+          "groups": 284,
+          "exact_full_groups": 135,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 52.1127,
+          "precision_pct": 56.6901,
+          "recall_pct": 52.1127,
+          "exact_pct": 47.5352,
+          "rational_jaccard": "37/71",
+          "rational_exact": "135/284"
+        },
+        "PurePolicy_KnownRegime": {
+          "records": 285,
+          "groups": 284,
+          "exact_full_groups": 133,
+          "multischool_pred_records": 7,
+          "jaccard_pct": 52.5822,
+          "precision_pct": 57.2183,
+          "recall_pct": 53.6972,
+          "exact_pct": 46.831,
+          "rational_jaccard": "112/213",
+          "rational_exact": "133/284"
+        },
+        "B0_PolicyOnly": {
+          "records": 285,
+          "groups": 284,
+          "exact_full_groups": 114,
+          "multischool_pred_records": 0,
+          "jaccard_pct": 44.5423,
+          "precision_pct": 48.9437,
+          "recall_pct": 44.5423,
+          "exact_pct": 40.1408,
+          "rational_jaccard": "253/568",
+          "rational_exact": "57/142"
+        }
+      }
+    }
+  },
+  "selective_aurc": {
+    "5010g_Official_AutoRegime": {
+      "aurc_jaccard_risk_pct": 5.7395,
+      "aurc_exact_risk_pct": 7.6686
+    },
+    "5010g_PurePolicy_AutoRegime": {
+      "aurc_jaccard_risk_pct": 6.5158,
+      "aurc_exact_risk_pct": 8.595
+    },
+    "7560g_PurePolicy_AutoRegime": {
+      "aurc_jaccard_risk_pct": 6.5667,
+      "aurc_exact_risk_pct": 8.6882
+    }
+  },
+  "elapsed_sec": 10.12
+}

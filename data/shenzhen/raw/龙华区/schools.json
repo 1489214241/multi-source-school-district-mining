@@ -1,0 +1,2070 @@
+[
+  {
+    "school_id": "sz:longhua:school:126b5238994546a89ec7c673bc1d3b44",
+    "school_name": "龙华区虔贞学校（小学部）",
+    "source_school_id": "126b5238994546a89ec7c673bc1d3b44",
+    "map_school_name": "龙华区虔贞学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.022574,
+      22.68341
+    ],
+    "source_map_marker_bd09": [
+      114.022574,
+      22.68341
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0110905077227,
+      22.679995278905835
+    ],
+    "column_index": 0,
+    "x": 192876.15173103276,
+    "y": 2511186.7846007897,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:14c13f11622f4d8ca604cf9b6b722d01",
+    "school_name": "龙华区教育科学研究院附属外国语学校（小学部）",
+    "source_school_id": "14c13f11622f4d8ca604cf9b6b722d01",
+    "map_school_name": "龙华区教育科学研究院附属外国语学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区油松路和工业路交叉口",
+    "school_point_bd09": [
+      114.048074,
+      22.645872
+    ],
+    "source_map_marker_bd09": [
+      114.048074,
+      22.645872
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03646573657741,
+      22.642820326029575
+    ],
+    "column_index": 1,
+    "x": 195403.06440921436,
+    "y": 2507015.4988363367,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:1dd894e9511144dc856000fda2fd9fb3",
+    "school_name": "龙华区行知学校（小学部）",
+    "source_school_id": "1dd894e9511144dc856000fda2fd9fb3",
+    "map_school_name": "龙华区行知学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.030594,
+      22.717639
+    ],
+    "source_map_marker_bd09": [
+      114.030594,
+      22.717639
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.01904215476266,
+      22.71431153871773
+    ],
+    "column_index": 2,
+    "x": 193770.14385837212,
+    "y": 2514972.6385881845,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B405558E053BC09A8C0A5ED",
+    "school_name": "龙华区清湖小学",
+    "source_school_id": "496FFFE16B405558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区清湖小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "龙华区龙华街道清华东路135号",
+    "school_point_bd09": [
+      114.049452,
+      22.676741
+    ],
+    "source_map_marker_bd09": [
+      114.049452,
+      22.676741
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03782732238095,
+      22.673697635871214
+    ],
+    "column_index": 3,
+    "x": 195611.2986529591,
+    "y": 2510433.9070264595,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B465558E053BC09A8C0A5ED",
+    "school_name": "华东师范大学附属深圳龙华学校教育集团未来小学",
+    "source_school_id": "496FFFE16B465558E053BC09A8C0A5ED",
+    "map_school_name": "华东师范大学附属深圳龙华学校教育集团未来小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民治办事处龙塘社区上芬小学路",
+    "school_point_bd09": [
+      114.02161,
+      22.641286
+    ],
+    "source_map_marker_bd09": [
+      114.02161,
+      22.641286
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0101454186652,
+      22.637872742408888
+    ],
+    "column_index": 4,
+    "x": 192685.06427654822,
+    "y": 2506521.4911470464,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B4B5558E053BC09A8C0A5ED",
+    "school_name": "龙华区广培小学",
+    "source_school_id": "496FFFE16B4B5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区广培小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区观澜办事处牛湖社区裕隆路1号",
+    "school_point_bd09": [
+      114.094864,
+      22.732799
+    ],
+    "source_map_marker_bd09": [
+      114.094864,
+      22.732799
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.08320440690758,
+      22.72947775093044
+    ],
+    "column_index": 5,
+    "x": 200398.587092434,
+    "y": 2516521.8219704647,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:b5d42e6c807e47b1b53f2f24323cc6aa",
+    "school_name": "龙华区龙腾学校（小学部）",
+    "source_school_id": "b5d42e6c807e47b1b53f2f24323cc6aa",
+    "map_school_name": "龙华区龙腾学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "龙华大道与民丰路交会处",
+    "school_point_bd09": [
+      114.047772,
+      22.611344
+    ],
+    "source_map_marker_bd09": [
+      114.047772,
+      22.611344
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03613702996527,
+      22.60828859251548
+    ],
+    "column_index": 6,
+    "x": 195293.04745743028,
+    "y": 2503190.0721315793,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:c649047304de4edaa878ae435599b2dd",
+    "school_name": "龙华区第二实验学校教育集团华育小学",
+    "source_school_id": "c649047304de4edaa878ae435599b2dd",
+    "map_school_name": "龙华区第二实验学校教育集团华育小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.042287,
+      22.647561
+    ],
+    "source_map_marker_bd09": [
+      114.042287,
+      22.647561
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03070962206372,
+      22.644431208439798
+    ],
+    "column_index": 7,
+    "x": 194814.63093407662,
+    "y": 2507205.7952633477,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B955558E053BC09A8C0A5ED",
+    "school_name": "深圳高级中学（集团）北校区（小学部）",
+    "source_school_id": "496FFFE16B955558E053BC09A8C0A5ED",
+    "map_school_name": "深圳高级中学（集团）北校区（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民繁南路与民宝路交叉路口往西北约50米",
+    "school_point_bd09": [
+      114.033188,
+      22.625222
+    ],
+    "source_map_marker_bd09": [
+      114.033188,
+      22.625222
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02164573937097,
+      22.621956442232474
+    ],
+    "column_index": 8,
+    "x": 193832.58561664732,
+    "y": 2504734.2214581603,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:7628da1534ad4b82b083fb5baed4b0b4",
+    "school_name": "龙华高级中学教育集团龙华区第三实验学校（小学部）",
+    "source_school_id": "7628da1534ad4b82b083fb5baed4b0b4",
+    "map_school_name": "龙华高级中学教育集团龙华区第三实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区大浪街道大浪社区同富邨工业区A区",
+    "school_point_bd09": [
+      113.99644,
+      22.709511
+    ],
+    "source_map_marker_bd09": [
+      113.99644,
+      22.709511
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      113.98501268487348,
+      22.70609624062472
+    ],
+    "column_index": 9,
+    "x": 190253.5632431013,
+    "y": 2514133.0921875713,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:8e0c89bd31ed415788147cd66bffa09b",
+    "school_name": "龙华区第三外国语学校（小学部）",
+    "source_school_id": "8e0c89bd31ed415788147cd66bffa09b",
+    "map_school_name": "龙华区第三外国语学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.047961,
+      22.714171
+    ],
+    "source_map_marker_bd09": [
+      114.047961,
+      22.714171
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03631235679566,
+      22.711094907881705
+    ],
+    "column_index": 10,
+    "x": 195538.28597662738,
+    "y": 2514580.640827517,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:9ee001ac0a054274a07983d4506a0274",
+    "school_name": "龙华区创新实验学校（小学部）",
+    "source_school_id": "9ee001ac0a054274a07983d4506a0274",
+    "map_school_name": "龙华区创新实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "龙华街道鸿创路",
+    "school_point_bd09": [
+      114.036788,
+      22.657604
+    ],
+    "source_map_marker_bd09": [
+      114.036788,
+      22.657604
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0252430066351,
+      22.654390466936658
+    ],
+    "column_index": 11,
+    "x": 194274.4946532129,
+    "y": 2508320.5251154476,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:ba2444f9c7514892b3d64263c55c09f5",
+    "school_name": "龙华区第二外国语学校（小学部）",
+    "source_school_id": "ba2444f9c7514892b3d64263c55c09f5",
+    "map_school_name": "龙华区第二外国语学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "大浪街道华旺路与华昌路交会处西南侧",
+    "school_point_bd09": [
+      114.006344,
+      22.681865
+    ],
+    "source_map_marker_bd09": [
+      114.006344,
+      22.681865
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      113.99492565003409,
+      22.67838569275747
+    ],
+    "column_index": 12,
+    "x": 191210.4551967553,
+    "y": 2511041.9910665113,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:e3a272c8c0df4aabbf2a6f428245dba1",
+    "school_name": "龙华区龙华第三小学",
+    "source_school_id": "e3a272c8c0df4aabbf2a6f428245dba1",
+    "map_school_name": "龙华区龙华第三小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区龙观大道与工业路交叉路口东南侧(梅苑新村西南侧约50米)",
+    "school_point_bd09": [
+      114.02035,
+      22.663884
+    ],
+    "source_map_marker_bd09": [
+      114.02035,
+      22.663884
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.00889410294164,
+      22.6604552114215
+    ],
+    "column_index": 13,
+    "x": 192606.71240435058,
+    "y": 2509026.255657615,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:1f276b80093840b9a1af7dac99af256f",
+    "school_name": "艺术高中民治学校（小学部）",
+    "source_school_id": "1f276b80093840b9a1af7dac99af256f",
+    "map_school_name": "艺术高中民治学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.032401,
+      22.647442
+    ],
+    "source_map_marker_bd09": [
+      114.032401,
+      22.647442
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02088032419084,
+      22.644164415304235
+    ],
+    "column_index": 14,
+    "x": 193803.13370865973,
+    "y": 2507196.4565431275,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:23ba0810988d4e3fb4fa75f80c080db8",
+    "school_name": "深圳外国语学校龙华学校（小学部）",
+    "source_school_id": "23ba0810988d4e3fb4fa75f80c080db8",
+    "map_school_name": "深圳外国语学校龙华学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民治街道华玺路1号",
+    "school_point_bd09": [
+      114.039352,
+      22.605766
+    ],
+    "source_map_marker_bd09": [
+      114.039352,
+      22.605766
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02775904919017,
+      22.60259316400015
+    ],
+    "column_index": 15,
+    "x": 194418.5872421334,
+    "y": 2502576.1980198543,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:42392d26506d455da3eab13483999166",
+    "school_name": "龙华区民治中学教育集团民新学校（小学部）",
+    "source_school_id": "42392d26506d455da3eab13483999166",
+    "map_school_name": "龙华区民治中学教育集团民新学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "民祥路与民安路交汇处西北侧",
+    "school_point_bd09": [
+      114.04069,
+      22.63667
+    ],
+    "source_map_marker_bd09": [
+      114.04069,
+      22.63667
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02911490670212,
+      22.633517442811996
+    ],
+    "column_index": 16,
+    "x": 194626.4638597173,
+    "y": 2505999.8243345073,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B3C5558E053BC09A8C0A5ED",
+    "school_name": "龙华区振能学校（小学部）",
+    "source_school_id": "496FFFE16B3C5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区振能学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区观澜办事处松元厦社区德胜路58号",
+    "school_point_bd09": [
+      114.07683,
+      22.723727
+    ],
+    "source_map_marker_bd09": [
+      114.07683,
+      22.723727
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.06512063553492,
+      22.720690598520424
+    ],
+    "column_index": 17,
+    "x": 198520.6684636678,
+    "y": 2515584.9230944677,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B415558E053BC09A8C0A5ED",
+    "school_name": "龙华区松和学校（小学部）",
+    "source_school_id": "496FFFE16B415558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区松和学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区龙华办事处民清路24号",
+    "school_point_bd09": [
+      114.047731,
+      22.648538
+    ],
+    "source_map_marker_bd09": [
+      114.047731,
+      22.648538
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03612545231597,
+      22.64548181754622
+    ],
+    "column_index": 18,
+    "x": 195373.9457728931,
+    "y": 2507311.088960458,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B445558E053BC09A8C0A5ED",
+    "school_name": "龙华区教育科学研究院附属小学",
+    "source_school_id": "496FFFE16B445558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区教育科学研究院附属小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区新田社区创新工业园1号",
+    "school_point_bd09": [
+      114.093094,
+      22.705456
+    ],
+    "source_map_marker_bd09": [
+      114.093094,
+      22.705456
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0814258272095,
+      22.70217410949052
+    ],
+    "column_index": 19,
+    "x": 200156.2280065347,
+    "y": 2513500.252467589,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:94aed576e2854236bfd117b281031afa",
+    "school_name": "华东师范大学附属深圳龙华学校教育集团（小学部）",
+    "source_school_id": "94aed576e2854236bfd117b281031afa",
+    "map_school_name": "华东师范大学附属深圳龙华学校教育集团（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.020613,
+      22.646126
+    ],
+    "source_map_marker_bd09": [
+      114.020613,
+      22.646126
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0091560148969,
+      22.64270301201619
+    ],
+    "column_index": 20,
+    "x": 192594.06638426852,
+    "y": 2507058.739006723,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:a30b9ed45d5e4734b2d70feceb561c96",
+    "school_name": "龙华区鹭湖实验学校（小学部）",
+    "source_school_id": "a30b9ed45d5e4734b2d70feceb561c96",
+    "map_school_name": "龙华区鹭湖实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.081366,
+      22.691044
+    ],
+    "source_map_marker_bd09": [
+      114.081366,
+      22.691044
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.06967824907338,
+      22.68796285154161
+    ],
+    "column_index": 21,
+    "x": 198917.4835729791,
+    "y": 2511949.4853208954,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B735558E053BC09A8C0A5ED",
+    "school_name": "龙华区同胜学校（小学部）",
+    "source_school_id": "496FFFE16B735558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区同胜学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区大浪街道上横朗村同胜学校",
+    "school_point_bd09": [
+      113.987479,
+      22.686986
+    ],
+    "source_map_marker_bd09": [
+      113.987479,
+      22.686986
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      113.9760698913157,
+      22.68371577562289
+    ],
+    "column_index": 22,
+    "x": 189283.67345391936,
+    "y": 2511671.9540977785,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:dd655370e05640259a918bdfb9146830",
+    "school_name": "深圳中学龙华学校（小学部）",
+    "source_school_id": "dd655370e05640259a918bdfb9146830",
+    "map_school_name": "深圳中学龙华学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.040756,
+      22.646616
+    ],
+    "source_map_marker_bd09": [
+      114.040756,
+      22.646616
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02918676770275,
+      22.643463897116845
+    ],
+    "column_index": 23,
+    "x": 194655.8702194742,
+    "y": 2507101.7455808036,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:f29dbee4b70c47d393ce050ba7813032",
+    "school_name": "龙华区观湖外国语学校（小学部）",
+    "source_school_id": "f29dbee4b70c47d393ce050ba7813032",
+    "map_school_name": "龙华区观湖外国语学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.08,
+      22.713877
+    ],
+    "source_map_marker_bd09": [
+      114.08,
+      22.713877
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0682939694021,
+      22.710805451665806
+    ],
+    "column_index": 24,
+    "x": 198825.18333541142,
+    "y": 2514483.211165778,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B6C5558E053BC09A8C0A5ED",
+    "school_name": "龙华高级中学教育集团大浪校区（小学部）",
+    "source_school_id": "496FFFE16B6C5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华高级中学教育集团大浪校区（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.003326,
+      22.674162
+    ],
+    "source_map_marker_bd09": [
+      114.003326,
+      22.674162
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      113.99192192906796,
+      22.67069965654317
+    ],
+    "column_index": 25,
+    "x": 190884.351848136,
+    "y": 2510196.608178774,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:3925e3411b3a41db92a8fbc9cc41c4b6",
+    "school_name": "龙华区龙华中学弘毅校区（小学部）",
+    "source_school_id": "3925e3411b3a41db92a8fbc9cc41c4b6",
+    "map_school_name": "龙华区龙华中学弘毅校区（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.018503,
+      22.656954
+    ],
+    "source_map_marker_bd09": [
+      114.018503,
+      22.656954
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0070578773751,
+      22.653511809215885
+    ],
+    "column_index": 26,
+    "x": 192402.38840583828,
+    "y": 2508260.7157987137,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B4A5558E053BC09A8C0A5ED",
+    "school_name": "龙华区桂花学校",
+    "source_school_id": "496FFFE16B4A5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区桂花学校",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区观澜街道桂花路178号",
+    "school_point_bd09": [
+      114.067567,
+      22.737991
+    ],
+    "source_map_marker_bd09": [
+      114.067567,
+      22.737991
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0558668537001,
+      22.735016096772743
+    ],
+    "column_index": 27,
+    "x": 197601.04236225906,
+    "y": 2517191.0415336965,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B4C5558E053BC09A8C0A5ED",
+    "school_name": "龙华区丹堤实验学校（小学部）",
+    "source_school_id": "496FFFE16B4C5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区丹堤实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民治办事处丰泽湖山庄内丹堤实验校",
+    "school_point_bd09": [
+      114.06133,
+      22.602689
+    ],
+    "source_map_marker_bd09": [
+      114.06133,
+      22.602689
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.04963962136698,
+      22.59974214952274
+    ],
+    "column_index": 28,
+    "x": 196663.32727554074,
+    "y": 2502215.555512375,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B4F5558E053BC09A8C0A5ED",
+    "school_name": "龙华区书香小学",
+    "source_school_id": "496FFFE16B4F5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区书香小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民塘路（南）书香小学",
+    "school_point_bd09": [
+      114.052945,
+      22.601131
+    ],
+    "source_map_marker_bd09": [
+      114.052945,
+      22.601131
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.04128200089556,
+      22.598132630616263
+    ],
+    "column_index": 29,
+    "x": 195799.96834201872,
+    "y": 2502054.2764881537,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:4c3a8df2652947908d8864574a4ecc46",
+    "school_name": "龙华区博雅实验学校（小学部）",
+    "source_school_id": "4c3a8df2652947908d8864574a4ecc46",
+    "map_school_name": "龙华区博雅实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      113.988324,
+      22.681882
+    ],
+    "source_map_marker_bd09": [
+      113.988324,
+      22.681882
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      113.97692095625342,
+      22.678599127820767
+    ],
+    "column_index": 30,
+    "x": 189359.63426864857,
+    "y": 2511103.2248136313,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B755558E053BC09A8C0A5ED",
+    "school_name": "龙华区民治中学教育集团小学部",
+    "source_school_id": "496FFFE16B755558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区民治中学教育集团小学部",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民顺路与红枫路交叉路口往东北约100米(日出印象-A区东南侧)",
+    "school_point_bd09": [
+      114.034101,
+      22.637925
+    ],
+    "source_map_marker_bd09": [
+      114.034101,
+      22.637925
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0225648493436,
+      22.634673199369775
+    ],
+    "column_index": 31,
+    "x": 193955.32595738367,
+    "y": 2506141.353242399,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:0243cbf5c9f44a73b8cf266871d50ffe",
+    "school_name": "龙华区外国语学校教育集团新和校区（小学部）",
+    "source_school_id": "0243cbf5c9f44a73b8cf266871d50ffe",
+    "map_school_name": "龙华区外国语学校教育集团新和校区（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.04012,
+      22.679399
+    ],
+    "source_map_marker_bd09": [
+      114.04012,
+      22.679399
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02854158285537,
+      22.676228371836018
+    ],
+    "column_index": 32,
+    "x": 194662.1157567441,
+    "y": 2510733.3895811434,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:26607511230d404689ae8f55465df792",
+    "school_name": "龙华区和平实验小学",
+    "source_school_id": "26607511230d404689ae8f55465df792",
+    "map_school_name": "龙华区和平实验小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区新区大道与白玉街交叉路口西北侧(潜龙曼海宁花园)",
+    "school_point_bd09": [
+      114.014486,
+      22.646017
+    ],
+    "source_map_marker_bd09": [
+      114.014486,
+      22.646017
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.00305618808252,
+      22.642552701478724
+    ],
+    "column_index": 33,
+    "x": 191966.37148348923,
+    "y": 2507054.7163204686,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:38ce5ec6b658423491f976dbddbb13c3",
+    "school_name": "龙华区新华中学教育集团龙为小学",
+    "source_school_id": "38ce5ec6b658423491f976dbddbb13c3",
+    "map_school_name": "龙华区新华中学教育集团龙为小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.03846,
+      22.666955
+    ],
+    "source_map_marker_bd09": [
+      114.03846,
+      22.666955
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02690167914199,
+      22.663764182389436
+    ],
+    "column_index": 34,
+    "x": 194465.85168350767,
+    "y": 2509355.724582324,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B485558E053BC09A8C0A5ED",
+    "school_name": "龙华区高峰学校（小学部）",
+    "source_school_id": "496FFFE16B485558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区高峰学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区大浪办事处工业西路219号",
+    "school_point_bd09": [
+      114.017321,
+      22.660352
+    ],
+    "source_map_marker_bd09": [
+      114.017321,
+      22.660352
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.00588051341866,
+      22.656900653949616
+    ],
+    "column_index": 35,
+    "x": 192288.87273852137,
+    "y": 2508638.645383776,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B4D5558E053BC09A8C0A5ED",
+    "school_name": "龙华区潜龙学校（小学部）",
+    "source_school_id": "496FFFE16B4D5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区潜龙学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民治办事处民丰路",
+    "school_point_bd09": [
+      114.047745,
+      22.61642
+    ],
+    "source_map_marker_bd09": [
+      114.047745,
+      22.61642
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03611400375065,
+      22.6133642908925
+    ],
+    "column_index": 36,
+    "x": 195301.87378561514,
+    "y": 2503752.5036286986,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B935558E053BC09A8C0A5ED:guanhu",
+    "school_name": "龙华区外国语学校教育集团观湖校区（小学部）",
+    "source_school_id": "496FFFE16B935558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区外国语学校教育集团（小学部）（观湖、高新校区）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "龙华区观湖街道求知三路六号",
+    "school_point_bd09": [
+      114.076459,
+      22.696306
+    ],
+    "source_map_marker_bd09": [
+      114.076459,
+      22.696306
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": {
+      "parent_school_id": "sz:longhua:school:496FFFE16B935558E053BC09A8C0A5ED",
+      "campus": "观湖",
+      "method": "从官方合并地图条目拆出年度表校区；原始顶点不变",
+      "official_map_record_is_combined": true
+    },
+    "school_point_wgs84": [
+      114.06475909648266,
+      22.693282360550228
+    ],
+    "column_index": 37,
+    "x": 198423.39955297526,
+    "y": 2512548.871196218,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B935558E053BC09A8C0A5ED:gaoxin",
+    "school_name": "龙华区外国语学校教育集团高新校区（小学部）",
+    "source_school_id": "496FFFE16B935558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区外国语学校教育集团（小学部）（观湖、高新校区）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区观湖街道观盛四路19号（官方学校目录；未单独地理编码）",
+    "school_point_bd09": null,
+    "source_map_marker_bd09": [
+      114.076459,
+      22.696306
+    ],
+    "point_role": "官方合并条目标记点不等于高新校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": {
+      "parent_school_id": "sz:longhua:school:496FFFE16B935558E053BC09A8C0A5ED",
+      "campus": "高新",
+      "method": "从官方合并地图条目拆出年度表校区；原始顶点不变",
+      "official_map_record_is_combined": true
+    },
+    "school_point_wgs84": null,
+    "column_index": 38,
+    "x": 197792.82713678724,
+    "y": 2511382.661139773,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B945558E053BC09A8C0A5ED",
+    "school_name": "龙华区实验学校教育集团（小学部）",
+    "source_school_id": "496FFFE16B945558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区实验学校教育集团（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民治街道上塘社区人民路与腾龙路交叉口",
+    "school_point_bd09": [
+      114.026582,
+      22.634779
+    ],
+    "source_map_marker_bd09": [
+      114.026582,
+      22.634779
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.01508624306418,
+      22.63142191598945
+    ],
+    "column_index": 39,
+    "x": 193178.8935559583,
+    "y": 2505796.524392554,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:7d4cace1dbac4f02bb47112ea549f2f7",
+    "school_name": "龙华区行知外国语学校（小学部）（原行知中学）",
+    "source_school_id": "7d4cace1dbac4f02bb47112ea549f2f7",
+    "map_school_name": "龙华区行知外国语学校（小学部）（原行知中学）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.045965,
+      22.739742
+    ],
+    "source_map_marker_bd09": [
+      114.045965,
+      22.739742
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03433788080658,
+      22.736635798848194
+    ],
+    "column_index": 40,
+    "x": 195391.95367849688,
+    "y": 2517414.6471270537,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:92b2600af53243cd8652d9576d56df41",
+    "school_name": "龙华区第二实验学校教育集团华美校区（小学部）",
+    "source_school_id": "92b2600af53243cd8652d9576d56df41",
+    "map_school_name": "龙华区第二实验学校教育集团华美校区（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.033436,
+      22.652111
+    ],
+    "source_map_marker_bd09": [
+      114.033436,
+      22.652111
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02191053555046,
+      22.648848072065718
+    ],
+    "column_index": 41,
+    "x": 193919.48306577594,
+    "y": 2507713.286709087,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:b3f88a4b9de8403cbbbf9614e5156fd2",
+    "school_name": "龙华区新华中学教育集团（小学部）",
+    "source_school_id": "b3f88a4b9de8403cbbbf9614e5156fd2",
+    "map_school_name": "龙华区新华中学教育集团（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.04102,
+      22.659728
+    ],
+    "source_map_marker_bd09": [
+      114.04102,
+      22.659728
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02945037107342,
+      22.656577530932545
+    ],
+    "column_index": 42,
+    "x": 194712.0176756977,
+    "y": 2508554.1981089944,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B7A5558E053BC09A8C0A5ED",
+    "school_name": "龙华区行知实验小学",
+    "source_school_id": "496FFFE16B7A5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区行知实验小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "龙华区民治办事处民丰路30号",
+    "school_point_bd09": [
+      114.051856,
+      22.620157
+    ],
+    "source_map_marker_bd09": [
+      114.051856,
+      22.620157
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.04020928608925,
+      22.61714774831354
+    ],
+    "column_index": 43,
+    "x": 195731.48421933502,
+    "y": 2504163.3263228643,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:d713de18b1b043afb8e90469d78f13c9",
+    "school_name": "龙华区华南实验学校（小学部）",
+    "source_school_id": "d713de18b1b043afb8e90469d78f13c9",
+    "map_school_name": "龙华区华南实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "广东省深圳市龙华区民治街道梅观高速与民康路交汇处",
+    "school_point_bd09": [
+      114.057939,
+      22.624453
+    ],
+    "source_map_marker_bd09": [
+      114.057939,
+      22.624453
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0462734917688,
+      22.621491947529165
+    ],
+    "column_index": 44,
+    "x": 196364.83293543232,
+    "y": 2504632.267290329,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:ebe9113be2924ea68014727f80792b78",
+    "school_name": "格致中学民治校区（小学部）",
+    "source_school_id": "ebe9113be2924ea68014727f80792b78",
+    "map_school_name": "格致中学民治校区（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.04324,
+      22.614853
+    ],
+    "source_map_marker_bd09": [
+      114.04324,
+      22.614853
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03163108246478,
+      22.61173703055557
+    ],
+    "column_index": 45,
+    "x": 194837.12627885182,
+    "y": 2503581.391465856,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B425558E053BC09A8C0A5ED",
+    "school_name": "龙华区大浪实验学校（小学部）",
+    "source_school_id": "496FFFE16B425558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区大浪实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区大浪办事处永乐路48号",
+    "school_point_bd09": [
+      114.008092,
+      22.699477
+    ],
+    "source_map_marker_bd09": [
+      114.008092,
+      22.699477
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      113.99665103622141,
+      22.695985971901056
+    ],
+    "column_index": 46,
+    "x": 191427.32857632346,
+    "y": 2512988.564689575,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B455558E053BC09A8C0A5ED",
+    "school_name": "龙华区观澜第二中学教育集团观澜第二小学",
+    "source_school_id": "496FFFE16B455558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区观澜第二中学教育集团观澜第二小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.050937,
+      22.71229
+    ],
+    "source_map_marker_bd09": [
+      114.050937,
+      22.71229
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03927481334448,
+      22.70924865694732
+    ],
+    "column_index": 47,
+    "x": 195838.72805743432,
+    "y": 2514369.991820879,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B475558E053BC09A8C0A5ED",
+    "school_name": "龙华区民治小学",
+    "source_school_id": "496FFFE16B475558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区民治小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民治大道395号",
+    "school_point_bd09": [
+      114.045865,
+      22.626303
+    ],
+    "source_map_marker_bd09": [
+      114.045865,
+      22.626303
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0342525384138,
+      22.623223436150855
+    ],
+    "column_index": 48,
+    "x": 195132.1533829976,
+    "y": 2504848.706506959,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B495558E053BC09A8C0A5ED",
+    "school_name": "龙华区碧澜外国语小学",
+    "source_school_id": "496FFFE16B495558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区碧澜外国语小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区观澜泗黎路111号",
+    "school_point_bd09": [
+      114.038861,
+      22.744696
+    ],
+    "source_map_marker_bd09": [
+      114.038861,
+      22.744696
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02727752824548,
+      22.741487514615084
+    ],
+    "column_index": 49,
+    "x": 194677.1050667605,
+    "y": 2517966.770756532,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:57e88fc8ebe3404891cd5d07f1e506bc",
+    "school_name": "龙华区福城实验学校（小学部）",
+    "source_school_id": "57e88fc8ebe3404891cd5d07f1e506bc",
+    "map_school_name": "龙华区福城实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.033379,
+      22.712124
+    ],
+    "source_map_marker_bd09": [
+      114.033379,
+      22.712124
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.0218116764708,
+      22.708838613372578
+    ],
+    "column_index": 50,
+    "x": 194042.65335822315,
+    "y": 2514360.5086718886,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B6F5558E053BC09A8C0A5ED",
+    "school_name": "龙华区教育科学研究院附属学校（小学部）",
+    "source_school_id": "496FFFE16B6F5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区教育科学研究院附属学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.035423,
+      22.728138
+    ],
+    "source_map_marker_bd09": [
+      114.035423,
+      22.728138
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02384613054019,
+      22.724879509096237
+    ],
+    "column_index": 51,
+    "x": 194287.47661436343,
+    "y": 2516133.662418575,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:270930b511e946c38951ecf46a65476a",
+    "school_name": "红山中学民治校区（小学部）",
+    "source_school_id": "270930b511e946c38951ecf46a65476a",
+    "map_school_name": "红山中学民治校区（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.059518,
+      22.61892
+    ],
+    "source_map_marker_bd09": [
+      114.059518,
+      22.61892
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.04784261466664,
+      22.615966564237514
+    ],
+    "column_index": 52,
+    "x": 196514.09326190018,
+    "y": 2504016.859759919,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:449225a8ccc34107b689c883a1b6caa2",
+    "school_name": "龙华区观湖实验学校（小学部）",
+    "source_school_id": "449225a8ccc34107b689c883a1b6caa2",
+    "map_school_name": "龙华区观湖实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.078771,
+      22.691396
+    ],
+    "source_map_marker_bd09": [
+      114.078771,
+      22.691396
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.06707867627742,
+      22.68834843124437
+    ],
+    "column_index": 53,
+    "x": 198651.06388472847,
+    "y": 2511997.4860526193,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B3E5558E053BC09A8C0A5ED",
+    "school_name": "龙华区行知小学",
+    "source_school_id": "496FFFE16B3E5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区行知小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "龙华区民治街道锦绣江南四期首栋",
+    "school_point_bd09": [
+      114.037409,
+      22.640864
+    ],
+    "source_map_marker_bd09": [
+      114.037409,
+      22.640864
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02585573417666,
+      22.637662045952496
+    ],
+    "column_index": 54,
+    "x": 194300.42719252326,
+    "y": 2506465.7468058225,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B3F5558E053BC09A8C0A5ED",
+    "school_name": "龙华区龙华第二小学",
+    "source_school_id": "496FFFE16B3F5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区龙华第二小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "龙华区和平路锦绣御园旁",
+    "school_point_bd09": [
+      114.036882,
+      22.664378
+    ],
+    "source_map_marker_bd09": [
+      114.036882,
+      22.664378
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02533423806578,
+      22.661164111987937
+    ],
+    "column_index": 55,
+    "x": 194298.90100066573,
+    "y": 2509070.8615462785,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B435558E053BC09A8C0A5ED",
+    "school_name": "龙华区观澜第二中学教育集团龙澜学校（小学部）",
+    "source_school_id": "496FFFE16B435558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区观澜第二中学教育集团龙澜学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "龙华区福城街道大水坑社区大水坑路4号",
+    "school_point_bd09": [
+      114.018219,
+      22.718926
+    ],
+    "source_map_marker_bd09": [
+      114.018219,
+      22.718926
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.00673245386822,
+      22.71545914335525
+    ],
+    "column_index": 56,
+    "x": 192507.34062255605,
+    "y": 2515125.2929842407,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:58917a95bb2b4a0e89216e9b870ae6dc",
+    "school_name": "龙华区外国语学校教育集团福城校区（小学部）",
+    "source_school_id": "58917a95bb2b4a0e89216e9b870ae6dc",
+    "map_school_name": "龙华区外国语学校教育集团福城校区（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.045688,
+      22.699811
+    ],
+    "source_map_marker_bd09": [
+      114.045688,
+      22.699811
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03405831272471,
+      22.69671080257359
+    ],
+    "column_index": 57,
+    "x": 195274.70819008857,
+    "y": 2512991.5081889583,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:c6a72391361d4221817db0289a292060:huaren",
+    "school_name": "龙华区第二实验学校教育集团华仁校区（小学部）",
+    "source_school_id": "c6a72391361d4221817db0289a292060",
+    "map_school_name": "龙华区第二实验学校教育集团（小学部）（华仁华美校区）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区龙华街道景龙社区鸿光路",
+    "school_point_bd09": [
+      114.039859,
+      22.652582
+    ],
+    "source_map_marker_bd09": [
+      114.039859,
+      22.652582
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": {
+      "parent_school_id": "sz:longhua:school:c6a72391361d4221817db0289a292060",
+      "campus": "华仁",
+      "method": "从官方合并地图条目拆出年度表校区；原始顶点不变",
+      "official_map_record_is_combined": true
+    },
+    "school_point_wgs84": [
+      114.02829644604576,
+      22.649415769599795
+    ],
+    "column_index": 58,
+    "x": 194577.48568313709,
+    "y": 2507763.0447491705,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:e158b5b70ec34bbaae1323e42fee6a06",
+    "school_name": "龙华区鹭湖外国语小学",
+    "source_school_id": "e158b5b70ec34bbaae1323e42fee6a06",
+    "map_school_name": "龙华区鹭湖外国语小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区求知一路与博强路交叉路口北侧(金地鹭湖1号东南侧约50米)",
+    "school_point_bd09": [
+      114.067401,
+      22.698135
+    ],
+    "source_map_marker_bd09": [
+      114.067401,
+      22.698135
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.05570010684144,
+      22.695170741802805
+    ],
+    "column_index": 59,
+    "x": 197496.22155155014,
+    "y": 2512776.553597476,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B715558E053BC09A8C0A5ED",
+    "school_name": "龙华区玉龙学校（小学部）",
+    "source_school_id": "496FFFE16B715558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区玉龙学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区玉龙路与致远路交汇处",
+    "school_point_bd09": [
+      114.034777,
+      22.60986
+    ],
+    "source_map_marker_bd09": [
+      114.034777,
+      22.60986
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02321263527875,
+      22.606617912555507
+    ],
+    "column_index": 60,
+    "x": 193959.77761592792,
+    "y": 2503031.4821400973,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:345bd8c3128a491c83ea353a4218b0c8",
+    "school_name": "龙华区观澜实验学校（小学部）",
+    "source_school_id": "345bd8c3128a491c83ea353a4218b0c8",
+    "map_school_name": "龙华区观澜实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.109112,
+      22.719328
+    ],
+    "source_map_marker_bd09": [
+      114.109112,
+      22.719328
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.09749908187236,
+      22.715765049964162
+    ],
+    "column_index": 61,
+    "x": 201838.01216630713,
+    "y": 2514973.6534873443,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B3B5558E053BC09A8C0A5ED",
+    "school_name": "龙华区德风小学",
+    "source_school_id": "496FFFE16B3B5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区德风小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区观澜办事处君子布社区德贸路10号",
+    "school_point_bd09": [
+      114.106811,
+      22.724159
+    ],
+    "source_map_marker_bd09": [
+      114.106811,
+      22.724159
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.09519100200478,
+      22.72062919158312
+    ],
+    "column_index": 62,
+    "x": 201611.33034660458,
+    "y": 2515517.2295203325,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B3D5558E053BC09A8C0A5ED",
+    "school_name": "龙华区观澜中心学校（小学部）",
+    "source_school_id": "496FFFE16B3D5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区观澜中心学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区观澜街道新澜大街94号",
+    "school_point_bd09": [
+      114.061428,
+      22.722807
+    ],
+    "source_map_marker_bd09": [
+      114.061428,
+      22.722807
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.04972925156538,
+      22.719834906700473
+    ],
+    "column_index": 63,
+    "x": 196936.7486691071,
+    "y": 2515521.522564638,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:496FFFE16B4E5558E053BC09A8C0A5ED",
+    "school_name": "龙华区龙华中心小学",
+    "source_school_id": "496FFFE16B4E5558E053BC09A8C0A5ED",
+    "map_school_name": "龙华区龙华中心小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "龙华区龙华办事处华园道316号",
+    "school_point_bd09": [
+      114.027379,
+      22.664974
+    ],
+    "source_map_marker_bd09": [
+      114.027379,
+      22.664974
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.01588568802585,
+      22.661622871711856
+    ],
+    "column_index": 64,
+    "x": 193328.2905323215,
+    "y": 2509141.176869776,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:85fbf4152f374f80a015cdabb34c4ff5",
+    "school_name": "龙华区龙胜实验学校（小学部）",
+    "source_school_id": "85fbf4152f374f80a015cdabb34c4ff5",
+    "map_school_name": "龙华区龙胜实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.012638,
+      22.649279
+    ],
+    "source_map_marker_bd09": [
+      114.012638,
+      22.649279
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.00121644001804,
+      22.64580797360748
+    ],
+    "column_index": 65,
+    "x": 191784.43005220435,
+    "y": 2507419.222678679,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:a863a2a0d9434c7c8370f9af437bae6e",
+    "school_name": "龙华区教育科学研究院附属实验学校（小学部）",
+    "source_school_id": "a863a2a0d9434c7c8370f9af437bae6e",
+    "map_school_name": "龙华区教育科学研究院附属实验学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区民兴路与民春路交叉路口往东北约100米(世纪春城-8号地南侧)",
+    "school_point_bd09": [
+      114.039561,
+      22.629462
+    ],
+    "source_map_marker_bd09": [
+      114.039561,
+      22.629462
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.02798591568987,
+      22.626292560469295
+    ],
+    "column_index": 66,
+    "x": 194494.3504803651,
+    "y": 2505201.625804179,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:b31451d47108423e9503bf0382ce5192",
+    "school_name": "龙华区龙飞小学",
+    "source_school_id": "b31451d47108423e9503bf0382ce5192",
+    "map_school_name": "龙华区龙飞小学",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.055001,
+      22.613342
+    ],
+    "source_map_marker_bd09": [
+      114.055001,
+      22.613342
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.04333593369074,
+      22.610360877439895
+    ],
+    "column_index": 67,
+    "x": 196038.17367584066,
+    "y": 2503404.9565083226,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:da8402fbef554a27b5ac54f83c6a1682",
+    "school_name": "龙华区清泉外国语学校（小学部）",
+    "source_school_id": "da8402fbef554a27b5ac54f83c6a1682",
+    "map_school_name": "龙华区清泉外国语学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": "深圳市龙华区龙华街道梅龙路与清龙路交汇处",
+    "school_point_bd09": [
+      114.046725,
+      22.669189
+    ],
+    "source_map_marker_bd09": [
+      114.046725,
+      22.669189
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.03512008492083,
+      22.666115192266226
+    ],
+    "column_index": 68,
+    "x": 195316.15989122418,
+    "y": 2509599.3269807408,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:ef3f3d903cc94a3981284a92f19b23f1",
+    "school_name": "龙华区华盛学校（小学部）",
+    "source_school_id": "ef3f3d903cc94a3981284a92f19b23f1",
+    "map_school_name": "龙华区华盛学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.017427,
+      22.679796
+    ],
+    "source_map_marker_bd09": [
+      114.017427,
+      22.679796
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.00597202418182,
+      22.676338544822357
+    ],
+    "column_index": 69,
+    "x": 192341.69535031333,
+    "y": 2510792.2151291887,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:longhua:school:f9aa4dcc77234f738633dc9c37638464",
+    "school_name": "龙华区教育科学研究院第二附属学校（小学部）",
+    "source_school_id": "f9aa4dcc77234f738633dc9c37638464",
+    "map_school_name": "龙华区教育科学研究院第二附属学校（小学部）",
+    "district": "龙华区",
+    "stage": "小学",
+    "school_address": null,
+    "school_point_bd09": [
+      114.107033,
+      22.727537
+    ],
+    "source_map_marker_bd09": [
+      114.107033,
+      22.727537
+    ],
+    "point_role": "官方地图标记点，非独立测绘校址",
+    "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
+    "source_archive": "原始资料/龙华区/public_map_data.json",
+    "campus_derivation": null,
+    "school_point_wgs84": [
+      114.09541530263901,
+      22.724003152895385
+    ],
+    "column_index": 70,
+    "x": 201641.71137143532,
+    "y": 2515890.600402993,
+    "epsg": 32650
+  }
+]

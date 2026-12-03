@@ -1,0 +1,4815 @@
+{
+  "schema": "policy_road_3city_v2_7569g_ledger_v1",
+  "evaluated_utc": "2026-12-02T13:10:12Z",
+  "gate_a": {
+    "schema": "policy_road_3city_v2_gate_a_audit_v1",
+    "audited_utc": "2026-12-02T13:09:20Z",
+    "passed": true,
+    "issues": [],
+    "stage1_seal_sha256": "1de6ce56c605cb6e76d38cf3773dbbb13f8c86e067ff5185b46fb16853043275",
+    "contract_sha256": "2912c6ed70a8d35e2d72acebdda02f209e5045e7f359a626aed9521b4953aec9",
+    "opened_files_checked": 153,
+    "checkpoints_verified": 36,
+    "max_reload_err": 0.0,
+    "per_fold_source_supervision_isolation": true,
+    "zero_policy_and_empty_violations": true,
+    "stage1_elapsed_sec": 1127.27
+  },
+  "pooled_7569g": {
+    "SASetTree_Frozen_Orig": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6806,
+      "multischool_pred_records": 1182,
+      "jaccard_pct": 84.1203,
+      "precision_pct": 86.7904,
+      "recall_pct": 84.7823,
+      "exact_pct": 80.4011,
+      "rational_jaccard": "2568167047/3052969920",
+      "rational_exact": "81739/101664"
+    },
+    "SASetTree_Orig_OldChain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6805,
+      "multischool_pred_records": 1185,
+      "jaccard_pct": 84.1085,
+      "precision_pct": 86.7786,
+      "recall_pct": 84.7705,
+      "exact_pct": 80.3893,
+      "rational_jaccard": "2567806687/3052969920",
+      "rational_exact": "81727/101664"
+    },
+    "SASetTree_Orig_V1Chain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6828,
+      "multischool_pred_records": 1184,
+      "jaccard_pct": 84.3859,
+      "precision_pct": 87.056,
+      "recall_pct": 85.0538,
+      "exact_pct": 80.6608,
+      "rational_jaccard": "2576275147/3052969920",
+      "rational_exact": "82003/101664"
+    },
+    "SASetTree_Orig_V2Chain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6826,
+      "multischool_pred_records": 1183,
+      "jaccard_pct": 84.3564,
+      "precision_pct": 87.0265,
+      "recall_pct": 85.0184,
+      "exact_pct": 80.6372,
+      "rational_jaccard": "2575374247/3052969920",
+      "rational_exact": "81979/101664"
+    },
+    "SASetTree_StreetBlock_R1": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6837,
+      "multischool_pred_records": 1185,
+      "jaccard_pct": 84.5069,
+      "precision_pct": 87.174,
+      "recall_pct": 85.1709,
+      "exact_pct": 80.767,
+      "rational_jaccard": "2579968837/3052969920",
+      "rational_exact": "82111/101664"
+    },
+    "SASetTree_StreetBlock_R1_V2Chain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6855,
+      "multischool_pred_records": 1183,
+      "jaccard_pct": 84.7075,
+      "precision_pct": 87.3747,
+      "recall_pct": 85.3597,
+      "exact_pct": 80.9795,
+      "rational_jaccard": "2586094957/3052969920",
+      "rational_exact": "82327/101664"
+    },
+    "SASetTree_StreetBlock_DivFix_V2Chain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6853,
+      "multischool_pred_records": 1184,
+      "jaccard_pct": 84.6898,
+      "precision_pct": 87.357,
+      "recall_pct": 85.3479,
+      "exact_pct": 80.9559,
+      "rational_jaccard": "2585554417/3052969920",
+      "rational_exact": "82303/101664"
+    },
+    "Hybrid_Frozen_Orig": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6843,
+      "multischool_pred_records": 1165,
+      "jaccard_pct": 84.2708,
+      "precision_pct": 86.8878,
+      "recall_pct": 84.8837,
+      "exact_pct": 80.8379,
+      "rational_jaccard": "257276297/305296992",
+      "rational_exact": "82183/101664"
+    },
+    "Hybrid_Orig_OldChain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6843,
+      "multischool_pred_records": 1167,
+      "jaccard_pct": 84.2826,
+      "precision_pct": 86.9114,
+      "recall_pct": 84.8955,
+      "exact_pct": 80.8379,
+      "rational_jaccard": "257312333/305296992",
+      "rational_exact": "82183/101664"
+    },
+    "Hybrid_Orig_V1Chain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6857,
+      "multischool_pred_records": 1166,
+      "jaccard_pct": 84.4479,
+      "precision_pct": 87.0766,
+      "recall_pct": 85.0608,
+      "exact_pct": 81.0031,
+      "rational_jaccard": "257816837/305296992",
+      "rational_exact": "82351/101664"
+    },
+    "Hybrid_Orig_V2Chain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6858,
+      "multischool_pred_records": 1166,
+      "jaccard_pct": 84.4597,
+      "precision_pct": 87.0884,
+      "recall_pct": 85.0726,
+      "exact_pct": 81.0149,
+      "rational_jaccard": "257852873/305296992",
+      "rational_exact": "82363/101664"
+    },
+    "Hybrid_StreetBlock_R1": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6858,
+      "multischool_pred_records": 1167,
+      "jaccard_pct": 84.4597,
+      "precision_pct": 87.0825,
+      "recall_pct": 85.0785,
+      "exact_pct": 81.0149,
+      "rational_jaccard": "257852873/305296992",
+      "rational_exact": "82363/101664"
+    },
+    "Hybrid_StreetBlock_R1_V2Chain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6872,
+      "multischool_pred_records": 1169,
+      "jaccard_pct": 84.6407,
+      "precision_pct": 87.2714,
+      "recall_pct": 85.2595,
+      "exact_pct": 81.1802,
+      "rational_jaccard": "258405425/305296992",
+      "rational_exact": "82531/101664"
+    },
+    "Hybrid_StreetBlock_DivFix_V2Chain": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6873,
+      "multischool_pred_records": 1170,
+      "jaccard_pct": 84.6643,
+      "precision_pct": 87.3009,
+      "recall_pct": 85.289,
+      "exact_pct": 81.192,
+      "rational_jaccard": "258477497/305296992",
+      "rational_exact": "82543/101664"
+    },
+    "B0_PolicyOnly": {
+      "records": 8593,
+      "groups": 8472,
+      "exact_full_groups": 6060,
+      "multischool_pred_records": 950,
+      "jaccard_pct": 75.3995,
+      "precision_pct": 79.6639,
+      "recall_pct": 75.6765,
+      "exact_pct": 71.6303,
+      "rational_jaccard": "17051283/22614592",
+      "rational_exact": "364111/508320"
+    }
+  },
+  "unknown_4548g": {
+    "SASetTree_Frozen_Orig": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3791,
+      "multischool_pred_records": 618,
+      "jaccard_pct": 77.6337,
+      "precision_pct": 80.6675,
+      "recall_pct": 78.3636,
+      "exact_pct": 73.5207,
+      "rational_jaccard": "206223629/265636800",
+      "rational_exact": "11381/15480"
+    },
+    "SASetTree_Orig_OldChain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3790,
+      "multischool_pred_records": 621,
+      "jaccard_pct": 77.6143,
+      "precision_pct": 80.6481,
+      "recall_pct": 78.3443,
+      "exact_pct": 73.5013,
+      "rational_jaccard": "206172149/265636800",
+      "rational_exact": "5689/7740"
+    },
+    "SASetTree_Orig_V1Chain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3813,
+      "multischool_pred_records": 620,
+      "jaccard_pct": 78.0697,
+      "precision_pct": 81.1035,
+      "recall_pct": 78.8094,
+      "exact_pct": 73.947,
+      "rational_jaccard": "207381929/265636800",
+      "rational_exact": "11447/15480"
+    },
+    "SASetTree_Orig_V2Chain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3811,
+      "multischool_pred_records": 619,
+      "jaccard_pct": 78.0213,
+      "precision_pct": 81.0551,
+      "recall_pct": 78.7512,
+      "exact_pct": 73.9083,
+      "rational_jaccard": "207253229/265636800",
+      "rational_exact": "11441/15480"
+    },
+    "SASetTree_StreetBlock_R1": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3822,
+      "multischool_pred_records": 621,
+      "jaccard_pct": 78.2684,
+      "precision_pct": 81.2973,
+      "recall_pct": 79.0016,
+      "exact_pct": 74.1214,
+      "rational_jaccard": "207909599/265636800",
+      "rational_exact": "5737/7740"
+    },
+    "SASetTree_StreetBlock_R1_V2Chain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3840,
+      "multischool_pred_records": 619,
+      "jaccard_pct": 78.5978,
+      "precision_pct": 81.6268,
+      "recall_pct": 79.3116,
+      "exact_pct": 74.4703,
+      "rational_jaccard": "208784759/265636800",
+      "rational_exact": "1441/1935"
+    },
+    "SASetTree_StreetBlock_DivFix_V2Chain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3838,
+      "multischool_pred_records": 620,
+      "jaccard_pct": 78.5688,
+      "precision_pct": 81.5977,
+      "recall_pct": 79.2923,
+      "exact_pct": 74.4315,
+      "rational_jaccard": "208707539/265636800",
+      "rational_exact": "5761/7740"
+    },
+    "Hybrid_Frozen_Orig": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3829,
+      "multischool_pred_records": 602,
+      "jaccard_pct": 77.9002,
+      "precision_pct": 80.837,
+      "recall_pct": 78.5495,
+      "exact_pct": 74.2668,
+      "rational_jaccard": "80473427/103303200",
+      "rational_exact": "22993/30960"
+    },
+    "Hybrid_Orig_OldChain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3829,
+      "multischool_pred_records": 604,
+      "jaccard_pct": 77.9196,
+      "precision_pct": 80.8758,
+      "recall_pct": 78.5689,
+      "exact_pct": 74.2668,
+      "rational_jaccard": "26831149/34434400",
+      "rational_exact": "22993/30960"
+    },
+    "Hybrid_Orig_V1Chain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3843,
+      "multischool_pred_records": 603,
+      "jaccard_pct": 78.1909,
+      "precision_pct": 81.1471,
+      "recall_pct": 78.8402,
+      "exact_pct": 74.5381,
+      "rational_jaccard": "80773727/103303200",
+      "rational_exact": "23077/30960"
+    },
+    "Hybrid_Orig_V2Chain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3844,
+      "multischool_pred_records": 603,
+      "jaccard_pct": 78.2103,
+      "precision_pct": 81.1665,
+      "recall_pct": 78.8595,
+      "exact_pct": 74.5575,
+      "rational_jaccard": "26931249/34434400",
+      "rational_exact": "23083/30960"
+    },
+    "Hybrid_StreetBlock_R1": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3844,
+      "multischool_pred_records": 604,
+      "jaccard_pct": 78.2103,
+      "precision_pct": 81.1568,
+      "recall_pct": 78.8692,
+      "exact_pct": 74.5575,
+      "rational_jaccard": "26931249/34434400",
+      "rational_exact": "23083/30960"
+    },
+    "Hybrid_StreetBlock_R1_V2Chain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3858,
+      "multischool_pred_records": 606,
+      "jaccard_pct": 78.5075,
+      "precision_pct": 81.4669,
+      "recall_pct": 79.1664,
+      "exact_pct": 74.8288,
+      "rational_jaccard": "243302161/309909600",
+      "rational_exact": "23167/30960"
+    },
+    "Hybrid_StreetBlock_DivFix_V2Chain": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3859,
+      "multischool_pred_records": 607,
+      "jaccard_pct": 78.5462,
+      "precision_pct": 81.5153,
+      "recall_pct": 79.2148,
+      "exact_pct": 74.8482,
+      "rational_jaccard": "243422281/309909600",
+      "rational_exact": "23173/30960"
+    },
+    "B0_PolicyOnly": {
+      "records": 5226,
+      "groups": 5160,
+      "exact_full_groups": 3053,
+      "multischool_pred_records": 395,
+      "jaccard_pct": 63.3928,
+      "precision_pct": 68.9603,
+      "recall_pct": 63.4939,
+      "exact_pct": 59.2784,
+      "rational_jaccard": "90674077/143035200",
+      "rational_exact": "91763/154800"
+    }
+  },
+  "by_city": {
+    "shenzhen": {
+      "SASetTree_Frozen_Orig": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1425,
+        "multischool_pred_records": 1109,
+        "jaccard_pct": 81.2838,
+        "precision_pct": 88.6455,
+        "recall_pct": 83.8554,
+        "exact_pct": 69.6822,
+        "rational_jaccard": "599009857/736936200",
+        "rational_exact": "285/409"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1425,
+        "multischool_pred_records": 1112,
+        "jaccard_pct": 81.2838,
+        "precision_pct": 88.6455,
+        "recall_pct": 83.8554,
+        "exact_pct": 69.6822,
+        "rational_jaccard": "599009857/736936200",
+        "rational_exact": "285/409"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1425,
+        "multischool_pred_records": 1110,
+        "jaccard_pct": 81.2838,
+        "precision_pct": 88.6455,
+        "recall_pct": 83.8554,
+        "exact_pct": 69.6822,
+        "rational_jaccard": "599009857/736936200",
+        "rational_exact": "285/409"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1426,
+        "multischool_pred_records": 1109,
+        "jaccard_pct": 81.3083,
+        "precision_pct": 88.6699,
+        "recall_pct": 83.8554,
+        "exact_pct": 69.7311,
+        "rational_jaccard": "599190037/736936200",
+        "rational_exact": "1426/2045"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1429,
+        "multischool_pred_records": 1111,
+        "jaccard_pct": 81.4998,
+        "precision_pct": 88.7922,
+        "recall_pct": 84.0714,
+        "exact_pct": 69.8778,
+        "rational_jaccard": "600601447/736936200",
+        "rational_exact": "1429/2045"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1430,
+        "multischool_pred_records": 1110,
+        "jaccard_pct": 81.5242,
+        "precision_pct": 88.8166,
+        "recall_pct": 84.0714,
+        "exact_pct": 69.9267,
+        "rational_jaccard": "600781627/736936200",
+        "rational_exact": "286/409"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1429,
+        "multischool_pred_records": 1111,
+        "jaccard_pct": 81.4998,
+        "precision_pct": 88.7922,
+        "recall_pct": 84.0714,
+        "exact_pct": 69.8778,
+        "rational_jaccard": "600601447/736936200",
+        "rational_exact": "1429/2045"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1459,
+        "multischool_pred_records": 1092,
+        "jaccard_pct": 81.7608,
+        "precision_pct": 88.9267,
+        "recall_pct": 84.1043,
+        "exact_pct": 71.3447,
+        "rational_jaccard": "6025247/7369362",
+        "rational_exact": "1459/2045"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1460,
+        "multischool_pred_records": 1094,
+        "jaccard_pct": 81.8586,
+        "precision_pct": 89.0733,
+        "recall_pct": 84.2021,
+        "exact_pct": 71.3936,
+        "rational_jaccard": "30162271/36846810",
+        "rational_exact": "292/409"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1459,
+        "multischool_pred_records": 1093,
+        "jaccard_pct": 81.8097,
+        "precision_pct": 89.0244,
+        "recall_pct": 84.1532,
+        "exact_pct": 71.3447,
+        "rational_jaccard": "30144253/36846810",
+        "rational_exact": "1459/2045"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1459,
+        "multischool_pred_records": 1093,
+        "jaccard_pct": 81.8097,
+        "precision_pct": 89.0244,
+        "recall_pct": 84.1532,
+        "exact_pct": 71.3447,
+        "rational_jaccard": "30144253/36846810",
+        "rational_exact": "1459/2045"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1459,
+        "multischool_pred_records": 1094,
+        "jaccard_pct": 81.7852,
+        "precision_pct": 88.9511,
+        "recall_pct": 84.1532,
+        "exact_pct": 71.3447,
+        "rational_jaccard": "15067622/18423405",
+        "rational_exact": "1459/2045"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1459,
+        "multischool_pred_records": 1096,
+        "jaccard_pct": 81.8504,
+        "precision_pct": 89.0489,
+        "recall_pct": 84.2184,
+        "exact_pct": 71.3447,
+        "rational_jaccard": "15079634/18423405",
+        "rational_exact": "1459/2045"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1459,
+        "multischool_pred_records": 1096,
+        "jaccard_pct": 81.8504,
+        "precision_pct": 89.0489,
+        "recall_pct": 84.2184,
+        "exact_pct": 71.3447,
+        "rational_jaccard": "15079634/18423405",
+        "rational_exact": "1459/2045"
+      },
+      "B0_PolicyOnly": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1249,
+        "multischool_pred_records": 840,
+        "jaccard_pct": 73.1293,
+        "precision_pct": 87.2669,
+        "recall_pct": 74.1793,
+        "exact_pct": 61.0758,
+        "rational_jaccard": "59879551/81881800",
+        "rational_exact": "1249/2045"
+      }
+    },
+    "changsha": {
+      "SASetTree_Frozen_Orig": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3307,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1601,
+        "precision_pct": 88.2133,
+        "recall_pct": 88.2133,
+        "exact_pct": 88.0538,
+        "rational_jaccard": "39799/45144",
+        "rational_exact": "39751/45144"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3306,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1335,
+        "precision_pct": 88.1867,
+        "recall_pct": 88.1867,
+        "exact_pct": 88.0272,
+        "rational_jaccard": "3617/4104",
+        "rational_exact": "39739/45144"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3307,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1601,
+        "precision_pct": 88.2133,
+        "recall_pct": 88.2133,
+        "exact_pct": 88.0538,
+        "rational_jaccard": "39799/45144",
+        "rational_exact": "39751/45144"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3306,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1335,
+        "precision_pct": 88.1867,
+        "recall_pct": 88.1867,
+        "exact_pct": 88.0272,
+        "rational_jaccard": "3617/4104",
+        "rational_exact": "39739/45144"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3308,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1867,
+        "precision_pct": 88.2399,
+        "recall_pct": 88.2399,
+        "exact_pct": 88.0804,
+        "rational_jaccard": "39811/45144",
+        "rational_exact": "39763/45144"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3307,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1601,
+        "precision_pct": 88.2133,
+        "recall_pct": 88.2133,
+        "exact_pct": 88.0538,
+        "rational_jaccard": "39799/45144",
+        "rational_exact": "39751/45144"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3307,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.1601,
+        "precision_pct": 88.2133,
+        "recall_pct": 88.2133,
+        "exact_pct": 88.0538,
+        "rational_jaccard": "39799/45144",
+        "rational_exact": "39751/45144"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3301,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.9873,
+        "precision_pct": 88.0272,
+        "recall_pct": 88.0405,
+        "exact_pct": 87.8943,
+        "rational_jaccard": "3611/4104",
+        "rational_exact": "39679/45144"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3300,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.9607,
+        "precision_pct": 88.0006,
+        "recall_pct": 88.0139,
+        "exact_pct": 87.8677,
+        "rational_jaccard": "39709/45144",
+        "rational_exact": "39667/45144"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3301,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.9873,
+        "precision_pct": 88.0272,
+        "recall_pct": 88.0405,
+        "exact_pct": 87.8943,
+        "rational_jaccard": "3611/4104",
+        "rational_exact": "39679/45144"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3301,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 87.9873,
+        "precision_pct": 88.0272,
+        "recall_pct": 88.0405,
+        "exact_pct": 87.8943,
+        "rational_jaccard": "3611/4104",
+        "rational_exact": "39679/45144"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0139,
+        "precision_pct": 88.0538,
+        "recall_pct": 88.0671,
+        "exact_pct": 87.9209,
+        "rational_jaccard": "39733/45144",
+        "rational_exact": "2089/2376"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0139,
+        "precision_pct": 88.0538,
+        "recall_pct": 88.0671,
+        "exact_pct": 87.9209,
+        "rational_jaccard": "39733/45144",
+        "rational_exact": "2089/2376"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3302,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.0139,
+        "precision_pct": 88.0538,
+        "recall_pct": 88.0671,
+        "exact_pct": 87.9209,
+        "rational_jaccard": "39733/45144",
+        "rational_exact": "2089/2376"
+      },
+      "B0_PolicyOnly": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 2889,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 77.1137,
+        "precision_pct": 77.1536,
+        "recall_pct": 77.1668,
+        "exact_pct": 77.0206,
+        "rational_jaccard": "174061/225720",
+        "rational_exact": "173851/225720"
+      }
+    },
+    "hangzhou": {
+      "SASetTree_Frozen_Orig": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2074,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 80.5941,
+        "precision_pct": 83.3583,
+        "recall_pct": 80.6504,
+        "exact_pct": 77.8236,
+        "rational_jaccard": "12887/15990",
+        "rational_exact": "2074/2665"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2074,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 80.5941,
+        "precision_pct": 83.3583,
+        "recall_pct": 80.6504,
+        "exact_pct": 77.8236,
+        "rational_jaccard": "12887/15990",
+        "rational_exact": "2074/2665"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2096,
+        "multischool_pred_records": 61,
+        "jaccard_pct": 81.4384,
+        "precision_pct": 84.2026,
+        "recall_pct": 81.5134,
+        "exact_pct": 78.6492,
+        "rational_jaccard": "6511/7995",
+        "rational_exact": "2096/2665"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2094,
+        "multischool_pred_records": 61,
+        "jaccard_pct": 81.3634,
+        "precision_pct": 84.1276,
+        "recall_pct": 81.4384,
+        "exact_pct": 78.5741,
+        "rational_jaccard": "1301/1599",
+        "rational_exact": "2094/2665"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2100,
+        "multischool_pred_records": 61,
+        "jaccard_pct": 81.6198,
+        "precision_pct": 84.4278,
+        "recall_pct": 81.6823,
+        "exact_pct": 78.7992,
+        "rational_jaccard": "13051/15990",
+        "rational_exact": "420/533"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2118,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 82.2764,
+        "precision_pct": 85.0844,
+        "recall_pct": 82.3202,
+        "exact_pct": 79.4747,
+        "rational_jaccard": "506/615",
+        "rational_exact": "2118/2665"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2117,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 82.2389,
+        "precision_pct": 85.0469,
+        "recall_pct": 82.2827,
+        "exact_pct": 79.4371,
+        "rational_jaccard": "1315/1599",
+        "rational_exact": "2117/2665"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2083,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 80.9506,
+        "precision_pct": 83.7148,
+        "recall_pct": 81.0256,
+        "exact_pct": 78.1614,
+        "rational_jaccard": "6472/7995",
+        "rational_exact": "2083/2665"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2083,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 80.9506,
+        "precision_pct": 83.7148,
+        "recall_pct": 81.0256,
+        "exact_pct": 78.1614,
+        "rational_jaccard": "6472/7995",
+        "rational_exact": "2083/2665"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2097,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 81.4759,
+        "precision_pct": 84.2402,
+        "recall_pct": 81.551,
+        "exact_pct": 78.6867,
+        "rational_jaccard": "6514/7995",
+        "rational_exact": "2097/2665"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2098,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 81.5134,
+        "precision_pct": 84.2777,
+        "recall_pct": 81.5885,
+        "exact_pct": 78.7242,
+        "rational_jaccard": "6517/7995",
+        "rational_exact": "2098/2665"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2097,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 81.4947,
+        "precision_pct": 84.2777,
+        "recall_pct": 81.5697,
+        "exact_pct": 78.6867,
+        "rational_jaccard": "13031/15990",
+        "rational_exact": "2097/2665"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2111,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 82.02,
+        "precision_pct": 84.803,
+        "recall_pct": 82.0951,
+        "exact_pct": 79.212,
+        "rational_jaccard": "2623/3198",
+        "rational_exact": "2111/2665"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2112,
+        "multischool_pred_records": 61,
+        "jaccard_pct": 82.0951,
+        "precision_pct": 84.8968,
+        "recall_pct": 82.1889,
+        "exact_pct": 79.2495,
+        "rational_jaccard": "13127/15990",
+        "rational_exact": "2112/2665"
+      },
+      "B0_PolicyOnly": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 1922,
+        "multischool_pred_records": 97,
+        "jaccard_pct": 74.7217,
+        "precision_pct": 77.3734,
+        "recall_pct": 74.7217,
+        "exact_pct": 72.1201,
+        "rational_jaccard": "5974/7995",
+        "rational_exact": "1922/2665"
+      }
+    }
+  },
+  "by_city_unknown": {
+    "shenzhen": {
+      "SASetTree_Frozen_Orig": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 642,
+        "multischool_pred_records": 582,
+        "jaccard_pct": 74.1132,
+        "precision_pct": 82.7326,
+        "recall_pct": 77.5122,
+        "exact_pct": 60.3383,
+        "rational_jaccard": "40595309/54774720",
+        "rational_exact": "321/532"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 642,
+        "multischool_pred_records": 585,
+        "jaccard_pct": 74.1132,
+        "precision_pct": 82.7326,
+        "recall_pct": 77.5122,
+        "exact_pct": 60.3383,
+        "rational_jaccard": "40595309/54774720",
+        "rational_exact": "321/532"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 642,
+        "multischool_pred_records": 583,
+        "jaccard_pct": 74.1132,
+        "precision_pct": 82.7326,
+        "recall_pct": 77.5122,
+        "exact_pct": 60.3383,
+        "rational_jaccard": "40595309/54774720",
+        "rational_exact": "321/532"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 643,
+        "multischool_pred_records": 582,
+        "jaccard_pct": 74.1602,
+        "precision_pct": 82.7796,
+        "recall_pct": 77.5122,
+        "exact_pct": 60.4323,
+        "rational_jaccard": "5803007/7824960",
+        "rational_exact": "643/1064"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 646,
+        "multischool_pred_records": 584,
+        "jaccard_pct": 74.5283,
+        "precision_pct": 83.0146,
+        "recall_pct": 77.9273,
+        "exact_pct": 60.7143,
+        "rational_jaccard": "40822679/54774720",
+        "rational_exact": "17/28"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 647,
+        "multischool_pred_records": 583,
+        "jaccard_pct": 74.5753,
+        "precision_pct": 83.0616,
+        "recall_pct": 77.9273,
+        "exact_pct": 60.8083,
+        "rational_jaccard": "40848419/54774720",
+        "rational_exact": "647/1064"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 646,
+        "multischool_pred_records": 584,
+        "jaccard_pct": 74.5283,
+        "precision_pct": 83.0146,
+        "recall_pct": 77.9273,
+        "exact_pct": 60.7143,
+        "rational_jaccard": "40822679/54774720",
+        "rational_exact": "17/28"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 677,
+        "multischool_pred_records": 566,
+        "jaccard_pct": 75.0769,
+        "precision_pct": 83.273,
+        "recall_pct": 78.0375,
+        "exact_pct": 63.6278,
+        "rational_jaccard": "47977031/63903840",
+        "rational_exact": "677/1064"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 678,
+        "multischool_pred_records": 568,
+        "jaccard_pct": 75.2649,
+        "precision_pct": 83.555,
+        "recall_pct": 78.2255,
+        "exact_pct": 63.7218,
+        "rational_jaccard": "2531429/3363360",
+        "rational_exact": "339/532"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 677,
+        "multischool_pred_records": 567,
+        "jaccard_pct": 75.1709,
+        "precision_pct": 83.461,
+        "recall_pct": 78.1315,
+        "exact_pct": 63.6278,
+        "rational_jaccard": "48037091/63903840",
+        "rational_exact": "677/1064"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 677,
+        "multischool_pred_records": 567,
+        "jaccard_pct": 75.1709,
+        "precision_pct": 83.461,
+        "recall_pct": 78.1315,
+        "exact_pct": 63.6278,
+        "rational_jaccard": "48037091/63903840",
+        "rational_exact": "677/1064"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 677,
+        "multischool_pred_records": 568,
+        "jaccard_pct": 75.1239,
+        "precision_pct": 83.32,
+        "recall_pct": 78.1315,
+        "exact_pct": 63.6278,
+        "rational_jaccard": "48007061/63903840",
+        "rational_exact": "677/1064"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 677,
+        "multischool_pred_records": 570,
+        "jaccard_pct": 75.2492,
+        "precision_pct": 83.508,
+        "recall_pct": 78.2568,
+        "exact_pct": 63.6278,
+        "rational_jaccard": "16029047/21301280",
+        "rational_exact": "677/1064"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 677,
+        "multischool_pred_records": 570,
+        "jaccard_pct": 75.2492,
+        "precision_pct": 83.508,
+        "recall_pct": 78.2568,
+        "exact_pct": 63.6278,
+        "rational_jaccard": "16029047/21301280",
+        "rational_exact": "677/1064"
+      },
+      "B0_PolicyOnly": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 474,
+        "multischool_pred_records": 322,
+        "jaccard_pct": 58.8005,
+        "precision_pct": 80.036,
+        "recall_pct": 59.2908,
+        "exact_pct": 44.5489,
+        "rational_jaccard": "3468533/5898816",
+        "rational_exact": "237/532"
+      }
+    },
+    "changsha": {
+      "SASetTree_Frozen_Orig": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1790,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.0232,
+        "precision_pct": 82.1146,
+        "recall_pct": 82.0232,
+        "exact_pct": 81.9317,
+        "rational_jaccard": "1346/1641",
+        "rational_exact": "2689/3282"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1789,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.9775,
+        "precision_pct": 82.0689,
+        "recall_pct": 81.9775,
+        "exact_pct": 81.886,
+        "rational_jaccard": "5381/6564",
+        "rational_exact": "5375/6564"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1790,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.0232,
+        "precision_pct": 82.1146,
+        "recall_pct": 82.0232,
+        "exact_pct": 81.9317,
+        "rational_jaccard": "1346/1641",
+        "rational_exact": "2689/3282"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1789,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.9775,
+        "precision_pct": 82.0689,
+        "recall_pct": 81.9775,
+        "exact_pct": 81.886,
+        "rational_jaccard": "5381/6564",
+        "rational_exact": "5375/6564"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1791,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.0689,
+        "precision_pct": 82.1603,
+        "recall_pct": 82.0689,
+        "exact_pct": 81.9775,
+        "rational_jaccard": "5387/6564",
+        "rational_exact": "5381/6564"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1790,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.0232,
+        "precision_pct": 82.1146,
+        "recall_pct": 82.0232,
+        "exact_pct": 81.9317,
+        "rational_jaccard": "1346/1641",
+        "rational_exact": "2689/3282"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1790,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.0232,
+        "precision_pct": 82.1146,
+        "recall_pct": 82.0232,
+        "exact_pct": 81.9317,
+        "rational_jaccard": "1346/1641",
+        "rational_exact": "2689/3282"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.7489,
+        "precision_pct": 81.8175,
+        "recall_pct": 81.7489,
+        "exact_pct": 81.6804,
+        "rational_jaccard": "2683/3282",
+        "rational_exact": "10723/13128"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.7032,
+        "precision_pct": 81.7718,
+        "recall_pct": 81.7032,
+        "exact_pct": 81.6347,
+        "rational_jaccard": "5363/6564",
+        "rational_exact": "10717/13128"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.7489,
+        "precision_pct": 81.8175,
+        "recall_pct": 81.7489,
+        "exact_pct": 81.6804,
+        "rational_jaccard": "2683/3282",
+        "rational_exact": "10723/13128"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.7489,
+        "precision_pct": 81.8175,
+        "recall_pct": 81.7489,
+        "exact_pct": 81.6804,
+        "rational_jaccard": "2683/3282",
+        "rational_exact": "10723/13128"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1785,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.7946,
+        "precision_pct": 81.8632,
+        "recall_pct": 81.7946,
+        "exact_pct": 81.7261,
+        "rational_jaccard": "5369/6564",
+        "rational_exact": "10729/13128"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1785,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.7946,
+        "precision_pct": 81.8632,
+        "recall_pct": 81.7946,
+        "exact_pct": 81.7261,
+        "rational_jaccard": "5369/6564",
+        "rational_exact": "10729/13128"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1785,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.7946,
+        "precision_pct": 81.8632,
+        "recall_pct": 81.7946,
+        "exact_pct": 81.7261,
+        "rational_jaccard": "5369/6564",
+        "rational_exact": "10729/13128"
+      },
+      "B0_PolicyOnly": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1372,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 63.0378,
+        "precision_pct": 63.1063,
+        "recall_pct": 63.0378,
+        "exact_pct": 62.9692,
+        "rational_jaccard": "20689/32820",
+        "rational_exact": "41333/65640"
+      }
+    },
+    "hangzhou": {
+      "SASetTree_Frozen_Orig": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1359,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 74.5632,
+        "precision_pct": 77.8564,
+        "recall_pct": 74.6419,
+        "exact_pct": 71.2264,
+        "rational_jaccard": "1067/1431",
+        "rational_exact": "151/212"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1359,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 74.5632,
+        "precision_pct": 77.8564,
+        "recall_pct": 74.6419,
+        "exact_pct": 71.2264,
+        "rational_jaccard": "1067/1431",
+        "rational_exact": "151/212"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1381,
+        "multischool_pred_records": 37,
+        "jaccard_pct": 75.7425,
+        "precision_pct": 79.0356,
+        "recall_pct": 75.8473,
+        "exact_pct": 72.3795,
+        "rational_jaccard": "8671/11448",
+        "rational_exact": "1381/1908"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1379,
+        "multischool_pred_records": 37,
+        "jaccard_pct": 75.6377,
+        "precision_pct": 78.9308,
+        "recall_pct": 75.7425,
+        "exact_pct": 72.2746,
+        "rational_jaccard": "8659/11448",
+        "rational_exact": "1379/1908"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1385,
+        "multischool_pred_records": 37,
+        "jaccard_pct": 75.9958,
+        "precision_pct": 79.3501,
+        "recall_pct": 76.0832,
+        "exact_pct": 72.5891,
+        "rational_jaccard": "725/954",
+        "rational_exact": "1385/1908"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1403,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 76.913,
+        "precision_pct": 80.2673,
+        "recall_pct": 76.9741,
+        "exact_pct": 73.5325,
+        "rational_jaccard": "2935/3816",
+        "rational_exact": "1403/1908"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1402,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 76.8606,
+        "precision_pct": 80.2149,
+        "recall_pct": 76.9217,
+        "exact_pct": 73.4801,
+        "rational_jaccard": "2933/3816",
+        "rational_exact": "701/954"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1368,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 75.0611,
+        "precision_pct": 78.3543,
+        "recall_pct": 75.166,
+        "exact_pct": 71.6981,
+        "rational_jaccard": "8593/11448",
+        "rational_exact": "38/53"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1368,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 75.0611,
+        "precision_pct": 78.3543,
+        "recall_pct": 75.166,
+        "exact_pct": 71.6981,
+        "rational_jaccard": "8593/11448",
+        "rational_exact": "38/53"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1382,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 75.7949,
+        "precision_pct": 79.0881,
+        "recall_pct": 75.8997,
+        "exact_pct": 72.4319,
+        "rational_jaccard": "8677/11448",
+        "rational_exact": "691/954"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1383,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 75.8473,
+        "precision_pct": 79.1405,
+        "recall_pct": 75.9521,
+        "exact_pct": 72.4843,
+        "rational_jaccard": "8683/11448",
+        "rational_exact": "461/636"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1382,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 75.8211,
+        "precision_pct": 79.1405,
+        "recall_pct": 75.9259,
+        "exact_pct": 72.4319,
+        "rational_jaccard": "1085/1431",
+        "rational_exact": "691/954"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1396,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 76.5549,
+        "precision_pct": 79.8742,
+        "recall_pct": 76.6597,
+        "exact_pct": 73.1656,
+        "rational_jaccard": "2191/2862",
+        "rational_exact": "349/477"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1397,
+        "multischool_pred_records": 37,
+        "jaccard_pct": 76.6597,
+        "precision_pct": 80.0052,
+        "recall_pct": 76.7907,
+        "exact_pct": 73.218,
+        "rational_jaccard": "1097/1431",
+        "rational_exact": "1397/1908"
+      },
+      "B0_PolicyOnly": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1207,
+        "multischool_pred_records": 73,
+        "jaccard_pct": 66.3609,
+        "precision_pct": 69.4969,
+        "recall_pct": 66.3609,
+        "exact_pct": 63.26,
+        "rational_jaccard": "7597/11448",
+        "rational_exact": "1207/1908"
+      }
+    }
+  },
+  "by_district": {
+    "shenzhen/龙华区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 422,
+        "multischool_pred_records": 369,
+        "jaccard_pct": 76.6561,
+        "precision_pct": 84.0472,
+        "recall_pct": 79.2463,
+        "exact_pct": 67.1975,
+        "rational_jaccard": "2407/3140",
+        "rational_exact": "211/314"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 422,
+        "multischool_pred_records": 372,
+        "jaccard_pct": 76.6561,
+        "precision_pct": 84.0472,
+        "recall_pct": 79.2463,
+        "exact_pct": 67.1975,
+        "rational_jaccard": "2407/3140",
+        "rational_exact": "211/314"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 422,
+        "multischool_pred_records": 370,
+        "jaccard_pct": 76.6561,
+        "precision_pct": 84.0472,
+        "recall_pct": 79.2463,
+        "exact_pct": 67.1975,
+        "rational_jaccard": "2407/3140",
+        "rational_exact": "211/314"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 423,
+        "multischool_pred_records": 369,
+        "jaccard_pct": 76.7357,
+        "precision_pct": 84.1269,
+        "recall_pct": 79.2463,
+        "exact_pct": 67.3567,
+        "rational_jaccard": "4819/6280",
+        "rational_exact": "423/628"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 425,
+        "multischool_pred_records": 369,
+        "jaccard_pct": 77.1338,
+        "precision_pct": 84.5249,
+        "recall_pct": 79.724,
+        "exact_pct": 67.6752,
+        "rational_jaccard": "1211/1570",
+        "rational_exact": "425/628"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 426,
+        "multischool_pred_records": 368,
+        "jaccard_pct": 77.2134,
+        "precision_pct": 84.6046,
+        "recall_pct": 79.724,
+        "exact_pct": 67.8344,
+        "rational_jaccard": "4849/6280",
+        "rational_exact": "213/314"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 425,
+        "multischool_pred_records": 369,
+        "jaccard_pct": 77.1338,
+        "precision_pct": 84.5249,
+        "recall_pct": 79.724,
+        "exact_pct": 67.6752,
+        "rational_jaccard": "1211/1570",
+        "rational_exact": "425/628"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 425,
+        "multischool_pred_records": 365,
+        "jaccard_pct": 76.5941,
+        "precision_pct": 83.7288,
+        "recall_pct": 79.3365,
+        "exact_pct": 67.6752,
+        "rational_jaccard": "43291/56520",
+        "rational_exact": "425/628"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 426,
+        "multischool_pred_records": 367,
+        "jaccard_pct": 76.9126,
+        "precision_pct": 84.2065,
+        "recall_pct": 79.655,
+        "exact_pct": 67.8344,
+        "rational_jaccard": "43471/56520",
+        "rational_exact": "213/314"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 425,
+        "multischool_pred_records": 366,
+        "jaccard_pct": 76.7534,
+        "precision_pct": 84.0472,
+        "recall_pct": 79.4958,
+        "exact_pct": 67.6752,
+        "rational_jaccard": "43381/56520",
+        "rational_exact": "425/628"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 425,
+        "multischool_pred_records": 366,
+        "jaccard_pct": 76.7534,
+        "precision_pct": 84.0472,
+        "recall_pct": 79.4958,
+        "exact_pct": 67.6752,
+        "rational_jaccard": "43381/56520",
+        "rational_exact": "425/628"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 425,
+        "multischool_pred_records": 366,
+        "jaccard_pct": 76.5941,
+        "precision_pct": 83.7288,
+        "recall_pct": 79.3365,
+        "exact_pct": 67.6752,
+        "rational_jaccard": "43291/56520",
+        "rational_exact": "425/628"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 425,
+        "multischool_pred_records": 368,
+        "jaccard_pct": 76.8064,
+        "precision_pct": 84.0472,
+        "recall_pct": 79.5488,
+        "exact_pct": 67.6752,
+        "rational_jaccard": "43411/56520",
+        "rational_exact": "425/628"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 425,
+        "multischool_pred_records": 368,
+        "jaccard_pct": 76.8064,
+        "precision_pct": 84.0472,
+        "recall_pct": 79.5488,
+        "exact_pct": 67.6752,
+        "rational_jaccard": "43411/56520",
+        "rational_exact": "425/628"
+      },
+      "B0_PolicyOnly": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 332,
+        "multischool_pred_records": 313,
+        "jaccard_pct": 65.4591,
+        "precision_pct": 78.6757,
+        "recall_pct": 66.9427,
+        "exact_pct": 52.8662,
+        "rational_jaccard": "4933/7536",
+        "rational_exact": "83/157"
+      }
+    },
+    "shenzhen/龙岗区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 802,
+        "multischool_pred_records": 473,
+        "jaccard_pct": 82.1187,
+        "precision_pct": 89.5159,
+        "recall_pct": 85.2071,
+        "exact_pct": 70.1662,
+        "rational_jaccard": "56317/68580",
+        "rational_exact": "802/1143"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 802,
+        "multischool_pred_records": 473,
+        "jaccard_pct": 82.1187,
+        "precision_pct": 89.5159,
+        "recall_pct": 85.2071,
+        "exact_pct": 70.1662,
+        "rational_jaccard": "56317/68580",
+        "rational_exact": "802/1143"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 802,
+        "multischool_pred_records": 473,
+        "jaccard_pct": 82.1187,
+        "precision_pct": 89.5159,
+        "recall_pct": 85.2071,
+        "exact_pct": 70.1662,
+        "rational_jaccard": "56317/68580",
+        "rational_exact": "802/1143"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 802,
+        "multischool_pred_records": 473,
+        "jaccard_pct": 82.1187,
+        "precision_pct": 89.5159,
+        "recall_pct": 85.2071,
+        "exact_pct": 70.1662,
+        "rational_jaccard": "56317/68580",
+        "rational_exact": "802/1143"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 803,
+        "multischool_pred_records": 475,
+        "jaccard_pct": 82.2426,
+        "precision_pct": 89.5159,
+        "recall_pct": 85.331,
+        "exact_pct": 70.2537,
+        "rational_jaccard": "28201/34290",
+        "rational_exact": "803/1143"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 803,
+        "multischool_pred_records": 475,
+        "jaccard_pct": 82.2426,
+        "precision_pct": 89.5159,
+        "recall_pct": 85.331,
+        "exact_pct": 70.2537,
+        "rational_jaccard": "28201/34290",
+        "rational_exact": "803/1143"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 803,
+        "multischool_pred_records": 475,
+        "jaccard_pct": 82.2426,
+        "precision_pct": 89.5159,
+        "recall_pct": 85.331,
+        "exact_pct": 70.2537,
+        "rational_jaccard": "28201/34290",
+        "rational_exact": "803/1143"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 812,
+        "multischool_pred_records": 459,
+        "jaccard_pct": 82.5343,
+        "precision_pct": 89.9679,
+        "recall_pct": 85.0758,
+        "exact_pct": 71.0411,
+        "rational_jaccard": "28301/34290",
+        "rational_exact": "812/1143"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 812,
+        "multischool_pred_records": 459,
+        "jaccard_pct": 82.5343,
+        "precision_pct": 89.9679,
+        "recall_pct": 85.0758,
+        "exact_pct": 71.0411,
+        "rational_jaccard": "28301/34290",
+        "rational_exact": "812/1143"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 812,
+        "multischool_pred_records": 459,
+        "jaccard_pct": 82.5343,
+        "precision_pct": 89.9679,
+        "recall_pct": 85.0758,
+        "exact_pct": 71.0411,
+        "rational_jaccard": "28301/34290",
+        "rational_exact": "812/1143"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 812,
+        "multischool_pred_records": 459,
+        "jaccard_pct": 82.5343,
+        "precision_pct": 89.9679,
+        "recall_pct": 85.0758,
+        "exact_pct": 71.0411,
+        "rational_jaccard": "28301/34290",
+        "rational_exact": "812/1143"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 812,
+        "multischool_pred_records": 460,
+        "jaccard_pct": 82.578,
+        "precision_pct": 90.0117,
+        "recall_pct": 85.1633,
+        "exact_pct": 71.0411,
+        "rational_jaccard": "14158/17145",
+        "rational_exact": "812/1143"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 812,
+        "multischool_pred_records": 460,
+        "jaccard_pct": 82.578,
+        "precision_pct": 90.0117,
+        "recall_pct": 85.1633,
+        "exact_pct": 71.0411,
+        "rational_jaccard": "14158/17145",
+        "rational_exact": "812/1143"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 812,
+        "multischool_pred_records": 460,
+        "jaccard_pct": 82.578,
+        "precision_pct": 90.0117,
+        "recall_pct": 85.1633,
+        "exact_pct": 71.0411,
+        "rational_jaccard": "14158/17145",
+        "rational_exact": "812/1143"
+      },
+      "B0_PolicyOnly": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 748,
+        "multischool_pred_records": 324,
+        "jaccard_pct": 77.4351,
+        "precision_pct": 90.0044,
+        "recall_pct": 78.4631,
+        "exact_pct": 65.4418,
+        "rational_jaccard": "10621/13716",
+        "rational_exact": "748/1143"
+      }
+    },
+    "shenzhen/光明区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 106,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 87.2679,
+        "precision_pct": 98.0938,
+        "recall_pct": 87.7607,
+        "exact_pct": 63.4731,
+        "rational_jaccard": "52517911/60180120",
+        "rational_exact": "106/167"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 106,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 87.2679,
+        "precision_pct": 98.0938,
+        "recall_pct": 87.7607,
+        "exact_pct": 63.4731,
+        "rational_jaccard": "52517911/60180120",
+        "rational_exact": "106/167"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 106,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 87.2679,
+        "precision_pct": 98.0938,
+        "recall_pct": 87.7607,
+        "exact_pct": 63.4731,
+        "rational_jaccard": "52517911/60180120",
+        "rational_exact": "106/167"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 106,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 87.2679,
+        "precision_pct": 98.0938,
+        "recall_pct": 87.7607,
+        "exact_pct": 63.4731,
+        "rational_jaccard": "52517911/60180120",
+        "rational_exact": "106/167"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 106,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 87.2679,
+        "precision_pct": 98.0938,
+        "recall_pct": 87.7607,
+        "exact_pct": 63.4731,
+        "rational_jaccard": "52517911/60180120",
+        "rational_exact": "106/167"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 106,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 87.2679,
+        "precision_pct": 98.0938,
+        "recall_pct": 87.7607,
+        "exact_pct": 63.4731,
+        "rational_jaccard": "52517911/60180120",
+        "rational_exact": "106/167"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 106,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 87.2679,
+        "precision_pct": 98.0938,
+        "recall_pct": 87.7607,
+        "exact_pct": 63.4731,
+        "rational_jaccard": "52517911/60180120",
+        "rational_exact": "106/167"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 124,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.615,
+        "precision_pct": 97.7246,
+        "recall_pct": 89.3709,
+        "exact_pct": 74.2515,
+        "rational_jaccard": "2222026/2507505",
+        "rational_exact": "124/167"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 124,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.615,
+        "precision_pct": 97.7246,
+        "recall_pct": 89.3709,
+        "exact_pct": 74.2515,
+        "rational_jaccard": "2222026/2507505",
+        "rational_exact": "124/167"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 124,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.615,
+        "precision_pct": 97.7246,
+        "recall_pct": 89.3709,
+        "exact_pct": 74.2515,
+        "rational_jaccard": "2222026/2507505",
+        "rational_exact": "124/167"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 124,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.615,
+        "precision_pct": 97.7246,
+        "recall_pct": 89.3709,
+        "exact_pct": 74.2515,
+        "rational_jaccard": "2222026/2507505",
+        "rational_exact": "124/167"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 124,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.615,
+        "precision_pct": 97.7246,
+        "recall_pct": 89.3709,
+        "exact_pct": 74.2515,
+        "rational_jaccard": "2222026/2507505",
+        "rational_exact": "124/167"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 124,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.615,
+        "precision_pct": 97.7246,
+        "recall_pct": 89.3709,
+        "exact_pct": 74.2515,
+        "rational_jaccard": "2222026/2507505",
+        "rational_exact": "124/167"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 124,
+        "multischool_pred_records": 166,
+        "jaccard_pct": 88.615,
+        "precision_pct": 97.7246,
+        "recall_pct": 89.3709,
+        "exact_pct": 74.2515,
+        "rational_jaccard": "2222026/2507505",
+        "rational_exact": "124/167"
+      },
+      "B0_PolicyOnly": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 88,
+        "multischool_pred_records": 114,
+        "jaccard_pct": 65.8842,
+        "precision_pct": 98.9671,
+        "recall_pct": 66.0283,
+        "exact_pct": 52.6946,
+        "rational_jaccard": "13216397/20060040",
+        "rational_exact": "88/167"
+      }
+    },
+    "shenzhen/坪山区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 95,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 90.1869,
+        "precision_pct": 91.5888,
+        "recall_pct": 90.3738,
+        "exact_pct": 88.785,
+        "rational_jaccard": "193/214",
+        "rational_exact": "95/107"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 102,
+        "jaccard_pct": 93.1242,
+        "precision_pct": 94.5794,
+        "recall_pct": 93.4891,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1395/1498",
+        "rational_exact": "98/107"
+      },
+      "B0_PolicyOnly": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 81,
+        "multischool_pred_records": 89,
+        "jaccard_pct": 83.4579,
+        "precision_pct": 90.1869,
+        "recall_pct": 83.6137,
+        "exact_pct": 75.7009,
+        "rational_jaccard": "893/1070",
+        "rational_exact": "81/107"
+      }
+    },
+    "changsha/天心区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 739,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.7896,
+        "precision_pct": 93.7896,
+        "recall_pct": 93.7896,
+        "exact_pct": 93.7896,
+        "rational_jaccard": "740/789",
+        "rational_exact": "740/789"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 739,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.7896,
+        "precision_pct": 93.7896,
+        "recall_pct": 93.7896,
+        "exact_pct": 93.7896,
+        "rational_jaccard": "740/789",
+        "rational_exact": "740/789"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 739,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.7896,
+        "precision_pct": 93.7896,
+        "recall_pct": 93.7896,
+        "exact_pct": 93.7896,
+        "rational_jaccard": "740/789",
+        "rational_exact": "740/789"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.6629,
+        "precision_pct": 93.6629,
+        "recall_pct": 93.6629,
+        "exact_pct": 93.6629,
+        "rational_jaccard": "739/789",
+        "rational_exact": "739/789"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 739,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.7896,
+        "precision_pct": 93.7896,
+        "recall_pct": 93.7896,
+        "exact_pct": 93.7896,
+        "rational_jaccard": "740/789",
+        "rational_exact": "740/789"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.6629,
+        "precision_pct": 93.6629,
+        "recall_pct": 93.6629,
+        "exact_pct": 93.6629,
+        "rational_jaccard": "739/789",
+        "rational_exact": "739/789"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.6629,
+        "precision_pct": 93.6629,
+        "recall_pct": 93.6629,
+        "exact_pct": 93.6629,
+        "rational_jaccard": "739/789",
+        "rational_exact": "739/789"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 738,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.5995,
+        "precision_pct": 93.5995,
+        "recall_pct": 93.5995,
+        "exact_pct": 93.5995,
+        "rational_jaccard": "1477/1578",
+        "rational_exact": "1477/1578"
+      },
+      "B0_PolicyOnly": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 651,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.7123,
+        "precision_pct": 82.7123,
+        "recall_pct": 82.7123,
+        "exact_pct": 82.7123,
+        "rational_jaccard": "3263/3945",
+        "rational_exact": "3263/3945"
+      }
+    },
+    "changsha/芙蓉区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2517,
+        "precision_pct": 93.2517,
+        "recall_pct": 93.2517,
+        "exact_pct": 93.2517,
+        "rational_jaccard": "4795/5142",
+        "rational_exact": "4795/5142"
+      },
+      "B0_PolicyOnly": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 705,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 82.3804,
+        "precision_pct": 82.3804,
+        "recall_pct": 82.3804,
+        "exact_pct": 82.3804,
+        "rational_jaccard": "706/857",
+        "rational_exact": "706/857"
+      }
+    },
+    "changsha/雨花区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 986,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.7046,
+        "precision_pct": 80.8672,
+        "recall_pct": 80.8672,
+        "exact_pct": 80.3794,
+        "rational_jaccard": "1489/1845",
+        "rational_exact": "1483/1845"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 981,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 80.2981,
+        "precision_pct": 80.4201,
+        "recall_pct": 80.4607,
+        "exact_pct": 80.0136,
+        "rational_jaccard": "2963/3690",
+        "rational_exact": "1181/1476"
+      },
+      "B0_PolicyOnly": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 836,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 68.6314,
+        "precision_pct": 68.7534,
+        "recall_pct": 68.794,
+        "exact_pct": 68.3469,
+        "rational_jaccard": "1013/1476",
+        "rational_exact": "1261/1845"
+      }
+    },
+    "changsha/开福区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 782,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.3465,
+        "precision_pct": 88.3465,
+        "recall_pct": 88.3465,
+        "exact_pct": 88.3465,
+        "rational_jaccard": "3131/3544",
+        "rational_exact": "3131/3544"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 783,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.4594,
+        "precision_pct": 88.4594,
+        "recall_pct": 88.4594,
+        "exact_pct": 88.4594,
+        "rational_jaccard": "3135/3544",
+        "rational_exact": "3135/3544"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 784,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.5722,
+        "precision_pct": 88.5722,
+        "recall_pct": 88.5722,
+        "exact_pct": 88.5722,
+        "rational_jaccard": "3139/3544",
+        "rational_exact": "3139/3544"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 785,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.6851,
+        "precision_pct": 88.6851,
+        "recall_pct": 88.6851,
+        "exact_pct": 88.6851,
+        "rational_jaccard": "3143/3544",
+        "rational_exact": "3143/3544"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 785,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.6851,
+        "precision_pct": 88.6851,
+        "recall_pct": 88.6851,
+        "exact_pct": 88.6851,
+        "rational_jaccard": "3143/3544",
+        "rational_exact": "3143/3544"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 785,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 88.6851,
+        "precision_pct": 88.6851,
+        "recall_pct": 88.6851,
+        "exact_pct": 88.6851,
+        "rational_jaccard": "3143/3544",
+        "rational_exact": "3143/3544"
+      },
+      "B0_PolicyOnly": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 697,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 78.8093,
+        "precision_pct": 78.8093,
+        "recall_pct": 78.8093,
+        "exact_pct": 78.8093,
+        "rational_jaccard": "2793/3544",
+        "rational_exact": "2793/3544"
+      }
+    },
+    "hangzhou/拱墅区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 750,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 87.9747,
+        "precision_pct": 89.5857,
+        "recall_pct": 88.0322,
+        "exact_pct": 86.3061,
+        "rational_jaccard": "139/158",
+        "rational_exact": "750/869"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 750,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 87.9747,
+        "precision_pct": 89.5857,
+        "recall_pct": 88.0322,
+        "exact_pct": 86.3061,
+        "rational_jaccard": "139/158",
+        "rational_exact": "750/869"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 752,
+        "multischool_pred_records": 48,
+        "jaccard_pct": 88.2624,
+        "precision_pct": 89.8734,
+        "recall_pct": 88.3774,
+        "exact_pct": 86.5362,
+        "rational_jaccard": "767/869",
+        "rational_exact": "752/869"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 752,
+        "multischool_pred_records": 48,
+        "jaccard_pct": 88.2624,
+        "precision_pct": 89.8734,
+        "recall_pct": 88.3774,
+        "exact_pct": 86.5362,
+        "rational_jaccard": "767/869",
+        "rational_exact": "752/869"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 753,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 88.3583,
+        "precision_pct": 90.046,
+        "recall_pct": 88.3774,
+        "exact_pct": 86.6513,
+        "rational_jaccard": "4607/5214",
+        "rational_exact": "753/869"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 755,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 88.5884,
+        "precision_pct": 90.2762,
+        "recall_pct": 88.6076,
+        "exact_pct": 86.8815,
+        "rational_jaccard": "4619/5214",
+        "rational_exact": "755/869"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 755,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 88.5884,
+        "precision_pct": 90.2762,
+        "recall_pct": 88.6076,
+        "exact_pct": 86.8815,
+        "rational_jaccard": "4619/5214",
+        "rational_exact": "755/869"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 754,
+        "multischool_pred_records": 45,
+        "jaccard_pct": 88.3774,
+        "precision_pct": 89.9885,
+        "recall_pct": 88.3774,
+        "exact_pct": 86.7664,
+        "rational_jaccard": "768/869",
+        "rational_exact": "754/869"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 754,
+        "multischool_pred_records": 45,
+        "jaccard_pct": 88.3774,
+        "precision_pct": 89.9885,
+        "recall_pct": 88.3774,
+        "exact_pct": 86.7664,
+        "rational_jaccard": "768/869",
+        "rational_exact": "754/869"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 755,
+        "multischool_pred_records": 45,
+        "jaccard_pct": 88.4925,
+        "precision_pct": 90.1036,
+        "recall_pct": 88.4925,
+        "exact_pct": 86.8815,
+        "rational_jaccard": "769/869",
+        "rational_exact": "755/869"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 755,
+        "multischool_pred_records": 45,
+        "jaccard_pct": 88.4925,
+        "precision_pct": 90.1036,
+        "recall_pct": 88.4925,
+        "exact_pct": 86.8815,
+        "rational_jaccard": "769/869",
+        "rational_exact": "755/869"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 757,
+        "multischool_pred_records": 45,
+        "jaccard_pct": 88.7227,
+        "precision_pct": 90.3337,
+        "recall_pct": 88.7227,
+        "exact_pct": 87.1116,
+        "rational_jaccard": "771/869",
+        "rational_exact": "757/869"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 757,
+        "multischool_pred_records": 45,
+        "jaccard_pct": 88.7227,
+        "precision_pct": 90.3337,
+        "recall_pct": 88.7227,
+        "exact_pct": 87.1116,
+        "rational_jaccard": "771/869",
+        "rational_exact": "757/869"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 758,
+        "multischool_pred_records": 45,
+        "jaccard_pct": 88.8953,
+        "precision_pct": 90.5639,
+        "recall_pct": 88.8953,
+        "exact_pct": 87.2267,
+        "rational_jaccard": "1545/1738",
+        "rational_exact": "758/869"
+      },
+      "B0_PolicyOnly": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 672,
+        "multischool_pred_records": 86,
+        "jaccard_pct": 78.9413,
+        "precision_pct": 80.5524,
+        "recall_pct": 78.9413,
+        "exact_pct": 77.3303,
+        "rational_jaccard": "686/869",
+        "rational_exact": "672/869"
+      }
+    },
+    "hangzhou/萧山区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 764,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 84.6552,
+        "precision_pct": 87.567,
+        "recall_pct": 84.6552,
+        "exact_pct": 81.8864,
+        "rational_jaccard": "4739/5598",
+        "rational_exact": "764/933"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 764,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 84.6552,
+        "precision_pct": 87.567,
+        "recall_pct": 84.6552,
+        "exact_pct": 81.8864,
+        "rational_jaccard": "4739/5598",
+        "rational_exact": "764/933"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 764,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 84.6552,
+        "precision_pct": 87.567,
+        "recall_pct": 84.6552,
+        "exact_pct": 81.8864,
+        "rational_jaccard": "4739/5598",
+        "rational_exact": "764/933"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 764,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 84.6552,
+        "precision_pct": 87.567,
+        "recall_pct": 84.6552,
+        "exact_pct": 81.8864,
+        "rational_jaccard": "4739/5598",
+        "rational_exact": "764/933"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 764,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 84.6552,
+        "precision_pct": 87.567,
+        "recall_pct": 84.6552,
+        "exact_pct": 81.8864,
+        "rational_jaccard": "4739/5598",
+        "rational_exact": "764/933"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 764,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 84.6552,
+        "precision_pct": 87.567,
+        "recall_pct": 84.6552,
+        "exact_pct": 81.8864,
+        "rational_jaccard": "4739/5598",
+        "rational_exact": "764/933"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 764,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 84.6552,
+        "precision_pct": 87.567,
+        "recall_pct": 84.6552,
+        "exact_pct": 81.8864,
+        "rational_jaccard": "4739/5598",
+        "rational_exact": "764/933"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 768,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 85.2447,
+        "precision_pct": 88.1029,
+        "recall_pct": 85.4591,
+        "exact_pct": 82.3151,
+        "rational_jaccard": "2386/2799",
+        "rational_exact": "256/311"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 768,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 85.2447,
+        "precision_pct": 88.1029,
+        "recall_pct": 85.4591,
+        "exact_pct": 82.3151,
+        "rational_jaccard": "2386/2799",
+        "rational_exact": "256/311"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 768,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 85.2447,
+        "precision_pct": 88.1029,
+        "recall_pct": 85.4591,
+        "exact_pct": 82.3151,
+        "rational_jaccard": "2386/2799",
+        "rational_exact": "256/311"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 768,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 85.2447,
+        "precision_pct": 88.1029,
+        "recall_pct": 85.4591,
+        "exact_pct": 82.3151,
+        "rational_jaccard": "2386/2799",
+        "rational_exact": "256/311"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 768,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 85.2447,
+        "precision_pct": 88.1029,
+        "recall_pct": 85.4591,
+        "exact_pct": 82.3151,
+        "rational_jaccard": "2386/2799",
+        "rational_exact": "256/311"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 768,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 85.2447,
+        "precision_pct": 88.1029,
+        "recall_pct": 85.4591,
+        "exact_pct": 82.3151,
+        "rational_jaccard": "2386/2799",
+        "rational_exact": "256/311"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 768,
+        "multischool_pred_records": 15,
+        "jaccard_pct": 85.2447,
+        "precision_pct": 88.1029,
+        "recall_pct": 85.4591,
+        "exact_pct": 82.3151,
+        "rational_jaccard": "2386/2799",
+        "rational_exact": "256/311"
+      },
+      "B0_PolicyOnly": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 709,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 78.5459,
+        "precision_pct": 81.2433,
+        "recall_pct": 78.5459,
+        "exact_pct": 75.9914,
+        "rational_jaccard": "4397/5598",
+        "rational_exact": "709/933"
+      }
+    },
+    "hangzhou/富阳区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 319,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 74.8848,
+        "precision_pct": 76.1521,
+        "recall_pct": 75.0,
+        "exact_pct": 73.5023,
+        "rational_jaccard": "325/434",
+        "rational_exact": "319/434"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 319,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 74.8848,
+        "precision_pct": 76.1521,
+        "recall_pct": 75.0,
+        "exact_pct": 73.5023,
+        "rational_jaccard": "325/434",
+        "rational_exact": "319/434"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 334,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 78.341,
+        "precision_pct": 79.6083,
+        "recall_pct": 78.4562,
+        "exact_pct": 76.9585,
+        "rational_jaccard": "170/217",
+        "rational_exact": "167/217"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 334,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 78.341,
+        "precision_pct": 79.6083,
+        "recall_pct": 78.4562,
+        "exact_pct": 76.9585,
+        "rational_jaccard": "170/217",
+        "rational_exact": "167/217"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 334,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 78.5714,
+        "precision_pct": 79.8387,
+        "recall_pct": 78.9171,
+        "exact_pct": 76.9585,
+        "rational_jaccard": "11/14",
+        "rational_exact": "167/217"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 348,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 81.682,
+        "precision_pct": 82.9493,
+        "recall_pct": 81.9124,
+        "exact_pct": 80.1843,
+        "rational_jaccard": "709/868",
+        "rational_exact": "174/217"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 347,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 81.4516,
+        "precision_pct": 82.7189,
+        "recall_pct": 81.682,
+        "exact_pct": 79.9539,
+        "rational_jaccard": "101/124",
+        "rational_exact": "347/434"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 319,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 74.7696,
+        "precision_pct": 76.0369,
+        "recall_pct": 74.7696,
+        "exact_pct": 73.5023,
+        "rational_jaccard": "649/868",
+        "rational_exact": "319/434"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 319,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 74.7696,
+        "precision_pct": 76.0369,
+        "recall_pct": 74.7696,
+        "exact_pct": 73.5023,
+        "rational_jaccard": "649/868",
+        "rational_exact": "319/434"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 331,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 77.5346,
+        "precision_pct": 78.8018,
+        "recall_pct": 77.5346,
+        "exact_pct": 76.2673,
+        "rational_jaccard": "673/868",
+        "rational_exact": "331/434"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 332,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 77.765,
+        "precision_pct": 79.0323,
+        "recall_pct": 77.765,
+        "exact_pct": 76.4977,
+        "rational_jaccard": "675/868",
+        "rational_exact": "166/217"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 331,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 77.5346,
+        "precision_pct": 78.8018,
+        "recall_pct": 77.5346,
+        "exact_pct": 76.2673,
+        "rational_jaccard": "673/868",
+        "rational_exact": "331/434"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 343,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 80.2995,
+        "precision_pct": 81.5668,
+        "recall_pct": 80.2995,
+        "exact_pct": 79.0323,
+        "rational_jaccard": "697/868",
+        "rational_exact": "49/62"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 342,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 80.1843,
+        "precision_pct": 81.4516,
+        "recall_pct": 80.2995,
+        "exact_pct": 78.8018,
+        "rational_jaccard": "174/217",
+        "rational_exact": "171/217"
+      },
+      "B0_PolicyOnly": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 323,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 75.576,
+        "precision_pct": 76.7281,
+        "recall_pct": 75.576,
+        "exact_pct": 74.424,
+        "rational_jaccard": "164/217",
+        "rational_exact": "323/434"
+      }
+    },
+    "hangzhou/临安区": {
+      "SASetTree_Frozen_Orig": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 241,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 62.5874,
+        "precision_pct": 68.8811,
+        "recall_pct": 62.704,
+        "exact_pct": 56.1772,
+        "rational_jaccard": "179/286",
+        "rational_exact": "241/429"
+      },
+      "SASetTree_Orig_OldChain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 241,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 62.5874,
+        "precision_pct": 68.8811,
+        "recall_pct": 62.704,
+        "exact_pct": 56.1772,
+        "rational_jaccard": "179/286",
+        "rational_exact": "241/429"
+      },
+      "SASetTree_Orig_V1Chain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 246,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 63.7529,
+        "precision_pct": 70.0466,
+        "recall_pct": 63.8695,
+        "exact_pct": 57.3427,
+        "rational_jaccard": "547/858",
+        "rational_exact": "82/143"
+      },
+      "SASetTree_Orig_V2Chain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 244,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 63.2867,
+        "precision_pct": 69.5804,
+        "recall_pct": 63.4033,
+        "exact_pct": 56.8765,
+        "rational_jaccard": "181/286",
+        "rational_exact": "244/429"
+      },
+      "SASetTree_StreetBlock_R1": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 249,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 64.4522,
+        "precision_pct": 70.8625,
+        "recall_pct": 64.4522,
+        "exact_pct": 58.042,
+        "rational_jaccard": "553/858",
+        "rational_exact": "83/143"
+      },
+      "SASetTree_StreetBlock_R1_V2Chain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 251,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 64.9184,
+        "precision_pct": 71.3287,
+        "recall_pct": 64.9184,
+        "exact_pct": 58.5082,
+        "rational_jaccard": "557/858",
+        "rational_exact": "251/429"
+      },
+      "SASetTree_StreetBlock_DivFix_V2Chain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 251,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 64.9184,
+        "precision_pct": 71.3287,
+        "recall_pct": 64.9184,
+        "exact_pct": 58.5082,
+        "rational_jaccard": "557/858",
+        "rational_exact": "251/429"
+      },
+      "Hybrid_Frozen_Orig": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 242,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 62.8205,
+        "precision_pct": 69.2308,
+        "recall_pct": 62.8205,
+        "exact_pct": 56.4103,
+        "rational_jaccard": "49/78",
+        "rational_exact": "22/39"
+      },
+      "Hybrid_Orig_OldChain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 242,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 62.8205,
+        "precision_pct": 69.2308,
+        "recall_pct": 62.8205,
+        "exact_pct": 56.4103,
+        "rational_jaccard": "49/78",
+        "rational_exact": "22/39"
+      },
+      "Hybrid_Orig_V1Chain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 243,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 63.0536,
+        "precision_pct": 69.4639,
+        "recall_pct": 63.0536,
+        "exact_pct": 56.6434,
+        "rational_jaccard": "541/858",
+        "rational_exact": "81/143"
+      },
+      "Hybrid_Orig_V2Chain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 243,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 63.0536,
+        "precision_pct": 69.4639,
+        "recall_pct": 63.0536,
+        "exact_pct": 56.6434,
+        "rational_jaccard": "541/858",
+        "rational_exact": "81/143"
+      },
+      "Hybrid_StreetBlock_R1": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 241,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 62.704,
+        "precision_pct": 69.2308,
+        "recall_pct": 62.704,
+        "exact_pct": 56.1772,
+        "rational_jaccard": "269/429",
+        "rational_exact": "241/429"
+      },
+      "Hybrid_StreetBlock_R1_V2Chain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 243,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 63.1702,
+        "precision_pct": 69.697,
+        "recall_pct": 63.1702,
+        "exact_pct": 56.6434,
+        "rational_jaccard": "271/429",
+        "rational_exact": "81/143"
+      },
+      "Hybrid_StreetBlock_DivFix_V2Chain": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 244,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 63.4033,
+        "precision_pct": 69.9301,
+        "recall_pct": 63.4033,
+        "exact_pct": 56.8765,
+        "rational_jaccard": "272/429",
+        "rational_exact": "244/429"
+      },
+      "B0_PolicyOnly": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 218,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 56.993,
+        "precision_pct": 63.1702,
+        "recall_pct": 56.993,
+        "exact_pct": 50.8159,
+        "rational_jaccard": "163/286",
+        "rational_exact": "218/429"
+      }
+    }
+  },
+  "paired_7569g": {
+    "SA_R1_V2Chain_vs_R1": {
+      "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+      "arm_ctrl": "SASetTree_StreetBlock_R1",
+      "groups": 8472,
+      "delta_jaccard_pp": 0.2007,
+      "ci95_pp": [
+        0.0681,
+        0.375
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 19,
+      "harmed_groups": 1,
+      "tied_groups": 8452,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 24,
+        "wins": 19,
+        "losses": 1,
+        "neutral_flips": 4,
+        "net_wins": 18
+      }
+    },
+    "SA_DivFix_V2Chain_vs_R1": {
+      "arm_cand": "SASetTree_StreetBlock_DivFix_V2Chain",
+      "arm_ctrl": "SASetTree_StreetBlock_R1",
+      "groups": 8472,
+      "delta_jaccard_pp": 0.183,
+      "ci95_pp": [
+        0.0462,
+        0.3585
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 19,
+      "harmed_groups": 3,
+      "tied_groups": 8450,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 26,
+        "wins": 19,
+        "losses": 3,
+        "neutral_flips": 4,
+        "net_wins": 16
+      }
+    },
+    "HYB_R1_V2Chain_vs_R1": {
+      "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+      "arm_ctrl": "Hybrid_StreetBlock_R1",
+      "groups": 8472,
+      "delta_jaccard_pp": 0.181,
+      "ci95_pp": [
+        0.0509,
+        0.3658
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 16,
+      "harmed_groups": 0,
+      "tied_groups": 8456,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 21,
+        "wins": 16,
+        "losses": 0,
+        "neutral_flips": 5,
+        "net_wins": 16
+      }
+    },
+    "HYB_DivFix_V2Chain_vs_R1": {
+      "arm_cand": "Hybrid_StreetBlock_DivFix_V2Chain",
+      "arm_ctrl": "Hybrid_StreetBlock_R1",
+      "groups": 8472,
+      "delta_jaccard_pp": 0.2046,
+      "ci95_pp": [
+        0.0644,
+        0.3954
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 20,
+      "harmed_groups": 2,
+      "tied_groups": 8450,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 27,
+        "wins": 20,
+        "losses": 2,
+        "neutral_flips": 5,
+        "net_wins": 18
+      }
+    },
+    "SA_V2Chain_vs_V1Chain_on_Orig": {
+      "arm_cand": "SASetTree_Orig_V2Chain",
+      "arm_ctrl": "SASetTree_Orig_V1Chain",
+      "groups": 8472,
+      "delta_jaccard_pp": -0.0295,
+      "ci95_pp": [
+        -0.0732,
+        0.0061
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 1,
+      "harmed_groups": 3,
+      "tied_groups": 8468,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 11,
+        "wins": 1,
+        "losses": 3,
+        "neutral_flips": 7,
+        "net_wins": -2
+      }
+    },
+    "SA_V2Chain_vs_OldChain_on_Orig": {
+      "arm_cand": "SASetTree_Orig_V2Chain",
+      "arm_ctrl": "SASetTree_Orig_OldChain",
+      "groups": 8472,
+      "delta_jaccard_pp": 0.2479,
+      "ci95_pp": [
+        0.1046,
+        0.4422
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 23,
+      "harmed_groups": 1,
+      "tied_groups": 8448,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 32,
+        "wins": 23,
+        "losses": 1,
+        "neutral_flips": 8,
+        "net_wins": 22
+      }
+    },
+    "HYB_V2Chain_vs_V1Chain_on_Orig": {
+      "arm_cand": "Hybrid_Orig_V2Chain",
+      "arm_ctrl": "Hybrid_Orig_V1Chain",
+      "groups": 8472,
+      "delta_jaccard_pp": 0.0118,
+      "ci95_pp": [
+        0.0,
+        0.0373
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 1,
+      "harmed_groups": 0,
+      "tied_groups": 8471,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 3,
+        "wins": 1,
+        "losses": 0,
+        "neutral_flips": 2,
+        "net_wins": 1
+      }
+    },
+    "HYB_V2Chain_vs_OldChain_on_Orig": {
+      "arm_cand": "Hybrid_Orig_V2Chain",
+      "arm_ctrl": "Hybrid_Orig_OldChain",
+      "groups": 8472,
+      "delta_jaccard_pp": 0.1771,
+      "ci95_pp": [
+        0.0453,
+        0.3667
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 16,
+      "harmed_groups": 1,
+      "tied_groups": 8455,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 22,
+        "wins": 16,
+        "losses": 1,
+        "neutral_flips": 5,
+        "net_wins": 15
+      }
+    },
+    "SA_R1_V2Chain_vs_Orig": {
+      "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+      "arm_ctrl": "SASetTree_Frozen_Orig",
+      "groups": 8472,
+      "delta_jaccard_pp": 0.5872,
+      "ci95_pp": [
+        0.3648,
+        0.8522
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 59,
+      "harmed_groups": 5,
+      "tied_groups": 8408,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 76,
+        "wins": 59,
+        "losses": 5,
+        "neutral_flips": 12,
+        "net_wins": 54
+      }
+    },
+    "HYB_R1_V2Chain_vs_Orig": {
+      "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+      "arm_ctrl": "Hybrid_Frozen_Orig",
+      "groups": 8472,
+      "delta_jaccard_pp": 0.3698,
+      "ci95_pp": [
+        0.1542,
+        0.6284
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 42,
+      "harmed_groups": 9,
+      "tied_groups": 8421,
+      "win_loss": {
+        "groups": 8472,
+        "changed_groups": 66,
+        "wins": 42,
+        "losses": 9,
+        "neutral_flips": 15,
+        "net_wins": 33
+      }
+    }
+  },
+  "paired_unknown_4548g": {
+    "SA_R1_V2Chain_vs_R1": {
+      "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+      "arm_ctrl": "SASetTree_StreetBlock_R1",
+      "groups": 5160,
+      "delta_jaccard_pp": 0.3295,
+      "ci95_pp": [
+        0.1109,
+        0.6131
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 19,
+      "harmed_groups": 1,
+      "tied_groups": 5140,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 24,
+        "wins": 19,
+        "losses": 1,
+        "neutral_flips": 4,
+        "net_wins": 18
+      }
+    },
+    "SA_DivFix_V2Chain_vs_R1": {
+      "arm_cand": "SASetTree_StreetBlock_DivFix_V2Chain",
+      "arm_ctrl": "SASetTree_StreetBlock_R1",
+      "groups": 5160,
+      "delta_jaccard_pp": 0.3004,
+      "ci95_pp": [
+        0.0718,
+        0.5866
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 19,
+      "harmed_groups": 3,
+      "tied_groups": 5138,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 26,
+        "wins": 19,
+        "losses": 3,
+        "neutral_flips": 4,
+        "net_wins": 16
+      }
+    },
+    "HYB_R1_V2Chain_vs_R1": {
+      "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+      "arm_ctrl": "Hybrid_StreetBlock_R1",
+      "groups": 5160,
+      "delta_jaccard_pp": 0.2972,
+      "ci95_pp": [
+        0.0839,
+        0.6013
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 16,
+      "harmed_groups": 0,
+      "tied_groups": 5144,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 21,
+        "wins": 16,
+        "losses": 0,
+        "neutral_flips": 5,
+        "net_wins": 16
+      }
+    },
+    "HYB_DivFix_V2Chain_vs_R1": {
+      "arm_cand": "Hybrid_StreetBlock_DivFix_V2Chain",
+      "arm_ctrl": "Hybrid_StreetBlock_R1",
+      "groups": 5160,
+      "delta_jaccard_pp": 0.3359,
+      "ci95_pp": [
+        0.1076,
+        0.6484
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 20,
+      "harmed_groups": 2,
+      "tied_groups": 5138,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 27,
+        "wins": 20,
+        "losses": 2,
+        "neutral_flips": 5,
+        "net_wins": 18
+      }
+    },
+    "SA_V2Chain_vs_V1Chain_on_Orig": {
+      "arm_cand": "SASetTree_Orig_V2Chain",
+      "arm_ctrl": "SASetTree_Orig_V1Chain",
+      "groups": 5160,
+      "delta_jaccard_pp": -0.0484,
+      "ci95_pp": [
+        -0.1204,
+        0.0101
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 1,
+      "harmed_groups": 3,
+      "tied_groups": 5156,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 11,
+        "wins": 1,
+        "losses": 3,
+        "neutral_flips": 7,
+        "net_wins": -2
+      }
+    },
+    "SA_V2Chain_vs_OldChain_on_Orig": {
+      "arm_cand": "SASetTree_Orig_V2Chain",
+      "arm_ctrl": "SASetTree_Orig_OldChain",
+      "groups": 5160,
+      "delta_jaccard_pp": 0.407,
+      "ci95_pp": [
+        0.1679,
+        0.722
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 23,
+      "harmed_groups": 1,
+      "tied_groups": 5136,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 32,
+        "wins": 23,
+        "losses": 1,
+        "neutral_flips": 8,
+        "net_wins": 22
+      }
+    },
+    "HYB_V2Chain_vs_V1Chain_on_Orig": {
+      "arm_cand": "Hybrid_Orig_V2Chain",
+      "arm_ctrl": "Hybrid_Orig_V1Chain",
+      "groups": 5160,
+      "delta_jaccard_pp": 0.0194,
+      "ci95_pp": [
+        0.0,
+        0.0614
+      ],
+      "statistically_significant_95": false,
+      "improved_groups": 1,
+      "harmed_groups": 0,
+      "tied_groups": 5159,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 3,
+        "wins": 1,
+        "losses": 0,
+        "neutral_flips": 2,
+        "net_wins": 1
+      }
+    },
+    "HYB_V2Chain_vs_OldChain_on_Orig": {
+      "arm_cand": "Hybrid_Orig_V2Chain",
+      "arm_ctrl": "Hybrid_Orig_OldChain",
+      "groups": 5160,
+      "delta_jaccard_pp": 0.2907,
+      "ci95_pp": [
+        0.0734,
+        0.593
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 16,
+      "harmed_groups": 1,
+      "tied_groups": 5143,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 22,
+        "wins": 16,
+        "losses": 1,
+        "neutral_flips": 5,
+        "net_wins": 15
+      }
+    },
+    "SA_R1_V2Chain_vs_Orig": {
+      "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+      "arm_ctrl": "SASetTree_Frozen_Orig",
+      "groups": 5160,
+      "delta_jaccard_pp": 0.9641,
+      "ci95_pp": [
+        0.5878,
+        1.3999
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 59,
+      "harmed_groups": 5,
+      "tied_groups": 5096,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 76,
+        "wins": 59,
+        "losses": 5,
+        "neutral_flips": 12,
+        "net_wins": 54
+      }
+    },
+    "HYB_R1_V2Chain_vs_Orig": {
+      "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+      "arm_ctrl": "Hybrid_Frozen_Orig",
+      "groups": 5160,
+      "delta_jaccard_pp": 0.6072,
+      "ci95_pp": [
+        0.2534,
+        1.0395
+      ],
+      "statistically_significant_95": true,
+      "improved_groups": 42,
+      "harmed_groups": 9,
+      "tied_groups": 5109,
+      "win_loss": {
+        "groups": 5160,
+        "changed_groups": 66,
+        "wins": 42,
+        "losses": 9,
+        "neutral_flips": 15,
+        "net_wins": 33
+      }
+    }
+  },
+  "paired_by_city": {
+    "shenzhen": {
+      "SA_R1_V2Chain_vs_R1": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "SASetTree_StreetBlock_R1",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.0244,
+        "ci95_pp": [
+          0.0,
+          0.0769
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 1,
+        "harmed_groups": 0,
+        "tied_groups": 2044,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 1,
+          "wins": 1,
+          "losses": 0,
+          "neutral_flips": 0,
+          "net_wins": 1
+        }
+      },
+      "SA_DivFix_V2Chain_vs_R1": {
+        "arm_cand": "SASetTree_StreetBlock_DivFix_V2Chain",
+        "arm_ctrl": "SASetTree_StreetBlock_R1",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.0,
+        "ci95_pp": [
+          -0.0722,
+          0.0722
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 1,
+        "harmed_groups": 1,
+        "tied_groups": 2043,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 2,
+          "wins": 1,
+          "losses": 1,
+          "neutral_flips": 0,
+          "net_wins": 0
+        }
+      },
+      "HYB_R1_V2Chain_vs_R1": {
+        "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "Hybrid_StreetBlock_R1",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.0652,
+        "ci95_pp": [
+          0.0,
+          0.2065
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 0,
+        "tied_groups": 2043,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 2,
+          "wins": 2,
+          "losses": 0,
+          "neutral_flips": 0,
+          "net_wins": 2
+        }
+      },
+      "HYB_DivFix_V2Chain_vs_R1": {
+        "arm_cand": "Hybrid_StreetBlock_DivFix_V2Chain",
+        "arm_ctrl": "Hybrid_StreetBlock_R1",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.0652,
+        "ci95_pp": [
+          0.0,
+          0.2065
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 0,
+        "tied_groups": 2043,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 2,
+          "wins": 2,
+          "losses": 0,
+          "neutral_flips": 0,
+          "net_wins": 2
+        }
+      },
+      "SA_V2Chain_vs_V1Chain_on_Orig": {
+        "arm_cand": "SASetTree_Orig_V2Chain",
+        "arm_ctrl": "SASetTree_Orig_V1Chain",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.0244,
+        "ci95_pp": [
+          0.0,
+          0.0769
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 1,
+        "harmed_groups": 0,
+        "tied_groups": 2044,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 1,
+          "wins": 1,
+          "losses": 0,
+          "neutral_flips": 0,
+          "net_wins": 1
+        }
+      },
+      "SA_V2Chain_vs_OldChain_on_Orig": {
+        "arm_cand": "SASetTree_Orig_V2Chain",
+        "arm_ctrl": "SASetTree_Orig_OldChain",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.0244,
+        "ci95_pp": [
+          0.0,
+          0.0769
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 1,
+        "harmed_groups": 0,
+        "tied_groups": 2044,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 4,
+          "wins": 1,
+          "losses": 0,
+          "neutral_flips": 3,
+          "net_wins": 1
+        }
+      },
+      "HYB_V2Chain_vs_V1Chain_on_Orig": {
+        "arm_cand": "Hybrid_Orig_V2Chain",
+        "arm_ctrl": "Hybrid_Orig_V1Chain",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 0,
+        "harmed_groups": 0,
+        "tied_groups": 2045,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 0,
+          "wins": 0,
+          "losses": 0,
+          "neutral_flips": 0,
+          "net_wins": 0
+        }
+      },
+      "HYB_V2Chain_vs_OldChain_on_Orig": {
+        "arm_cand": "Hybrid_Orig_V2Chain",
+        "arm_ctrl": "Hybrid_Orig_OldChain",
+        "groups": 2045,
+        "delta_jaccard_pp": -0.0489,
+        "ci95_pp": [
+          -0.1565,
+          0.0
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 0,
+        "harmed_groups": 1,
+        "tied_groups": 2044,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 2,
+          "wins": 0,
+          "losses": 1,
+          "neutral_flips": 1,
+          "net_wins": -1
+        }
+      },
+      "SA_R1_V2Chain_vs_Orig": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.2404,
+        "ci95_pp": [
+          0.0501,
+          0.5091
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 7,
+        "harmed_groups": 0,
+        "tied_groups": 2038,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 11,
+          "wins": 7,
+          "losses": 0,
+          "neutral_flips": 4,
+          "net_wins": 7
+        }
+      },
+      "HYB_R1_V2Chain_vs_Orig": {
+        "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.0896,
+        "ci95_pp": [
+          -0.201,
+          0.3609
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 5,
+        "harmed_groups": 2,
+        "tied_groups": 2038,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 9,
+          "wins": 5,
+          "losses": 2,
+          "neutral_flips": 2,
+          "net_wins": 3
+        }
+      }
+    },
+    "changsha": {
+      "SA_R1_V2Chain_vs_R1": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "SASetTree_StreetBlock_R1",
+        "groups": 3762,
+        "delta_jaccard_pp": -0.0266,
+        "ci95_pp": [
+          -0.0852,
+          0.0
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 0,
+        "harmed_groups": 1,
+        "tied_groups": 3761,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 2,
+          "wins": 0,
+          "losses": 1,
+          "neutral_flips": 1,
+          "net_wins": -1
+        }
+      },
+      "SA_DivFix_V2Chain_vs_R1": {
+        "arm_cand": "SASetTree_StreetBlock_DivFix_V2Chain",
+        "arm_ctrl": "SASetTree_StreetBlock_R1",
+        "groups": 3762,
+        "delta_jaccard_pp": -0.0266,
+        "ci95_pp": [
+          -0.0852,
+          0.0
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 0,
+        "harmed_groups": 1,
+        "tied_groups": 3761,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 2,
+          "wins": 0,
+          "losses": 1,
+          "neutral_flips": 1,
+          "net_wins": -1
+        }
+      },
+      "HYB_R1_V2Chain_vs_R1": {
+        "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "Hybrid_StreetBlock_R1",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 0,
+        "harmed_groups": 0,
+        "tied_groups": 3762,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 1,
+          "wins": 0,
+          "losses": 0,
+          "neutral_flips": 1,
+          "net_wins": 0
+        }
+      },
+      "HYB_DivFix_V2Chain_vs_R1": {
+        "arm_cand": "Hybrid_StreetBlock_DivFix_V2Chain",
+        "arm_ctrl": "Hybrid_StreetBlock_R1",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 0,
+        "harmed_groups": 0,
+        "tied_groups": 3762,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 1,
+          "wins": 0,
+          "losses": 0,
+          "neutral_flips": 1,
+          "net_wins": 0
+        }
+      },
+      "SA_V2Chain_vs_V1Chain_on_Orig": {
+        "arm_cand": "SASetTree_Orig_V2Chain",
+        "arm_ctrl": "SASetTree_Orig_V1Chain",
+        "groups": 3762,
+        "delta_jaccard_pp": -0.0266,
+        "ci95_pp": [
+          -0.0852,
+          0.0
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 0,
+        "harmed_groups": 1,
+        "tied_groups": 3761,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 2,
+          "wins": 0,
+          "losses": 1,
+          "neutral_flips": 1,
+          "net_wins": -1
+        }
+      },
+      "SA_V2Chain_vs_OldChain_on_Orig": {
+        "arm_cand": "SASetTree_Orig_V2Chain",
+        "arm_ctrl": "SASetTree_Orig_OldChain",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0,
+        "ci95_pp": [
+          -0.0772,
+          0.0797
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 1,
+        "harmed_groups": 1,
+        "tied_groups": 3760,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 3,
+          "wins": 1,
+          "losses": 1,
+          "neutral_flips": 1,
+          "net_wins": 0
+        }
+      },
+      "HYB_V2Chain_vs_V1Chain_on_Orig": {
+        "arm_cand": "Hybrid_Orig_V2Chain",
+        "arm_ctrl": "Hybrid_Orig_V1Chain",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 0,
+        "harmed_groups": 0,
+        "tied_groups": 3762,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 1,
+          "wins": 0,
+          "losses": 0,
+          "neutral_flips": 1,
+          "net_wins": 0
+        }
+      },
+      "HYB_V2Chain_vs_OldChain_on_Orig": {
+        "arm_cand": "Hybrid_Orig_V2Chain",
+        "arm_ctrl": "Hybrid_Orig_OldChain",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0266,
+        "ci95_pp": [
+          0.0,
+          0.0905
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 1,
+        "harmed_groups": 0,
+        "tied_groups": 3761,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 2,
+          "wins": 1,
+          "losses": 0,
+          "neutral_flips": 1,
+          "net_wins": 1
+        }
+      },
+      "SA_R1_V2Chain_vs_Orig": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0,
+        "ci95_pp": [
+          -0.0756,
+          0.0795
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 2,
+        "tied_groups": 3758,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 5,
+          "wins": 2,
+          "losses": 2,
+          "neutral_flips": 1,
+          "net_wins": 0
+        }
+      },
+      "HYB_R1_V2Chain_vs_Orig": {
+        "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0266,
+        "ci95_pp": [
+          -0.0578,
+          0.1232
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 2,
+        "harmed_groups": 1,
+        "tied_groups": 3759,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 6,
+          "wins": 2,
+          "losses": 1,
+          "neutral_flips": 3,
+          "net_wins": 1
+        }
+      }
+    },
+    "hangzhou": {
+      "SA_R1_V2Chain_vs_R1": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "SASetTree_StreetBlock_R1",
+        "groups": 2665,
+        "delta_jaccard_pp": 0.6567,
+        "ci95_pp": [
+          0.2382,
+          1.1892
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 18,
+        "harmed_groups": 0,
+        "tied_groups": 2647,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 21,
+          "wins": 18,
+          "losses": 0,
+          "neutral_flips": 3,
+          "net_wins": 18
+        }
+      },
+      "SA_DivFix_V2Chain_vs_R1": {
+        "arm_cand": "SASetTree_StreetBlock_DivFix_V2Chain",
+        "arm_ctrl": "SASetTree_StreetBlock_R1",
+        "groups": 2665,
+        "delta_jaccard_pp": 0.6191,
+        "ci95_pp": [
+          0.1914,
+          1.1605
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 18,
+        "harmed_groups": 1,
+        "tied_groups": 2646,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 22,
+          "wins": 18,
+          "losses": 1,
+          "neutral_flips": 3,
+          "net_wins": 17
+        }
+      },
+      "HYB_R1_V2Chain_vs_R1": {
+        "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "Hybrid_StreetBlock_R1",
+        "groups": 2665,
+        "delta_jaccard_pp": 0.5253,
+        "ci95_pp": [
+          0.1207,
+          1.0965
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 14,
+        "harmed_groups": 0,
+        "tied_groups": 2651,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 18,
+          "wins": 14,
+          "losses": 0,
+          "neutral_flips": 4,
+          "net_wins": 14
+        }
+      },
+      "HYB_DivFix_V2Chain_vs_R1": {
+        "arm_cand": "Hybrid_StreetBlock_DivFix_V2Chain",
+        "arm_ctrl": "Hybrid_StreetBlock_R1",
+        "groups": 2665,
+        "delta_jaccard_pp": 0.6004,
+        "ci95_pp": [
+          0.1664,
+          1.1905
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 18,
+        "harmed_groups": 2,
+        "tied_groups": 2645,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 24,
+          "wins": 18,
+          "losses": 2,
+          "neutral_flips": 4,
+          "net_wins": 16
+        }
+      },
+      "SA_V2Chain_vs_V1Chain_on_Orig": {
+        "arm_cand": "SASetTree_Orig_V2Chain",
+        "arm_ctrl": "SASetTree_Orig_V1Chain",
+        "groups": 2665,
+        "delta_jaccard_pp": -0.075,
+        "ci95_pp": [
+          -0.1841,
+          0.0
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 0,
+        "harmed_groups": 2,
+        "tied_groups": 2663,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 8,
+          "wins": 0,
+          "losses": 2,
+          "neutral_flips": 6,
+          "net_wins": -2
+        }
+      },
+      "SA_V2Chain_vs_OldChain_on_Orig": {
+        "arm_cand": "SASetTree_Orig_V2Chain",
+        "arm_ctrl": "SASetTree_Orig_OldChain",
+        "groups": 2665,
+        "delta_jaccard_pp": 0.7692,
+        "ci95_pp": [
+          0.3302,
+          1.3584
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 21,
+        "harmed_groups": 0,
+        "tied_groups": 2644,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 25,
+          "wins": 21,
+          "losses": 0,
+          "neutral_flips": 4,
+          "net_wins": 21
+        }
+      },
+      "HYB_V2Chain_vs_V1Chain_on_Orig": {
+        "arm_cand": "Hybrid_Orig_V2Chain",
+        "arm_ctrl": "Hybrid_Orig_V1Chain",
+        "groups": 2665,
+        "delta_jaccard_pp": 0.0375,
+        "ci95_pp": [
+          0.0,
+          0.1215
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 1,
+        "harmed_groups": 0,
+        "tied_groups": 2664,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 2,
+          "wins": 1,
+          "losses": 0,
+          "neutral_flips": 1,
+          "net_wins": 1
+        }
+      },
+      "HYB_V2Chain_vs_OldChain_on_Orig": {
+        "arm_cand": "Hybrid_Orig_V2Chain",
+        "arm_ctrl": "Hybrid_Orig_OldChain",
+        "groups": 2665,
+        "delta_jaccard_pp": 0.5629,
+        "ci95_pp": [
+          0.1555,
+          1.1385
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 15,
+        "harmed_groups": 0,
+        "tied_groups": 2650,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 18,
+          "wins": 15,
+          "losses": 0,
+          "neutral_flips": 3,
+          "net_wins": 15
+        }
+      },
+      "SA_R1_V2Chain_vs_Orig": {
+        "arm_cand": "SASetTree_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "SASetTree_Frozen_Orig",
+        "groups": 2665,
+        "delta_jaccard_pp": 1.6823,
+        "ci95_pp": [
+          1.005,
+          2.4497
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 50,
+        "harmed_groups": 3,
+        "tied_groups": 2612,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 60,
+          "wins": 50,
+          "losses": 3,
+          "neutral_flips": 7,
+          "net_wins": 47
+        }
+      },
+      "HYB_R1_V2Chain_vs_Orig": {
+        "arm_cand": "Hybrid_StreetBlock_R1_V2Chain",
+        "arm_ctrl": "Hybrid_Frozen_Orig",
+        "groups": 2665,
+        "delta_jaccard_pp": 1.0694,
+        "ci95_pp": [
+          0.4259,
+          1.8347
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 35,
+        "harmed_groups": 6,
+        "tied_groups": 2624,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 51,
+          "wins": 35,
+          "losses": 6,
+          "neutral_flips": 10,
+          "net_wins": 29
+        }
+      }
+    }
+  },
+  "box_interior_audit_by_city": {
+    "shenzhen": {
+      "active_compiled_schools": 14,
+      "total_scored_rows_in_city": 2045,
+      "scored_rows_inside_boxes": 166,
+      "rule_known_inside_boxes": 147,
+      "rule_known_rate_inside_boxes_pct": 88.55,
+      "rule_unknown_inside_boxes": 19,
+      "sa_r1_already_exact_on_box_unknown": 11,
+      "sa_r1_already_exact_pct": 57.89,
+      "sa_r1_v2chain_exact_on_box_unknown": 11,
+      "sa_r1_v2chain_exact_pct": 57.89
+    },
+    "changsha": {
+      "active_compiled_schools": 32,
+      "total_scored_rows_in_city": 3864,
+      "scored_rows_inside_boxes": 889,
+      "rule_known_inside_boxes": 535,
+      "rule_known_rate_inside_boxes_pct": 60.18,
+      "rule_unknown_inside_boxes": 354,
+      "sa_r1_already_exact_on_box_unknown": 317,
+      "sa_r1_already_exact_pct": 89.55,
+      "sa_r1_v2chain_exact_on_box_unknown": 316,
+      "sa_r1_v2chain_exact_pct": 89.27
+    },
+    "hangzhou": {
+      "active_compiled_schools": 19,
+      "total_scored_rows_in_city": 2684,
+      "scored_rows_inside_boxes": 420,
+      "rule_known_inside_boxes": 181,
+      "rule_known_rate_inside_boxes_pct": 43.1,
+      "rule_unknown_inside_boxes": 239,
+      "sa_r1_already_exact_on_box_unknown": 206,
+      "sa_r1_already_exact_pct": 86.19,
+      "sa_r1_v2chain_exact_on_box_unknown": 213,
+      "sa_r1_v2chain_exact_pct": 89.12
+    }
+  },
+  "changed_scored_cases_count": 43
+}

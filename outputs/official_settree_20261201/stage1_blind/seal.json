@@ -1,0 +1,9 @@
+{
+  "files": {
+    "predictions/predictions_shenzhen_pure_policy.json": "7a35e875bec5b8776f8ae78bd1a97e559f39979490963c13a7c55a27d5758de3",
+    "predictions/predictions_changsha_pure_policy.json": "33cde3cbe7c81899f6495fa6cbf4798fd96cbb3050e9b172532bceaf6f29db46",
+    "predictions/predictions_hangzhou_pure_policy.json": "e7c47d8ac5dbe4f4153e7956361a75bad8511173822f9b73fe5c0933ec3aec15"
+  },
+  "contract": "974dc12942564448223538d8bba3387a399fb4a67eca9b3bbbb66dcf331e4a18",
+  "access": "1aaa60421630046dae94138150c68d39f83abdee1fc3b56dccc75a6891eaa0f7"
+}

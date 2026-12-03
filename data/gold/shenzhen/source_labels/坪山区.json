@@ -1,0 +1,966 @@
+[
+  {
+    "q": 0,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0172",
+      "sz:pingshan:school:sz_2026_primary_scope_0173"
+    ],
+    "site_id": "bd09:10f8dd3dd08c846335a15ceb"
+  },
+  {
+    "q": 1,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:2e02a60cad8d10731f7f5a36"
+  },
+  {
+    "q": 2,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:5d5671e2b76c0305f376853a"
+  },
+  {
+    "q": 3,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:d5e61963ec77ad1ed84877a1"
+  },
+  {
+    "q": 4,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:a47610350eb25745b4821724"
+  },
+  {
+    "q": 5,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:43c5f2cbac97b67e1417cf81"
+  },
+  {
+    "q": 6,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:628cc1e4d88c3431b0106edd"
+  },
+  {
+    "q": 7,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0179"
+    ],
+    "site_id": "bd09:43933320f281096fa3047a97"
+  },
+  {
+    "q": 8,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:d63773d615b66dd6811487f2"
+  },
+  {
+    "q": 9,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:a63293412402cfcad663c2f4"
+  },
+  {
+    "q": 10,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:f7dec7711451324d8efdc616"
+  },
+  {
+    "q": 11,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:5886a7c517258c2e17b0c98d"
+  },
+  {
+    "q": 12,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:d0d6d4ab7e621e201c72cfd9"
+  },
+  {
+    "q": 13,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:02313669ab86a0c50ea5c2ab"
+  },
+  {
+    "q": 14,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:5bbd8cddb68c59d1a611710a"
+  },
+  {
+    "q": 15,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:3fe1487b1fdbc87f9ee3d7ba"
+  },
+  {
+    "q": 16,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:12ad33c089a1170e7e44eb70"
+  },
+  {
+    "q": 17,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:1df3657302346b5d0479a9bf"
+  },
+  {
+    "q": 18,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:b9429a8136e1f84956e24324"
+  },
+  {
+    "q": 19,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:fc6c0054a417d8676433cc19"
+  },
+  {
+    "q": 20,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:05601d71ff867f9a4cf543d1"
+  },
+  {
+    "q": 21,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:242696d7b7bd8aa18eee89ad"
+  },
+  {
+    "q": 22,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:70b5142a139ab72e37f192d6"
+  },
+  {
+    "q": 23,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:abdf3a69b4436996616d5109"
+  },
+  {
+    "q": 24,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:beadcb5a3231e163be2c006e"
+  },
+  {
+    "q": 25,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:0540beda9b4d3ae5a4fcc4f4"
+  },
+  {
+    "q": 26,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:90b22d92b9bd2b80014ec90b"
+  },
+  {
+    "q": 27,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:afffb8a8ab471e30aa4990b2"
+  },
+  {
+    "q": 28,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:380836ddfc2728ee7159eea1"
+  },
+  {
+    "q": 29,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:34792a4ac94a6ea2670982c7"
+  },
+  {
+    "q": 30,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:f009b02b10a909a3336474b0"
+  },
+  {
+    "q": 31,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:2ea4d7a3e14368bb7858ec70"
+  },
+  {
+    "q": 32,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:de832f70c3406e8b2ac9894a"
+  },
+  {
+    "q": 33,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:40cd0606ae2029c836b4aece"
+  },
+  {
+    "q": 34,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:5f844ea1e62bdec3a301eb08"
+  },
+  {
+    "q": 35,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:21fd008e8d40e81b88658dce"
+  },
+  {
+    "q": 36,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0179"
+    ],
+    "site_id": "bd09:360782617e04921d86a78a9e"
+  },
+  {
+    "q": 37,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0177",
+      "sz:pingshan:school:sz_2026_primary_scope_0178"
+    ],
+    "site_id": "bd09:de4ff4a42d93d33dd27eda89"
+  },
+  {
+    "q": 38,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:2cb3c2d0f5053bf2f226af8b"
+  },
+  {
+    "q": 39,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:00e19f7c4a5eedf524c1ac05"
+  },
+  {
+    "q": 40,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:5d83052f5be4d16f288cf651"
+  },
+  {
+    "q": 41,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:ee19eea1e60006f705529da9"
+  },
+  {
+    "q": 42,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0192"
+    ],
+    "site_id": "bd09:8d0b66d7e2e22067f7164cd5"
+  },
+  {
+    "q": 43,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:6779f779b245cc51620b6117"
+  },
+  {
+    "q": 44,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:23cceb5a35b45a629fd12222"
+  },
+  {
+    "q": 45,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:f2afef4780edb2699ecc62a6"
+  },
+  {
+    "q": 46,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:b25b7855fdc863286e125da6"
+  },
+  {
+    "q": 47,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:a08bd7d9f1124a48b6b757f0"
+  },
+  {
+    "q": 48,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:e3833fdb73df5062a42fc80e"
+  },
+  {
+    "q": 49,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:0dcc730030d9ef8b34ed127d"
+  },
+  {
+    "q": 50,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:c0b7cdf62eaaf2c70de58c0d"
+  },
+  {
+    "q": 51,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:8f2da1ba30799927b5fb800c"
+  },
+  {
+    "q": 52,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0187",
+      "sz:pingshan:school:sz_2026_primary_scope_0188"
+    ],
+    "site_id": "bd09:ee32ad530ab8cd1f056c5610"
+  },
+  {
+    "q": 53,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:e81b38c95431281653956926"
+  },
+  {
+    "q": 54,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0187",
+      "sz:pingshan:school:sz_2026_primary_scope_0188"
+    ],
+    "site_id": "bd09:0998e960cbda6ec6f83d36b7"
+  },
+  {
+    "q": 55,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0172",
+      "sz:pingshan:school:sz_2026_primary_scope_0173"
+    ],
+    "site_id": "bd09:15b05d14bb75e2e81b8904ea"
+  },
+  {
+    "q": 56,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:2fc8c1df7d376f5e6ba1af5e"
+  },
+  {
+    "q": 57,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:670ddc57d5a3d45ce703bc87"
+  },
+  {
+    "q": 58,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:50626f3d82c75e9d2ff8b5e1"
+  },
+  {
+    "q": 59,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:c4a9049efb4e45bd4a41fe8d"
+  },
+  {
+    "q": 60,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:93a2733cb11e4fd347bca741"
+  },
+  {
+    "q": 61,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:608db5493ca8ff8b234b4a8a"
+  },
+  {
+    "q": 62,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:c934d6cc569edfd1c729354b"
+  },
+  {
+    "q": 63,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0177",
+      "sz:pingshan:school:sz_2026_primary_scope_0178"
+    ],
+    "site_id": "bd09:0a871e73d8228790fb0c45da"
+  },
+  {
+    "q": 64,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:c6ec769eca41336b6983ff70"
+  },
+  {
+    "q": 65,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:bf6b0b822517b692ecfbe238"
+  },
+  {
+    "q": 66,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:80d42808c15ab500482b9d87"
+  },
+  {
+    "q": 67,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:ee68110112f89a6a16725b4e"
+  },
+  {
+    "q": 68,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:97eb29fc3fb1660fb3f48d05"
+  },
+  {
+    "q": 69,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:a41463072a5706a662638cb9"
+  },
+  {
+    "q": 70,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:6de7944bfb2cc4e8705c4775"
+  },
+  {
+    "q": 71,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:d87993929d7e351a3d8f37dc"
+  },
+  {
+    "q": 72,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:916bfcf19b2224764f502231"
+  },
+  {
+    "q": 73,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:4fe42fe7cb154032ece5fc8d"
+  },
+  {
+    "q": 74,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:5e39d1cbb4f6cec1dd28df53"
+  },
+  {
+    "q": 75,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0198",
+      "sz:pingshan:school:sz_2026_primary_scope_0199"
+    ],
+    "site_id": "bd09:d026f2a6301dd7e5b0b3ec23"
+  },
+  {
+    "q": 76,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:d2ee4e2332917049ec233cb9"
+  },
+  {
+    "q": 77,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:2d115a8ffc84cf3edf69a220"
+  },
+  {
+    "q": 78,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:1c3309d50b7f6bd682d817f2"
+  },
+  {
+    "q": 79,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:7088aaf90b6864f82498c7f7"
+  },
+  {
+    "q": 80,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0180",
+      "sz:pingshan:school:sz_2026_primary_scope_0181",
+      "sz:pingshan:school:sz_2026_primary_scope_0182",
+      "sz:pingshan:school:sz_2026_primary_scope_0183"
+    ],
+    "site_id": "bd09:aa5395d204c8a524c1c132a8"
+  },
+  {
+    "q": 81,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:d9538023cfd2200a4cd358e2"
+  },
+  {
+    "q": 82,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:afe2c3ecb57eb32203780aa9"
+  },
+  {
+    "q": 83,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:5ea2cff77d15e8e5f224ba67"
+  },
+  {
+    "q": 84,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:c6a5f52ea8862f58b41b8d2c"
+  },
+  {
+    "q": 85,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:1803a98aec54ee4472f01817"
+  },
+  {
+    "q": 86,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:860898699a5de7d8a92f07f7"
+  },
+  {
+    "q": 87,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:b2c4f6607a1d000c71cdda49"
+  },
+  {
+    "q": 88,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:0a1083fd943eb63e8d3a23fb"
+  },
+  {
+    "q": 89,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:9affd5a8dd9c74a136b304f8"
+  },
+  {
+    "q": 90,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0201"
+    ],
+    "site_id": "bd09:5bd4d94e6d90cc87e53b6dca"
+  },
+  {
+    "q": 91,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0193",
+      "sz:pingshan:school:sz_2026_primary_scope_0194",
+      "sz:pingshan:school:sz_2026_primary_scope_0195",
+      "sz:pingshan:school:sz_2026_primary_scope_0196",
+      "sz:pingshan:school:sz_2026_primary_scope_0197"
+    ],
+    "site_id": "bd09:1ecab2ea8cf053ef73cc3225"
+  },
+  {
+    "q": 92,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:e9f3c16d47de49d5442a03b9"
+  },
+  {
+    "q": 93,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:ffdb2d3887891b51160873bd"
+  },
+  {
+    "q": 94,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0174",
+      "sz:pingshan:school:sz_2026_primary_scope_0175",
+      "sz:pingshan:school:sz_2026_primary_scope_0176"
+    ],
+    "site_id": "bd09:51b447509fe7a941d9283a42"
+  },
+  {
+    "q": 95,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0201"
+    ],
+    "site_id": "bd09:19b0fb97a4970ecf2773e17d"
+  },
+  {
+    "q": 96,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:022efa34388fdfc49e76e2aa"
+  },
+  {
+    "q": 97,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0197",
+      "sz:pingshan:school:sz_2026_primary_scope_0200"
+    ],
+    "site_id": "bd09:b0ff3746ae854bb571ee275d"
+  },
+  {
+    "q": 98,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0172",
+      "sz:pingshan:school:sz_2026_primary_scope_0173"
+    ],
+    "site_id": "bd09:fff1df8616ee5039e876a6a0"
+  },
+  {
+    "q": 99,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:cf4a5247168b9c50871e1435"
+  },
+  {
+    "q": 100,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:68ac0f83bd27fbcbdd3b9e7b"
+  },
+  {
+    "q": 101,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0171",
+      "sz:pingshan:school:sz_2026_primary_scope_0172"
+    ],
+    "site_id": "bd09:28e6e03ccd888f413062d52a"
+  },
+  {
+    "q": 102,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:92bce31b3244b0260dbae199"
+  },
+  {
+    "q": 103,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0172",
+      "sz:pingshan:school:sz_2026_primary_scope_0173"
+    ],
+    "site_id": "bd09:c70d1701387f692b27e9263c"
+  },
+  {
+    "q": 104,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:b0ecbbed06c6f4c911ceeb59"
+  },
+  {
+    "q": 105,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0189",
+      "sz:pingshan:school:sz_2026_primary_scope_0190",
+      "sz:pingshan:school:sz_2026_primary_scope_0191"
+    ],
+    "site_id": "bd09:b9a2d4f91c8659c5d9edccf4"
+  },
+  {
+    "q": 106,
+    "schools": [
+      "sz:pingshan:school:sz_2026_primary_scope_0184",
+      "sz:pingshan:school:sz_2026_primary_scope_0185",
+      "sz:pingshan:school:sz_2026_primary_scope_0186"
+    ],
+    "site_id": "bd09:4445447f4ae7095e99bf9226"
+  }
+]

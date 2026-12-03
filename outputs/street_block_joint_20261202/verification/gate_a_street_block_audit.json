@@ -1,0 +1,14 @@
+{
+  "schema": "street_block_joint_gate_a_audit_v1",
+  "audited_utc": "2026-12-02T01:54:27Z",
+  "passed": true,
+  "issues": [],
+  "stage1_seal_sha256": "91475684639beee78b99ba3bf7f4df6a1b05c37e59f97eb5c13d7a85c4cfc4cb",
+  "contract_sha256": "455ea5e599406fa1132cacca22d7b952c8f06f1cc3695742b223e08ad5eb0390",
+  "opened_files_checked": 138,
+  "checkpoints_verified": 36,
+  "max_reload_err": 0.0,
+  "per_fold_source_supervision_isolation": true,
+  "zero_policy_and_empty_violations": true,
+  "stage1_elapsed_sec": 1001.69
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "policy_road_3city_v2_gate_a_audit_v1",
+  "audited_utc": "2026-12-02T13:09:20Z",
+  "passed": true,
+  "issues": [],
+  "stage1_seal_sha256": "1de6ce56c605cb6e76d38cf3773dbbb13f8c86e067ff5185b46fb16853043275",
+  "contract_sha256": "2912c6ed70a8d35e2d72acebdda02f209e5045e7f359a626aed9521b4953aec9",
+  "opened_files_checked": 153,
+  "checkpoints_verified": 36,
+  "max_reload_err": 0.0,
+  "per_fold_source_supervision_isolation": true,
+  "zero_policy_and_empty_violations": true,
+  "stage1_elapsed_sec": 1127.27
+}

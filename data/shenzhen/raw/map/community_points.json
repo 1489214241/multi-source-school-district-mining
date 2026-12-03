@@ -1,0 +1,5480 @@
+{
+  "龙华区": {
+    "points": [
+      {
+        "uid": "047f9aec990ae2a47ab55cb9",
+        "name": "黎光社区居委会",
+        "address": "深圳市龙华区黎光新围199号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.042633,
+          22.761259
+        ],
+        "coordinates_wgs84": [
+          114.03104255728418,
+          22.75810415627875
+        ],
+        "role_priority": 0,
+        "source_query": "黎光社区",
+        "api_rank": 1,
+        "policy_names": [
+          "黎光社区"
+        ]
+      },
+      {
+        "uid": "0767e909de48af9f2dfaa745",
+        "name": "龙平社区居民委员会",
+        "address": "广东省深圳市龙华区和平路",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.017064,
+          22.648778
+        ],
+        "coordinates_wgs84": [
+          114.00562448356554,
+          22.645327162907332
+        ],
+        "role_priority": 0,
+        "source_query": "龙平社区",
+        "api_rank": 4,
+        "policy_names": [
+          "龙平社区"
+        ]
+      },
+      {
+        "uid": "1df0e13104727b1aa8175acd",
+        "name": "龙胜社区居委会",
+        "address": "广东省深圳市龙华区工业西路191号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.01895,
+          22.661876
+        ],
+        "coordinates_wgs84": [
+          114.00750160961483,
+          22.658436046143787
+        ],
+        "role_priority": 0,
+        "source_query": "龙胜社区居委会",
+        "api_rank": 0,
+        "policy_names": [
+          "龙胜社区居委会"
+        ]
+      },
+      {
+        "uid": "24076ed79d7f68d743afe65e",
+        "name": "黄麻埔社区居民委员会",
+        "address": "广东省深圳市龙华区美宝路79号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.012743,
+          22.694102
+        ],
+        "coordinates_wgs84": [
+          114.0012918784463,
+          22.690616083294728
+        ],
+        "role_priority": 0,
+        "source_query": "大浪社区黄麻埔居委会",
+        "api_rank": 1,
+        "policy_names": [
+          "大浪社区黄麻埔居委会"
+        ]
+      },
+      {
+        "uid": "24a8caecb4aced4c744ff1c7",
+        "name": "下岭排社区居民委员会",
+        "address": "深圳市龙华区新岭路19号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.008469,
+          22.696536
+        ],
+        "coordinates_wgs84": [
+          113.9970295738511,
+          22.693045680639756
+        ],
+        "role_priority": 0,
+        "source_query": "大浪社区下岭排居委会",
+        "api_rank": 0,
+        "policy_names": [
+          "大浪社区下岭排居委会"
+        ]
+      },
+      {
+        "uid": "264c43d594164144593ac879",
+        "name": "鹊山社区居民委员会",
+        "address": "广东省深圳市龙华区鹊山新村35号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.01157,
+          22.664505
+        ],
+        "coordinates_wgs84": [
+          114.00015059295426,
+          22.66102840041191
+        ],
+        "role_priority": 0,
+        "source_query": "高峰社区鹊山居委会",
+        "api_rank": 0,
+        "policy_names": [
+          "高峰社区鹊山居委会"
+        ]
+      },
+      {
+        "uid": "29ca13b6baae8410bea24018",
+        "name": "茜坑社区居委会",
+        "address": "广东省深圳市龙华区茜坑路88号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.038533,
+          22.704547
+        ],
+        "coordinates_wgs84": [
+          114.02693921298969,
+          22.701341894509845
+        ],
+        "role_priority": 0,
+        "source_query": "茜坑社区",
+        "api_rank": 11,
+        "policy_names": [
+          "茜坑社区"
+        ]
+      },
+      {
+        "uid": "363cfcb5a02d23988f55ecba",
+        "name": "赖屋山居委会",
+        "address": "深圳市龙华区赖屋东区四路赖屋山东区60号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.000625,
+          22.679282
+        ],
+        "coordinates_wgs84": [
+          113.98922046732517,
+          22.675837001326467
+        ],
+        "role_priority": 0,
+        "source_query": "赖屋山社区居委会",
+        "api_rank": 0,
+        "policy_names": [
+          "赖屋山社区居委会"
+        ]
+      },
+      {
+        "uid": "4347be57a03d40c62cb96d1a",
+        "name": "桔塘社区居民委员会",
+        "address": "广东省深圳市龙华区福城街道桔坑路与观光路交叉口东北150米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.029952,
+          22.737433
+        ],
+        "coordinates_wgs84": [
+          114.0184135917958,
+          22.73409305858456
+        ],
+        "role_priority": 0,
+        "source_query": "桔塘社区",
+        "api_rank": 4,
+        "policy_names": [
+          "桔塘社区"
+        ]
+      },
+      {
+        "uid": "6575f2dccba8db3a4d776e02",
+        "name": "深圳市大浪街道上横朗社区居民委员会",
+        "address": "深圳市龙华区华辉路6号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          113.989594,
+          22.686478
+        ],
+        "coordinates_wgs84": [
+          113.97818664787606,
+          22.683171464947076
+        ],
+        "role_priority": 0,
+        "source_query": "上横朗社区居委会",
+        "api_rank": 0,
+        "policy_names": [
+          "上横朗社区居委会"
+        ]
+      },
+      {
+        "uid": "6e71601cc200dbaf774ff1b1",
+        "name": "兴富社区居民委员会",
+        "address": "广东省深圳市龙华区福城街道金湖湾23号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.02027,
+          22.741986
+        ],
+        "coordinates_wgs84": [
+          114.00878761958921,
+          22.738532127455162
+        ],
+        "role_priority": 0,
+        "source_query": "兴富社区",
+        "api_rank": 2,
+        "policy_names": [
+          "兴富社区"
+        ]
+      },
+      {
+        "uid": "70a705201afced7661685877",
+        "name": "广培社区居民委员会",
+        "address": "广东省深圳市龙华区牛湖新兴街10号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.092466,
+          22.735737
+        ],
+        "coordinates_wgs84": [
+          114.08080034594497,
+          22.732459586240992
+        ],
+        "role_priority": 0,
+        "source_query": "广培社区",
+        "api_rank": 4,
+        "policy_names": [
+          "广培社区"
+        ]
+      },
+      {
+        "uid": "735e6ec1b3733a565a3ac8ee",
+        "name": "罗屋围社区居委会",
+        "address": "深圳市龙华区观天路瑞信恒业壹园东侧约80米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.017728,
+          22.692422
+        ],
+        "coordinates_wgs84": [
+          114.00625819861114,
+          22.688961079977148
+        ],
+        "role_priority": 0,
+        "source_query": "大浪社区罗屋围居委会",
+        "api_rank": 1,
+        "policy_names": [
+          "大浪社区罗屋围居委会"
+        ]
+      },
+      {
+        "uid": "76e054f5655a585d0869d9f1",
+        "name": "四和社区居民委员会",
+        "address": "深圳市龙华区程泱花园3栋2楼",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.04674,
+          22.708072
+        ],
+        "coordinates_wgs84": [
+          114.03509941729756,
+          22.70498247310315
+        ],
+        "role_priority": 0,
+        "source_query": "四和社区",
+        "api_rank": 2,
+        "policy_names": [
+          "四和社区"
+        ]
+      },
+      {
+        "uid": "7f2158e8c29d223cfea7787f",
+        "name": "鹭湖社区居民委员会",
+        "address": "广东省深圳市龙华区求知二路99号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.072433,
+          22.698611
+        ],
+        "coordinates_wgs84": [
+          114.06072905755445,
+          22.69562177518381
+        ],
+        "role_priority": 0,
+        "source_query": "鹭湖社区",
+        "api_rank": 2,
+        "policy_names": [
+          "鹭湖社区"
+        ]
+      },
+      {
+        "uid": "82a2381f0469e4c59e95de98",
+        "name": "浪口社区居民委员会",
+        "address": "龙华区青年梦工场11栋8楼(华明路北)",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.022611,
+          22.685579
+        ],
+        "coordinates_wgs84": [
+          114.011124968215,
+          22.682163713804268
+        ],
+        "role_priority": 0,
+        "source_query": "浪口社区居委会",
+        "api_rank": 0,
+        "policy_names": [
+          "浪口社区居委会"
+        ]
+      },
+      {
+        "uid": "895b91b514f57037130daaa6",
+        "name": "松元厦社区居民委员会",
+        "address": "深圳市龙华区向西新围114号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.075799,
+          22.725836
+        ],
+        "coordinates_wgs84": [
+          114.06408954612424,
+          22.722809804875002
+        ],
+        "role_priority": 0,
+        "source_query": "松元厦社区",
+        "api_rank": 1,
+        "policy_names": [
+          "松元厦社区"
+        ]
+      },
+      {
+        "uid": "a673b818a1d595461811d5e7",
+        "name": "赤岭头社区居委会",
+        "address": "深圳市龙华区赤岭路羊台新村东北侧约60米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.015448,
+          22.656313
+        ],
+        "coordinates_wgs84": [
+          114.00401627142953,
+          22.65285164699394
+        ],
+        "role_priority": 0,
+        "source_query": "高峰社区赤岭头居委会",
+        "api_rank": 1,
+        "policy_names": [
+          "高峰社区赤岭头居委会"
+        ]
+      },
+      {
+        "uid": "ae13ba88059963fd15a190b3",
+        "name": "福安社区居民委员会",
+        "address": "深圳市龙华区福庆路1号福安雅园11栋外围",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.038097,
+          22.726513
+        ],
+        "coordinates_wgs84": [
+          114.02650376925973,
+          22.72329525565804
+        ],
+        "role_priority": 0,
+        "source_query": "丹湖社区福安居委会",
+        "api_rank": 2,
+        "policy_names": [
+          "丹湖社区福安居委会"
+        ]
+      },
+      {
+        "uid": "afc0a41769a193141329356e",
+        "name": "丹湖社区居民委员会",
+        "address": "深圳市龙华区福民丹坑新村北3栋二楼",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.04943,
+          22.720617
+        ],
+        "coordinates_wgs84": [
+          114.03777435606405,
+          22.71755673670964
+        ],
+        "role_priority": 0,
+        "source_query": "丹湖社区",
+        "api_rank": 2,
+        "policy_names": [
+          "丹湖社区",
+          "丹湖社区丹湖居委会"
+        ]
+      },
+      {
+        "uid": "bb599719afed1d2efbf0cb12",
+        "name": "章阁社区居民委员会",
+        "address": "广东省深圳市龙华区志扬路7-6",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.02298,
+          22.750004
+        ],
+        "coordinates_wgs84": [
+          114.01149166940615,
+          22.746575759160994
+        ],
+        "role_priority": 0,
+        "source_query": "章阁社区",
+        "api_rank": 10,
+        "policy_names": [
+          "章阁社区"
+        ]
+      },
+      {
+        "uid": "c68cb4793953057d441a32b1",
+        "name": "大和社区居民委员会",
+        "address": "广东省深圳市龙华区大和村98号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.056843,
+          22.700634
+        ],
+        "coordinates_wgs84": [
+          114.0451639284241,
+          22.697647778046555
+        ],
+        "role_priority": 0,
+        "source_query": "大和社区",
+        "api_rank": 3,
+        "policy_names": [
+          "大和社区"
+        ]
+      },
+      {
+        "uid": "c7a931a9bdbbee792fb90872",
+        "name": "上岭排社区居民委员会",
+        "address": "广东省深圳市龙华区新岭路8号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.008731,
+          22.696706
+        ],
+        "coordinates_wgs84": [
+          113.99729065124102,
+          22.693215331591038
+        ],
+        "role_priority": 0,
+        "source_query": "大浪社区上岭排居委会",
+        "api_rank": 0,
+        "policy_names": [
+          "大浪社区上岭排居委会"
+        ]
+      },
+      {
+        "uid": "ce475cf14696fec575e5b62a",
+        "name": "大水田社区居民委员会",
+        "address": "深圳市龙华区环观南路宝湖农贸市场(裕新路店)西北侧约240米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.102919,
+          22.742965
+        ],
+        "coordinates_wgs84": [
+          114.09129808011514,
+          22.739496582473443
+        ],
+        "role_priority": 0,
+        "source_query": "大水田社区",
+        "api_rank": 9,
+        "policy_names": [
+          "大水田社区"
+        ]
+      },
+      {
+        "uid": "da588564cd6a0ddf16c905fe",
+        "name": "悦兴围社区居民委员会",
+        "address": "深圳市龙华区悦兴路31号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.042301,
+          22.716218
+        ],
+        "coordinates_wgs84": [
+          114.03068175984977,
+          22.713064988314567
+        ],
+        "role_priority": 0,
+        "source_query": "福民社区悦兴围居委会",
+        "api_rank": 0,
+        "policy_names": [
+          "福民社区悦兴围居委会"
+        ]
+      },
+      {
+        "uid": "ed8116ec7707bb55912ca37f",
+        "name": "水围社区居委会",
+        "address": "深圳市龙华区水围新村107栋",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.009296,
+          22.690283
+        ],
+        "coordinates_wgs84": [
+          113.99786040462149,
+          22.686794727304434
+        ],
+        "role_priority": 0,
+        "source_query": "水围社区居委会",
+        "api_rank": 0,
+        "policy_names": [
+          "水围社区居委会"
+        ]
+      },
+      {
+        "uid": "ee2124c0fd5c2a8f1ef74dc2",
+        "name": "桂花社区居民委员会",
+        "address": "广东省深圳市龙华区观澜街道怡心街24号101",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.062182,
+          22.729518
+        ],
+        "coordinates_wgs84": [
+          114.05048449375334,
+          22.72654644108592
+        ],
+        "role_priority": 0,
+        "source_query": "桂花社区",
+        "api_rank": 17,
+        "policy_names": [
+          "桂花社区"
+        ]
+      },
+      {
+        "uid": "05a02269bedee20690114c74",
+        "name": "新源社区党群服务中心",
+        "address": "广东省深圳市龙华区团和路深圳市龙华区教科院附属小学东北侧",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.093825,
+          22.706471
+        ],
+        "coordinates_wgs84": [
+          114.08215876319618,
+          22.7031752742184
+        ],
+        "role_priority": 1,
+        "source_query": "新源社区",
+        "api_rank": 2,
+        "policy_names": [
+          "新源社区"
+        ]
+      },
+      {
+        "uid": "188923f78b0b2fbd9ff779ac",
+        "name": "观城社区党群服务中心",
+        "address": "深圳市龙华区观湖街道环观中路58号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.06566,
+          22.708623
+        ],
+        "coordinates_wgs84": [
+          114.05395411710441,
+          22.705658057260298
+        ],
+        "role_priority": 1,
+        "source_query": "观城社区",
+        "api_rank": 9,
+        "policy_names": [
+          "观城社区"
+        ]
+      },
+      {
+        "uid": "2b13f43eb165da8e4d55475b",
+        "name": "樟坑径社区党群服务中心",
+        "address": "广东省深圳市龙华区宝业路169号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.085702,
+          22.688795
+        ],
+        "coordinates_wgs84": [
+          114.07402631148673,
+          22.68564942476304
+        ],
+        "role_priority": 1,
+        "source_query": "樟坑径社区",
+        "api_rank": 2,
+        "policy_names": [
+          "樟坑径社区"
+        ]
+      },
+      {
+        "uid": "39b83161f870d2468d77276d",
+        "name": "大富社区党群服务中心",
+        "address": "广东省深圳市龙华区桂月路314号(乐博幼儿园旁边)",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.046697,
+          22.753388
+        ],
+        "coordinates_wgs84": [
+          114.03507891303765,
+          22.750289937664526
+        ],
+        "role_priority": 1,
+        "source_query": "大富社区",
+        "api_rank": 1,
+        "policy_names": [
+          "大富社区"
+        ]
+      },
+      {
+        "uid": "3e394bcb9ed8e38df72310b5",
+        "name": "库坑社区党群服务中心",
+        "address": "广东省深圳市龙华区观澜街道平安路63号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.050488,
+          22.742077
+        ],
+        "coordinates_wgs84": [
+          114.03884104805059,
+          22.739025397363626
+        ],
+        "role_priority": 1,
+        "source_query": "库坑社区",
+        "api_rank": 5,
+        "policy_names": [
+          "库坑社区"
+        ]
+      },
+      {
+        "uid": "4c1f225e9d3c33c3c7f02552",
+        "name": "陶元社区党群服务中心",
+        "address": "深圳市龙华区云峰路金东源百货东南门南侧约50米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.007616,
+          22.66056
+        ],
+        "coordinates_wgs84": [
+          113.99621044235144,
+          22.657085067407245
+        ],
+        "role_priority": 1,
+        "source_query": "陶元社区居委会",
+        "api_rank": 1,
+        "policy_names": [
+          "陶元社区居委会"
+        ]
+      },
+      {
+        "uid": "597d0ec694de9fc0d6b74e0a",
+        "name": "樟溪社区党群服务中心",
+        "address": "广东省深圳市龙华区观湖街道鹏瑞颐璟府",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.078653,
+          22.68755
+        ],
+        "coordinates_wgs84": [
+          114.06696465215654,
+          22.684505558017747
+        ],
+        "role_priority": 1,
+        "source_query": "樟溪社区",
+        "api_rank": 1,
+        "policy_names": [
+          "樟溪社区"
+        ]
+      },
+      {
+        "uid": "59b4bdff505f971b882fb5fa",
+        "name": "润城社区党群服务中心",
+        "address": "广东省深圳市龙华区观湖街道大和路1号招商澜园小区7栋1楼",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.053063,
+          22.690779
+        ],
+        "coordinates_wgs84": [
+          114.04140751623011,
+          22.687767157926302
+        ],
+        "role_priority": 1,
+        "source_query": "润城社区",
+        "api_rank": 2,
+        "policy_names": [
+          "润城社区"
+        ]
+      },
+      {
+        "uid": "6a5023de7d2e38507402692e",
+        "name": "福民社区党群服务中心",
+        "address": "广东省深圳市龙华区悦兴路186号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.038959,
+          22.717258
+        ],
+        "coordinates_wgs84": [
+          114.0273585652537,
+          22.71405526660536
+        ],
+        "role_priority": 1,
+        "source_query": "福民社区",
+        "api_rank": 1,
+        "policy_names": [
+          "福民社区"
+        ]
+      },
+      {
+        "uid": "6fbebf65d3e9a38c2b02e1a5",
+        "name": "君子布社区党群服务中心",
+        "address": "深圳市龙华区环观南路66号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.107936,
+          22.717715
+        ],
+        "coordinates_wgs84": [
+          114.09631879537677,
+          22.714169542672778
+        ],
+        "role_priority": 1,
+        "source_query": "君子布社区",
+        "api_rank": 9,
+        "policy_names": [
+          "君子布社区"
+        ]
+      },
+      {
+        "uid": "c1f13bc37b6bdfc65fbe860b",
+        "name": "大水坑社区党群服务中心",
+        "address": "深圳市龙华区大水坑一村观水南街1号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.013092,
+          22.736356
+        ],
+        "coordinates_wgs84": [
+          114.00163557171633,
+          22.732859397808458
+        ],
+        "role_priority": 1,
+        "source_query": "大水坑社区",
+        "api_rank": 4,
+        "policy_names": [
+          "大水坑社区"
+        ]
+      },
+      {
+        "uid": "d487049123345569d6b74e64",
+        "name": "桂香社区党群服务中心",
+        "address": "深圳市龙华区观光路1228号爱心家园4栋2楼",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.052173,
+          22.737911
+        ],
+        "coordinates_wgs84": [
+          114.0405148623126,
+          22.73487732003906
+        ],
+        "role_priority": 1,
+        "source_query": "桂香社区",
+        "api_rank": 1,
+        "policy_names": [
+          "桂香社区"
+        ]
+      },
+      {
+        "uid": "e36fe88a8e419b1ccd04ef7f",
+        "name": "新澜社区党群服务中心",
+        "address": "深圳市龙华区布新路松泰科技园西侧约50米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.046365,
+          22.730209
+        ],
+        "coordinates_wgs84": [
+          114.03472835973483,
+          22.727109222683772
+        ],
+        "role_priority": 1,
+        "source_query": "新澜社区",
+        "api_rank": 2,
+        "policy_names": [
+          "新澜社区"
+        ]
+      },
+      {
+        "uid": "fcc5a95e84e9a1cb2fe67baf",
+        "name": "新和社区党群服务中心",
+        "address": "深圳市龙华区观澜大道115号龙光玖誉府",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.046369,
+          22.704734
+        ],
+        "coordinates_wgs84": [
+          114.03473216995637,
+          22.701640863115355
+        ],
+        "role_priority": 1,
+        "source_query": "新和社区",
+        "api_rank": 2,
+        "policy_names": [
+          "新和社区"
+        ]
+      },
+      {
+        "uid": "1562dd514874ddc70c0a70ed",
+        "name": "牛湖社区工作站",
+        "address": "广东省深圳市龙华区牛湖社区牛明路8号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.094338,
+          22.733448
+        ],
+        "coordinates_wgs84": [
+          114.08267702121168,
+          22.730136402470933
+        ],
+        "role_priority": 2,
+        "source_query": "牛湖社区",
+        "api_rank": 9,
+        "policy_names": [
+          "牛湖社区"
+        ]
+      },
+      {
+        "uid": "68c0bba0b69ac48da8f0cdcd",
+        "name": "松轩社区工作站",
+        "address": "广东省深圳市龙华区观湖街道锦绣科学园10栋2楼",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.080187,
+          22.714355
+        ],
+        "coordinates_wgs84": [
+          114.06848119290635,
+          22.711280877278643
+        ],
+        "role_priority": 2,
+        "source_query": "松轩社区",
+        "api_rank": 2,
+        "policy_names": [
+          "松轩社区"
+        ]
+      },
+      {
+        "uid": "a1c58e4c9cc81eb0714b874c",
+        "name": "下早社区服务中心",
+        "address": "广东省深圳市龙华区龙观西路60号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.013797,
+          22.66434
+        ],
+        "coordinates_wgs84": [
+          114.00236952928837,
+          22.660869394537105
+        ],
+        "role_priority": 2,
+        "source_query": "高峰社区下早居委会",
+        "api_rank": 17,
+        "policy_names": [
+          "高峰社区下早居委会"
+        ]
+      },
+      {
+        "uid": "a4343868b986533fca09f06c",
+        "name": "观湖街道新田社区工作站",
+        "address": "广东省深圳市龙华区观湖街道新田社区创新工业园18号(君子嘉园西侧)",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.092691,
+          22.70401
+        ],
+        "coordinates_wgs84": [
+          114.08102237472602,
+          22.700736046451464
+        ],
+        "role_priority": 2,
+        "source_query": "新田社区",
+        "api_rank": 3,
+        "policy_names": [
+          "新田社区"
+        ],
+        "alternative_offices": [
+          {
+            "uid": "125389a5d0a37a712bb97cc1",
+            "name": "新田居民委员会",
+            "address": "广东省深圳市龙华区新樟路85号",
+            "district": "龙华区",
+            "coordinates_bd09": [
+              114.097309,
+              22.703793
+            ],
+            "coordinates_wgs84": [
+              114.08565694164622,
+              22.700433780565046
+            ],
+            "policy_names": [],
+            "role_priority": 0,
+            "distance_from_selected_m": 477.7027573370543
+          }
+        ]
+      },
+      {
+        "uid": "ea1ef526b1487bd6e507386c",
+        "name": "同胜社区工作站",
+        "address": "深圳市龙华区华繁路同胜文化广场北侧",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          113.996879,
+          22.683585
+        ],
+        "coordinates_wgs84": [
+          113.98547389523725,
+          22.68017568464643
+        ],
+        "role_priority": 2,
+        "source_query": "同胜社区居委会",
+        "api_rank": 7,
+        "policy_names": [
+          "同胜社区居委会"
+        ]
+      },
+      {
+        "uid": "fe0fd85b7161ea4b08f5ebdb",
+        "name": "九龙山社区工作站",
+        "address": "深圳市龙华区桔荣路溢佳科技园东南侧约150米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.03239,
+          22.730085
+        ],
+        "coordinates_wgs84": [
+          114.02083196768079,
+          22.726780974276547
+        ],
+        "role_priority": 2,
+        "source_query": "九龙山社区",
+        "api_rank": 1,
+        "policy_names": [
+          "九龙山社区"
+        ]
+      },
+      {
+        "uid": "0b5f93ec4a7a118951e5c586",
+        "name": "上早社区",
+        "address": "广东省深圳市龙华区大浪街道",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.015095,
+          22.661836
+        ],
+        "coordinates_wgs84": [
+          114.00366347298682,
+          22.658371581813473
+        ],
+        "role_priority": 4,
+        "source_query": "高峰社区上早居委会",
+        "api_rank": 10,
+        "policy_names": [
+          "高峰社区上早居委会"
+        ]
+      },
+      {
+        "uid": "2053b9111c2a5e5bfa42b2e6",
+        "name": "三合社区",
+        "address": "广东省深圳市龙华区大浪街道",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.008147,
+          22.669377
+        ],
+        "coordinates_wgs84": [
+          113.99673537410854,
+          22.6658984574492
+        ],
+        "role_priority": 4,
+        "source_query": "华荣社区三合居委会",
+        "api_rank": 17,
+        "policy_names": [
+          "华荣社区三合居委会"
+        ]
+      },
+      {
+        "uid": "28cbf73dbefcbb6616948e5d",
+        "name": "谭罗社区",
+        "address": "广东省深圳市龙华区大浪街道",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.001897,
+          22.672686
+        ],
+        "coordinates_wgs84": [
+          113.99049675546767,
+          22.669233678704018
+        ],
+        "role_priority": 4,
+        "source_query": "华荣社区谭罗居委会",
+        "api_rank": 1,
+        "policy_names": [
+          "华荣社区谭罗居委会"
+        ]
+      },
+      {
+        "uid": "99949800a415e529c7f02512",
+        "name": "新围社区",
+        "address": "广东省深圳市龙华区大浪街道",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.002128,
+          22.69698
+        ],
+        "coordinates_wgs84": [
+          113.99070268189037,
+          22.69351569315083
+        ],
+        "role_priority": 4,
+        "source_query": "新石社区新围居委会",
+        "api_rank": 4,
+        "policy_names": [
+          "新石社区新围居委会"
+        ],
+        "alternative_offices": [
+          {
+            "uid": "8f148e653c1ce5e515a19033",
+            "name": "新围社区居民委员会",
+            "address": "广东省深圳市龙华区华宁路9号",
+            "district": "龙华区",
+            "coordinates_bd09": [
+              114.002139,
+              22.696951
+            ],
+            "coordinates_wgs84": [
+              113.99071369006263,
+              22.69348662776571
+            ],
+            "policy_names": [],
+            "role_priority": 0,
+            "distance_from_selected_m": 3.414323991646083
+          }
+        ]
+      },
+      {
+        "uid": "9a332ea6ec5a172ac036444d",
+        "name": "石凹社区",
+        "address": "广东省深圳市龙华区大浪街道",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          113.999998,
+          22.703219
+        ],
+        "coordinates_wgs84": [
+          113.9885707550125,
+          22.699769244097514
+        ],
+        "role_priority": 4,
+        "source_query": "新石社区石凹居委会",
+        "api_rank": 1,
+        "policy_names": [
+          "新石社区石凹居委会"
+        ]
+      },
+      {
+        "uid": "0293230203d24536028972ee",
+        "name": "华城社区居民委员会",
+        "address": "广东省深圳市龙华区民治街道世纪春城一期二栋35号商铺",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.041299,
+          22.633234
+        ],
+        "coordinates_wgs84": [
+          114.0297175831678,
+          22.630090430341046
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "11feccdc0b4b5c65f4e73bee",
+        "name": "翠澜社区居民委员会",
+        "address": "深圳市龙华区观澜街道新澜社区众安街69号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.061866,
+          22.725269
+        ],
+        "coordinates_wgs84": [
+          114.05016706893016,
+          22.722297493154343
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "1870ffe4f1bf5985eae582bb",
+        "name": "深圳市龙华区龙华办事处伍屋村社区居民委员会",
+        "address": "深圳市龙华区伍屋村工业区1号伍屋综合办公楼1层",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.051062,
+          22.661974
+        ],
+        "coordinates_wgs84": [
+          114.03944047519093,
+          22.658953532143656
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "1f01f4573147670528201a2e",
+        "name": "民安社区居委会",
+        "address": "广东省深圳市龙华区溪山美地(梅坂大道南)",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.062182,
+          22.606665
+        ],
+        "coordinates_wgs84": [
+          114.05049112991928,
+          22.603719934094254
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "28e700f1867ba87c095cb31c",
+        "name": "老围社区居民委员会",
+        "address": "深圳市龙华区大浪南路三联河背小区西北侧约30米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.023491,
+          22.676034
+        ],
+        "coordinates_wgs84": [
+          114.01201033121266,
+          22.67263217112374
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "33d5420f5f9fabfd93114ccf",
+        "name": "樟坑社区居民委员会",
+        "address": "深圳市龙华区樟坑一区1号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.04605,
+          22.622251
+        ],
+        "coordinates_wgs84": [
+          114.03443272711985,
+          22.619173750537183
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "3f5aa1585e8e67aac42ba198",
+        "name": "清华社区居民委员会",
+        "address": "深圳市龙华区龙华街道华康路5号悦见誉府3栋一单元一、二楼清华社区居委会",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.048016,
+          22.669184
+        ],
+        "coordinates_wgs84": [
+          114.03640467155138,
+          22.666126434842365
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "48c1ba838776686172455b48",
+        "name": "银华社区居民委员会",
+        "address": "广东深圳市龙华区银泉花园8栋银华社会居委会",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.031537,
+          22.64595
+        ],
+        "coordinates_wgs84": [
+          114.02002070940205,
+          22.642659984367256
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "580d84fb0d7f0d7894ec8426",
+        "name": "民富社区居民委员会",
+        "address": "梅坂大道与民乐立交交叉口东南150米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.056824,
+          22.605585
+        ],
+        "coordinates_wgs84": [
+          114.04514783696895,
+          22.60261711636799
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "5caae7d8738c766e118824d4",
+        "name": "横坑社区居民委员会",
+        "address": "广东省深圳市龙华区观湖街道观城社区横坑河西新村182-1号二楼",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.064116,
+          22.708634
+        ],
+        "coordinates_wgs84": [
+          114.05241268043235,
+          22.705669712752705
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "5dca91b51164ab8abca8228c",
+        "name": "福兴围社区居民委员会",
+        "address": "广东省深圳市龙华区环观中路深圳康城假日酒店东北200米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.078071,
+          22.721827
+        ],
+        "coordinates_wgs84": [
+          114.06636246652656,
+          22.718777152961234
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "6243dde9db10a8f1d7b74ed4",
+        "name": "恒泰社区居民委员会",
+        "address": "广东省深圳市龙华区龙华街道东环一路与民欢路交叉口正地美术馆3层",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.053713,
+          22.648362
+        ],
+        "coordinates_wgs84": [
+          114.04208063342801,
+          22.64536989918704
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "62b90522aa6af5c2be484248",
+        "name": "墩背社区居委会",
+        "address": "广东省深圳市龙华区龙华街道大浪南路253号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.021276,
+          22.677268
+        ],
+        "coordinates_wgs84": [
+          114.00980543666955,
+          22.673842952956516
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "6321991df18b9470220220d8",
+        "name": "华民社区居民委员会居务监督委员会",
+        "address": "深圳市龙华区民兴路世纪春城南侧",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.040882,
+          22.630346
+        ],
+        "coordinates_wgs84": [
+          114.02930028257381,
+          22.627196243430582
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "64dc54cc52235d8928201a2a",
+        "name": "新城社区居民委员会",
+        "address": "深圳市龙华区竹村东区一巷1号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.046212,
+          22.687679
+        ],
+        "coordinates_wgs84": [
+          114.03459165487955,
+          22.68459094833234
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "69fcd6df36b59352ca29156b",
+        "name": "南大富社区居民委员会",
+        "address": "深圳市龙华区河南新村199号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.07475,
+          22.7175
+        ],
+        "coordinates_wgs84": [
+          114.06303794052737,
+          22.71448556257113
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "6cf31d71a7f12bddaeb22a43",
+        "name": "富坑社区居民委员会",
+        "address": "深圳市龙华区库坑中心区1号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.043337,
+          22.744182
+        ],
+        "coordinates_wgs84": [
+          114.03172795271269,
+          22.741039315223833
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "7d7ff7287416c43071210b6d",
+        "name": "丰润社区居民委员会",
+        "address": "广东省深圳市龙华区丰润花园1栋",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.037046,
+          22.648752
+        ],
+        "coordinates_wgs84": [
+          114.02549876171999,
+          22.64554390304553
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "8938d4fee14141baad080f87",
+        "name": "富康社区居民委员会",
+        "address": "广东省深圳市龙华区民欢路7附近",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.053744,
+          22.648272
+        ],
+        "coordinates_wgs84": [
+          114.04211148007383,
+          22.645280182172915
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "8e68c9cc1ce69b2509b93a73",
+        "name": "横岭社区居民委员会",
+        "address": "深圳市龙华区民治街道民新社区民丰路55号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.052599,
+          22.620564
+        ],
+        "coordinates_wgs84": [
+          114.0409495104722,
+          22.61756204847494
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "90f9bb169cae8dbd75e5b640",
+        "name": "陶吓社区居民委员会",
+        "address": "广东省深圳市龙华区福龙路陶吓新村",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.008567,
+          22.653518
+        ],
+        "coordinates_wgs84": [
+          113.99715958174109,
+          22.650043137446062
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "9e4f34e05d8a5fb243ab9a77",
+        "name": "民治社区居委会",
+        "address": "广东省深圳市龙华区民治大道505",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.045513,
+          22.629282
+        ],
+        "coordinates_wgs84": [
+          114.03390519829941,
+          22.62619782853729
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "9ead3d7c6da6f4421b11d5f4",
+        "name": "大坪社区居委会",
+        "address": "广东省深圳市龙华区章企路21号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.062207,
+          22.752101
+        ],
+        "coordinates_wgs84": [
+          114.05052892596363,
+          22.74912695310421
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "9f977e02838e035828b97c29",
+        "name": "龙园社区居委会",
+        "address": "深圳市龙华区花园路花园新村",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.02651,
+          22.667089
+        ],
+        "coordinates_wgs84": [
+          114.0150202818748,
+          22.663726084613717
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "aa49f637fba85f6d4afd3fd5",
+        "name": "华民社区居民委员会",
+        "address": "深圳市龙华区民兴路世纪春城-8号地东侧",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.040664,
+          22.630149
+        ],
+        "coordinates_wgs84": [
+          114.02908332262098,
+          22.626996014235278
+        ],
+        "policy_names": [],
+        "role_priority": 0,
+        "alternative_offices": [
+          {
+            "uid": "fa01e93762829837774ff168",
+            "name": "华民社区居委会",
+            "address": "深圳市龙华区民旺路向南办公楼1层",
+            "district": "龙华区",
+            "coordinates_bd09": [
+              114.043561,
+              22.627706
+            ],
+            "coordinates_wgs84": [
+              114.03196203561409,
+              22.624594922798174
+            ],
+            "policy_names": [],
+            "role_priority": 0,
+            "distance_from_selected_m": 398.1434007735706
+          }
+        ]
+      },
+      {
+        "uid": "aeeb807587b57d614c6d466c",
+        "name": "北站社区居民委员会",
+        "address": "广东省深圳市龙华区民治街道安居瑞龙苑",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.030698,
+          22.624455
+        ],
+        "coordinates_wgs84": [
+          114.01916941286676,
+          22.62115320337418
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "b1136d99e82bb2854e5547ca",
+        "name": "陂新社区居民委员会",
+        "address": "深圳市龙华区桂月路陂老小区",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.047214,
+          22.752752
+        ],
+        "coordinates_wgs84": [
+          114.03559274366735,
+          22.749660618548656
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "bcca7c0e8d9aaeed45e27444",
+        "name": "三合社区居民居委会",
+        "address": "深圳市龙华区华繁路悠山美地家园",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.000187,
+          22.670982
+        ],
+        "coordinates_wgs84": [
+          113.98879067987754,
+          22.66754404496718
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "d81c51388a8467a9931fc991",
+        "name": "民丰社区居民委员会",
+        "address": "广东省深圳市龙华区民乐一区199正西方向50米",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.063536,
+          22.596548
+        ],
+        "coordinates_wgs84": [
+          114.05183998752852,
+          22.59360563873238
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "d9ebedd3ebb37c802afc486e",
+        "name": "新田社区居民委员会居务监督委员会",
+        "address": "深圳市龙华区新樟路吉坑村",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.095007,
+          22.704817
+        ],
+        "coordinates_wgs84": [
+          114.08334591559844,
+          22.70150001536177
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "dc86573a179d424d354aae9a",
+        "name": "锦绣社区居委会",
+        "address": "广东省深圳市龙华区民治街道人民北路锦绣江南一期C2栋6单元113",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.034109,
+          22.642826
+        ],
+        "coordinates_wgs84": [
+          114.02257614311556,
+          22.63957412086516
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "e56bf5e36e2c13390782c219",
+        "name": "荔园社区居民委员会",
+        "address": "广东省深圳市龙华区花园新村51栋",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.026559,
+          22.667077
+        ],
+        "coordinates_wgs84": [
+          114.01506901949011,
+          22.663714705929678
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "ea75514c583bd30ad618b773",
+        "name": "白石龙社区居民委员会",
+        "address": "深圳市龙华区民治街道顺园街龙誉花园外侧5栋2楼",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.041559,
+          22.611837
+        ],
+        "coordinates_wgs84": [
+          114.02995707612476,
+          22.60869676931282
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "eba0e5162a750afe128824e8",
+        "name": "清湖社区居民委员会",
+        "address": "深圳市龙华区清湖东一巷清湖社区新村",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.055294,
+          22.672946
+        ],
+        "coordinates_wgs84": [
+          114.04364823721846,
+          22.669960611572012
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "f046a21fb435a598e856faa0",
+        "name": "民治街道上龙社区居民委员会",
+        "address": "深圳市龙华区布龙路202号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.026746,
+          22.643264
+        ],
+        "coordinates_wgs84": [
+          114.01525549881283,
+          22.639908735436286
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "f24007be32ed61b8cc06a40c",
+        "name": "景华社区居民委员会",
+        "address": "深圳市龙华区人民路与龙华和平路交叉路口向北约150米(景华新村)",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.030412,
+          22.660197
+        ],
+        "coordinates_wgs84": [
+          114.01890346075159,
+          22.656888451112405
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "f4b73146c7726659dc1e52ce",
+        "name": "上坑社区居民委员会",
+        "address": "深圳市龙华区宝业路32号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.085766,
+          22.688836
+        ],
+        "coordinates_wgs84": [
+          114.07409043188801,
+          22.68568936835094
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "f9724460b2734ecac356ac0a",
+        "name": "狮头岭社区居民委员会",
+        "address": "广东省深圳市龙华区龙华街道",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.028651,
+          22.669026
+        ],
+        "coordinates_wgs84": [
+          114.01714803261468,
+          22.665690414557005
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "f9b63dc1e2d5c41e873304d9",
+        "name": "新塘社区居民委员会",
+        "address": "深圳市龙华区洁玉街长城里程家园",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.015445,
+          22.641492
+        ],
+        "coordinates_wgs84": [
+          114.00400882133354,
+          22.63803249036596
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "fd997cc20969fd2038221cfc",
+        "name": "元芬社区居民委员会",
+        "address": "深圳市龙华区元芬路1号",
+        "district": "龙华区",
+        "coordinates_bd09": [
+          114.013601,
+          22.659075
+        ],
+        "coordinates_wgs84": [
+          114.00217618799324,
+          22.655605118932193
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      }
+    ],
+    "policy_queries": 53,
+    "matched_policy_queries": 53,
+    "unresolved_policy_names": [],
+    "note": "Office/area points are uncertain proxies, not administrative boundary polygons; inventory API is not a certified full district register."
+  },
+  "龙岗区": {
+    "points": [
+      {
+        "uid": "02ba2f9c7a22323072455bd6",
+        "name": "五联社区居委会",
+        "address": "广东省深圳市龙岗区连心路42",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.244293,
+          22.755646
+        ],
+        "coordinates_wgs84": [
+          114.23301784910808,
+          22.75212663044608
+        ],
+        "role_priority": 0,
+        "source_query": "五联社区",
+        "api_rank": 6,
+        "policy_names": [
+          "五联社区"
+        ]
+      },
+      {
+        "uid": "08f1f1f57adb81cb89db7381",
+        "name": "龙岗街道龙岗社区居民委员会",
+        "address": "深圳市龙岗区龙岗街道龙岗社区杨田路1-2号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.276343,
+          22.742415
+        ],
+        "coordinates_wgs84": [
+          114.26500913397005,
+          22.739235489906896
+        ],
+        "role_priority": 0,
+        "source_query": "龙岗社区",
+        "api_rank": 9,
+        "policy_names": [
+          "龙岗社区"
+        ]
+      },
+      {
+        "uid": "0cbc27aef48fe92388db7315",
+        "name": "力昌社区居民委员会",
+        "address": "深圳市龙岗区力元路66-1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.133032,
+          22.707213
+        ],
+        "coordinates_wgs84": [
+          114.12147332751846,
+          22.70355245847081
+        ],
+        "role_priority": 0,
+        "source_query": "力昌社区",
+        "api_rank": 1,
+        "policy_names": [
+          "力昌社区"
+        ]
+      },
+      {
+        "uid": "0eeb30dfe4a1ac58373a71ab",
+        "name": "平湖街道新南社区居民委员会",
+        "address": "深圳市龙岗区新南路平湖小学西北侧约280米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.135533,
+          22.698228
+        ],
+        "coordinates_wgs84": [
+          114.12398165182957,
+          22.694591149209057
+        ],
+        "role_priority": 0,
+        "source_query": "新南社区",
+        "api_rank": 16,
+        "policy_names": [
+          "新南社区"
+        ]
+      },
+      {
+        "uid": "13c453e01c32edf907026f2b",
+        "name": "南坑社区南坑居民委员会",
+        "address": "广东省深圳市龙岗区南坑老村四巷1-1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.069515,
+          22.620142
+        ],
+        "coordinates_wgs84": [
+          114.05782333946155,
+          22.617187478951145
+        ],
+        "role_priority": 0,
+        "source_query": "南坑社区",
+        "api_rank": 6,
+        "policy_names": [
+          "南坑社区"
+        ]
+      },
+      {
+        "uid": "1a4d3cd891648439a5da39f1",
+        "name": "宝龙社区居民委员会",
+        "address": "广东省深圳市龙岗区宝龙二路1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.29674,
+          22.690788
+        ],
+        "coordinates_wgs84": [
+          114.28534022608962,
+          22.687905433931192
+        ],
+        "role_priority": 0,
+        "source_query": "宝龙社区",
+        "api_rank": 13,
+        "policy_names": [
+          "宝龙社区"
+        ]
+      },
+      {
+        "uid": "1bf85b25bab32fdaa1a934ea",
+        "name": "新木社区居民委员会",
+        "address": "广东省深圳市龙岗区新木路229号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.138141,
+          22.671831
+        ],
+        "coordinates_wgs84": [
+          114.12661640216605,
+          22.668232275417317
+        ],
+        "role_priority": 0,
+        "source_query": "新木社区",
+        "api_rank": 3,
+        "policy_names": [
+          "新木社区"
+        ]
+      },
+      {
+        "uid": "1e42be0faa0a2731932ca3b4",
+        "name": "良安田社区居民委员会",
+        "address": "深圳市龙岗区爱良路22号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.155537,
+          22.672749
+        ],
+        "coordinates_wgs84": [
+          114.14399713264203,
+          22.66943715021188
+        ],
+        "role_priority": 0,
+        "source_query": "良安田社区",
+        "api_rank": 9,
+        "policy_names": [
+          "良安田社区"
+        ]
+      },
+      {
+        "uid": "1edc3ce93443306f4f3a59c3",
+        "name": "厦村社区居民委员会",
+        "address": "深圳市龙岗区桂新三路2号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.17226,
+          22.615412
+        ],
+        "coordinates_wgs84": [
+          114.1606904615199,
+          22.61240439036993
+        ],
+        "role_priority": 0,
+        "source_query": "厦村社区",
+        "api_rank": 4,
+        "policy_names": [
+          "厦村社区"
+        ]
+      },
+      {
+        "uid": "1ef3e10acdcbc90bfa0cad96",
+        "name": "南新社区居民委员会",
+        "address": "布沙路140-1-5号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.153434,
+          22.613031
+        ],
+        "coordinates_wgs84": [
+          114.14187549854016,
+          22.609684754132765
+        ],
+        "role_priority": 0,
+        "source_query": "南新社区",
+        "api_rank": 14,
+        "policy_names": [
+          "南新社区"
+        ]
+      },
+      {
+        "uid": "251374c9b3f5dd41a01de98d",
+        "name": "三联社区居委会",
+        "address": "广东省深圳市龙岗区联布北路1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.123539,
+          22.631267
+        ],
+        "coordinates_wgs84": [
+          114.11199656663213,
+          22.62760476081527
+        ],
+        "role_priority": 0,
+        "source_query": "三联社区",
+        "api_rank": 1,
+        "policy_names": [
+          "三联社区"
+        ]
+      },
+      {
+        "uid": "2cc3c8e885c546a84d2fdfe5",
+        "name": "龙西社区居民委员会",
+        "address": "广东省深圳市龙岗区龙西中路140号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.255726,
+          22.752895
+        ],
+        "coordinates_wgs84": [
+          114.24445342863615,
+          22.749417620331368
+        ],
+        "role_priority": 0,
+        "source_query": "龙西社区",
+        "api_rank": 8,
+        "policy_names": [
+          "龙西社区"
+        ]
+      },
+      {
+        "uid": "341845cf78b3051f5fbe86d4",
+        "name": "罗岗社区居民委员会",
+        "address": "广东省深圳市龙岗区信鸽路32号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.133594,
+          22.598372
+        ],
+        "coordinates_wgs84": [
+          114.12204051617128,
+          22.594736962984832
+        ],
+        "role_priority": 0,
+        "source_query": "罗岗社区",
+        "api_rank": 1,
+        "policy_names": [
+          "罗岗社区"
+        ]
+      },
+      {
+        "uid": "373d44de99f8b42cdf1e525d",
+        "name": "南联社区居民委员会",
+        "address": "广东省深圳市龙岗区南联路34-2号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.270172,
+          22.729744
+        ],
+        "coordinates_wgs84": [
+          114.2588487575648,
+          22.72646013179479
+        ],
+        "role_priority": 0,
+        "source_query": "南联社区",
+        "api_rank": 6,
+        "policy_names": [
+          "南联社区"
+        ]
+      },
+      {
+        "uid": "42b5f042f5dec22d715e801d",
+        "name": "嶂背社区居委会",
+        "address": "深圳市龙岗区创业六路恒岳公寓西北侧约120米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.258532,
+          22.696027
+        ],
+        "coordinates_wgs84": [
+          114.24724304286896,
+          22.69258917869686
+        ],
+        "role_priority": 0,
+        "source_query": "嶂背社区",
+        "api_rank": 2,
+        "policy_names": [
+          "嶂背社区"
+        ]
+      },
+      {
+        "uid": "43ba893c745231972b201ad7",
+        "name": "下李朗社区居民委员会",
+        "address": "深圳市龙岗区下李朗北路1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.141688,
+          22.645172
+        ],
+        "coordinates_wgs84": [
+          114.13016721833971,
+          22.641624641608598
+        ],
+        "role_priority": 0,
+        "source_query": "下李朗社区",
+        "api_rank": 11,
+        "policy_names": [
+          "下李朗社区"
+        ]
+      },
+      {
+        "uid": "44909aa8f703fa41f90cad54",
+        "name": "宝岭社区居民委员会",
+        "address": "广东省深圳市龙岗区南湾街道中翠路布吉高级中学西50米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.14804,
+          22.615893
+        ],
+        "coordinates_wgs84": [
+          114.13648962664485,
+          22.612446808317685
+        ],
+        "role_priority": 0,
+        "source_query": "宝岭社区",
+        "api_rank": 3,
+        "policy_names": [
+          "宝岭社区"
+        ]
+      },
+      {
+        "uid": "450aa37c2dfcd5d7fbf0cb8c",
+        "name": "国展社区居民委员会",
+        "address": "广东省深圳市龙岗区湖南路46号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.127705,
+          22.604572
+        ],
+        "coordinates_wgs84": [
+          114.1161478140158,
+          22.60090877574266
+        ],
+        "role_priority": 0,
+        "source_query": "国展社区",
+        "api_rank": 3,
+        "policy_names": [
+          "国展社区"
+        ]
+      },
+      {
+        "uid": "450c0ce0c3044b911fe999ff",
+        "name": "大发埔社区大发埔居民委员会",
+        "address": "深圳市龙岗区大发埔东村六巷15号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.061592,
+          22.635411
+        ],
+        "coordinates_wgs84": [
+          114.04992642908617,
+          22.632464989491698
+        ],
+        "role_priority": 0,
+        "source_query": "大发埔社区",
+        "api_rank": 6,
+        "policy_names": [
+          "大发埔社区"
+        ]
+      },
+      {
+        "uid": "49d7cc40dbd2ee143d9a5ebd",
+        "name": "樟树布社区居委会",
+        "address": "广东省深圳市龙岗区布沙路59号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.163658,
+          22.610333
+        ],
+        "coordinates_wgs84": [
+          114.1520871948223,
+          22.607183677594684
+        ],
+        "role_priority": 0,
+        "source_query": "樟树布社区",
+        "api_rank": 10,
+        "policy_names": [
+          "樟树布社区"
+        ]
+      },
+      {
+        "uid": "5234204da31f9f17047ce8e2",
+        "name": "同德社区居委会",
+        "address": "广东省深圳市龙岗区浪背第六工业区13-1",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.334279,
+          22.739916
+        ],
+        "coordinates_wgs84": [
+          114.3228807388358,
+          22.73669876743946
+        ],
+        "role_priority": 0,
+        "source_query": "同德社区",
+        "api_rank": 5,
+        "policy_names": [
+          "同德社区"
+        ]
+      },
+      {
+        "uid": "5c56edd6b5e87b5ba0d2309a",
+        "name": "龙东社区居民委员会",
+        "address": "深圳市龙岗区金井路33号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.294285,
+          22.726011
+        ],
+        "coordinates_wgs84": [
+          114.28287730480541,
+          22.723095732466223
+        ],
+        "role_priority": 0,
+        "source_query": "龙东社区",
+        "api_rank": 4,
+        "policy_names": [
+          "龙东社区"
+        ]
+      },
+      {
+        "uid": "6835e3a7eae48530e31103e4",
+        "name": "南约社区居委会",
+        "address": "广东省深圳市龙岗区比宝二路83号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.283558,
+          22.697868
+        ],
+        "coordinates_wgs84": [
+          114.27219296192767,
+          22.694820840832552
+        ],
+        "role_priority": 0,
+        "source_query": "南约社区",
+        "api_rank": 4,
+        "policy_names": [
+          "南约社区"
+        ]
+      },
+      {
+        "uid": "6ed3083ae6040ac92b3a9f9d",
+        "name": "南湾街道沙湾社区居民委员会",
+        "address": "深圳市龙岗区兴华路66号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.171339,
+          22.614123
+        ],
+        "coordinates_wgs84": [
+          114.15976826041043,
+          22.61110218280058
+        ],
+        "role_priority": 0,
+        "source_query": "沙湾社区",
+        "api_rank": 2,
+        "policy_names": [
+          "沙湾社区"
+        ]
+      },
+      {
+        "uid": "78bd50f74b30322631870a65",
+        "name": "上木古社区居民委员会",
+        "address": "深圳市龙岗区彩姿南路36号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.125142,
+          22.674532
+        ],
+        "coordinates_wgs84": [
+          114.11360546479283,
+          22.67085994031613
+        ],
+        "role_priority": 0,
+        "source_query": "上木古社区",
+        "api_rank": 3,
+        "policy_names": [
+          "上木古社区"
+        ]
+      },
+      {
+        "uid": "7ae6d064cdcbd3c3d8131890",
+        "name": "茂业社区居民委员会",
+        "address": "广东省深圳市龙岗区布吉深圳百合医院(龙岗大道西)",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.143123,
+          22.624109
+        ],
+        "coordinates_wgs84": [
+          114.13158419055694,
+          22.620582557472783
+        ],
+        "role_priority": 0,
+        "source_query": "茂业社区",
+        "api_rank": 4,
+        "policy_names": [
+          "茂业社区"
+        ]
+      },
+      {
+        "uid": "80594781b13c49c832870a58",
+        "name": "龙珠社区居民委员会",
+        "address": "广东省深圳市龙岗区京南路80后街花园5楼",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.131528,
+          22.608628
+        ],
+        "coordinates_wgs84": [
+          114.11997663390237,
+          22.604978848485658
+        ],
+        "role_priority": 0,
+        "source_query": "龙珠社区",
+        "api_rank": 4,
+        "policy_names": [
+          "龙珠社区"
+        ]
+      },
+      {
+        "uid": "85e8851224814b48744ff119",
+        "name": "深圳市龙岗区坪地街道六联社区居民委员会",
+        "address": "广东省深圳市龙岗区鹤鸣西路18号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.332845,
+          22.795157
+        ],
+        "coordinates_wgs84": [
+          114.32145692932072,
+          22.791953499324574
+        ],
+        "role_priority": 0,
+        "source_query": "六联社区",
+        "api_rank": 1,
+        "policy_names": [
+          "六联社区"
+        ]
+      },
+      {
+        "uid": "897494880d0f123a4f3a597d",
+        "name": "盛平社区居委会",
+        "address": "广东省深圳市龙岗区龙西东路41号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.262039,
+          22.742803
+        ],
+        "coordinates_wgs84": [
+          114.25074776879849,
+          22.739395246148305
+        ],
+        "role_priority": 0,
+        "source_query": "盛平社区",
+        "api_rank": 2,
+        "policy_names": [
+          "盛平社区"
+        ]
+      },
+      {
+        "uid": "8a44463ee9096fd0d6b74ec2",
+        "name": "平湖社区居民委员会",
+        "address": "广东省深圳市龙岗区高原路1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.148404,
+          22.695611
+        ],
+        "coordinates_wgs84": [
+          114.13684860761443,
+          22.69215501653078
+        ],
+        "role_priority": 0,
+        "source_query": "平湖社区",
+        "api_rank": 8,
+        "policy_names": [
+          "平湖社区"
+        ]
+      },
+      {
+        "uid": "8b4ed646801bfe7ba1046476",
+        "name": "岗头社区居民委员会",
+        "address": "广东省深圳市龙岗区雪岗北路133号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.073667,
+          22.657115
+        ],
+        "coordinates_wgs84": [
+          114.0619976893307,
+          22.65413214013598
+        ],
+        "role_priority": 0,
+        "source_query": "岗头社区",
+        "api_rank": 4,
+        "policy_names": [
+          "岗头社区"
+        ]
+      },
+      {
+        "uid": "9716e1dcab665f5a94ec84da",
+        "name": "水径社区居民委员会",
+        "address": "广东省深圳市龙岗区吉华街道水径社区吉华路237号大坡头综合楼6楼",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.118324,
+          22.619531
+        ],
+        "coordinates_wgs84": [
+          114.10675869921081,
+          22.615892684277608
+        ],
+        "role_priority": 0,
+        "source_query": "水径社区",
+        "api_rank": 6,
+        "policy_names": [
+          "水径社区"
+        ]
+      },
+      {
+        "uid": "999794f2b220a609c16c140f",
+        "name": "横岗街道荷坳社区居民委员会",
+        "address": "深圳市龙岗区荷坳路2号荷坳社区",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.232674,
+          22.683756
+        ],
+        "coordinates_wgs84": [
+          114.2213615507899,
+          22.68032895103815
+        ],
+        "role_priority": 0,
+        "source_query": "荷坳社区",
+        "api_rank": 4,
+        "policy_names": [
+          "荷坳社区"
+        ]
+      },
+      {
+        "uid": "a0026d2a67f7a5f1fda778b6",
+        "name": "中海怡翠社区居委会",
+        "address": "广东省深圳市龙岗区吉华街道中海怡翠社区中海怡翠山庄23栋",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.116097,
+          22.629531
+        ],
+        "coordinates_wgs84": [
+          114.10453513631388,
+          22.625910948553088
+        ],
+        "role_priority": 0,
+        "source_query": "中海怡翠社区",
+        "api_rank": 15,
+        "policy_names": [
+          "中海怡翠社区"
+        ]
+      },
+      {
+        "uid": "a3616dcd641eebfa2fb96d12",
+        "name": "新联社区居民委员会",
+        "address": "深圳市龙岗区太平路29号附近",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.241224,
+          22.707989
+        ],
+        "coordinates_wgs84": [
+          114.22991796159592,
+          22.70448646602642
+        ],
+        "role_priority": 0,
+        "source_query": "新联社区",
+        "api_rank": 4,
+        "policy_names": [
+          "新联社区"
+        ]
+      },
+      {
+        "uid": "a60c51c4e8791b40a8f729f4",
+        "name": "银荷社区居民委员会",
+        "address": "广东省深圳市龙岗区深惠路1150",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.230186,
+          22.677183
+        ],
+        "coordinates_wgs84": [
+          114.21886964602196,
+          22.673787769967465
+        ],
+        "role_priority": 0,
+        "source_query": "银荷社区",
+        "api_rank": 3,
+        "policy_names": [
+          "银荷社区"
+        ]
+      },
+      {
+        "uid": "a9c16cdedeaecb5f130daaaa",
+        "name": "山厦社区居委会",
+        "address": "广东省深圳市龙岗区平湖旭日东路91号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.12685,
+          22.713535
+        ],
+        "coordinates_wgs84": [
+          114.1152830756644,
+          22.70984753523709
+        ],
+        "role_priority": 0,
+        "source_query": "山厦社区",
+        "api_rank": 1,
+        "policy_names": [
+          "山厦社区"
+        ]
+      },
+      {
+        "uid": "b8175711ece3a5257402690c",
+        "name": "上李朗社区居民委员会",
+        "address": "广东省深圳市龙岗区上李朗田心路9号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.127646,
+          22.659897
+        ],
+        "coordinates_wgs84": [
+          114.11612222861817,
+          22.656231235381004
+        ],
+        "role_priority": 0,
+        "source_query": "上李朗社区",
+        "api_rank": 15,
+        "policy_names": [
+          "上李朗社区"
+        ]
+      },
+      {
+        "uid": "b9e5d0b8d134dac280a12e90",
+        "name": "文景社区居委会",
+        "address": "深圳市龙岗区金运路50号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.127515,
+          22.613574
+        ],
+        "coordinates_wgs84": [
+          114.1159628071072,
+          22.609910252188406
+        ],
+        "role_priority": 0,
+        "source_query": "文景社区",
+        "api_rank": 4,
+        "policy_names": [
+          "文景社区"
+        ]
+      },
+      {
+        "uid": "bff8fa7df7e513dec9213d92",
+        "name": "横岗街道华侨新村社区居民委员会",
+        "address": "深圳市龙岗区松柏社区红花街马竹路44号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.211847,
+          22.656954
+        ],
+        "coordinates_wgs84": [
+          114.20044268186683,
+          22.6538479461906
+        ],
+        "role_priority": 0,
+        "source_query": "华侨新村社区",
+        "api_rank": 4,
+        "policy_names": [
+          "华侨新村社区"
+        ]
+      },
+      {
+        "uid": "c34ea3d5b091eb8dafee7ad3",
+        "name": "象角塘社区居民委员会",
+        "address": "广东省深圳市龙岗区坂田街道象角塘村二路10号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.078902,
+          22.660331
+        ],
+        "coordinates_wgs84": [
+          114.06723652860775,
+          22.657293778184833
+        ],
+        "role_priority": 0,
+        "source_query": "象角塘社区",
+        "api_rank": 7,
+        "policy_names": [
+          "象角塘社区"
+        ]
+      },
+      {
+        "uid": "c4cfa952c5f58443a4c756ad",
+        "name": "马安堂社区居民委员会",
+        "address": "广东省深圳市龙岗区新河街8-1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.07894,
+          22.63284
+        ],
+        "coordinates_wgs84": [
+          114.06726421530611,
+          22.629805246460037
+        ],
+        "role_priority": 0,
+        "source_query": "马安堂社区",
+        "api_rank": 4,
+        "policy_names": [
+          "马安堂社区"
+        ]
+      },
+      {
+        "uid": "c4dbcbe480b314db246e988a",
+        "name": "平湖街道鹅公岭社区居民委员会",
+        "address": "广东省深圳市平湖街道园岭北路3号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.159176,
+          22.682912
+        ],
+        "coordinates_wgs84": [
+          114.147622034889,
+          22.679666916586953
+        ],
+        "role_priority": 0,
+        "source_query": "鹅公岭社区",
+        "api_rank": 5,
+        "policy_names": [
+          "鹅公岭社区"
+        ]
+      },
+      {
+        "uid": "c8e8f6336218266dab0dd872",
+        "name": "同乐社区居民委员会",
+        "address": "深圳市龙岗区水田路1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.314378,
+          22.716261
+        ],
+        "coordinates_wgs84": [
+          114.30294103194288,
+          22.713358124736263
+        ],
+        "role_priority": 0,
+        "source_query": "同乐社区",
+        "api_rank": 1,
+        "policy_names": [
+          "同乐社区"
+        ]
+      },
+      {
+        "uid": "cc49f12399e0fa86b6f42f9b",
+        "name": "五和社区居民委员会",
+        "address": "广东省深圳市龙岗区和磡村一巷1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.070421,
+          22.628344
+        ],
+        "coordinates_wgs84": [
+          114.0587366338661,
+          22.625385230241445
+        ],
+        "role_priority": 0,
+        "source_query": "五和社区",
+        "api_rank": 1,
+        "policy_names": [
+          "五和社区"
+        ]
+      },
+      {
+        "uid": "ccf43f8dac25795d40ab9a15",
+        "name": "新雪社区居民委员会",
+        "address": "深圳市龙岗区后山西一巷帝利花园南侧",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.08723,
+          22.657011
+        ],
+        "coordinates_wgs84": [
+          114.07558297330756,
+          22.653851729897905
+        ],
+        "role_priority": 0,
+        "source_query": "新雪社区",
+        "api_rank": 7,
+        "policy_names": [
+          "新雪社区"
+        ]
+      },
+      {
+        "uid": "cd2b083742fff8a51df74db8",
+        "name": "高桥社区居民委员会",
+        "address": "广东省深圳市龙岗区坪地街道教育北路72号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.305771,
+          22.787678
+        ],
+        "coordinates_wgs84": [
+          114.29436897178473,
+          22.78480232732718
+        ],
+        "role_priority": 0,
+        "source_query": "高桥社区",
+        "api_rank": 2,
+        "policy_names": [
+          "高桥社区"
+        ]
+      },
+      {
+        "uid": "d0f51b5c703c300d6fa3cc35",
+        "name": "丹平社区居民委员会",
+        "address": "广东省深圳市龙岗区南湾街道闽鹏程物流园1栋",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.164427,
+          22.630633
+        ],
+        "coordinates_wgs84": [
+          114.15287341948286,
+          22.627498240175477
+        ],
+        "role_priority": 0,
+        "source_query": "丹平社区",
+        "api_rank": 8,
+        "policy_names": [
+          "丹平社区"
+        ]
+      },
+      {
+        "uid": "d6b3bfd3292c206442d63eae",
+        "name": "西坑社区居民委员会",
+        "address": "深圳市龙岗区宝桐北路106号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.2294,
+          22.625152
+        ],
+        "coordinates_wgs84": [
+          114.2180736335981,
+          22.621775182648975
+        ],
+        "role_priority": 0,
+        "source_query": "西坑社区",
+        "api_rank": 3,
+        "policy_names": [
+          "西坑社区"
+        ]
+      },
+      {
+        "uid": "d9ae66891098948b0869d91f",
+        "name": "横岗街道保安社区居民委员会",
+        "address": "广东省深圳市龙岗区联合路8号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.221253,
+          22.663041
+        ],
+        "coordinates_wgs84": [
+          114.20990141311903,
+          22.659780376740056
+        ],
+        "role_priority": 0,
+        "source_query": "保安社区",
+        "api_rank": 4,
+        "policy_names": [
+          "保安社区"
+        ]
+      },
+      {
+        "uid": "dfc496b6f1a402d18836ee8d",
+        "name": "坪东社区居委会",
+        "address": "广东省深圳市龙岗区坪地街道同心南路78号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.320895,
+          22.772767
+        ],
+        "coordinates_wgs84": [
+          114.30949749516144,
+          22.769779539542153
+        ],
+        "role_priority": 0,
+        "source_query": "坪东社区",
+        "api_rank": 2,
+        "policy_names": [
+          "坪东社区"
+        ]
+      },
+      {
+        "uid": "e0f8965dfe54e40e8605bf4e",
+        "name": "禾花社区居民委员会",
+        "address": "广东省深圳市龙岗区平新北路161号-1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.125985,
+          22.692231
+        ],
+        "coordinates_wgs84": [
+          114.11443131403287,
+          22.688551114390535
+        ],
+        "role_priority": 0,
+        "source_query": "禾花社区",
+        "api_rank": 9,
+        "policy_names": [
+          "禾花社区"
+        ]
+      },
+      {
+        "uid": "e132b6108a854ba6e31103f7",
+        "name": "年丰社区居民委员会",
+        "address": "深圳市龙岗区坪梓路57号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.337973,
+          22.772153
+        ],
+        "coordinates_wgs84": [
+          114.32660558584777,
+          22.76885750570736
+        ],
+        "role_priority": 0,
+        "source_query": "年丰社区",
+        "api_rank": 5,
+        "policy_names": [
+          "年丰社区"
+        ]
+      },
+      {
+        "uid": "e786e31a63bea39d6f4760ce",
+        "name": "龙岗墟社区居民委员会",
+        "address": "广东省深圳市龙岗区沙坪街与陈屋街交叉口西南50米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.292193,
+          22.738864
+        ],
+        "coordinates_wgs84": [
+          114.28080038530106,
+          22.73592532177503
+        ],
+        "role_priority": 0,
+        "source_query": "龙岗墟社区",
+        "api_rank": 5,
+        "policy_names": [
+          "龙岗墟社区"
+        ]
+      },
+      {
+        "uid": "e7aed35000fa6f142b06ce4f",
+        "name": "龙新社区居民委员会",
+        "address": "广东省深圳市龙岗区紫苑街31号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.292403,
+          22.734208
+        ],
+        "coordinates_wgs84": [
+          114.28100586289844,
+          22.73127217379465
+        ],
+        "role_priority": 0,
+        "source_query": "龙新社区",
+        "api_rank": 7,
+        "policy_names": [
+          "龙新社区"
+        ]
+      },
+      {
+        "uid": "e92825a93f13cd8d76e5b60f",
+        "name": "横岗社区居委会",
+        "address": "深圳市龙岗区长盛街雅景苑东南侧约130米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.206027,
+          22.649502
+        ],
+        "coordinates_wgs84": [
+          114.19458879210191,
+          22.64648354481699
+        ],
+        "role_priority": 0,
+        "source_query": "横岗社区",
+        "api_rank": 17,
+        "policy_names": [
+          "横岗社区"
+        ]
+      },
+      {
+        "uid": "ea6b294d89e42581d72ce2ca",
+        "name": "安良社区居民委员会",
+        "address": "广东省深圳市龙岗区安良路193号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.225487,
+          22.636756
+        ],
+        "coordinates_wgs84": [
+          114.21415204104167,
+          22.633433627398023
+        ],
+        "role_priority": 0,
+        "source_query": "安良社区",
+        "api_rank": 15,
+        "policy_names": [
+          "安良社区"
+        ]
+      },
+      {
+        "uid": "ec2db27f4a5f676eeb1e97c3",
+        "name": "金排社区居委会",
+        "address": "广东省深圳市龙岗区金稻田路1306号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.132505,
+          22.595868
+        ],
+        "coordinates_wgs84": [
+          114.12095094528401,
+          22.592225682110346
+        ],
+        "role_priority": 0,
+        "source_query": "金排社区",
+        "api_rank": 2,
+        "policy_names": [
+          "金排社区"
+        ]
+      },
+      {
+        "uid": "ee5ce73a72e7cc7be5e9658f",
+        "name": "平南社区居民委员会",
+        "address": "广东省深圳市龙岗区碧新路龙岗段2033号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.275228,
+          22.717365
+        ],
+        "coordinates_wgs84": [
+          114.26388378094498,
+          22.71417011452502
+        ],
+        "role_priority": 0,
+        "source_query": "平南社区",
+        "api_rank": 2,
+        "policy_names": [
+          "平南社区"
+        ]
+      },
+      {
+        "uid": "f0476d47ae8992aac16c1475",
+        "name": "龙红格社区居民委员会",
+        "address": "广东省深圳市龙岗区中心城黄阁路黄阁翠苑东门",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.224203,
+          22.719148
+        ],
+        "coordinates_wgs84": [
+          114.21282625718122,
+          22.715819946824986
+        ],
+        "role_priority": 0,
+        "source_query": "龙红格社区",
+        "api_rank": 2,
+        "policy_names": [
+          "龙红格社区"
+        ]
+      },
+      {
+        "uid": "f11d2c2f43d4eb1df90cadf9",
+        "name": "新生社区居委会",
+        "address": "深圳市龙岗区沿河路8号(新生小学旁)",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.283358,
+          22.745227
+        ],
+        "coordinates_wgs84": [
+          114.27200124934886,
+          22.742165620117987
+        ],
+        "role_priority": 0,
+        "source_query": "新生社区",
+        "api_rank": 2,
+        "policy_names": [
+          "新生社区"
+        ]
+      },
+      {
+        "uid": "f2c9f187c628db6388db73f0",
+        "name": "松柏社区居民委员会",
+        "address": "广东省深圳市龙岗区横岗街道松柏路138号同心宾馆综合楼1楼101东北方向30米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.217715,
+          22.650647
+        ],
+        "coordinates_wgs84": [
+          114.2063446124148,
+          22.647446641868704
+        ],
+        "role_priority": 0,
+        "source_query": "松柏社区",
+        "api_rank": 5,
+        "policy_names": [
+          "松柏社区"
+        ]
+      },
+      {
+        "uid": "f55ece518f4e14f1af04577a",
+        "name": "四联社区居委会",
+        "address": "深圳市龙岗区红棉路79号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.208043,
+          22.658064
+        ],
+        "coordinates_wgs84": [
+          114.19661656432973,
+          22.655015621511858
+        ],
+        "role_priority": 0,
+        "source_query": "四联社区",
+        "api_rank": 3,
+        "policy_names": [
+          "四联社区"
+        ]
+      },
+      {
+        "uid": "fb3b96e48355467c07fef537",
+        "name": "丹竹头社区居委会",
+        "address": "广东省深圳市龙岗区南湾街道丹竹头社区丹竹路39号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.162033,
+          22.62376
+        ],
+        "coordinates_wgs84": [
+          114.15047470421011,
+          22.620580610741815
+        ],
+        "role_priority": 0,
+        "source_query": "丹竹头社区",
+        "api_rank": 4,
+        "policy_names": [
+          "丹竹头社区"
+        ]
+      },
+      {
+        "uid": "fc4c010d1009a4b2ab175a1a",
+        "name": "东方半岛社区居民委员会",
+        "address": "东西干道与布龙路交叉口西北200米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.135505,
+          22.619116
+        ],
+        "coordinates_wgs84": [
+          114.12396341367399,
+          22.61549629060967
+        ],
+        "role_priority": 0,
+        "source_query": "东方半岛社区",
+        "api_rank": 10,
+        "policy_names": [
+          "东方半岛社区"
+        ]
+      },
+      {
+        "uid": "ff278835dfb672b12cb17eb7",
+        "name": "辅城坳社区居民委员会",
+        "address": "广东省深圳市龙岗区工业大道111-1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.115927,
+          22.695505
+        ],
+        "coordinates_wgs84": [
+          114.1043475120605,
+          22.691869908118267
+        ],
+        "role_priority": 0,
+        "source_query": "辅城坳社区",
+        "api_rank": 3,
+        "policy_names": [
+          "辅城坳社区"
+        ]
+      },
+      {
+        "uid": "2e5ce0fa46e13fffd13ce379",
+        "name": "沙塘布社区党群服务中心",
+        "address": "广东省深圳市龙岗区南湾街道沙塘布社区翠山西十巷3-4号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.162304,
+          22.617035
+        ],
+        "coordinates_wgs84": [
+          114.15073931843587,
+          22.613860504648326
+        ],
+        "role_priority": 1,
+        "source_query": "沙塘布社区",
+        "api_rank": 6,
+        "policy_names": [
+          "沙塘布社区"
+        ]
+      },
+      {
+        "uid": "3a91b0611460c5b2a10464cb",
+        "name": "南龙社区党群服务中心",
+        "address": "深圳市龙岗区南岭花园综合市场3楼",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.150036,
+          22.609103
+        ],
+        "coordinates_wgs84": [
+          114.1384787002006,
+          22.605692726508952
+        ],
+        "role_priority": 1,
+        "source_query": "南龙社区",
+        "api_rank": 1,
+        "policy_names": [
+          "南龙社区"
+        ]
+      },
+      {
+        "uid": "4f6490f958b4442d3586f400",
+        "name": "四方埔社区党群服务中心",
+        "address": "广东省深圳市龙岗区G25(长深高速)",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.331366,
+          22.767877
+        ],
+        "coordinates_wgs84": [
+          114.31998405815108,
+          22.764712667115568
+        ],
+        "role_priority": 1,
+        "source_query": "四方埔社区",
+        "api_rank": 5,
+        "policy_names": [
+          "四方埔社区"
+        ]
+      },
+      {
+        "uid": "5df9126596f6cdd315a190ad",
+        "name": "康乐社区党群服务中心",
+        "address": "广东省深圳市龙岗区康桥紫郡花园32栋s单元",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.148317,
+          22.634129
+        ],
+        "coordinates_wgs84": [
+          114.13678322935888,
+          22.630688223210385
+        ],
+        "role_priority": 1,
+        "source_query": "康乐社区",
+        "api_rank": 4,
+        "policy_names": [
+          "康乐社区"
+        ]
+      },
+      {
+        "uid": "6809b402c52d3cbc1df74d14",
+        "name": "翠湖社区党群服务中心",
+        "address": "深圳市龙岗区靓花路大靓花园",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.113038,
+          22.616079
+        ],
+        "coordinates_wgs84": [
+          114.10145438110143,
+          22.612489917150565
+        ],
+        "role_priority": 1,
+        "source_query": "翠湖社区",
+        "api_rank": 2,
+        "policy_names": [
+          "翠湖社区"
+        ]
+      },
+      {
+        "uid": "78da72fa25dfea1c882fb5e0",
+        "name": "南三社区党群服务中心",
+        "address": "广东省深圳市龙岗区布吉街道金运路38号吉大花园B栋1单元2楼",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.128166,
+          22.612225
+        ],
+        "coordinates_wgs84": [
+          114.11661364477,
+          22.608562551063585
+        ],
+        "role_priority": 1,
+        "source_query": "南三社区",
+        "api_rank": 1,
+        "policy_names": [
+          "南三社区"
+        ]
+      },
+      {
+        "uid": "8b578a88618ffd88f03cbac6",
+        "name": "大芬社区党群服务中心",
+        "address": "广东省深圳市龙岗区中怡路星都豪庭小区C2",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.146081,
+          22.618324
+        ],
+        "coordinates_wgs84": [
+          114.13453454266809,
+          22.614844261170884
+        ],
+        "role_priority": 1,
+        "source_query": "大芬社区",
+        "api_rank": 3,
+        "policy_names": [
+          "大芬社区"
+        ]
+      },
+      {
+        "uid": "8bee26dc14070b114007c10d",
+        "name": "塘坑社区党群服务中心",
+        "address": "广东省深圳市龙岗区恒丰路16号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.195835,
+          22.634245
+        ],
+        "coordinates_wgs84": [
+          114.18433653393966,
+          22.631333067216996
+        ],
+        "role_priority": 1,
+        "source_query": "塘坑社区",
+        "api_rank": 3,
+        "policy_names": [
+          "塘坑社区"
+        ]
+      },
+      {
+        "uid": "b74b6320a81dcd635cd4fe86",
+        "name": "凤凰社区党群服务中心",
+        "address": "布吉街道格塘新村177栋",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.111989,
+          22.606876
+        ],
+        "coordinates_wgs84": [
+          114.10039578969187,
+          22.60329940839743
+        ],
+        "role_priority": 1,
+        "source_query": "凤凰社区",
+        "api_rank": 4,
+        "policy_names": [
+          "凤凰社区"
+        ]
+      },
+      {
+        "uid": "bbeab45416a093e4ede4a5fc",
+        "name": "六约南社区党群服务中心",
+        "address": "广东省深圳市龙岗区横岗街道大生体育公园",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.186109,
+          22.637985
+        ],
+        "coordinates_wgs84": [
+          114.17457942349807,
+          22.635094810913014
+        ],
+        "role_priority": 1,
+        "source_query": "六约南社区",
+        "api_rank": 1,
+        "policy_names": [
+          "六约南社区"
+        ]
+      },
+      {
+        "uid": "d17d4263ec01793494ec84e0",
+        "name": "同心社区党群服务中心",
+        "address": "广东省深圳市龙岗区阳新路4号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.320449,
+          22.719174
+        ],
+        "coordinates_wgs84": [
+          114.30901593196418,
+          22.71620125679878
+        ],
+        "role_priority": 1,
+        "source_query": "同心社区",
+        "api_rank": 3,
+        "policy_names": [
+          "同心社区"
+        ]
+      },
+      {
+        "uid": "e09431372057d1ebc0f1cf85",
+        "name": "大康社区党群服务中心",
+        "address": "深圳市龙岗区园山街道富民路大康社区",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.235402,
+          22.649872
+        ],
+        "coordinates_wgs84": [
+          114.22411851709944,
+          22.64642856843473
+        ],
+        "role_priority": 1,
+        "source_query": "大康社区",
+        "api_rank": 7,
+        "policy_names": [
+          "大康社区"
+        ]
+      },
+      {
+        "uid": "e7495c677f7ac616f8dc8590",
+        "name": "木棉湾社区党群服务中心",
+        "address": "广东省深圳市龙岗区布吉街道龙岗大道1号佳兆业广场(布吉店)F1",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.13674,
+          22.612483
+        ],
+        "coordinates_wgs84": [
+          114.12519313223481,
+          22.60887514643423
+        ],
+        "role_priority": 1,
+        "source_query": "木棉湾社区",
+        "api_rank": 2,
+        "policy_names": [
+          "木棉湾社区"
+        ]
+      },
+      {
+        "uid": "0e1a13e4028d1ec2a01de9b3",
+        "name": "吉厦社区工作站",
+        "address": "广东省深圳市龙岗区裕昌路6号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.164681,
+          22.62309
+        ],
+        "coordinates_wgs84": [
+          114.15312003966152,
+          22.619959593774986
+        ],
+        "role_priority": 2,
+        "source_query": "吉厦社区",
+        "api_rank": 1,
+        "policy_names": [
+          "吉厦社区"
+        ]
+      },
+      {
+        "uid": "0f9b15b0b271a59fc61b7542",
+        "name": "坪西社区工作站",
+        "address": "深圳市龙岗区坪地街道坪西社区富泰南路1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.289855,
+          22.768115
+        ],
+        "coordinates_wgs84": [
+          114.27849293972126,
+          22.76514438086962
+        ],
+        "role_priority": 2,
+        "source_query": "坪西社区",
+        "api_rank": 6,
+        "policy_names": [
+          "坪西社区"
+        ]
+      },
+      {
+        "uid": "4d0512f573bc0263ba17e790",
+        "name": "白坭坑社区工作站",
+        "address": "沿河北路1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.158226,
+          22.656267
+        ],
+        "coordinates_wgs84": [
+          114.14669128526323,
+          22.653012616630136
+        ],
+        "role_priority": 2,
+        "source_query": "白坭坑社区",
+        "api_rank": 3,
+        "policy_names": [
+          "白坭坑社区"
+        ]
+      },
+      {
+        "uid": "3a8628688988b6a97ab55c07",
+        "name": "黄阁社区",
+        "address": "深圳市龙岗区白灰围二路公安科技围合管理小区(白灰围二路)",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.228084,
+          22.727593
+        ],
+        "coordinates_wgs84": [
+          114.21672976007952,
+          22.72420718729145
+        ],
+        "role_priority": 4,
+        "source_query": "黄阁社区",
+        "api_rank": 2,
+        "policy_names": [
+          "黄阁社区"
+        ]
+      },
+      {
+        "uid": "419f63697de77bf93b04b196",
+        "name": "甘坑新村",
+        "address": "980路;B924线;M224路;M273路;M324路;M346路;M363路;M403路;M565路;T124路",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.116165,
+          22.660248
+        ],
+        "coordinates_wgs84": [
+          114.10461694176449,
+          22.656624529252834
+        ],
+        "role_priority": 4,
+        "source_query": "甘坑新村社区",
+        "api_rank": 2,
+        "policy_names": [
+          "甘坑新村社区"
+        ]
+      },
+      {
+        "uid": "92f913bd49af6909b320a8c2",
+        "name": "白灰围",
+        "address": "M276路;M280路;M307路",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.227619,
+          22.728403
+        ],
+        "coordinates_wgs84": [
+          114.2162629297062,
+          22.72502341732119
+        ],
+        "role_priority": 4,
+        "source_query": "白灰围社区",
+        "api_rank": 1,
+        "policy_names": [
+          "白灰围社区"
+        ]
+      },
+      {
+        "uid": "9cd77338f3e88def725e80b9",
+        "name": "丽湖社区",
+        "address": "深圳市吉祥路上水花园",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.11576,
+          22.635007
+        ],
+        "coordinates_wgs84": [
+          114.10420213399054,
+          22.63139011815443
+        ],
+        "role_priority": 4,
+        "source_query": "丽湖社区",
+        "api_rank": 0,
+        "policy_names": [
+          "丽湖社区"
+        ]
+      },
+      {
+        "uid": "27ed409a33b5d6d8f7e73bdd",
+        "name": "深圳市龙岗区龙城街道办事处回龙埔社区居民委员会上角环居民小组",
+        "address": "深圳市龙岗区延著路上角环新村",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.237446,
+          22.738517
+        ],
+        "coordinates_wgs84": [
+          114.22613791353223,
+          22.7350298004273
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "293180913e1f48e49222e0ca",
+        "name": "王母社区居民委员会",
+        "address": "广东省深圳市龙岗区迎宾路70号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.479295,
+          22.603303
+        ],
+        "coordinates_wgs84": [
+          114.46802083861559,
+          22.599745817337237
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "2a5950f37f00acdff82213f6",
+        "name": "龙冷社区居民委员会",
+        "address": "深圳市龙岗区龙岭北路丽廷豪苑",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.119871,
+          22.612299
+        ],
+        "coordinates_wgs84": [
+          114.10830362091686,
+          22.608650696116477
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "2ad32cc3fa5d9e8c9d95de29",
+        "name": "中心社区居委会",
+        "address": "深圳市龙岗区坪地街道湖田路8号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.312221,
+          22.770171
+        ],
+        "coordinates_wgs84": [
+          114.30081864247758,
+          22.767276616584667
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "2cd8afbde6d1cadb9f82eabe",
+        "name": "东涌社区居民委员会",
+        "address": "东涌路与249乡道交叉口西南100米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.580262,
+          22.499447
+        ],
+        "coordinates_wgs84": [
+          114.56926395085978,
+          22.496410378251134
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "3c9ff49a16e60f421ce999b3",
+        "name": "水头社区居民委员会",
+        "address": "深圳市龙岗区石角头街3-8号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.500754,
+          22.57141
+        ],
+        "coordinates_wgs84": [
+          114.48955405373003,
+          22.56798696478667
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "439b75c758cc42ec97ec844a",
+        "name": "回龙埔社区居民委员会",
+        "address": "深圳市龙岗区延著路上角环新村",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.237449,
+          22.738547
+        ],
+        "coordinates_wgs84": [
+          114.22614094985498,
+          22.73505977533321
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "464ba81a6ef3845eee74f816",
+        "name": "南澳社区居民委员会",
+        "address": "广东省深圳市龙岗区人民路2号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.499938,
+          22.540189
+        ],
+        "coordinates_wgs84": [
+          114.48876371106103,
+          22.536761261560407
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "4752ec07ca77e3a8b817e7a8",
+        "name": "南岭村社区居委会",
+        "address": "广东省深圳市龙岗区南湾街道南岭南路35号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.156358,
+          22.616731
+        ],
+        "coordinates_wgs84": [
+          114.14479908895893,
+          22.613441595812233
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "68505ad06d0dd23e5d17c336",
+        "name": "布吉社区居民委员会",
+        "address": "广东省深圳市龙岗区莲花路135-1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.117126,
+          22.604625
+        ],
+        "coordinates_wgs84": [
+          114.10554729755805,
+          22.60099585283929
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "6d73b57a5044f26c07fef58b",
+        "name": "三溪社区居委会",
+        "address": "深圳市龙岗区金业大道138号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.43307,
+          22.641454
+        ],
+        "coordinates_wgs84": [
+          114.42158990276326,
+          22.638455044533362
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "72b79c8b6351406bd92f28de",
+        "name": "甘坑社区居民委员会",
+        "address": "深圳市龙岗区甘坑新村十二巷8-1号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.113112,
+          22.663234
+        ],
+        "coordinates_wgs84": [
+          114.10155362719985,
+          22.659640868865175
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "73363c53fd645153e607380b",
+        "name": "深圳市龙岗区龙岗街道办事处五联社区居民委员会佰坳居民小组",
+        "address": "深圳市龙岗区少排路玉湖山畔西侧约150米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.249692,
+          22.762457
+        ],
+        "coordinates_wgs84": [
+          114.23842783302182,
+          22.758941900934104
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "7524cb4f7d58ce3505026f81",
+        "name": "东山社区居民委员会",
+        "address": "深圳市龙岗区东大路",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.547456,
+          22.562337
+        ],
+        "coordinates_wgs84": [
+          114.53630731280566,
+          22.559646416194923
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "8b5b17738b1fd4d4e507385c",
+        "name": "深圳市龙岗区龙城街道办事处龙西社区居民委员会玉湖居民小组",
+        "address": "深圳市龙岗区玉湖八巷皇冠幼儿园东南侧约180米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.253245,
+          22.759577
+        ],
+        "coordinates_wgs84": [
+          114.24197927679856,
+          22.75608004194535
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "94761123730a6ba39403199c",
+        "name": "平南社区居民委员会-东门",
+        "address": "广东省深圳市龙岗区碧新路龙岗段2033号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.275536,
+          22.717579
+        ],
+        "coordinates_wgs84": [
+          114.26419069624554,
+          22.714389412790673
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "973844eb06ece4be1c3894eb",
+        "name": "深圳市龙岗区龙岗街道办事处五联社区居民委员会中坑居民小组",
+        "address": "深圳市龙岗区石丰路万科·清林径南2门南侧约80米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.23744,
+          22.754263
+        ],
+        "coordinates_wgs84": [
+          114.22614666915459,
+          22.750774237948164
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "9f54116319c5815125e0a005",
+        "name": "吉祥社区岗贝居民委员会",
+        "address": "广东省深圳市龙岗区龙城街道",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.246184,
+          22.714736
+        ],
+        "coordinates_wgs84": [
+          114.2348850899842,
+          22.711221597275063
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "a5067e88810f6df37cc8768e",
+        "name": "白泥坑社区居委会",
+        "address": "深圳市龙岗区平湖麻布路天和宾馆(塘边路)北侧约150米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.158344,
+          22.656256
+        ],
+        "coordinates_wgs84": [
+          114.14680915912518,
+          22.65300391924833
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "acf312449ddd0ca640e192f9",
+        "name": "长龙社区居民委员会",
+        "address": "广东省深圳市龙岗区长吉路59号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.122986,
+          22.617627
+        ],
+        "coordinates_wgs84": [
+          114.11142966246989,
+          22.613965683322476
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "ca62a65ac504d40b0f0a7031",
+        "name": "龙岗街道龙岗社区居民委员会-北门",
+        "address": "深圳市龙岗区龙岗街道龙岗社区杨田路1-2号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.276013,
+          22.742438
+        ],
+        "coordinates_wgs84": [
+          114.26468033534867,
+          22.739252752307813
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "cc3593149086388e5bf6be67",
+        "name": "土洋社区居民委员会",
+        "address": "广东省深圳市龙岗区深葵路深圳市葵涌街道土洋公园附近",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.41376,
+          22.619083
+        ],
+        "coordinates_wgs84": [
+          114.40225335628303,
+          22.616021878821762
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "d579e045142a800857bfffbb",
+        "name": "龙岗社区居委会-福和居民小组",
+        "address": "深圳市龙岗区陈屋街西一村院区式小区北侧约120米",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.283275,
+          22.739321
+        ],
+        "coordinates_wgs84": [
+          114.27191300690315,
+          22.736258877696816
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "d7722723a1ef7aa1f6c59c1e",
+        "name": "龙东社区居民委员会-东门",
+        "address": "深圳市龙岗区金井路33号",
+        "district": "龙岗区",
+        "coordinates_bd09": [
+          114.294402,
+          22.725879
+        ],
+        "coordinates_wgs84": [
+          114.28299391892192,
+          22.722964868097947
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      }
+    ],
+    "policy_queries": 88,
+    "matched_policy_queries": 86,
+    "unresolved_policy_names": [
+      "五园社区",
+      "南岭社区"
+    ],
+    "note": "Office/area points are uncertain proxies, not administrative boundary polygons; inventory API is not a certified full district register."
+  },
+  "光明区": {
+    "points": [
+      {
+        "uid": "0890a11fd5447eb83c9a5ecd",
+        "name": "塘尾社区居民委员会",
+        "address": "广东省深圳市光明区高墩北路198号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.910584,
+          22.756198
+        ],
+        "coordinates_wgs84": [
+          113.89923423596314,
+          22.753107755317416
+        ],
+        "role_priority": 0,
+        "source_query": "塘尾社区",
+        "api_rank": 4,
+        "policy_names": [
+          "塘尾社区"
+        ]
+      },
+      {
+        "uid": "09933db9f0c4c992da2f28c7",
+        "name": "东周社区居委会",
+        "address": "广东省深圳市光明区光明大街408号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.94433,
+          22.771836
+        ],
+        "coordinates_wgs84": [
+          113.93290064640014,
+          22.769164889216675
+        ],
+        "role_priority": 0,
+        "source_query": "东周社区",
+        "api_rank": 2,
+        "policy_names": [
+          "东周社区"
+        ]
+      },
+      {
+        "uid": "0ec33f5fa2342cac1ce999e1",
+        "name": "西田居民委员会",
+        "address": "广东省深圳市光明区新村七巷与西田路交叉口西南50米",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.90737,
+          22.805334
+        ],
+        "coordinates_wgs84": [
+          113.89601556722715,
+          22.802171973398416
+        ],
+        "role_priority": 0,
+        "source_query": "西田社区",
+        "api_rank": 6,
+        "policy_names": [
+          "西田社区"
+        ]
+      },
+      {
+        "uid": "111d7add7c17d4005e0d0297",
+        "name": "甲子塘社区居民委员会",
+        "address": "深圳市光明区康茂路永盛发永兴工业园西侧约60米",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.927484,
+          22.735243
+        ],
+        "coordinates_wgs84": [
+          113.91606445133996,
+          22.73244062573943
+        ],
+        "role_priority": 0,
+        "source_query": "甲子塘社区",
+        "api_rank": 18,
+        "policy_names": [
+          "甲子塘社区"
+        ]
+      },
+      {
+        "uid": "11562806f10d5237b11e3631",
+        "name": "下村社区居民委员会",
+        "address": "广东省深圳市光明区公明街道",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.896537,
+          22.799659
+        ],
+        "coordinates_wgs84": [
+          113.88520320547204,
+          22.796356633061926
+        ],
+        "role_priority": 0,
+        "source_query": "下村社区",
+        "api_rank": 1,
+        "policy_names": [
+          "下村社区"
+        ]
+      },
+      {
+        "uid": "125b2b84fa0404a104026fea",
+        "name": "李松蓢社区居民委员会",
+        "address": "深圳市光明区浦园路李松蓢学校西北侧约240米",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.894412,
+          22.810395
+        ],
+        "coordinates_wgs84": [
+          113.88306694924555,
+          22.807067922402783
+        ],
+        "role_priority": 0,
+        "source_query": "李松蓢社区",
+        "api_rank": 5,
+        "policy_names": [
+          "李松蓢社区"
+        ]
+      },
+      {
+        "uid": "16622c20e611a9bffda778ec",
+        "name": "楼村社区居民委员会",
+        "address": "广东省深圳市光明区绘猫路38号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.932528,
+          22.786009
+        ],
+        "coordinates_wgs84": [
+          113.92111842626817,
+          22.78326075113381
+        ],
+        "role_priority": 0,
+        "source_query": "楼村社区",
+        "api_rank": 1,
+        "policy_names": [
+          "楼村社区"
+        ]
+      },
+      {
+        "uid": "2a7458455fe392d3a5da3979",
+        "name": "白花社区居委会",
+        "address": "广东省深圳市光明区富民大道18正西方向105米",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.997431,
+          22.746827
+        ],
+        "coordinates_wgs84": [
+          113.98601996124867,
+          22.743394029748252
+        ],
+        "role_priority": 0,
+        "source_query": "白花社区",
+        "api_rank": 5,
+        "policy_names": [
+          "白花社区"
+        ]
+      },
+      {
+        "uid": "2ad32cc3266a5af29d95de19",
+        "name": "东坑居民委员会",
+        "address": "深圳市光明区东旭路1号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.924412,
+          22.758266
+        ],
+        "coordinates_wgs84": [
+          113.91302251927122,
+          22.755414508158108
+        ],
+        "role_priority": 0,
+        "source_query": "东坑社区",
+        "api_rank": 2,
+        "policy_names": [
+          "东坑社区"
+        ]
+      },
+      {
+        "uid": "315d7783c0a58f0002294fe0",
+        "name": "玉律社区居民委员会",
+        "address": "深圳市光明区公明办事处公明街道玉律二区232号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.903609,
+          22.72289
+        ],
+        "coordinates_wgs84": [
+          113.89224791104624,
+          22.71969276018203
+        ],
+        "role_priority": 0,
+        "source_query": "玉律社区",
+        "api_rank": 3,
+        "policy_names": [
+          "玉律社区"
+        ]
+      },
+      {
+        "uid": "34bc5cff8205f41c71210b16",
+        "name": "翠湖社区居民委员会",
+        "address": "深圳市光明区碧园路55号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.954348,
+          22.765296
+        ],
+        "coordinates_wgs84": [
+          113.94291183944627,
+          22.762584360988644
+        ],
+        "role_priority": 0,
+        "source_query": "翠湖社区",
+        "api_rank": 2,
+        "policy_names": [
+          "翠湖社区"
+        ],
+        "alternative_offices": [
+          {
+            "uid": "f12e41f5b4eb7f3ed13ce3af",
+            "name": "翠湖社区工作站",
+            "address": "广东省深圳市光明区碧园路55号",
+            "district": "光明区",
+            "coordinates_bd09": [
+              113.954443,
+              22.765205
+            ],
+            "coordinates_wgs84": [
+              113.9430068168679,
+              22.76249252701852
+            ],
+            "policy_names": [],
+            "role_priority": 0,
+            "distance_from_selected_m": 14.103006907268473
+          }
+        ]
+      },
+      {
+        "uid": "3a7ecab7a071612cb020a8fe",
+        "name": "迳口社区居民委员会",
+        "address": "深圳市光明区迳口路深圳市光明区光明街道迳口社区党群服务中心",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.973292,
+          22.770122
+        ],
+        "coordinates_wgs84": [
+          113.96187882806778,
+          22.767112547651408
+        ],
+        "role_priority": 0,
+        "source_query": "迳口社区",
+        "api_rank": 5,
+        "policy_names": [
+          "迳口社区"
+        ]
+      },
+      {
+        "uid": "4cad0cbf9d37845a9ff7797b",
+        "name": "石围社区居委会",
+        "address": "深圳市光明区水库路将石社区公园",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.905598,
+          22.762252
+        ],
+        "coordinates_wgs84": [
+          113.8942640199933,
+          22.75907926895837
+        ],
+        "role_priority": 0,
+        "source_query": "石围社区",
+        "api_rank": 11,
+        "policy_names": [
+          "石围社区"
+        ]
+      },
+      {
+        "uid": "4d8b6dd41f1b6b6da8f729be",
+        "name": "深圳市光明区公明办事处根竹园居民委员会",
+        "address": "深圳市光明区芳园路根竹园花园",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.881076,
+          22.776283
+        ],
+        "coordinates_wgs84": [
+          113.86973640168506,
+          22.772943774334585
+        ],
+        "role_priority": 0,
+        "source_query": "根竹园社区",
+        "api_rank": 9,
+        "policy_names": [
+          "根竹园社区"
+        ]
+      },
+      {
+        "uid": "5231d6f7ce7ba84a77e5b60e",
+        "name": "红星社区居民委员会",
+        "address": "广东省深圳市光明区星湖路38号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.912007,
+          22.713442
+        ],
+        "coordinates_wgs84": [
+          113.90062671554294,
+          22.710382923665065
+        ],
+        "role_priority": 0,
+        "source_query": "红星社区",
+        "api_rank": 1,
+        "policy_names": [
+          "红星社区"
+        ]
+      },
+      {
+        "uid": "632d45994ceb33dad12dd6db",
+        "name": "将围社区居民委员会",
+        "address": "广东省深圳市光明区马田街道将围社区将石路28号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.909967,
+          22.761598
+        ],
+        "coordinates_wgs84": [
+          113.89862278538045,
+          22.758496393650532
+        ],
+        "role_priority": 0,
+        "source_query": "将围社区",
+        "api_rank": 13,
+        "policy_names": [
+          "将围社区"
+        ]
+      },
+      {
+        "uid": "6844c56a6ea08dbb8505bf79",
+        "name": "马山头社区居民委员会",
+        "address": "深圳市光明区马山头路18号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.887161,
+          22.784078
+        ],
+        "coordinates_wgs84": [
+          113.87583356407522,
+          22.78072926740237
+        ],
+        "role_priority": 0,
+        "source_query": "马山头社区",
+        "api_rank": 14,
+        "policy_names": [
+          "马山头社区"
+        ]
+      },
+      {
+        "uid": "7dd5f69e3b6a4c1ebca82273",
+        "name": "上村社区居民委员会",
+        "address": "深圳市光明区下南二路晨曦楼东北侧约80米",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.896604,
+          22.792227
+        ],
+        "coordinates_wgs84": [
+          113.88527720281097,
+          22.788929159334593
+        ],
+        "role_priority": 0,
+        "source_query": "上村社区",
+        "api_rank": 1,
+        "policy_names": [
+          "上村社区"
+        ]
+      },
+      {
+        "uid": "854a8c8ce4fa95214f3a59b9",
+        "name": "公明社区居民委员会",
+        "address": "广东省深圳市光明区振明路150号居委会大楼",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.894439,
+          22.789623
+        ],
+        "coordinates_wgs84": [
+          113.8831145558895,
+          22.786307239585277
+        ],
+        "role_priority": 0,
+        "source_query": "公明社区",
+        "api_rank": 3,
+        "policy_names": [
+          "公明社区"
+        ]
+      },
+      {
+        "uid": "9670845b764f0e82343a716a",
+        "name": "长圳社区居民委员会",
+        "address": "光明区长圳长祥路3号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.925667,
+          22.723716
+        ],
+        "coordinates_wgs84": [
+          113.91424611294153,
+          22.720888411606964
+        ],
+        "role_priority": 0,
+        "source_query": "长圳社区",
+        "api_rank": 13,
+        "policy_names": [
+          "长圳社区"
+        ]
+      },
+      {
+        "uid": "a0176825ceef7ef79d9d6873",
+        "name": "石家社区居民委员会",
+        "address": "深圳市光明区马田街道石家社区上石家安佳工业园1栋",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.900142,
+          22.769148
+        ],
+        "coordinates_wgs84": [
+          113.88881951525947,
+          22.765897890602766
+        ],
+        "role_priority": 0,
+        "source_query": "石家社区",
+        "api_rank": 1,
+        "policy_names": [
+          "石家社区"
+        ]
+      },
+      {
+        "uid": "a443a92f3cc53ce9a204642e",
+        "name": "田寮社区居民委员会",
+        "address": "深圳市光明区警民路18",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.904621,
+          22.733892
+        ],
+        "coordinates_wgs84": [
+          113.89326422455864,
+          22.730707796423005
+        ],
+        "role_priority": 0,
+        "source_query": "田寮社区",
+        "api_rank": 2,
+        "policy_names": [
+          "田寮社区"
+        ]
+      },
+      {
+        "uid": "c09c13f15156e81671210b1e",
+        "name": "圳美社区居委会",
+        "address": "深圳市光明区美新路OYO东方雅景酒店(永安大厦店)西侧约30米",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.954045,
+          22.795564
+        ],
+        "coordinates_wgs84": [
+          113.94260035380285,
+          22.792843703890462
+        ],
+        "role_priority": 0,
+        "source_query": "圳美社区",
+        "api_rank": 6,
+        "policy_names": [
+          "圳美社区"
+        ],
+        "alternative_offices": [
+          {
+            "uid": "d13d00cffcb2b02a2bb97c21",
+            "name": "圳美社区居民委员会",
+            "address": "公常路与028乡道交叉口东北150米",
+            "district": "光明区",
+            "coordinates_bd09": [
+              113.949327,
+              22.795032
+            ],
+            "coordinates_wgs84": [
+              113.93788350894135,
+              22.792342502096318
+            ],
+            "policy_names": [],
+            "role_priority": 0,
+            "distance_from_selected_m": 487.8880756832378
+          }
+        ]
+      },
+      {
+        "uid": "c8854332cb9a918028d7abb3",
+        "name": "薯田埔社区居委会",
+        "address": "深圳市光明区西环大道355号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.87746,
+          22.787225
+        ],
+        "coordinates_wgs84": [
+          113.8661041343354,
+          22.78390068381766
+        ],
+        "role_priority": 0,
+        "source_query": "薯田埔社区",
+        "api_rank": 5,
+        "policy_names": [
+          "薯田埔社区"
+        ]
+      },
+      {
+        "uid": "e4a07d4f32cd38a94e2fdf90",
+        "name": "塘家社区居民委员会",
+        "address": "广东省深圳市光明区同业路光谷苑2栋2楼",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.935165,
+          22.740719
+        ],
+        "coordinates_wgs84": [
+          113.92372955727572,
+          22.73800725719136
+        ],
+        "role_priority": 0,
+        "source_query": "塘家社区",
+        "api_rank": 5,
+        "policy_names": [
+          "塘家社区"
+        ]
+      },
+      {
+        "uid": "eb3088def9f1d7b01c580000",
+        "name": "碧眼居民委员会",
+        "address": "广东省深圳市光明区光明新区光明办事处光侨路碧眼社区附近",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.955772,
+          22.763515
+        ],
+        "coordinates_wgs84": [
+          113.94433535412983,
+          22.760790093162182
+        ],
+        "role_priority": 0,
+        "source_query": "碧眼社区",
+        "api_rank": 7,
+        "policy_names": [
+          "碧眼社区"
+        ]
+      },
+      {
+        "uid": "18131f2efc8e926e9a0050ba",
+        "name": "禾湾社区党群服务中心",
+        "address": "广东省深圳市光明区振兴路539号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.891001,
+          22.781843
+        ],
+        "coordinates_wgs84": [
+          113.87967934667053,
+          22.77850812135558
+        ],
+        "role_priority": 1,
+        "source_query": "禾湾社区",
+        "api_rank": 1,
+        "policy_names": [
+          "禾湾社区"
+        ]
+      },
+      {
+        "uid": "2a2a62c6b2e4c28ebbdf8f07",
+        "name": "光明社区党群服务中心",
+        "address": "深圳市光明区碧园路明安花园西侧约30米",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.95139,
+          22.758939
+        ],
+        "coordinates_wgs84": [
+          113.93994988775593,
+          22.75625094475708
+        ],
+        "role_priority": 1,
+        "source_query": "光明社区",
+        "api_rank": 3,
+        "policy_names": [
+          "光明社区"
+        ]
+      },
+      {
+        "uid": "3dc38d4adc00a9bb29fc487b",
+        "name": "玉塘社区党群服务中心",
+        "address": "深圳市光明区长祥路光侨雅苑西门停车场入口南",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.925959,
+          22.728152
+        ],
+        "coordinates_wgs84": [
+          113.91453919475042,
+          22.725328062061337
+        ],
+        "role_priority": 1,
+        "source_query": "玉塘社区",
+        "api_rank": 4,
+        "policy_names": [
+          "玉塘社区"
+        ]
+      },
+      {
+        "uid": "43c0f97f3b22b4c60c0a709a",
+        "name": "云谷社区党群服务中心",
+        "address": "深圳市光明区圳美大道荔山公园南侧约270米",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.962768,
+          22.796676
+        ],
+        "coordinates_wgs84": [
+          113.95132834775745,
+          22.793847815829807
+        ],
+        "role_priority": 1,
+        "source_query": "云谷社区",
+        "api_rank": 2,
+        "policy_names": [
+          "云谷社区"
+        ]
+      },
+      {
+        "uid": "47571e0e5610bbc8283a9f38",
+        "name": "凤凰社区党群服务中心",
+        "address": "深圳市光明区丰城路与科泰路交叉路口往西约130米",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.965172,
+          22.733427
+        ],
+        "coordinates_wgs84": [
+          113.95371830490642,
+          22.730575532214687
+        ],
+        "role_priority": 1,
+        "source_query": "凤凰社区",
+        "api_rank": 3,
+        "policy_names": [
+          "凤凰社区"
+        ]
+      },
+      {
+        "uid": "4aaa25a437e02704c8213d10",
+        "name": "新庄社区党群服务中心",
+        "address": "广东省深圳市光明区大工路28号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.916592,
+          22.767506
+        ],
+        "coordinates_wgs84": [
+          113.90523222865994,
+          22.76451940818333
+        ],
+        "role_priority": 1,
+        "source_query": "新庄社区",
+        "api_rank": 1,
+        "policy_names": [
+          "新庄社区"
+        ]
+      },
+      {
+        "uid": "56183a966a2669a913293516",
+        "name": "科韵社区党群服务中心",
+        "address": "广东省深圳市光明区新湖街道华裕路2036号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.93673,
+          22.771723
+        ],
+        "coordinates_wgs84": [
+          113.92531344669409,
+          22.769019590150638
+        ],
+        "role_priority": 1,
+        "source_query": "科韵社区",
+        "api_rank": 1,
+        "policy_names": [
+          "科韵社区"
+        ]
+      },
+      {
+        "uid": "a58c5f281a5daf4beb56fada",
+        "name": "合水口社区党群服务中心",
+        "address": "深圳市光明区马田办事处合水口社区松白路5096号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.888847,
+          22.787868
+        ],
+        "coordinates_wgs84": [
+          113.87751991632543,
+          22.784521665767485
+        ],
+        "role_priority": 1,
+        "source_query": "合水口社区",
+        "api_rank": 4,
+        "policy_names": [
+          "合水口社区"
+        ]
+      },
+      {
+        "uid": "b498a7acf65843ff9f09f722",
+        "name": "新羌社区党群服务中心",
+        "address": "深圳市光明区新湖街道新羌社区光侨北路399号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.94924,
+          22.806103
+        ],
+        "coordinates_wgs84": [
+          113.93778506286843,
+          22.803407871176738
+        ],
+        "role_priority": 1,
+        "source_query": "新羌社区",
+        "api_rank": 2,
+        "policy_names": [
+          "新羌社区"
+        ]
+      },
+      {
+        "uid": "d906e16327855638f11937dc",
+        "name": "南庄社区党群服务中心",
+        "address": "广东省深圳市光明区马田街道璟悦轩",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.912616,
+          22.777904
+        ],
+        "coordinates_wgs84": [
+          113.90126896713628,
+          22.774843987800647
+        ],
+        "role_priority": 1,
+        "source_query": "南庄社区",
+        "api_rank": 6,
+        "policy_names": [
+          "南庄社区"
+        ]
+      },
+      {
+        "uid": "48792a9d6362abde931fc93f",
+        "name": "荔湖社区",
+        "address": "深圳市光明区荔都路楼村新村东北侧",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.936543,
+          22.790902
+        ],
+        "coordinates_wgs84": [
+          113.92512040130383,
+          22.78818971677251
+        ],
+        "role_priority": 4,
+        "source_query": "荔湖社区",
+        "api_rank": 0,
+        "policy_names": [
+          "荔湖社区"
+        ]
+      },
+      {
+        "uid": "12afb83e5be200b8725e80d7",
+        "name": "光明社区综合服务楼光明居民委员会",
+        "address": "深圳市光明区华夏路40号",
+        "district": "光明区",
+        "coordinates_bd09": [
+          113.951356,
+          22.758953
+        ],
+        "coordinates_wgs84": [
+          113.93991590418615,
+          22.756265152927174
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      }
+    ],
+    "policy_queries": 37,
+    "matched_policy_queries": 37,
+    "unresolved_policy_names": [],
+    "note": "Office/area points are uncertain proxies, not administrative boundary polygons; inventory API is not a certified full district register."
+  },
+  "坪山区": {
+    "points": [
+      {
+        "uid": "0136e02e76c74f1bca09f001",
+        "name": "沙湖社区居委会",
+        "address": "广东省深圳市坪山区同裕路238号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.326536,
+          22.679122
+        ],
+        "coordinates_wgs84": [
+          114.31514008446878,
+          22.676069051532075
+        ],
+        "role_priority": 0,
+        "source_query": "沙湖社区",
+        "api_rank": 1,
+        "policy_names": [
+          "沙湖社区"
+        ]
+      },
+      {
+        "uid": "05681de66c8956fa9c9d688f",
+        "name": "金沙社区居民委员会",
+        "address": "深圳市坪山区金康路金田学校北侧约50米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.407218,
+          22.759077
+        ],
+        "coordinates_wgs84": [
+          114.39573669097186,
+          22.755899850378835
+        ],
+        "role_priority": 0,
+        "source_query": "金沙社区",
+        "api_rank": 14,
+        "policy_names": [
+          "金沙社区"
+        ]
+      },
+      {
+        "uid": "1cea15a9b41eefbb06fef58d",
+        "name": "坪环社区居委会",
+        "address": "深圳市坪山区坪环34号、36号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.353946,
+          22.687321
+        ],
+        "coordinates_wgs84": [
+          114.34258809441047,
+          22.683770386887787
+        ],
+        "role_priority": 0,
+        "source_query": "坪环社区",
+        "api_rank": 11,
+        "policy_names": [
+          "坪环社区"
+        ]
+      },
+      {
+        "uid": "21a48c70f8fafe8679b55cd6",
+        "name": "马峦社区居民委员会",
+        "address": "深圳市坪山区马峦北路天峦湖花园",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.359325,
+          22.673357
+        ],
+        "coordinates_wgs84": [
+          114.34798317943543,
+          22.66975507492192
+        ],
+        "role_priority": 0,
+        "source_query": "马峦社区",
+        "api_rank": 8,
+        "policy_names": [
+          "马峦社区"
+        ]
+      },
+      {
+        "uid": "33f1471bad4c3e059cf77939",
+        "name": "和平社区居民委员会",
+        "address": "广东省深圳市坪山区坪山街道和平社区和平路47号二楼",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.351874,
+          22.69561
+        ],
+        "coordinates_wgs84": [
+          114.340505692961,
+          22.692083861029207
+        ],
+        "role_priority": 0,
+        "source_query": "和平社区",
+        "api_rank": 8,
+        "policy_names": [
+          "和平社区"
+        ]
+      },
+      {
+        "uid": "36a38dedb1aac386e812e4c9",
+        "name": "坑梓社区居民委员会",
+        "address": "广东省深圳市坪山区人民西路1号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.376926,
+          22.750081
+        ],
+        "coordinates_wgs84": [
+          114.36554536032855,
+          22.746455227598098
+        ],
+        "role_priority": 0,
+        "source_query": "坑梓社区",
+        "api_rank": 3,
+        "policy_names": [
+          "坑梓社区"
+        ]
+      },
+      {
+        "uid": "39cd604b4713dc882fb17ef6",
+        "name": "秀新社区居民委员会",
+        "address": "深圳市坪山区吉康路坑梓秀山新村西北侧约30米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.37756,
+          22.741022
+        ],
+        "coordinates_wgs84": [
+          114.36616889265694,
+          22.737402342475708
+        ],
+        "role_priority": 0,
+        "source_query": "秀新社区",
+        "api_rank": 9,
+        "policy_names": [
+          "秀新社区"
+        ]
+      },
+      {
+        "uid": "3a7184bdde76a9812efaa7fb",
+        "name": "汤坑社区居委会",
+        "address": "深圳市坪山区复兴路沙湖公寓南侧约260米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.331339,
+          22.677985
+        ],
+        "coordinates_wgs84": [
+          114.31995295985618,
+          22.674844212664336
+        ],
+        "role_priority": 0,
+        "source_query": "汤坑社区",
+        "api_rank": 7,
+        "policy_names": [
+          "汤坑社区"
+        ],
+        "alternative_offices": [
+          {
+            "uid": "1b970e869573412e0969d94d",
+            "name": "汤坑社区居民委员会",
+            "address": "深圳市坪山区同裕路家德马峦工业园北侧约180米",
+            "district": "坪山区",
+            "coordinates_bd09": [
+              114.307858,
+              22.672126
+            ],
+            "coordinates_wgs84": [
+              114.29645857747373,
+              22.669278842402395
+            ],
+            "policy_names": [],
+            "role_priority": 0,
+            "distance_from_selected_m": 2493.2579853740026
+          },
+          {
+            "uid": "70608fc0ad2108229e9d6862",
+            "name": "汤坑社区居民委员会",
+            "address": "广东省深圳市坪山区汤坑3路52号",
+            "district": "坪山区",
+            "coordinates_bd09": [
+              114.322178,
+              22.672201
+            ],
+            "coordinates_wgs84": [
+              114.31078225901067,
+              22.66922156643391
+            ],
+            "policy_names": [],
+            "role_priority": 0,
+            "distance_from_selected_m": 1130.177243641071
+          }
+        ]
+      },
+      {
+        "uid": "3ce7436267faad23ca1b957d",
+        "name": "坪山街道六联社区居民委员会",
+        "address": "深圳市坪山区坪山街道六联社区东城路8号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.337009,
+          22.698434
+        ],
+        "coordinates_wgs84": [
+          114.32561325781693,
+          22.695172908096183
+        ],
+        "role_priority": 0,
+        "source_query": "六联社区",
+        "api_rank": 4,
+        "policy_names": [
+          "六联社区"
+        ]
+      },
+      {
+        "uid": "4d3de13e5a2be992d0ff2328",
+        "name": "坪山社区居民委员会",
+        "address": "深圳市坪山区坪山街道立北四巷11号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.357334,
+          22.696407
+        ],
+        "coordinates_wgs84": [
+          114.34596839357567,
+          22.69281357560517
+        ],
+        "role_priority": 0,
+        "source_query": "坪山社区",
+        "api_rank": 9,
+        "policy_names": [
+          "坪山社区"
+        ],
+        "alternative_offices": [
+          {
+            "uid": "15fed2a033260bc6336212db",
+            "name": "坪山社区党群服务中心",
+            "address": "深圳市坪山区立新东路金宝贝(立新西路店)南侧约50米",
+            "district": "坪山区",
+            "coordinates_bd09": [
+              114.357336,
+              22.696395
+            ],
+            "coordinates_wgs84": [
+              114.34597040532297,
+              22.692801560532626
+            ],
+            "policy_names": [],
+            "role_priority": 0,
+            "distance_from_selected_m": 1.3472060536855104
+          }
+        ]
+      },
+      {
+        "uid": "560fc6704eb531cc3a221c50",
+        "name": "田心社区居民委员会",
+        "address": "深圳市坪山区金田路与环境园路交叉路口往东南约60米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.423521,
+          22.699015
+        ],
+        "coordinates_wgs84": [
+          114.41199643966064,
+          22.696007642536724
+        ],
+        "role_priority": 0,
+        "source_query": "田心社区",
+        "api_rank": 2,
+        "policy_names": [
+          "田心社区"
+        ]
+      },
+      {
+        "uid": "6fddd7fd2c03ba023517dccc",
+        "name": "沙田社区居民委员会",
+        "address": "深圳市坪山区新康三路20号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.407999,
+          22.762793
+        ],
+        "coordinates_wgs84": [
+          114.39651794961246,
+          22.759626734534343
+        ],
+        "role_priority": 0,
+        "source_query": "沙田社区",
+        "api_rank": 2,
+        "policy_names": [
+          "沙田社区"
+        ]
+      },
+      {
+        "uid": "793e2694b64756a33686f488",
+        "name": "田头社区居委会",
+        "address": "广东省深圳市坪山区金田路212号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.408421,
+          22.697325
+        ],
+        "coordinates_wgs84": [
+          114.39691706770873,
+          22.6941783601349
+        ],
+        "role_priority": 0,
+        "source_query": "田头社区",
+        "api_rank": 3,
+        "policy_names": [
+          "田头社区"
+        ]
+      },
+      {
+        "uid": "8c4baf689f76c91fe812e429",
+        "name": "江岭社区居委会",
+        "address": "广东省深圳市坪山区三洋湖路4号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.361585,
+          22.693415
+        ],
+        "coordinates_wgs84": [
+          114.35022193055681,
+          22.689787952751285
+        ],
+        "role_priority": 0,
+        "source_query": "江岭社区",
+        "api_rank": 11,
+        "policy_names": [
+          "江岭社区"
+        ]
+      },
+      {
+        "uid": "97aae77d2953ec706ca3cc12",
+        "name": "六和社区居民委员会",
+        "address": "广东省深圳市坪山区正坑路6号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.35177,
+          22.707528
+        ],
+        "coordinates_wgs84": [
+          114.3403926037052,
+          22.70399867340618
+        ],
+        "role_priority": 0,
+        "source_query": "六和社区",
+        "api_rank": 7,
+        "policy_names": [
+          "六和社区"
+        ]
+      },
+      {
+        "uid": "9d22adeb3a97986b8d772774",
+        "name": "金龟社区居民委员会",
+        "address": "广东省深圳市坪山新区坪葵路189号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.406461,
+          22.663742
+        ],
+        "coordinates_wgs84": [
+          114.39499382869279,
+          22.660579892250002
+        ],
+        "role_priority": 0,
+        "source_query": "金龟社区",
+        "api_rank": 1,
+        "policy_names": [
+          "金龟社区"
+        ]
+      },
+      {
+        "uid": "a7c56ee04d2121cda2acc49e",
+        "name": "碧岭社区居民委员会",
+        "address": "深圳市坪山区风顺路28号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.295659,
+          22.673558
+        ],
+        "coordinates_wgs84": [
+          114.28427988738542,
+          22.670674158057757
+        ],
+        "role_priority": 0,
+        "source_query": "碧岭社区",
+        "api_rank": 5,
+        "policy_names": [
+          "碧岭社区"
+        ]
+      },
+      {
+        "uid": "b33e0d653ab57880a80dd800",
+        "name": "竹坑社区居民委员会",
+        "address": "广东省深圳市坪山区金牛东路66号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.397868,
+          22.715721
+        ],
+        "coordinates_wgs84": [
+          114.38638937878028,
+          22.71239657011437
+        ],
+        "role_priority": 0,
+        "source_query": "竹坑社区",
+        "api_rank": 2,
+        "policy_names": [
+          "竹坑社区"
+        ]
+      },
+      {
+        "uid": "ccca0a88ddf348f29222e076",
+        "name": "龙田社区居委会",
+        "address": "广东省深圳市坪山区石田路1号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.373077,
+          22.752407
+        ],
+        "coordinates_wgs84": [
+          114.3617084003494,
+          22.748756719591622
+        ],
+        "role_priority": 0,
+        "source_query": "龙田社区",
+        "api_rank": 10,
+        "policy_names": [
+          "龙田社区"
+        ]
+      },
+      {
+        "uid": "d874f1f1439028cfbd484269",
+        "name": "石井社区居民委员会",
+        "address": "深圳市坪山区金田路15号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.386778,
+          22.697639
+        ],
+        "coordinates_wgs84": [
+          114.37535207878243,
+          22.694138815249147
+        ],
+        "role_priority": 0,
+        "source_query": "石井社区",
+        "api_rank": 5,
+        "policy_names": [
+          "石井社区"
+        ]
+      },
+      {
+        "uid": "fa7da3e860e4131c42d63ee7",
+        "name": "老坑社区居民委员会",
+        "address": "深圳市坪山区盘龙路15号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.364875,
+          22.732994
+        ],
+        "coordinates_wgs84": [
+          114.3535022839966,
+          22.729339754978934
+        ],
+        "role_priority": 0,
+        "source_query": "老坑社区",
+        "api_rank": 2,
+        "policy_names": [
+          "老坑社区"
+        ]
+      },
+      {
+        "uid": "ff17a4125e05cefa33169b4a",
+        "name": "南布社区居民委员会",
+        "address": "广东省深圳市坪山区燕子岭员工宿舍一栋一楼",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.369225,
+          22.706934
+        ],
+        "coordinates_wgs84": [
+          114.35784299512194,
+          22.703281158543543
+        ],
+        "role_priority": 0,
+        "source_query": "南布社区",
+        "api_rank": 4,
+        "policy_names": [
+          "南布社区"
+        ]
+      },
+      {
+        "uid": "0523a14162695c1db23c81c7",
+        "name": "新和",
+        "address": "广东省深圳市坪山区新和村一巷1-1号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.343411,
+          22.709507
+        ],
+        "coordinates_wgs84": [
+          114.33202051787435,
+          22.706117245903553
+        ],
+        "role_priority": 4,
+        "source_query": "新和社区",
+        "api_rank": 1,
+        "policy_names": [
+          "新和社区"
+        ]
+      },
+      {
+        "uid": "655dfc4c9703bf0147e27428",
+        "name": "沙壆",
+        "address": "地铁16号线",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.3714,
+          22.692742
+        ],
+        "coordinates_wgs84": [
+          114.36002547101603,
+          22.689099262872368
+        ],
+        "role_priority": 4,
+        "source_query": "沙壆社区",
+        "api_rank": 1,
+        "policy_names": [
+          "沙壆社区"
+        ]
+      },
+      {
+        "uid": "028c13606c799a1129fc4899",
+        "name": "沙田社区居民委员会南侧-停车场",
+        "address": "深圳市坪山区坪山大道荣田安全文明小区东北侧约200米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.407968,
+          22.762367
+        ],
+        "coordinates_wgs84": [
+          114.39648678066683,
+          22.759200361662764
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "15462a62356ab122c91b95ad",
+        "name": "碧岭社区居民委员会-东门",
+        "address": "深圳市坪山区风顺路28号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.295794,
+          22.673446
+        ],
+        "coordinates_wgs84": [
+          114.28441463158097,
+          22.670563333756764
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "1a5b49c14cfedfe5fbdc85e7",
+        "name": "横岭塘居委会党群服务站",
+        "address": "深圳市坪山区横岭塘路横岭塘科技围合小区东南侧",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.34291,
+          22.700149
+        ],
+        "coordinates_wgs84": [
+          114.33152443587906,
+          22.696772121102246
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "273b32aaa0f02aa290114c9b",
+        "name": "六联社区坪山围居民委员会",
+        "address": "深圳市坪山区坪山民安路义乌商城",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.346253,
+          22.696379
+        ],
+        "coordinates_wgs84": [
+          114.33487654877457,
+          22.692942660656332
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "2b39d932a3ccfe5002294fa5",
+        "name": "沙田社区居民委员会-东北门",
+        "address": "深圳市坪山区沙田南路2号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.408253,
+          22.762895
+        ],
+        "coordinates_wgs84": [
+          114.39677131386982,
+          22.75973239810761
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "4237ea3fd90b010509b93a2d",
+        "name": "竹坑社区居民委员会-停车场",
+        "address": "深圳市坪山区翠景路竹坑工业区围院式管理小区东侧约60米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.397792,
+          22.715571
+        ],
+        "coordinates_wgs84": [
+          114.38631368052535,
+          22.71224529963223
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "4c7a293a1e2603b308ccddec",
+        "name": "龙田社区居民委员会田段心居民小组",
+        "address": "深圳市坪山区田心三巷4号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.378177,
+          22.753476
+        ],
+        "coordinates_wgs84": [
+          114.36679582441596,
+          22.74986044107912
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "4e5beb331dd6581cbadf8f63",
+        "name": "坪山区党群服务中心",
+        "address": "深圳市坪山区牛角龙路京基·御景印象-一期",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.340099,
+          22.683374
+        ],
+        "coordinates_wgs84": [
+          114.32872501019553,
+          22.680058452821235
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "78bb752fe94bbec9bf4842b7",
+        "name": "秀新社区居民委员会新村居民小组",
+        "address": "广东省深圳市坪山区新村东路同乐家私城(金田风华苑北)北侧约170米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.381368,
+          22.755169
+        ],
+        "coordinates_wgs84": [
+          114.36997814695168,
+          22.751585787014836
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "838a8357bbdca1adb45f1e81",
+        "name": "沙田社区居民委员会西南侧停车场-入口",
+        "address": "深圳市坪山区坪山大道荣田安全文明小区北侧约210米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.406956,
+          22.762294
+        ],
+        "coordinates_wgs84": [
+          114.39547760718379,
+          22.759112380178667
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "8d0f27352ae0547241d63ea5",
+        "name": "深圳市坪山区坑梓街道秀新社区居民委员会草堆岭居民小组",
+        "address": "深圳市坪山区梓兴路梓兴幼儿园西北侧约90米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.382129,
+          22.746471
+        ],
+        "coordinates_wgs84": [
+          114.37072854034696,
+          22.742897607257497
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "903ab03eed95642408f5eb12",
+        "name": "沙田社区居民委员会西南侧-停车场",
+        "address": "深圳市坪山区坪山大道荣田安全文明小区北侧约210米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.407583,
+          22.762528
+        ],
+        "coordinates_wgs84": [
+          114.3961029522628,
+          22.75935568425361
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "bc86aee902f7051d4bcc4aec",
+        "name": "田心社区居民委员会-西门",
+        "address": "广东省深圳市坪山区坪山办事处田心社区正西方向200米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.423277,
+          22.699122
+        ],
+        "coordinates_wgs84": [
+          114.41175226797846,
+          22.696113783650404
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "cdb914bd1d79aa61901fc94b",
+        "name": "六联社区浪尾居民委员会",
+        "address": "广东省深圳市坪山区宝丰路1号3楼正西方向180米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.32996,
+          22.6975
+        ],
+        "coordinates_wgs84": [
+          114.31855097548076,
+          22.69437693698638
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "dbc69dc2826f54b75abbbc86",
+        "name": "沙坣社区居民委员会",
+        "address": "深圳市坪山区同富裕二路同富裕商贸城西北侧约100米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.377471,
+          22.690264
+        ],
+        "coordinates_wgs84": [
+          114.36608400338604,
+          22.686657471606356
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "f670b3b85c01c30f42d63e11",
+        "name": "竹坑社区居民委员会-南门",
+        "address": "广东省深圳市坪山区金牛东路66号",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.397873,
+          22.715411
+        ],
+        "coordinates_wgs84": [
+          114.38639438706764,
+          22.712086741966623
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      },
+      {
+        "uid": "fdca11504a00920e374aae4f",
+        "name": "丰田居委会党群服务站",
+        "address": "深圳市坪山区金碧路坪山高级中学北侧约70米",
+        "district": "坪山区",
+        "coordinates_bd09": [
+          114.334797,
+          22.691361
+        ],
+        "coordinates_wgs84": [
+          114.32340362240757,
+          22.688146832578436
+        ],
+        "policy_names": [],
+        "role_priority": 0
+      }
+    ],
+    "policy_queries": 24,
+    "matched_policy_queries": 24,
+    "unresolved_policy_names": [],
+    "note": "Office/area points are uncertain proxies, not administrative boundary polygons; inventory API is not a certified full district register."
+  }
+}

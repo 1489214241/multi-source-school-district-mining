@@ -1,0 +1,59 @@
+{
+  "contract_sha256": "7063847cf5105ae1d50fb75b8116b666d96d746c7ebea10f2668c8123e7571b1",
+  "views": [
+    {
+      "view_id": "shenzhen_pure_policy",
+      "pred_file": "predictions/predictions_shenzhen_pure_policy.json",
+      "pred_sha256": "2138178b74cdeca9fa9123cbe5e2c9ba0f1ea579ddafdcd1df14521cc6a0c681",
+      "rows_count": 2076,
+      "public_inputs_sha256": {
+        "data/shenzhen/compiled_v13/policy_cnf_schools.json": "4973ac4a07477a7106d742e33933d9d32573228359f64503b722e37c84a95701",
+        "data/shenzhen/compiled_v13/光明区_neural.npz": "ab46522a99b323356ce4b0d3b363d50e25d29afe8b0aa00dcb6ec1aed47e623d",
+        "data/shenzhen/compiled_v13/光明区_pack.pkl.gz": "a477f68cb746e3321360a7a3001efb939b42846763f6e5c60d96f4af3749abad",
+        "data/shenzhen/compiled_v13/坪山区_neural.npz": "3ef3726536796d8324bc551225151925be73b8907a6fd1433cdf061d4af47067",
+        "data/shenzhen/compiled_v13/坪山区_pack.pkl.gz": "aff6a57c31169bc4ea8f99d6a3921b5e9c10d09f89a2e18c53e855c49b6522e4",
+        "data/shenzhen/compiled_v13/龙华区_neural.npz": "d302db36224e0f83a69dd0660d45dce3ea015f0201b8577d6075f2714de807c9",
+        "data/shenzhen/compiled_v13/龙华区_pack.pkl.gz": "e83ddefa5eff6cedaa9568809b6a5d0cf4a7d3de2c0544cc6497ba8c1393b87c",
+        "data/shenzhen/compiled_v13/龙岗区_neural.npz": "1b1f4ee44fb84eade781d6693a46741d8a0d817316775eac8d5212b58a06c43e",
+        "data/shenzhen/compiled_v13/龙岗区_pack.pkl.gz": "1810242fede879e1275e25d79c82a569a9f301da639784bffa1d118a6eb413c9",
+        "data/shenzhen/raw/map/osm_lines.pkl": "193d121ef84aba577c2dd86896ef0bcc6905ee8c1583362b8a677e8e39a08553"
+      }
+    },
+    {
+      "view_id": "changsha_pure_policy",
+      "pred_file": "predictions/predictions_changsha_pure_policy.json",
+      "pred_sha256": "15644675e527eb84e74d1c029504d76e368fef0d357c9b9a75ae8b2f0feb0c69",
+      "rows_count": 3931,
+      "public_inputs_sha256": {
+        "data/changsha/compiled_v13/天心区_neural.npz": "266b345cc7a64faf85bc47555f0e88dea5e4e39bd81c30004c6c5545fc80dfee",
+        "data/changsha/compiled_v13/天心区_pack.pkl.gz": "eca4d746916fdbaaf21c215043f3bd273e5169015994e60bb7369590f2123a7b",
+        "data/changsha/compiled_v13/开福区_neural.npz": "05b54a721462313efc333d6c2b8efa5b8ece9b273e41db73fbc330213de999df",
+        "data/changsha/compiled_v13/开福区_pack.pkl.gz": "b0befad5032dcb0d837b105bcd6aefdeb953477faa14a609cb6e4287d77fdb59",
+        "data/changsha/compiled_v13/芙蓉区_neural.npz": "d022cb90a48a632d5d1df621b319e98fd63e97e7ddacc028f47997fb64dbb80b",
+        "data/changsha/compiled_v13/芙蓉区_pack.pkl.gz": "5d2b480243da49a4f18dbedabb573393cbf15acebedc203ca7cfd3327389a36b",
+        "data/changsha/compiled_v13/雨花区_neural.npz": "335ae2192ed89aeea1ed683eb8a74985347e92c0ecb9f2a48351ee3dd89636aa",
+        "data/changsha/compiled_v13/雨花区_pack.pkl.gz": "f8c13eb5067cb0fefd4409cb19a56a48d27bb6a2fbe55e960ad4b894d6c4f8b5",
+        "data/changsha/raw/map/osm_lines.pkl": "65e988e32e9a287d2a7206bebcbde8c399f9555042df5f2be62890479a01c5fd"
+      }
+    },
+    {
+      "view_id": "hangzhou_pure_policy",
+      "pred_file": "predictions/predictions_hangzhou_pure_policy.json",
+      "pred_sha256": "3ff1230e5c18c6a0a9f69b4de5eb276299b202d1c4927153a42061b7a76d7f1c",
+      "rows_count": 3765,
+      "public_inputs_sha256": {
+        "data/hangzhou/compiled_v13/临安区_neural.npz": "25b403bece1f5e5e0951b651cee7c4d38a34e83c66a5dfed24765399a162ff09",
+        "data/hangzhou/compiled_v13/临安区_pack.pkl.gz": "cde7772e276fcf95b39cf60cadeed3ba7ba01b581b1f9a457a7b38f5143b40a0",
+        "data/hangzhou/compiled_v13/富阳区_neural.npz": "9189040e4e652547ad8d69535f4de89c18fbf3e629012f98118011d672dd39f8",
+        "data/hangzhou/compiled_v13/富阳区_pack.pkl.gz": "a79603efef7d2f608b526d64b46ec11f6cafc33f289884d048e181a5453e1a9b",
+        "data/hangzhou/compiled_v13/拱墅区_neural.npz": "a10038e24e2a841cea7aaa13bbea0cb0ed72261ccdbb7dbb477a884cb998a761",
+        "data/hangzhou/compiled_v13/拱墅区_pack.pkl.gz": "d52b07320927c2a5953e8571e28ba6de21dcdf2ec1f22a93d4c8c15642004217",
+        "data/hangzhou/compiled_v13/萧山区_neural.npz": "eda3caa86a76090e4c5482686b26c7e1f012c26438297549cf6265cdd564b4d2",
+        "data/hangzhou/compiled_v13/萧山区_pack.pkl.gz": "489a907a320f8367b66a317d1add6fd86c57b7482ecdb3e2261180079d1a25f8",
+        "data/hangzhou/raw/map/osm_lines.pkl": "9b04a2c19c90dd728ee7c8b0c01beb21e66afd78313ae8cb6439aff46356c319"
+      }
+    }
+  ],
+  "sealed_utc": "2026-11-30T06:47:03Z",
+  "audit_sha256": "34914884f8cfaddcde4e082bab78846845cd02709e7b612f2ced563fd0ee3b6d"
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "street_block_conditional_joint_stage1_contract_v1",
+  "protocol": "pure_policy_full_cohort_12fold_lodo_gold_blind_3arm_controlled",
+  "arms": [
+    "Hybrid_Frozen_Orig",
+    "Hybrid_NoRoad_Joint",
+    "Hybrid_StreetBlock_Joint",
+    "SASetTree_Frozen_Orig",
+    "SASetTree_NoRoad_Joint",
+    "SASetTree_StreetBlock_Joint",
+    "SetTabM_Frozen_Orig",
+    "SetTabM_NoRoad_Joint",
+    "SetTabM_StreetBlock_Joint",
+    "B0_PolicyOnly"
+  ],
+  "controlled_triplets": {
+    "Hybrid": [
+      "Hybrid_Frozen_Orig",
+      "Hybrid_NoRoad_Joint",
+      "Hybrid_StreetBlock_Joint"
+    ],
+    "SA_SetTree": [
+      "SASetTree_Frozen_Orig",
+      "SASetTree_NoRoad_Joint",
+      "SASetTree_StreetBlock_Joint"
+    ],
+    "SetTabM": [
+      "SetTabM_Frozen_Orig",
+      "SetTabM_NoRoad_Joint",
+      "SetTabM_StreetBlock_Joint"
+    ]
+  },
+  "hyperparameter_grids": {
+    "NoRoad_Joint_alpha_grid": [
+      0.45,
+      0.65,
+      0.85
+    ],
+    "StreetBlock_Joint_alpha_grid": [
+      0.55,
+      0.75,
+      0.95
+    ],
+    "fixed_road_strength": 1.2,
+    "fixed_face_kappa": 0.9
+  },
+  "seeds": [
+    2026112201,
+    2026112202,
+    2026112203
+  ],
+  "device": "cuda",
+  "target_label_access": false,
+  "learned_boundary_classifier_used": false,
+  "code_hashes": {
+    "scripts/run_street_block_stage1.py": "d199aff40e9836523ce00a20df89600f0a357f2f9f3e43b8b897a4dfc653389c",
+    "src/multisource_zoning/street_block_joint.py": "08756d246c5fffb9b3d1bf14626154619de3714e5be534fb055571f7ad8dfb9f",
+    "src/multisource_zoning/spatial_barrier.py": "12ef84af456576d6c6829152111aa3dd908caf760e4ae568d3cf51f008f3fa1c",
+    "src/multisource_zoning/decoder.py": "3191f8902dabfd1a2577d023e4098b52c30faaac4e626234582fac3be8a5da88",
+    "src/multisource_zoning/set_tabm.py": "5a27a30d31e5db003948c026057a9d5b9e367a5523f34f4546f427963490283f",
+    "src/multisource_zoning/v13_data.py": "b540466d261d401b05a0c130ea742e17192e9583fb4b0ad51d2ef20926586c6d",
+    "src/multisource_zoning/audit_guard.py": "6e0a90e56339d02d3d75e61ae2f8ad7f25151cbb1d5e02789a787dce2bedaea5",
+    "src/multisource_zoning/registry.json": "67ba2ff203bbc6f8680cee9fe970c21d276d2c6f0dfd19cfce383c4d968f57d0"
+  },
+  "prior_and_cache_seals": {
+    "outputs/custom_tree_study_20261130/stage1_blind/seal_stage1.json": "1978cb99532c2f8aa26efd18da39a6516ab44fc36787c8c5e5a25f21e9fe2d83",
+    "outputs/custom_tree_study_20261130/stage1_blind/opened_files_audit.json": "f642f8948c28720fcc803967a11c9d43827ca0b1d6dd332ebeccfb7e0c9ede80",
+    "outputs/custom_tree_study_20261130/stage1_blind/predictions/predictions_shenzhen_pure_policy.json": "ea7b87c57c61b679db90b8318bdfbbd8eb46cd7d7b08409f33aa864507fc9172",
+    "outputs/custom_tree_study_20261130/stage1_blind/predictions/predictions_changsha_pure_policy.json": "98e3680b0100a2db56f59117d62406f9053e0af37cb4e18b987028c209fe68b0",
+    "outputs/custom_tree_study_20261130/stage1_blind/predictions/predictions_hangzhou_pure_policy.json": "fd75f56f64b193d19b1eda4df80d2b05c622656ee303bdc62efa36237e01c503",
+    "outputs/street_block_joint_20261202/base_cache/cache_manifest.json": "e7309454fb02ac8b5d65caf882fdcf67a7081b019b7200d1896d0fb38fe02fff",
+    "outputs/street_block_joint_20261202/base_cache/shenzhen/fold_龙华区.pkl": "ec09e210bb26e01ba13ac2d0b868bd6aec286ee597ea764863b3dfd6393e3c53",
+    "outputs/street_block_joint_20261202/base_cache/shenzhen/fold_龙岗区.pkl": "aa9cd29c5e5f93f11e5ab8c585891c6074095d7c84cf98ef9f4be924d349db98",
+    "outputs/street_block_joint_20261202/base_cache/shenzhen/fold_光明区.pkl": "f917b826795530e3e017bc8375da72481f7475b72437a9a7318d80bb81869e62",
+    "outputs/street_block_joint_20261202/base_cache/shenzhen/fold_坪山区.pkl": "d440d98b571f608e50ee52865438a2b82064f72ab25fd39a5ae3836ae8c52527",
+    "outputs/street_block_joint_20261202/base_cache/changsha/fold_天心区.pkl": "fd0af594568ae2b970273221d210c45ac091557a1f3929a7f8529365d0ebc3df",
+    "outputs/street_block_joint_20261202/base_cache/changsha/fold_芙蓉区.pkl": "f061fd1f9e0ffd4a2343b5e2d91b9601e3646803034b3a453d7a9afd0bd38eae",
+    "outputs/street_block_joint_20261202/base_cache/changsha/fold_雨花区.pkl": "2256b69839610e5d7c2581866fdfb8eb4b2c7ac833a6aa324a7f1fbfa70fdc0a",
+    "outputs/street_block_joint_20261202/base_cache/changsha/fold_开福区.pkl": "183efd573dc7ccaa497263dffa1748bd70dc578b11d32e7af76acff841494cb8",
+    "outputs/street_block_joint_20261202/base_cache/hangzhou/fold_拱墅区.pkl": "3ad2ec417e8b805d9c89b0516f4f5ab7333e02f62affa94af2dbb624d2a94eef",
+    "outputs/street_block_joint_20261202/base_cache/hangzhou/fold_萧山区.pkl": "7edbde8045f3eb90fb0dc8d9893517ea96bc9a9fea9a5e7798edbf3878cbd100",
+    "outputs/street_block_joint_20261202/base_cache/hangzhou/fold_富阳区.pkl": "4c188d3610653d7764f31e1fd272cbc0f4ca1f99eb8c6625920f02e414648374",
+    "outputs/street_block_joint_20261202/base_cache/hangzhou/fold_临安区.pkl": "2af2303bf157447fef15c453eea8a40742af777eac89882d7df7c10ce23b43f5"
+  }
+}

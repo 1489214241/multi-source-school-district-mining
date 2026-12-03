@@ -1,0 +1,312 @@
+{
+  "case": {
+    "city": "深圳",
+    "district": "龙华区",
+    "name": "珑门",
+    "site_id": "bd09:a8fef3a62a03af6fae773137",
+    "row_index": 113
+  },
+  "model_arm": "SA_SetTree_AutoRegime",
+  "source_districts": [
+    "龙岗区",
+    "光明区",
+    "坪山区"
+  ],
+  "seeds": [
+    2026112201,
+    2026112202,
+    2026112203
+  ],
+  "provenance": {
+    "sealed_predictions": "outputs/custom_tree_study_20261130/stage1_blind/predictions/predictions_shenzhen_pure_policy.json",
+    "predictions_sha256": "ea7b87c57c61b679db90b8318bdfbbd8eb46cd7d7b08409f33aa864507fc9172",
+    "compiled_pack": "data/shenzhen/compiled_v13/龙华区_pack.pkl.gz",
+    "pack_sha256": "e83ddefa5eff6cedaa9568809b6a5d0cf4a7d3de2c0544cc6497ba8c1393b87c",
+    "official_ranges": "data/gold/shenzhen/龙华区/官方学区范围.json",
+    "official_labels": "data/gold/shenzhen/龙华区/小区_学校Gold.json",
+    "case_scores": "原参数单折回放所得。原封存文件保存最终名单和置信分。"
+  },
+  "replay_verification": {
+    "district_rows": 628,
+    "matching_final_sets": 628,
+    "matching_expected_jaccard_at_sealed_precision": 628,
+    "matching_marginal_confidence_at_sealed_precision": 628,
+    "sealed_precision_decimals": 6,
+    "sealed_case_expected_jaccard": 0.770891,
+    "sealed_case_marginal_confidence": 0.889047
+  },
+  "configuration": {
+    "channel": "hard",
+    "pubref_weights": [
+      0.75,
+      0
+    ],
+    "alpha_nc": 0.45,
+    "second_stage_iters": [
+      90,
+      90,
+      90
+    ],
+    "decoder": "M1_PureMarginal_Pol",
+    "use_explicit_pair_matrix": true,
+    "alpha_sp": 0.15,
+    "reference_k": 16,
+    "reference_count_for_case": 13,
+    "comm_prior_weight": 0.35,
+    "per_missing_explicit_pair_penalty": 2.5
+  },
+  "map_check": {
+    "point_bd09": [
+      114.035024,
+      22.729823
+    ],
+    "official_school_indexes": [
+      10,
+      50,
+      51,
+      56
+    ],
+    "fucheng_and_longlan_polygons_valid": true,
+    "point_in_interior_of_both": true
+  },
+  "policy_evidence": {
+    "confirmed_fact": "named_project|珑门",
+    "mandatory": [
+      10,
+      51
+    ],
+    "excluded_count": 24,
+    "community_compatible": [
+      2,
+      50,
+      56
+    ],
+    "reference_pool_size": 150,
+    "refs_with_fucheng_and_xingzhi": 13,
+    "refs_separating_fucheng_and_xingzhi": 0,
+    "explicit_edges": [
+      {
+        "i": 56,
+        "j": 10,
+        "forward": false,
+        "reverse": false
+      },
+      {
+        "i": 56,
+        "j": 51,
+        "forward": false,
+        "reverse": false
+      },
+      {
+        "i": 50,
+        "j": 10,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "i": 50,
+        "j": 51,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "i": 50,
+        "j": 56,
+        "forward": true,
+        "reverse": true
+      }
+    ]
+  },
+  "school_scores": [
+    {
+      "index": 2,
+      "name": "龙华区行知学校（小学部）",
+      "first_sigmoid": 0.1137884239701517,
+      "model_sigmoid": 0.10784349590539932,
+      "ref_prior": 0.6864710570267407,
+      "blended": 0.19463762640953064,
+      "after_size_cal": 0.3561836367471267,
+      "num_active_candidates_with_school": 10,
+      "posterior_inclusion": 0.4120360311327633,
+      "hard_exclude": false,
+      "samecommunity_weak": 1
+    },
+    {
+      "index": 10,
+      "name": "龙华区第三外国语学校（小学部）",
+      "first_sigmoid": 0.8002912080152995,
+      "model_sigmoid": 0.7837595343589783,
+      "ref_prior": 0.46399372640522685,
+      "blended": 0.7357946634292603,
+      "after_size_cal": 0.9999,
+      "num_active_candidates_with_school": 17,
+      "posterior_inclusion": 1,
+      "hard_exclude": false,
+      "samecommunity_weak": 0
+    },
+    {
+      "index": 50,
+      "name": "龙华区福城实验学校（小学部）",
+      "first_sigmoid": 0.06825738609905267,
+      "model_sigmoid": 0.06708128750324249,
+      "ref_prior": 0.6840891734651295,
+      "blended": 0.15963247418403625,
+      "after_size_cal": 0.3030576872326655,
+      "num_active_candidates_with_school": 9,
+      "posterior_inclusion": 0.3606629237735837,
+      "hard_exclude": false,
+      "samecommunity_weak": 1
+    },
+    {
+      "index": 51,
+      "name": "龙华区教育科学研究院附属学校（小学部）",
+      "first_sigmoid": 0.9932620029593907,
+      "model_sigmoid": 0.9943349361419678,
+      "ref_prior": 0.2730041532629881,
+      "blended": 0.8861353397369385,
+      "after_size_cal": 0.9999,
+      "num_active_candidates_with_school": 17,
+      "posterior_inclusion": 1,
+      "hard_exclude": false,
+      "samecommunity_weak": 0
+    },
+    {
+      "index": 56,
+      "name": "龙华区观澜第二中学教育集团龙澜学校（小学部）",
+      "first_sigmoid": 0.14920231088635325,
+      "model_sigmoid": 0.13324318826198578,
+      "ref_prior": 0.41857749336762007,
+      "blended": 0.1760433465242386,
+      "after_size_cal": 0.3284504200794515,
+      "num_active_candidates_with_school": 8,
+      "posterior_inclusion": 0.003601085706290394,
+      "hard_exclude": false,
+      "samecommunity_weak": 1
+    }
+  ],
+  "active_menu_size": 17,
+  "selected_indexes": [
+    10,
+    51
+  ],
+  "candidate_examples": [
+    {
+      "indexes": [
+        10,
+        51
+      ],
+      "in_active_menu": true,
+      "expected": 0.7708905432539335,
+      "rank": 1,
+      "posterior": 0.4013361810872603,
+      "lp": 19.060480733951916,
+      "likelihood": 18.820480733951918,
+      "multi_size": 0,
+      "soft_policy": 0,
+      "sat_bonus": 0.24,
+      "pair_penalty": 0,
+      "exact_ref": 0.18024535511381437,
+      "sat": true
+    },
+    {
+      "indexes": [
+        10,
+        50,
+        51
+      ],
+      "in_active_menu": true,
+      "expected": 0.7030450793225765,
+      "rank": 3,
+      "posterior": 0.1848433804366365,
+      "lp": 18.285190175326395,
+      "likelihood": 18.18770126595087,
+      "multi_size": -0.35251109062447716,
+      "soft_policy": 0.45,
+      "sat_bonus": 0,
+      "pair_penalty": 0,
+      "exact_ref": 0,
+      "sat": false
+    },
+    {
+      "indexes": [
+        10,
+        51,
+        56
+      ],
+      "in_active_menu": true,
+      "expected": 0.5506140552620072,
+      "rank": 7,
+      "posterior": 0.0017808421898590273,
+      "lp": 13.64276769382268,
+      "likelihood": 18.305278784447157,
+      "multi_size": -0.35251109062447716,
+      "soft_policy": 0.45,
+      "sat_bonus": 0.24,
+      "pair_penalty": -5,
+      "exact_ref": 0.029256069111494847,
+      "sat": true
+    },
+    {
+      "indexes": [
+        10,
+        50,
+        51,
+        56
+      ],
+      "in_active_menu": false,
+      "expected": null,
+      "rank": null,
+      "sat": false
+    },
+    {
+      "indexes": [
+        2,
+        10,
+        50,
+        51,
+        56
+      ],
+      "in_active_menu": true,
+      "expected": 0.5552597703653421,
+      "rank": 6,
+      "posterior": 0.0007767145580476723,
+      "lp": 12.812998940774815,
+      "likelihood": 17.280532212648247,
+      "multi_size": -1.0575332718734316,
+      "soft_policy": 1.35,
+      "sat_bonus": 0.24,
+      "pair_penalty": -5,
+      "exact_ref": 0.4634044629876094,
+      "sat": true
+    },
+    {
+      "indexes": [
+        2,
+        10,
+        50,
+        51
+      ],
+      "in_active_menu": true,
+      "expected": 0.6926844256255202,
+      "rank": 4,
+      "posterior": 0.1750428287788995,
+      "lp": 18.230711980904058,
+      "likelihood": 17.79573416215301,
+      "multi_size": -0.7050221812489543,
+      "soft_policy": 0.9,
+      "sat_bonus": 0.24,
+      "pair_penalty": 0,
+      "exact_ref": 0.2732219619120961,
+      "sat": true
+    }
+  ],
+  "fields": {
+    "first_sigmoid": "第一轮树模型逐校分数的 sigmoid 值。",
+    "model_sigmoid": "第二轮调整后的树模型逐校分数的 sigmoid 值。",
+    "after_size_cal": "集合解码器结合空间证据并校准名单规模后的单校值。",
+    "expected": "整份名单在模型后验分布下的期望 Jaccard，按此值取最大。",
+    "posterior": "该名单在活跃备选中的模型后验权重。",
+    "sat": "该确切学校集合与编译的招生文字是否可同时满足。",
+    "lp": "归一化前的组合对数分数。pair_penalty、soft_policy、sat_bonus 等是内部加分和扣分，其单位与 expected 不同。"
+  }
+}

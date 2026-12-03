@@ -1,0 +1,3021 @@
+{
+  "schema": "pace_zone_final_ledger_v2",
+  "scored_utc": "2026-12-03T03:52:34Z",
+  "framework_name": "PACE-Zone (Policy-Anchored Competition and Expected-Jaccard Decoding)",
+  "streamlined_changes": [
+    "Removed Module-03 6-point G2 soft-reference pool grid search; fixed strictly to G1 (1.0, 0.0) hard anchor pool (6x faster decoder calibration, higher 3-city Jaccard and exact-match groups).",
+    "Removed redundant Set-TabM post-fusion branch from the primary method; pure 3-seed synchronized-censoring XGBoost serves as the standalone Module-02 scorer.",
+    "Retained source-calibrated 2-hop same-block logit diffusion (`enable_block_diffusion=True` by default, auto-disabling to `alpha_prop=0.0` when unhelpful on source validation) after fixing `_extract_school_cited_roads_and_dirs` enclosure regex parity."
+  ],
+  "gate_a": {
+    "schema": "pace_zone_gate_a_audit_v2",
+    "audited_utc": "2026-12-03T03:51:19Z",
+    "passed": true,
+    "issues": [],
+    "stage1_seal_sha256": "14a91af45d152fcb41d69491903951e18e1dccbd6c5fd834b5f9588cf90061e8",
+    "opened_files_checked": 107,
+    "total_rows_verified": 9637,
+    "zero_policy_violations": true,
+    "parity_diff_rows_vs_abl4c": {
+      "shenzhen_pure_policy": 107,
+      "changsha_pure_policy": 36,
+      "hangzhou_pure_policy": 52
+    },
+    "stage1_elapsed_sec": 2918.84
+  },
+  "fold_audits": {
+    "shenzhen": {
+      "龙华区": {
+        "sources": [
+          "龙岗区",
+          "光明区",
+          "坪山区"
+        ],
+        "n_target_queries": 628,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.75,
+        "selected_alpha_prop": 0.38,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9166,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 628,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 366,
+            "multischool_rate": 0.582803,
+            "rule_known_queries": 173,
+            "mean_unknown_pi_free_q": 0.076976
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 628,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 357,
+            "multischool_rate": 0.568471,
+            "rule_known_queries": 225,
+            "mean_unknown_pi_free_q": 0.101583
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "soft",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M1_PureMarginal_Pol",
+              0.0,
+              0.0,
+              0.35,
+              0.45,
+              0.7,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.35,
+            "source_val_metrics": {
+              "groups": 198.0,
+              "single_groups": 103.0,
+              "multi_groups": 95.0,
+              "jaccard": 0.872868,
+              "precision": 0.954545,
+              "recall": 0.896437,
+              "exact": 0.747475,
+              "pr_sum": 1.850982,
+              "single_jaccard": 0.946602,
+              "single_exact": 0.92233,
+              "multi_jaccard": 0.792924
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 1.0,
+              "eta_thresh": -0.2,
+              "rho_excl": 2.5,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "S0_BasePool_AdapOnly",
+              1.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.35,
+            "source_val_metrics": {
+              "groups": 198.0,
+              "single_groups": 103.0,
+              "multi_groups": 95.0,
+              "jaccard": 0.874509,
+              "precision": 0.958333,
+              "recall": 0.901024,
+              "exact": 0.752525,
+              "pr_sum": 1.859357,
+              "single_jaccard": 0.946602,
+              "single_exact": 0.92233,
+              "multi_jaccard": 0.796345
+            }
+          }
+        },
+        "elapsed_sec": 135.16
+      },
+      "龙岗区": {
+        "sources": [
+          "龙华区",
+          "光明区",
+          "坪山区"
+        ],
+        "n_target_queries": 1145,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.25,
+        "selected_alpha_prop": 0.0,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9915,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 1145,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 446,
+            "multischool_rate": 0.38952,
+            "rule_known_queries": 608,
+            "mean_unknown_pi_free_q": 0.123231
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 1145,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 446,
+            "multischool_rate": 0.38952,
+            "rule_known_queries": 608,
+            "mean_unknown_pi_free_q": 0.123231
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M2_WeakRef_Pol",
+              0.35,
+              0.35,
+              0.35,
+              0.5,
+              0.8,
+              0.35,
+              0.4,
+              true
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.35,
+            "source_val_metrics": {
+              "groups": 110.0,
+              "single_groups": 8.0,
+              "multi_groups": 102.0,
+              "jaccard": 0.748308,
+              "precision": 0.89697,
+              "recall": 0.768157,
+              "exact": 0.581818,
+              "pr_sum": 1.665126,
+              "single_jaccard": 0.708333,
+              "single_exact": 0.625,
+              "multi_jaccard": 0.751443
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M2_WeakRef_Pol",
+              0.35,
+              0.35,
+              0.35,
+              0.5,
+              0.8,
+              0.35,
+              0.4,
+              true
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.35,
+            "source_val_metrics": {
+              "groups": 110.0,
+              "single_groups": 8.0,
+              "multi_groups": 102.0,
+              "jaccard": 0.748308,
+              "precision": 0.89697,
+              "recall": 0.768157,
+              "exact": 0.581818,
+              "pr_sum": 1.665126,
+              "single_jaccard": 0.708333,
+              "single_exact": 0.625,
+              "multi_jaccard": 0.751443
+            }
+          }
+        },
+        "elapsed_sec": 64.19
+      },
+      "光明区": {
+        "sources": [
+          "龙华区",
+          "龙岗区",
+          "坪山区"
+        ],
+        "n_target_queries": 167,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.75,
+        "selected_alpha_prop": 0.38,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9809,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 167,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 167,
+            "multischool_rate": 1.0,
+            "rule_known_queries": 104,
+            "mean_unknown_pi_free_q": 0.183015
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 167,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 167,
+            "multischool_rate": 1.0,
+            "rule_known_queries": 104,
+            "mean_unknown_pi_free_q": 0.183015
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 1.0,
+              "eta_thresh": -0.2,
+              "rho_excl": 2.5,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "S0_BasePool_AdapOnly",
+              1.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.35,
+            "source_val_metrics": {
+              "groups": 276.0,
+              "single_groups": 111.0,
+              "multi_groups": 165.0,
+              "jaccard": 0.807669,
+              "precision": 0.926027,
+              "recall": 0.835688,
+              "exact": 0.666667,
+              "pr_sum": 1.761715,
+              "single_jaccard": 0.924925,
+              "single_exact": 0.891892,
+              "multi_jaccard": 0.728788
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.9,
+              "eta_thresh": -0.25,
+              "rho_excl": 2.2,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "S0_BasePool_AdapOnly",
+              1.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.35,
+            "source_val_metrics": {
+              "groups": 276.0,
+              "single_groups": 111.0,
+              "multi_groups": 165.0,
+              "jaccard": 0.804046,
+              "precision": 0.922403,
+              "recall": 0.832065,
+              "exact": 0.663043,
+              "pr_sum": 1.754469,
+              "single_jaccard": 0.924925,
+              "single_exact": 0.891892,
+              "multi_jaccard": 0.722727
+            }
+          }
+        },
+        "elapsed_sec": 152.08
+      },
+      "坪山区": {
+        "sources": [
+          "龙华区",
+          "龙岗区",
+          "光明区"
+        ],
+        "n_target_queries": 107,
+        "selected_tau0": 0.16,
+        "selected_beta_geo": 0.75,
+        "selected_alpha_prop": 0.0,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9131,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 107,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 104,
+            "multischool_rate": 0.971963,
+            "rule_known_queries": 46,
+            "mean_unknown_pi_free_q": 0.114915
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 107,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 104,
+            "multischool_rate": 0.971963,
+            "rule_known_queries": 46,
+            "mean_unknown_pi_free_q": 0.114915
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "S0_BasePool_AdapOnly",
+              1.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.35,
+            "source_val_metrics": {
+              "groups": 268.0,
+              "single_groups": 111.0,
+              "multi_groups": 157.0,
+              "jaccard": 0.799181,
+              "precision": 0.929415,
+              "recall": 0.828659,
+              "exact": 0.641791,
+              "pr_sum": 1.758074,
+              "single_jaccard": 0.924925,
+              "single_exact": 0.891892,
+              "multi_jaccard": 0.71028
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "S0_BasePool_AdapOnly",
+              1.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.35,
+            "source_val_metrics": {
+              "groups": 268.0,
+              "single_groups": 111.0,
+              "multi_groups": 157.0,
+              "jaccard": 0.799181,
+              "precision": 0.929415,
+              "recall": 0.828659,
+              "exact": 0.641791,
+              "pr_sum": 1.758074,
+              "single_jaccard": 0.924925,
+              "single_exact": 0.891892,
+              "multi_jaccard": 0.71028
+            }
+          }
+        },
+        "elapsed_sec": 142.52
+      }
+    },
+    "changsha": {
+      "天心区": {
+        "sources": [
+          "芙蓉区",
+          "雨花区",
+          "开福区"
+        ],
+        "n_target_queries": 832,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.75,
+        "selected_alpha_prop": 0.22,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9978,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 832,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 0,
+            "multischool_rate": 0.0,
+            "rule_known_queries": 397,
+            "mean_unknown_pi_free_q": 0.0001
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 832,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 0,
+            "multischool_rate": 0.0,
+            "rule_known_queries": 397,
+            "mean_unknown_pi_free_q": 0.0001
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 363.0,
+              "single_groups": 362.0,
+              "multi_groups": 1.0,
+              "jaccard": 0.86708,
+              "precision": 0.868457,
+              "recall": 0.86708,
+              "exact": 0.865702,
+              "pr_sum": 1.735537,
+              "single_jaccard": 0.868094,
+              "single_exact": 0.868094,
+              "multi_jaccard": 0.5
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M2_WeakRef_Pol",
+              0.35,
+              0.35,
+              0.35,
+              0.5,
+              0.8,
+              0.35,
+              0.4,
+              true
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 363.0,
+              "single_groups": 362.0,
+              "multi_groups": 1.0,
+              "jaccard": 0.865702,
+              "precision": 0.86708,
+              "recall": 0.865702,
+              "exact": 0.864325,
+              "pr_sum": 1.732782,
+              "single_jaccard": 0.866713,
+              "single_exact": 0.866713,
+              "multi_jaccard": 0.5
+            }
+          }
+        },
+        "elapsed_sec": 429.66
+      },
+      "芙蓉区": {
+        "sources": [
+          "天心区",
+          "雨花区",
+          "开福区"
+        ],
+        "n_target_queries": 880,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.75,
+        "selected_alpha_prop": 0.22,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9977,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 880,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 0,
+            "multischool_rate": 0.0,
+            "rule_known_queries": 494,
+            "mean_unknown_pi_free_q": 0.0001
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 880,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 1,
+            "multischool_rate": 0.001136,
+            "rule_known_queries": 494,
+            "mean_unknown_pi_free_q": 0.0001
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 369.0,
+              "single_groups": 368.0,
+              "multi_groups": 1.0,
+              "jaccard": 0.852981,
+              "precision": 0.854336,
+              "recall": 0.852981,
+              "exact": 0.851626,
+              "pr_sum": 1.707317,
+              "single_jaccard": 0.85394,
+              "single_exact": 0.85394,
+              "multi_jaccard": 0.5
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 369.0,
+              "single_groups": 368.0,
+              "multi_groups": 1.0,
+              "jaccard": 0.850271,
+              "precision": 0.851626,
+              "recall": 0.850271,
+              "exact": 0.848916,
+              "pr_sum": 1.701897,
+              "single_jaccard": 0.851223,
+              "single_exact": 0.851223,
+              "multi_jaccard": 0.5
+            }
+          }
+        },
+        "elapsed_sec": 398.11
+      },
+      "雨花区": {
+        "sources": [
+          "天心区",
+          "芙蓉区",
+          "开福区"
+        ],
+        "n_target_queries": 1297,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.25,
+        "selected_alpha_prop": 0.22,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9905,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 1297,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 13,
+            "multischool_rate": 0.010023,
+            "rule_known_queries": 404,
+            "mean_unknown_pi_free_q": 0.000105
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 1297,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 13,
+            "multischool_rate": 0.010023,
+            "rule_known_queries": 404,
+            "mean_unknown_pi_free_q": 0.000105
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 271.0,
+              "single_groups": 271.0,
+              "multi_groups": 0.0,
+              "jaccard": 0.944649,
+              "precision": 0.944649,
+              "recall": 0.944649,
+              "exact": 0.944649,
+              "pr_sum": 1.889299,
+              "single_jaccard": 0.944649,
+              "single_exact": 0.944649,
+              "multi_jaccard": null
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 271.0,
+              "single_groups": 271.0,
+              "multi_groups": 0.0,
+              "jaccard": 0.944649,
+              "precision": 0.944649,
+              "recall": 0.944649,
+              "exact": 0.944649,
+              "pr_sum": 1.889299,
+              "single_jaccard": 0.944649,
+              "single_exact": 0.944649,
+              "multi_jaccard": null
+            }
+          }
+        },
+        "elapsed_sec": 397.05
+      },
+      "开福区": {
+        "sources": [
+          "天心区",
+          "芙蓉区",
+          "雨花区"
+        ],
+        "n_target_queries": 922,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.75,
+        "selected_alpha_prop": 0.0,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9608,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 922,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 0,
+            "multischool_rate": 0.0,
+            "rule_known_queries": 345,
+            "mean_unknown_pi_free_q": 0.000151
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 922,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 0,
+            "multischool_rate": 0.0,
+            "rule_known_queries": 345,
+            "mean_unknown_pi_free_q": 0.000151
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 332.0,
+              "single_groups": 331.0,
+              "multi_groups": 1.0,
+              "jaccard": 0.865211,
+              "precision": 0.866717,
+              "recall": 0.865211,
+              "exact": 0.863705,
+              "pr_sum": 1.731928,
+              "single_jaccard": 0.866314,
+              "single_exact": 0.866314,
+              "multi_jaccard": 0.5
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 332.0,
+              "single_groups": 331.0,
+              "multi_groups": 1.0,
+              "jaccard": 0.865211,
+              "precision": 0.866717,
+              "recall": 0.865211,
+              "exact": 0.863705,
+              "pr_sum": 1.731928,
+              "single_jaccard": 0.866314,
+              "single_exact": 0.866314,
+              "multi_jaccard": 0.5
+            }
+          }
+        },
+        "elapsed_sec": 417.73
+      }
+    },
+    "hangzhou": {
+      "拱墅区": {
+        "sources": [
+          "萧山区",
+          "富阳区",
+          "临安区"
+        ],
+        "n_target_queries": 1261,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.5,
+        "selected_alpha_prop": 0.0,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9821,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 1261,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 150,
+            "multischool_rate": 0.118953,
+            "rule_known_queries": 424,
+            "mean_unknown_pi_free_q": 0.00234
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 1261,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 150,
+            "multischool_rate": 0.118953,
+            "rule_known_queries": 424,
+            "mean_unknown_pi_free_q": 0.00234
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 198.0,
+              "single_groups": 191.0,
+              "multi_groups": 7.0,
+              "jaccard": 0.868687,
+              "precision": 0.883838,
+              "recall": 0.868687,
+              "exact": 0.853535,
+              "pr_sum": 1.752525,
+              "single_jaccard": 0.884817,
+              "single_exact": 0.884817,
+              "multi_jaccard": 0.428571
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 198.0,
+              "single_groups": 191.0,
+              "multi_groups": 7.0,
+              "jaccard": 0.868687,
+              "precision": 0.883838,
+              "recall": 0.868687,
+              "exact": 0.853535,
+              "pr_sum": 1.752525,
+              "single_jaccard": 0.884817,
+              "single_exact": 0.884817,
+              "multi_jaccard": 0.428571
+            }
+          }
+        },
+        "elapsed_sec": 46.61
+      },
+      "萧山区": {
+        "sources": [
+          "拱墅区",
+          "富阳区",
+          "临安区"
+        ],
+        "n_target_queries": 1204,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.5,
+        "selected_alpha_prop": 0.38,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.9603,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 1204,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 11,
+            "multischool_rate": 0.009136,
+            "rule_known_queries": 452,
+            "mean_unknown_pi_free_q": 0.000826
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 1204,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 12,
+            "multischool_rate": 0.009967,
+            "rule_known_queries": 452,
+            "mean_unknown_pi_free_q": 0.000826
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 228.0,
+              "single_groups": 221.0,
+              "multi_groups": 7.0,
+              "jaccard": 0.923246,
+              "precision": 0.938596,
+              "recall": 0.923246,
+              "exact": 0.907895,
+              "pr_sum": 1.861842,
+              "single_jaccard": 0.936652,
+              "single_exact": 0.936652,
+              "multi_jaccard": 0.5
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M2_WeakRef_Pol",
+              0.35,
+              0.35,
+              0.35,
+              0.5,
+              0.8,
+              0.35,
+              0.4,
+              true
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 228.0,
+              "single_groups": 221.0,
+              "multi_groups": 7.0,
+              "jaccard": 0.921053,
+              "precision": 0.934211,
+              "recall": 0.921053,
+              "exact": 0.907895,
+              "pr_sum": 1.855263,
+              "single_jaccard": 0.932127,
+              "single_exact": 0.932127,
+              "multi_jaccard": 0.571429
+            }
+          }
+        },
+        "elapsed_sec": 45.47
+      },
+      "富阳区": {
+        "sources": [
+          "拱墅区",
+          "萧山区",
+          "临安区"
+        ],
+        "n_target_queries": 437,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.75,
+        "selected_alpha_prop": 0.0,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.2389,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 437,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 0,
+            "multischool_rate": 0.0,
+            "rule_known_queries": 22,
+            "mean_unknown_pi_free_q": 0.009421
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 437,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 0,
+            "multischool_rate": 0.0,
+            "rule_known_queries": 22,
+            "mean_unknown_pi_free_q": 0.009421
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 1.0
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 223.0,
+              "single_groups": 217.0,
+              "multi_groups": 6.0,
+              "jaccard": 0.892377,
+              "precision": 0.90583,
+              "recall": 0.892377,
+              "exact": 0.878924,
+              "pr_sum": 1.798206,
+              "single_jaccard": 0.903226,
+              "single_exact": 0.903226,
+              "multi_jaccard": 0.5
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 1.0
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 223.0,
+              "single_groups": 217.0,
+              "multi_groups": 6.0,
+              "jaccard": 0.892377,
+              "precision": 0.90583,
+              "recall": 0.892377,
+              "exact": 0.878924,
+              "pr_sum": 1.798206,
+              "single_jaccard": 0.903226,
+              "single_exact": 0.903226,
+              "multi_jaccard": 0.5
+            }
+          }
+        },
+        "elapsed_sec": 44.12
+      },
+      "临安区": {
+        "sources": [
+          "拱墅区",
+          "萧山区",
+          "富阳区"
+        ],
+        "n_target_queries": 757,
+        "selected_tau0": 0.07,
+        "selected_beta_geo": 0.5,
+        "selected_alpha_prop": 0.22,
+        "nodiff_alpha_prop": 0.0,
+        "mean_psi_tgt": 0.7148,
+        "arm_audits": {
+          "PACEZone_XGB": {
+            "queries": 757,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 0,
+            "multischool_rate": 0.0,
+            "rule_known_queries": 173,
+            "mean_unknown_pi_free_q": 0.000936
+          },
+          "PACEZone_XGB_NoDiff": {
+            "queries": 757,
+            "empty_predictions": 0,
+            "policy_violations": 0,
+            "multischool_predictions": 2,
+            "multischool_rate": 0.002642,
+            "rule_known_queries": 173,
+            "mean_unknown_pi_free_q": 0.000936
+          }
+        },
+        "calibrated_decoders": {
+          "PACEZone_XGB": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 233.0,
+              "single_groups": 232.0,
+              "multi_groups": 1.0,
+              "jaccard": 0.929185,
+              "precision": 0.93133,
+              "recall": 0.929185,
+              "exact": 0.927039,
+              "pr_sum": 1.860515,
+              "single_jaccard": 0.931034,
+              "single_exact": 0.931034,
+              "multi_jaccard": 0.5
+            }
+          },
+          "PACEZone_XGB_NoDiff": {
+            "declared_city_regime": "auto_zero_decl",
+            "ablation_regime": null,
+            "chosen_policy_channel": "hard",
+            "selected_pubref_weights": [
+              1.0,
+              0.0
+            ],
+            "ref_k": 16,
+            "alpha_sp": 0.0,
+            "base_cfg": {
+              "tau_lik": 0.8,
+              "eta_thresh": -0.35,
+              "rho_excl": 2.0,
+              "kappa_card": 0.65
+            },
+            "disc_cfg": [
+              "M0_PureMarginal",
+              0.0,
+              0.0,
+              0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              false
+            ],
+            "tau_rc": null,
+            "comm_prior_weight": 0.0,
+            "source_val_metrics": {
+              "groups": 233.0,
+              "single_groups": 232.0,
+              "multi_groups": 1.0,
+              "jaccard": 0.927039,
+              "precision": 0.927039,
+              "recall": 0.927039,
+              "exact": 0.927039,
+              "pr_sum": 1.854077,
+              "single_jaccard": 0.931034,
+              "single_exact": 0.931034,
+              "multi_jaccard": 0.0
+            }
+          }
+        },
+        "elapsed_sec": 50.56
+      }
+    }
+  },
+  "metrics": {
+    "ThreeCity_All_8472g": {
+      "PACEZone_XGB": {
+        "records": 8593,
+        "groups": 8472,
+        "exact_full_groups": 6924,
+        "multischool_pred_records": 1156,
+        "jaccard_pct": 85.3358,
+        "precision_pct": 88.037,
+        "recall_pct": 85.923,
+        "exact_pct": 81.789,
+        "rational_jaccard": "651319051/763242480",
+        "rational_exact": "41575/50832"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 8593,
+        "groups": 8472,
+        "exact_full_groups": 6927,
+        "multischool_pred_records": 1151,
+        "jaccard_pct": 85.3205,
+        "precision_pct": 87.976,
+        "recall_pct": 85.9305,
+        "exact_pct": 81.8284,
+        "rational_jaccard": "2604810011/3052969920",
+        "rational_exact": "13865/16944"
+      },
+      "Ctrl_V3_Full": {
+        "records": 8593,
+        "groups": 8472,
+        "exact_full_groups": 6899,
+        "multischool_pred_records": 1129,
+        "jaccard_pct": 85.1648,
+        "precision_pct": 87.9111,
+        "recall_pct": 85.7604,
+        "exact_pct": 81.492,
+        "rational_jaccard": "21667123/25441416",
+        "rational_exact": "863/1059"
+      }
+    },
+    "ThreeCity_Unknown_5160g": {
+      "PACEZone_XGB": {
+        "records": 5226,
+        "groups": 5160,
+        "exact_full_groups": 3909,
+        "multischool_pred_records": 592,
+        "jaccard_pct": 79.6584,
+        "precision_pct": 82.7432,
+        "recall_pct": 80.2655,
+        "exact_pct": 75.8285,
+        "rational_jaccard": "14812151/18594576",
+        "rational_exact": "5217/6880"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 5226,
+        "groups": 5160,
+        "exact_full_groups": 3912,
+        "multischool_pred_records": 587,
+        "jaccard_pct": 79.6334,
+        "precision_pct": 82.6431,
+        "recall_pct": 80.2777,
+        "exact_pct": 75.8931,
+        "rational_jaccard": "44871179/56347200",
+        "rational_exact": "46993/61920"
+      },
+      "Ctrl_V3_Full": {
+        "records": 5226,
+        "groups": 5160,
+        "exact_full_groups": 3885,
+        "multischool_pred_records": 566,
+        "jaccard_pct": 79.3873,
+        "precision_pct": 82.5366,
+        "recall_pct": 80.0081,
+        "exact_pct": 75.3601,
+        "rational_jaccard": "369043459/464864400",
+        "rational_exact": "46663/61920"
+      }
+    },
+    "ThreeCity_Sparse_1390g": {
+      "PACEZone_XGB": {
+        "records": 1401,
+        "groups": 1390,
+        "exact_full_groups": 961,
+        "multischool_pred_records": 216,
+        "jaccard_pct": 74.8729,
+        "precision_pct": 80.1619,
+        "recall_pct": 75.4904,
+        "exact_pct": 69.1367,
+        "rational_jaccard": "15611/20850",
+        "rational_exact": "961/1390"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 1401,
+        "groups": 1390,
+        "exact_full_groups": 962,
+        "multischool_pred_records": 212,
+        "jaccard_pct": 74.7222,
+        "precision_pct": 79.8861,
+        "recall_pct": 75.4065,
+        "exact_pct": 69.2086,
+        "rational_jaccard": "269/360",
+        "rational_exact": "481/695"
+      },
+      "Ctrl_V3_Full": {
+        "records": 1401,
+        "groups": 1390,
+        "exact_full_groups": 955,
+        "multischool_pred_records": 196,
+        "jaccard_pct": 74.4167,
+        "precision_pct": 79.8501,
+        "recall_pct": 75.0665,
+        "exact_pct": 68.705,
+        "rational_jaccard": "893/1200",
+        "rational_exact": "191/278"
+      }
+    },
+    "Pooled_SZ_CS_5807g": {
+      "PACEZone_XGB": {
+        "records": 5909,
+        "groups": 5807,
+        "exact_full_groups": 4779,
+        "multischool_pred_records": 1096,
+        "jaccard_pct": 86.2892,
+        "precision_pct": 88.9356,
+        "recall_pct": 87.1459,
+        "exact_pct": 82.3862,
+        "rational_jaccard": "225712178/261576315",
+        "rational_exact": "28705/34842"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 5909,
+        "groups": 5807,
+        "exact_full_groups": 4784,
+        "multischool_pred_records": 1088,
+        "jaccard_pct": 86.2756,
+        "precision_pct": 88.8553,
+        "recall_pct": 87.1396,
+        "exact_pct": 82.478,
+        "rational_jaccard": "1805411411/2092610520",
+        "rational_exact": "9579/11614"
+      },
+      "Ctrl_V3_Full": {
+        "records": 5909,
+        "groups": 5807,
+        "exact_full_groups": 4748,
+        "multischool_pred_records": 1065,
+        "jaccard_pct": 85.9019,
+        "precision_pct": 88.6142,
+        "recall_pct": 86.7364,
+        "exact_pct": 81.8495,
+        "rational_jaccard": "29959885/34876842",
+        "rational_exact": "4753/5807"
+      }
+    },
+    "Pooled_SZ_CS_Unknown_3252g": {
+      "PACEZone_XGB": {
+        "records": 3302,
+        "groups": 3252,
+        "exact_full_groups": 2479,
+        "multischool_pred_records": 556,
+        "jaccard_pct": 80.4646,
+        "precision_pct": 83.381,
+        "recall_pct": 81.4278,
+        "exact_pct": 76.3453,
+        "rational_jaccard": "47147869/58594536",
+        "rational_exact": "9931/13008"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 3302,
+        "groups": 3252,
+        "exact_full_groups": 2484,
+        "multischool_pred_records": 548,
+        "jaccard_pct": 80.4402,
+        "precision_pct": 83.2375,
+        "recall_pct": 81.4165,
+        "exact_pct": 76.5093,
+        "rational_jaccard": "9521933/11837280",
+        "rational_exact": "29857/39024"
+      },
+      "Ctrl_V3_Full": {
+        "records": 3302,
+        "groups": 3252,
+        "exact_full_groups": 2449,
+        "multischool_pred_records": 526,
+        "jaccard_pct": 79.7884,
+        "precision_pct": 82.8071,
+        "recall_pct": 80.712,
+        "exact_pct": 75.4177,
+        "rational_jaccard": "233758309/292972680",
+        "rational_exact": "29431/39024"
+      }
+    },
+    "Pooled_SZ_CS_Sparse_432g": {
+      "PACEZone_XGB": {
+        "records": 435,
+        "groups": 432,
+        "exact_full_groups": 275,
+        "multischool_pred_records": 215,
+        "jaccard_pct": 73.5494,
+        "precision_pct": 82.0023,
+        "recall_pct": 75.5363,
+        "exact_pct": 63.6574,
+        "rational_jaccard": "2383/3240",
+        "rational_exact": "275/432"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 435,
+        "groups": 432,
+        "exact_full_groups": 282,
+        "multischool_pred_records": 209,
+        "jaccard_pct": 74.222,
+        "precision_pct": 82.2724,
+        "recall_pct": 76.1921,
+        "exact_pct": 65.2778,
+        "rational_jaccard": "11543/15552",
+        "rational_exact": "47/72"
+      },
+      "Ctrl_V3_Full": {
+        "records": 435,
+        "groups": 432,
+        "exact_full_groups": 269,
+        "multischool_pred_records": 191,
+        "jaccard_pct": 71.6184,
+        "precision_pct": 80.5363,
+        "recall_pct": 73.2465,
+        "exact_pct": 62.2685,
+        "rational_jaccard": "37127/51840",
+        "rational_exact": "269/432"
+      }
+    },
+    "Shenzhen_All_2045g": {
+      "PACEZone_XGB": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1444,
+        "multischool_pred_records": 1083,
+        "jaccard_pct": 81.4987,
+        "precision_pct": 88.9156,
+        "recall_pct": 83.8335,
+        "exact_pct": 70.6112,
+        "rational_jaccard": "150148381/184234050",
+        "rational_exact": "1444/2045"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1450,
+        "multischool_pred_records": 1074,
+        "jaccard_pct": 81.4681,
+        "precision_pct": 88.6956,
+        "recall_pct": 83.7993,
+        "exact_pct": 70.9046,
+        "rational_jaccard": "600367571/736936200",
+        "rational_exact": "290/409"
+      },
+      "Ctrl_V3_Full": {
+        "records": 2045,
+        "groups": 2045,
+        "exact_full_groups": 1419,
+        "multischool_pred_records": 1052,
+        "jaccard_pct": 80.7005,
+        "precision_pct": 88.3046,
+        "recall_pct": 82.9723,
+        "exact_pct": 69.3888,
+        "rational_jaccard": "9911857/12282270",
+        "rational_exact": "1419/2045"
+      }
+    },
+    "Shenzhen_Unknown_1064g": {
+      "PACEZone_XGB": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 661,
+        "multischool_pred_records": 556,
+        "jaccard_pct": 74.5263,
+        "precision_pct": 83.2519,
+        "recall_pct": 77.47,
+        "exact_pct": 62.1241,
+        "rational_jaccard": "28575083/38342304",
+        "rational_exact": "661/1064"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 667,
+        "multischool_pred_records": 547,
+        "jaccard_pct": 74.4673,
+        "precision_pct": 82.8289,
+        "recall_pct": 77.4043,
+        "exact_pct": 62.688,
+        "rational_jaccard": "8652269/11618880",
+        "rational_exact": "667/1064"
+      },
+      "Ctrl_V3_Full": {
+        "records": 1064,
+        "groups": 1064,
+        "exact_full_groups": 637,
+        "multischool_pred_records": 526,
+        "jaccard_pct": 73.0391,
+        "precision_pct": 82.0774,
+        "recall_pct": 75.8619,
+        "exact_pct": 59.8684,
+        "rational_jaccard": "140024453/191711520",
+        "rational_exact": "91/152"
+      }
+    },
+    "Shenzhen_Sparse_386g": {
+      "PACEZone_XGB": {
+        "records": 386,
+        "groups": 386,
+        "exact_full_groups": 239,
+        "multischool_pred_records": 215,
+        "jaccard_pct": 72.9879,
+        "precision_pct": 82.4482,
+        "recall_pct": 75.2116,
+        "exact_pct": 61.9171,
+        "rational_jaccard": "2113/2895",
+        "rational_exact": "239/386"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 386,
+        "groups": 386,
+        "exact_full_groups": 246,
+        "multischool_pred_records": 209,
+        "jaccard_pct": 73.7406,
+        "precision_pct": 82.7504,
+        "recall_pct": 75.9456,
+        "exact_pct": 63.7306,
+        "rational_jaccard": "10247/13896",
+        "rational_exact": "123/193"
+      },
+      "Ctrl_V3_Full": {
+        "records": 386,
+        "groups": 386,
+        "exact_full_groups": 234,
+        "multischool_pred_records": 191,
+        "jaccard_pct": 71.0859,
+        "precision_pct": 81.0665,
+        "recall_pct": 72.908,
+        "exact_pct": 60.6218,
+        "rational_jaccard": "32927/46320",
+        "rational_exact": "117/193"
+      }
+    },
+    "Changsha_All_3762g": {
+      "PACEZone_XGB": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3335,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.8933,
+        "precision_pct": 88.9465,
+        "recall_pct": 88.9465,
+        "exact_pct": 88.787,
+        "rational_jaccard": "20065/22572",
+        "rational_exact": "20041/22572"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3334,
+        "multischool_pred_records": 14,
+        "jaccard_pct": 88.8889,
+        "precision_pct": 88.9421,
+        "recall_pct": 88.9553,
+        "exact_pct": 88.7693,
+        "rational_jaccard": "8/9",
+        "rational_exact": "6679/7524"
+      },
+      "Ctrl_V3_Full": {
+        "records": 3864,
+        "groups": 3762,
+        "exact_full_groups": 3329,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 88.7294,
+        "precision_pct": 88.7826,
+        "recall_pct": 88.7826,
+        "exact_pct": 88.6231,
+        "rational_jaccard": "1669/1881",
+        "rational_exact": "1667/1881"
+      }
+    },
+    "Changsha_Unknown_2188g": {
+      "PACEZone_XGB": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1818,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 83.3524,
+        "precision_pct": 83.4438,
+        "recall_pct": 83.3524,
+        "exact_pct": 83.261,
+        "rational_jaccard": "7295/8752",
+        "rational_exact": "7287/8752"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1817,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 83.3448,
+        "precision_pct": 83.4362,
+        "recall_pct": 83.3676,
+        "exact_pct": 83.2305,
+        "rational_jaccard": "21883/26256",
+        "rational_exact": "21853/26256"
+      },
+      "Ctrl_V3_Full": {
+        "records": 2238,
+        "groups": 2188,
+        "exact_full_groups": 1812,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 83.0705,
+        "precision_pct": 83.1619,
+        "recall_pct": 83.0705,
+        "exact_pct": 82.9791,
+        "rational_jaccard": "21811/26256",
+        "rational_exact": "21787/26256"
+      }
+    },
+    "Hangzhou_All_2665g": {
+      "PACEZone_XGB": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2145,
+        "multischool_pred_records": 60,
+        "jaccard_pct": 83.2583,
+        "precision_pct": 86.0788,
+        "recall_pct": 83.2583,
+        "exact_pct": 80.4878,
+        "rational_jaccard": "13313/15990",
+        "rational_exact": "33/41"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2143,
+        "multischool_pred_records": 63,
+        "jaccard_pct": 83.2395,
+        "precision_pct": 86.06,
+        "recall_pct": 83.2958,
+        "exact_pct": 80.4128,
+        "rational_jaccard": "1331/1599",
+        "rational_exact": "2143/2665"
+      },
+      "Ctrl_V3_Full": {
+        "records": 2684,
+        "groups": 2665,
+        "exact_full_groups": 2151,
+        "multischool_pred_records": 64,
+        "jaccard_pct": 83.5585,
+        "precision_pct": 86.379,
+        "recall_pct": 83.6335,
+        "exact_pct": 80.7129,
+        "rational_jaccard": "13361/15990",
+        "rational_exact": "2151/2665"
+      }
+    },
+    "Hangzhou_Unknown_1908g": {
+      "PACEZone_XGB": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1430,
+        "multischool_pred_records": 36,
+        "jaccard_pct": 78.2844,
+        "precision_pct": 81.6562,
+        "recall_pct": 78.2844,
+        "exact_pct": 74.9476,
+        "rational_jaccard": "4481/5724",
+        "rational_exact": "715/954"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1428,
+        "multischool_pred_records": 39,
+        "jaccard_pct": 78.2582,
+        "precision_pct": 81.63,
+        "recall_pct": 78.3368,
+        "exact_pct": 74.8428,
+        "rational_jaccard": "8959/11448",
+        "rational_exact": "119/159"
+      },
+      "Ctrl_V3_Full": {
+        "records": 1924,
+        "groups": 1908,
+        "exact_full_groups": 1436,
+        "multischool_pred_records": 40,
+        "jaccard_pct": 78.7037,
+        "precision_pct": 82.0755,
+        "recall_pct": 78.8085,
+        "exact_pct": 75.2621,
+        "rational_jaccard": "85/108",
+        "rational_exact": "359/477"
+      }
+    },
+    "Hangzhou_Sparse_958g": {
+      "PACEZone_XGB": {
+        "records": 966,
+        "groups": 958,
+        "exact_full_groups": 686,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 75.4697,
+        "precision_pct": 79.3319,
+        "recall_pct": 75.4697,
+        "exact_pct": 71.6075,
+        "rational_jaccard": "723/958",
+        "rational_exact": "343/479"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 966,
+        "groups": 958,
+        "exact_full_groups": 680,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 74.9478,
+        "precision_pct": 78.81,
+        "recall_pct": 75.0522,
+        "exact_pct": 70.9812,
+        "rational_jaccard": "359/479",
+        "rational_exact": "340/479"
+      },
+      "Ctrl_V3_Full": {
+        "records": 966,
+        "groups": 958,
+        "exact_full_groups": 686,
+        "multischool_pred_records": 5,
+        "jaccard_pct": 75.6785,
+        "precision_pct": 79.5407,
+        "recall_pct": 75.8873,
+        "exact_pct": 71.6075,
+        "rational_jaccard": "725/958",
+        "rational_exact": "343/479"
+      }
+    }
+  },
+  "aurc_risk_coverage": {
+    "ThreeCity_All_8472g": {
+      "PACEZone_XGB": {
+        "aurc_jaccard_risk_pct": 6.1597,
+        "aurc_exact_risk_pct": 8.2548
+      },
+      "PACEZone_XGB_NoDiff": {
+        "aurc_jaccard_risk_pct": 6.147,
+        "aurc_exact_risk_pct": 8.2088
+      }
+    },
+    "ThreeCity_Unknown_5160g": {
+      "PACEZone_XGB": {
+        "aurc_jaccard_risk_pct": 9.3949,
+        "aurc_exact_risk_pct": 11.8405
+      },
+      "PACEZone_XGB_NoDiff": {
+        "aurc_jaccard_risk_pct": 9.5222,
+        "aurc_exact_risk_pct": 11.9666
+      }
+    },
+    "Shenzhen_All_2045g": {
+      "PACEZone_XGB": {
+        "aurc_jaccard_risk_pct": 11.4439,
+        "aurc_exact_risk_pct": 21.6574
+      },
+      "PACEZone_XGB_NoDiff": {
+        "aurc_jaccard_risk_pct": 11.032,
+        "aurc_exact_risk_pct": 20.7741
+      }
+    },
+    "Changsha_All_3762g": {
+      "PACEZone_XGB": {
+        "aurc_jaccard_risk_pct": 3.7533,
+        "aurc_exact_risk_pct": 3.8192
+      },
+      "PACEZone_XGB_NoDiff": {
+        "aurc_jaccard_risk_pct": 3.7689,
+        "aurc_exact_risk_pct": 3.8366
+      }
+    },
+    "Hangzhou_All_2665g": {
+      "PACEZone_XGB": {
+        "aurc_jaccard_risk_pct": 6.6557,
+        "aurc_exact_risk_pct": 8.2259
+      },
+      "PACEZone_XGB_NoDiff": {
+        "aurc_jaccard_risk_pct": 6.7035,
+        "aurc_exact_risk_pct": 8.3038
+      }
+    }
+  },
+  "by_district": {
+    "Shenzhen::龙华区": {
+      "PACEZone_XGB": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 424,
+        "multischool_pred_records": 366,
+        "jaccard_pct": 76.9931,
+        "precision_pct": 84.5674,
+        "recall_pct": 79.4692,
+        "exact_pct": 67.5159,
+        "rational_jaccard": "29011/37680",
+        "rational_exact": "106/157"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 429,
+        "multischool_pred_records": 357,
+        "jaccard_pct": 76.8878,
+        "precision_pct": 83.8508,
+        "recall_pct": 79.3524,
+        "exact_pct": 68.3121,
+        "rational_jaccard": "43457/56520",
+        "rational_exact": "429/628"
+      },
+      "Ctrl_V3_Full": {
+        "records": 628,
+        "groups": 628,
+        "exact_full_groups": 414,
+        "multischool_pred_records": 342,
+        "jaccard_pct": 75.0902,
+        "precision_pct": 82.6035,
+        "recall_pct": 77.6247,
+        "exact_pct": 65.9236,
+        "rational_jaccard": "14147/18840",
+        "rational_exact": "207/314"
+      }
+    },
+    "Shenzhen::龙岗区": {
+      "PACEZone_XGB": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 800,
+        "multischool_pred_records": 446,
+        "jaccard_pct": 81.706,
+        "precision_pct": 89.5523,
+        "recall_pct": 84.2666,
+        "exact_pct": 69.9913,
+        "rational_jaccard": "3113/3810",
+        "rational_exact": "800/1143"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 800,
+        "multischool_pred_records": 446,
+        "jaccard_pct": 81.706,
+        "precision_pct": 89.5523,
+        "recall_pct": 84.2666,
+        "exact_pct": 69.9913,
+        "rational_jaccard": "3113/3810",
+        "rational_exact": "800/1143"
+      },
+      "Ctrl_V3_Full": {
+        "records": 1143,
+        "groups": 1143,
+        "exact_full_groups": 798,
+        "multischool_pred_records": 439,
+        "jaccard_pct": 81.5529,
+        "precision_pct": 89.5232,
+        "recall_pct": 84.0332,
+        "exact_pct": 69.8163,
+        "rational_jaccard": "18643/22860",
+        "rational_exact": "266/381"
+      }
+    },
+    "Shenzhen::光明区": {
+      "PACEZone_XGB": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 122,
+        "multischool_pred_records": 167,
+        "jaccard_pct": 89.4104,
+        "precision_pct": 97.4501,
+        "recall_pct": 90.3958,
+        "exact_pct": 73.0539,
+        "rational_jaccard": "13451821/15045030",
+        "rational_exact": "122/167"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 123,
+        "multischool_pred_records": 167,
+        "jaccard_pct": 89.4308,
+        "precision_pct": 97.4501,
+        "recall_pct": 90.4163,
+        "exact_pct": 73.6527,
+        "rational_jaccard": "53819569/60180120",
+        "rational_exact": "123/167"
+      },
+      "Ctrl_V3_Full": {
+        "records": 167,
+        "groups": 167,
+        "exact_full_groups": 109,
+        "multischool_pred_records": 167,
+        "jaccard_pct": 87.8398,
+        "precision_pct": 97.552,
+        "recall_pct": 88.3834,
+        "exact_pct": 65.2695,
+        "rational_jaccard": "734196/835835",
+        "rational_exact": "109/167"
+      }
+    },
+    "Shenzhen::坪山区": {
+      "PACEZone_XGB": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 104,
+        "jaccard_pct": 93.3801,
+        "precision_pct": 94.3146,
+        "recall_pct": 94.5794,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1199/1284",
+        "rational_exact": "98/107"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 104,
+        "jaccard_pct": 93.3801,
+        "precision_pct": 94.3146,
+        "recall_pct": 94.5794,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1199/1284",
+        "rational_exact": "98/107"
+      },
+      "Ctrl_V3_Full": {
+        "records": 107,
+        "groups": 107,
+        "exact_full_groups": 98,
+        "multischool_pred_records": 104,
+        "jaccard_pct": 93.3801,
+        "precision_pct": 94.3146,
+        "recall_pct": 94.5794,
+        "exact_pct": 91.5888,
+        "rational_jaccard": "1199/1284",
+        "rational_exact": "98/107"
+      }
+    },
+    "Changsha::天心区": {
+      "PACEZone_XGB": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 733,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.9658,
+        "precision_pct": 92.9658,
+        "recall_pct": 92.9658,
+        "exact_pct": 92.9658,
+        "rational_jaccard": "489/526",
+        "rational_exact": "489/526"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 735,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.2193,
+        "precision_pct": 93.2193,
+        "recall_pct": 93.2193,
+        "exact_pct": 93.2193,
+        "rational_jaccard": "1471/1578",
+        "rational_exact": "1471/1578"
+      },
+      "Ctrl_V3_Full": {
+        "records": 813,
+        "groups": 789,
+        "exact_full_groups": 734,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.0925,
+        "precision_pct": 93.0925,
+        "recall_pct": 93.0925,
+        "exact_pct": 93.0925,
+        "rational_jaccard": "1469/1578",
+        "rational_exact": "1469/1578"
+      }
+    },
+    "Changsha::芙蓉区": {
+      "PACEZone_XGB": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 799,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 93.3683,
+        "precision_pct": 93.3683,
+        "recall_pct": 93.3683,
+        "exact_pct": 93.3683,
+        "rational_jaccard": "4801/5142",
+        "rational_exact": "4801/5142"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 796,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 93.0766,
+        "precision_pct": 93.0766,
+        "recall_pct": 93.135,
+        "exact_pct": 93.0183,
+        "rational_jaccard": "2393/2571",
+        "rational_exact": "4783/5142"
+      },
+      "Ctrl_V3_Full": {
+        "records": 869,
+        "groups": 857,
+        "exact_full_groups": 793,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 92.6682,
+        "precision_pct": 92.6682,
+        "recall_pct": 92.6682,
+        "exact_pct": 92.6682,
+        "rational_jaccard": "4765/5142",
+        "rational_exact": "4765/5142"
+      }
+    },
+    "Changsha::雨花区": {
+      "PACEZone_XGB": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 1007,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 82.3374,
+        "precision_pct": 82.5,
+        "recall_pct": 82.5,
+        "exact_pct": 82.0122,
+        "rational_jaccard": "4051/4920",
+        "rational_exact": "269/328"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 1007,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 82.3645,
+        "precision_pct": 82.5271,
+        "recall_pct": 82.5271,
+        "exact_pct": 82.0393,
+        "rational_jaccard": "12157/14760",
+        "rational_exact": "12109/14760"
+      },
+      "Ctrl_V3_Full": {
+        "records": 1269,
+        "groups": 1230,
+        "exact_full_groups": 1006,
+        "multischool_pred_records": 13,
+        "jaccard_pct": 82.2832,
+        "precision_pct": 82.4458,
+        "recall_pct": 82.4458,
+        "exact_pct": 81.958,
+        "rational_jaccard": "2429/2952",
+        "rational_exact": "12097/14760"
+      }
+    },
+    "Changsha::开福区": {
+      "PACEZone_XGB": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 796,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.0395,
+        "precision_pct": 90.0395,
+        "recall_pct": 90.0395,
+        "exact_pct": 90.0395,
+        "rational_jaccard": "3191/3544",
+        "rational_exact": "3191/3544"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 796,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 90.0395,
+        "precision_pct": 90.0395,
+        "recall_pct": 90.0395,
+        "exact_pct": 90.0395,
+        "rational_jaccard": "3191/3544",
+        "rational_exact": "3191/3544"
+      },
+      "Ctrl_V3_Full": {
+        "records": 913,
+        "groups": 886,
+        "exact_full_groups": 796,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 89.9831,
+        "precision_pct": 89.9831,
+        "recall_pct": 89.9831,
+        "exact_pct": 89.9831,
+        "rational_jaccard": "3189/3544",
+        "rational_exact": "3189/3544"
+      }
+    },
+    "Hangzhou::拱墅区": {
+      "PACEZone_XGB": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 770,
+        "multischool_pred_records": 49,
+        "jaccard_pct": 90.2762,
+        "precision_pct": 91.9448,
+        "recall_pct": 90.2762,
+        "exact_pct": 88.6076,
+        "rational_jaccard": "1569/1738",
+        "rational_exact": "70/79"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 770,
+        "multischool_pred_records": 49,
+        "jaccard_pct": 90.2762,
+        "precision_pct": 91.9448,
+        "recall_pct": 90.2762,
+        "exact_pct": 88.6076,
+        "rational_jaccard": "1569/1738",
+        "rational_exact": "70/79"
+      },
+      "Ctrl_V3_Full": {
+        "records": 871,
+        "groups": 869,
+        "exact_full_groups": 768,
+        "multischool_pred_records": 49,
+        "jaccard_pct": 90.046,
+        "precision_pct": 91.7146,
+        "recall_pct": 90.046,
+        "exact_pct": 88.3774,
+        "rational_jaccard": "1565/1738",
+        "rational_exact": "768/869"
+      }
+    },
+    "Hangzhou::萧山区": {
+      "PACEZone_XGB": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 774,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 85.8342,
+        "precision_pct": 88.8532,
+        "recall_pct": 85.8342,
+        "exact_pct": 82.9582,
+        "rational_jaccard": "4805/5598",
+        "rational_exact": "258/311"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 779,
+        "multischool_pred_records": 12,
+        "jaccard_pct": 86.4237,
+        "precision_pct": 89.4427,
+        "recall_pct": 86.4773,
+        "exact_pct": 83.4941,
+        "rational_jaccard": "2419/2799",
+        "rational_exact": "779/933"
+      },
+      "Ctrl_V3_Full": {
+        "records": 939,
+        "groups": 933,
+        "exact_full_groups": 781,
+        "multischool_pred_records": 11,
+        "jaccard_pct": 86.5845,
+        "precision_pct": 89.6034,
+        "recall_pct": 86.5845,
+        "exact_pct": 83.7085,
+        "rational_jaccard": "4847/5598",
+        "rational_exact": "781/933"
+      }
+    },
+    "Hangzhou::富阳区": {
+      "PACEZone_XGB": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 339,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 79.3779,
+        "precision_pct": 80.6452,
+        "recall_pct": 79.3779,
+        "exact_pct": 78.1106,
+        "rational_jaccard": "689/868",
+        "rational_exact": "339/434"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 339,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 79.3779,
+        "precision_pct": 80.6452,
+        "recall_pct": 79.3779,
+        "exact_pct": 78.1106,
+        "rational_jaccard": "689/868",
+        "rational_exact": "339/434"
+      },
+      "Ctrl_V3_Full": {
+        "records": 444,
+        "groups": 434,
+        "exact_full_groups": 339,
+        "multischool_pred_records": 3,
+        "jaccard_pct": 79.7235,
+        "precision_pct": 80.9908,
+        "recall_pct": 80.0691,
+        "exact_pct": 78.1106,
+        "rational_jaccard": "173/217",
+        "rational_exact": "339/434"
+      }
+    },
+    "Hangzhou::临安区": {
+      "PACEZone_XGB": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 262,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 67.366,
+        "precision_pct": 73.6597,
+        "recall_pct": 67.366,
+        "exact_pct": 61.0723,
+        "rational_jaccard": "289/429",
+        "rational_exact": "262/429"
+      },
+      "PACEZone_XGB_NoDiff": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 255,
+        "multischool_pred_records": 2,
+        "jaccard_pct": 65.9674,
+        "precision_pct": 72.2611,
+        "recall_pct": 66.2005,
+        "exact_pct": 59.4406,
+        "rational_jaccard": "283/429",
+        "rational_exact": "85/143"
+      },
+      "Ctrl_V3_Full": {
+        "records": 430,
+        "groups": 429,
+        "exact_full_groups": 263,
+        "multischool_pred_records": 1,
+        "jaccard_pct": 67.7156,
+        "precision_pct": 74.0093,
+        "recall_pct": 67.8322,
+        "exact_pct": 61.3054,
+        "rational_jaccard": "581/858",
+        "rational_exact": "263/429"
+      }
+    }
+  },
+  "paired_bootstrap_10000": {
+    "ThreeCity_All_8472g": {
+      "PACEZone_XGB_vs_PACEZone_XGB_NoDiff": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "PACEZone_XGB_NoDiff",
+        "groups": 8472,
+        "delta_jaccard_pp": 0.0153,
+        "ci95_pp": [
+          -0.1518,
+          0.1927
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 42,
+        "harmed_groups": 37,
+        "tied_groups": 8393,
+        "win_loss": {
+          "groups": 8472,
+          "changed_groups": 98,
+          "wins": 42,
+          "losses": 37,
+          "neutral_flips": 19,
+          "net_wins": 5
+        }
+      },
+      "PACEZone_XGB_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 8472,
+        "delta_jaccard_pp": 0.171,
+        "ci95_pp": [
+          -0.0669,
+          0.433
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 108,
+        "harmed_groups": 67,
+        "tied_groups": 8297,
+        "win_loss": {
+          "groups": 8472,
+          "changed_groups": 213,
+          "wins": 108,
+          "losses": 67,
+          "neutral_flips": 38,
+          "net_wins": 41
+        }
+      },
+      "PACEZone_XGB_NoDiff_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB_NoDiff",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 8472,
+        "delta_jaccard_pp": 0.1558,
+        "ci95_pp": [
+          -0.0702,
+          0.3838
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 86,
+        "harmed_groups": 52,
+        "tied_groups": 8334,
+        "win_loss": {
+          "groups": 8472,
+          "changed_groups": 166,
+          "wins": 86,
+          "losses": 52,
+          "neutral_flips": 28,
+          "net_wins": 34
+        }
+      }
+    },
+    "ThreeCity_Unknown_5160g": {
+      "PACEZone_XGB_vs_PACEZone_XGB_NoDiff": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "PACEZone_XGB_NoDiff",
+        "groups": 5160,
+        "delta_jaccard_pp": 0.0251,
+        "ci95_pp": [
+          -0.2549,
+          0.3073
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 42,
+        "harmed_groups": 37,
+        "tied_groups": 5081,
+        "win_loss": {
+          "groups": 5160,
+          "changed_groups": 98,
+          "wins": 42,
+          "losses": 37,
+          "neutral_flips": 19,
+          "net_wins": 5
+        }
+      },
+      "PACEZone_XGB_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 5160,
+        "delta_jaccard_pp": 0.2711,
+        "ci95_pp": [
+          -0.1284,
+          0.6909
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 107,
+        "harmed_groups": 67,
+        "tied_groups": 4986,
+        "win_loss": {
+          "groups": 5160,
+          "changed_groups": 212,
+          "wins": 107,
+          "losses": 67,
+          "neutral_flips": 38,
+          "net_wins": 40
+        }
+      },
+      "PACEZone_XGB_NoDiff_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB_NoDiff",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 5160,
+        "delta_jaccard_pp": 0.246,
+        "ci95_pp": [
+          -0.1091,
+          0.6256
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 85,
+        "harmed_groups": 52,
+        "tied_groups": 5023,
+        "win_loss": {
+          "groups": 5160,
+          "changed_groups": 165,
+          "wins": 85,
+          "losses": 52,
+          "neutral_flips": 28,
+          "net_wins": 33
+        }
+      }
+    },
+    "ThreeCity_Sparse_1390g": {
+      "PACEZone_XGB_vs_PACEZone_XGB_NoDiff": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "PACEZone_XGB_NoDiff",
+        "groups": 1390,
+        "delta_jaccard_pp": 0.1507,
+        "ci95_pp": [
+          -0.616,
+          0.8887
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 19,
+        "harmed_groups": 16,
+        "tied_groups": 1355,
+        "win_loss": {
+          "groups": 1390,
+          "changed_groups": 44,
+          "wins": 19,
+          "losses": 16,
+          "neutral_flips": 9,
+          "net_wins": 3
+        }
+      },
+      "PACEZone_XGB_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 1390,
+        "delta_jaccard_pp": 0.4562,
+        "ci95_pp": [
+          -0.7263,
+          1.663
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 44,
+        "harmed_groups": 32,
+        "tied_groups": 1314,
+        "win_loss": {
+          "groups": 1390,
+          "changed_groups": 99,
+          "wins": 44,
+          "losses": 32,
+          "neutral_flips": 23,
+          "net_wins": 12
+        }
+      },
+      "PACEZone_XGB_NoDiff_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB_NoDiff",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 1390,
+        "delta_jaccard_pp": 0.3056,
+        "ci95_pp": [
+          -0.7632,
+          1.4116
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 35,
+        "harmed_groups": 27,
+        "tied_groups": 1328,
+        "win_loss": {
+          "groups": 1390,
+          "changed_groups": 78,
+          "wins": 35,
+          "losses": 27,
+          "neutral_flips": 16,
+          "net_wins": 8
+        }
+      }
+    },
+    "Pooled_SZ_CS_5807g": {
+      "PACEZone_XGB_vs_PACEZone_XGB_NoDiff": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "PACEZone_XGB_NoDiff",
+        "groups": 5807,
+        "delta_jaccard_pp": 0.0137,
+        "ci95_pp": [
+          -0.1929,
+          0.2242
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 32,
+        "harmed_groups": 29,
+        "tied_groups": 5746,
+        "win_loss": {
+          "groups": 5807,
+          "changed_groups": 77,
+          "wins": 32,
+          "losses": 29,
+          "neutral_flips": 16,
+          "net_wins": 3
+        }
+      },
+      "PACEZone_XGB_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 5807,
+        "delta_jaccard_pp": 0.3873,
+        "ci95_pp": [
+          0.0993,
+          0.6939
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 95,
+        "harmed_groups": 46,
+        "tied_groups": 5666,
+        "win_loss": {
+          "groups": 5807,
+          "changed_groups": 167,
+          "wins": 95,
+          "losses": 46,
+          "neutral_flips": 26,
+          "net_wins": 49
+        }
+      },
+      "PACEZone_XGB_NoDiff_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB_NoDiff",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 5807,
+        "delta_jaccard_pp": 0.3736,
+        "ci95_pp": [
+          0.1473,
+          0.6209
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 70,
+        "harmed_groups": 25,
+        "tied_groups": 5712,
+        "win_loss": {
+          "groups": 5807,
+          "changed_groups": 110,
+          "wins": 70,
+          "losses": 25,
+          "neutral_flips": 15,
+          "net_wins": 45
+        }
+      }
+    },
+    "Shenzhen_All_2045g": {
+      "PACEZone_XGB_vs_PACEZone_XGB_NoDiff": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "PACEZone_XGB_NoDiff",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.0307,
+        "ci95_pp": [
+          -0.4266,
+          0.4816
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 24,
+        "harmed_groups": 21,
+        "tied_groups": 2000,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 58,
+          "wins": 24,
+          "losses": 21,
+          "neutral_flips": 13,
+          "net_wins": 3
+        }
+      },
+      "PACEZone_XGB_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.7982,
+        "ci95_pp": [
+          0.1199,
+          1.4758
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 78,
+        "harmed_groups": 34,
+        "tied_groups": 1933,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 132,
+          "wins": 78,
+          "losses": 34,
+          "neutral_flips": 20,
+          "net_wins": 44
+        }
+      },
+      "PACEZone_XGB_NoDiff_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB_NoDiff",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 2045,
+        "delta_jaccard_pp": 0.7675,
+        "ci95_pp": [
+          0.274,
+          1.2821
+        ],
+        "statistically_significant_95": true,
+        "improved_groups": 56,
+        "harmed_groups": 16,
+        "tied_groups": 1973,
+        "win_loss": {
+          "groups": 2045,
+          "changed_groups": 82,
+          "wins": 56,
+          "losses": 16,
+          "neutral_flips": 10,
+          "net_wins": 40
+        }
+      }
+    },
+    "Changsha_All_3762g": {
+      "PACEZone_XGB_vs_PACEZone_XGB_NoDiff": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "PACEZone_XGB_NoDiff",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.0044,
+        "ci95_pp": [
+          -0.1939,
+          0.2134
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 8,
+        "harmed_groups": 8,
+        "tied_groups": 3746,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 19,
+          "wins": 8,
+          "losses": 8,
+          "neutral_flips": 3,
+          "net_wins": 0
+        }
+      },
+      "PACEZone_XGB_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.1639,
+        "ci95_pp": [
+          -0.0817,
+          0.442
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 17,
+        "harmed_groups": 12,
+        "tied_groups": 3733,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 35,
+          "wins": 17,
+          "losses": 12,
+          "neutral_flips": 6,
+          "net_wins": 5
+        }
+      },
+      "PACEZone_XGB_NoDiff_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB_NoDiff",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 3762,
+        "delta_jaccard_pp": 0.1595,
+        "ci95_pp": [
+          -0.0457,
+          0.3922
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 14,
+        "harmed_groups": 9,
+        "tied_groups": 3739,
+        "win_loss": {
+          "groups": 3762,
+          "changed_groups": 28,
+          "wins": 14,
+          "losses": 9,
+          "neutral_flips": 5,
+          "net_wins": 5
+        }
+      }
+    },
+    "Hangzhou_All_2665g": {
+      "PACEZone_XGB_vs_PACEZone_XGB_NoDiff": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "PACEZone_XGB_NoDiff",
+        "groups": 2665,
+        "delta_jaccard_pp": 0.0188,
+        "ci95_pp": [
+          -0.2792,
+          0.3258
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 10,
+        "harmed_groups": 8,
+        "tied_groups": 2647,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 21,
+          "wins": 10,
+          "losses": 8,
+          "neutral_flips": 3,
+          "net_wins": 2
+        }
+      },
+      "PACEZone_XGB_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 2665,
+        "delta_jaccard_pp": -0.3002,
+        "ci95_pp": [
+          -0.7332,
+          0.1669
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 13,
+        "harmed_groups": 21,
+        "tied_groups": 2631,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 46,
+          "wins": 13,
+          "losses": 21,
+          "neutral_flips": 12,
+          "net_wins": -8
+        }
+      },
+      "PACEZone_XGB_NoDiff_vs_Ctrl_V3_Full": {
+        "arm_cand": "PACEZone_XGB_NoDiff",
+        "arm_ctrl": "Ctrl_V3_Full",
+        "groups": 2665,
+        "delta_jaccard_pp": -0.3189,
+        "ci95_pp": [
+          -0.812,
+          0.1864
+        ],
+        "statistically_significant_95": false,
+        "improved_groups": 16,
+        "harmed_groups": 27,
+        "tied_groups": 2622,
+        "win_loss": {
+          "groups": 2665,
+          "changed_groups": 56,
+          "wins": 16,
+          "losses": 27,
+          "neutral_flips": 13,
+          "net_wins": -11
+        }
+      }
+    }
+  },
+  "elapsed_sec": 75.83
+}

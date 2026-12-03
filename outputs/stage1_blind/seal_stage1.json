@@ -1,0 +1,38 @@
+{
+  "schema": "multisource_zoning_stage1_seal_v2_pure_policy",
+  "sealed_utc": "2026-12-02T12:46:54Z",
+  "mode": "reload",
+  "device": "cuda",
+  "elapsed_sec": 1423.59,
+  "max_reload_err": 0.0,
+  "opened_files_audit_sha256": "c10436a4dc0a6417e18300df7bb6fa09ed8679486dfda5283ed42b6c0ce358d5",
+  "views": [
+    {
+      "view_id": "shenzhen_pure_policy",
+      "pred_file": "predictions/predictions_shenzhen_pure_policy.json",
+      "pred_sha256": "d7981cba2ec5a6a92e1ace4cca47b94d48866b4938d9c3029302e1fa6e73b783",
+      "ckpt_dir_used": "checkpoints/shenzhen",
+      "rows_count": 2047,
+      "max_reload_err": 0.0,
+      "elapsed_sec": 475.58
+    },
+    {
+      "view_id": "changsha_pure_policy",
+      "pred_file": "predictions/predictions_changsha_pure_policy.json",
+      "pred_sha256": "9408308850bd2d33eec4d7e46b9a40a2eb57e2228c3e688d492fd839e0b75f34",
+      "ckpt_dir_used": "checkpoints/changsha",
+      "rows_count": 3931,
+      "max_reload_err": 0.0,
+      "elapsed_sec": 739.38
+    },
+    {
+      "view_id": "hangzhou_pure_policy",
+      "pred_file": "predictions/predictions_hangzhou_pure_policy.json",
+      "pred_sha256": "0c469b39cdab0201c2176d939187a792f4242ddf9f8100fea567efeeea4e3508",
+      "ckpt_dir_used": "checkpoints/hangzhou",
+      "rows_count": 3659,
+      "max_reload_err": 0.0,
+      "elapsed_sec": 208.14
+    }
+  ]
+}

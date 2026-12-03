@@ -1,0 +1,11 @@
+{
+  "schema": "module1_policy_ablation_gate_a_audit_v1",
+  "audited_utc": "2026-12-01T18:01:46Z",
+  "passed": true,
+  "issues": [],
+  "stage1_seal_sha256": "0b3578beca75415f63b809f52d8d095240382133f7384e7e9169dba3710648df",
+  "opened_files_checked": 77,
+  "total_public_rows_verified": 9772,
+  "zero_feasible_policy_and_empty_violations": true,
+  "stage1_elapsed_sec": 1494.22
+}

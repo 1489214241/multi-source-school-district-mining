@@ -1,0 +1,7474 @@
+{
+  "type": "FeatureCollection",
+  "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133000262001",
+        "school_name": "萧山区贺知章学校",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133000262001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000262001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:07.696484+00:00",
+          "http_status": 200,
+          "sha256": "a190db5bcc43467efe7ab956050a0fb1686c23bf122dee9272a4c58aac6c318d"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.235269,
+              30.126701
+            ],
+            [
+              120.240087,
+              30.126314
+            ],
+            [
+              120.238114,
+              30.122288
+            ],
+            [
+              120.250964,
+              30.122374
+            ],
+            [
+              120.251149,
+              30.11663
+            ],
+            [
+              120.256272,
+              30.116444
+            ],
+            [
+              120.261102,
+              30.118299
+            ],
+            [
+              120.262721,
+              30.109083
+            ],
+            [
+              120.270015,
+              30.111217
+            ],
+            [
+              120.270451,
+              30.102698
+            ],
+            [
+              120.266626,
+              30.099595
+            ],
+            [
+              120.254723,
+              30.108703
+            ],
+            [
+              120.246854,
+              30.108567
+            ],
+            [
+              120.235563,
+              30.106498
+            ],
+            [
+              120.229423,
+              30.110379
+            ],
+            [
+              120.218451,
+              30.107433
+            ],
+            [
+              120.220358,
+              30.121181
+            ],
+            [
+              120.228254,
+              30.121166
+            ],
+            [
+              120.23311,
+              30.126807
+            ],
+            [
+              120.235269,
+              30.126701
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133000297001",
+        "school_name": "萧山区渔浦小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133000297001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000297001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:04.431548+00:00",
+          "http_status": 200,
+          "sha256": "d19f42bcace38f678c291aad9a1e224c8db6455d6a10cf07ff4a5ad110121b48"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.205683,
+              30.059666
+            ],
+            [
+              120.195983,
+              30.066204
+            ],
+            [
+              120.183371,
+              30.080478
+            ],
+            [
+              120.189381,
+              30.080753
+            ],
+            [
+              120.197834,
+              30.083024
+            ],
+            [
+              120.196429,
+              30.086014
+            ],
+            [
+              120.19086,
+              30.084708
+            ],
+            [
+              120.190189,
+              30.08882
+            ],
+            [
+              120.18283,
+              30.089819
+            ],
+            [
+              120.182614,
+              30.092007
+            ],
+            [
+              120.183031,
+              30.095946
+            ],
+            [
+              120.183785,
+              30.100443
+            ],
+            [
+              120.183927,
+              30.102972
+            ],
+            [
+              120.187093,
+              30.104017
+            ],
+            [
+              120.192118,
+              30.101738
+            ],
+            [
+              120.195036,
+              30.104576
+            ],
+            [
+              120.199525,
+              30.105291
+            ],
+            [
+              120.207107,
+              30.101393
+            ],
+            [
+              120.205827,
+              30.098137
+            ],
+            [
+              120.210557,
+              30.093972
+            ],
+            [
+              120.210756,
+              30.088703
+            ],
+            [
+              120.209474,
+              30.085133
+            ],
+            [
+              120.218066,
+              30.086383
+            ],
+            [
+              120.220698,
+              30.08037
+            ],
+            [
+              120.225723,
+              30.078715
+            ],
+            [
+              120.219446,
+              30.070482
+            ],
+            [
+              120.220528,
+              30.070323
+            ],
+            [
+              120.223017,
+              30.069535
+            ],
+            [
+              120.220644,
+              30.064159
+            ],
+            [
+              120.223802,
+              30.06113
+            ],
+            [
+              120.225273,
+              30.054075
+            ],
+            [
+              120.221842,
+              30.048558
+            ],
+            [
+              120.207607,
+              30.057438
+            ],
+            [
+              120.205683,
+              30.059666
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133001081001",
+        "school_name": "萧山区新街第四小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133001081001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001081001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:04.815367+00:00",
+          "http_status": 200,
+          "sha256": "d23b892c956f47cf118776f3f6ad2281d4ef1f17bb2508002fe272d23a66ede8"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.335341,
+              30.188857
+            ],
+            [
+              120.33476,
+              30.184809
+            ],
+            [
+              120.329444,
+              30.185099
+            ],
+            [
+              120.324292,
+              30.186346
+            ],
+            [
+              120.322452,
+              30.186956
+            ],
+            [
+              120.322607,
+              30.18855
+            ],
+            [
+              120.325594,
+              30.189023
+            ],
+            [
+              120.326872,
+              30.195286
+            ],
+            [
+              120.326331,
+              30.196826
+            ],
+            [
+              120.326423,
+              30.199993
+            ],
+            [
+              120.316311,
+              30.201879
+            ],
+            [
+              120.312491,
+              30.204425
+            ],
+            [
+              120.315068,
+              30.217115
+            ],
+            [
+              120.3249,
+              30.215501
+            ],
+            [
+              120.327644,
+              30.215138
+            ],
+            [
+              120.335081,
+              30.21397
+            ],
+            [
+              120.338582,
+              30.213565
+            ],
+            [
+              120.342911,
+              30.212778
+            ],
+            [
+              120.340304,
+              30.205485
+            ],
+            [
+              120.338461,
+              30.19843
+            ],
+            [
+              120.334527,
+              30.198812
+            ],
+            [
+              120.333731,
+              30.195782
+            ],
+            [
+              120.332799,
+              30.192319
+            ],
+            [
+              120.329317,
+              30.194179
+            ],
+            [
+              120.329018,
+              30.193155
+            ],
+            [
+              120.328728,
+              30.192161
+            ],
+            [
+              120.332591,
+              30.191839
+            ],
+            [
+              120.33241,
+              30.190843
+            ],
+            [
+              120.328637,
+              30.191086
+            ],
+            [
+              120.328139,
+              30.188941
+            ],
+            [
+              120.335341,
+              30.188857
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133002015001",
+        "school_name": "萧山区南都小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133002015001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002015001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:05.478405+00:00",
+          "http_status": 200,
+          "sha256": "3723d57dbdf8af999148c519637414cc67a827838f18bf792866d21155288b11"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.269009,
+              30.142225
+            ],
+            [
+              120.270379,
+              30.127169
+            ],
+            [
+              120.280573,
+              30.127414
+            ],
+            [
+              120.280709,
+              30.137128
+            ],
+            [
+              120.273161,
+              30.136746
+            ],
+            [
+              120.270335,
+              30.136692
+            ],
+            [
+              120.270227,
+              30.137783
+            ],
+            [
+              120.270156,
+              30.137844
+            ],
+            [
+              120.269941,
+              30.138059
+            ],
+            [
+              120.269905,
+              30.139057
+            ],
+            [
+              120.269868,
+              30.140399
+            ],
+            [
+              120.27298,
+              30.140458
+            ],
+            [
+              120.272836,
+              30.142423
+            ],
+            [
+              120.269009,
+              30.142225
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133002237001",
+        "school_name": "萧山区文博小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133002237001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002237001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:05.665781+00:00",
+          "http_status": 200,
+          "sha256": "baf3aa605cb4514439ef2da6a21251e6d17a3d4192be6226c300a457648b9d79"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.266743,
+              30.180972
+            ],
+            [
+              120.277723,
+              30.180832
+            ],
+            [
+              120.277726,
+              30.184142
+            ],
+            [
+              120.278197,
+              30.190457
+            ],
+            [
+              120.266144,
+              30.19064
+            ],
+            [
+              120.266462,
+              30.185837
+            ],
+            [
+              120.266743,
+              30.180972
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133002388001",
+        "school_name": "萧山区博奥小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133002388001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002388001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:05.998562+00:00",
+          "http_status": 200,
+          "sha256": "9eba89b825cd6145ccaba1e6bad2211a90b3a53cd27bb4bc547c53a0c4f7df4f"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.234973,
+              30.194216
+            ],
+            [
+              120.249751,
+              30.19428
+            ],
+            [
+              120.24945,
+              30.199693
+            ],
+            [
+              120.243512,
+              30.199906
+            ],
+            [
+              120.243602,
+              30.200281
+            ],
+            [
+              120.243621,
+              30.202295
+            ],
+            [
+              120.243748,
+              30.204761
+            ],
+            [
+              120.24373,
+              30.205182
+            ],
+            [
+              120.243586,
+              30.205603
+            ],
+            [
+              120.243587,
+              30.207819
+            ],
+            [
+              120.243551,
+              30.208654
+            ],
+            [
+              120.243506,
+              30.209473
+            ],
+            [
+              120.243425,
+              30.210362
+            ],
+            [
+              120.243416,
+              30.210705
+            ],
+            [
+              120.243434,
+              30.21108
+            ],
+            [
+              120.241872,
+              30.211723
+            ],
+            [
+              120.235047,
+              30.212015
+            ],
+            [
+              120.235007,
+              30.197908
+            ],
+            [
+              120.234973,
+              30.194216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133002396001",
+        "school_name": "萧山区南城小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133002396001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002396001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:06.237485+00:00",
+          "http_status": 200,
+          "sha256": "683b9620b0ba7d9ece31548709b63f06f8601e3bde5317e507ec10fb1a6d9603"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.241952,
+              30.128275
+            ],
+            [
+              120.24317,
+              30.131026
+            ],
+            [
+              120.246075,
+              30.131917
+            ],
+            [
+              120.250739,
+              30.131872
+            ],
+            [
+              120.25801,
+              30.13181
+            ],
+            [
+              120.260814,
+              30.118598
+            ],
+            [
+              120.262687,
+              30.105076
+            ],
+            [
+              120.261474,
+              30.099744
+            ],
+            [
+              120.255674,
+              30.101997
+            ],
+            [
+              120.248579,
+              30.102574
+            ],
+            [
+              120.235722,
+              30.100643
+            ],
+            [
+              120.235215,
+              30.105955
+            ],
+            [
+              120.236434,
+              30.111041
+            ],
+            [
+              120.237648,
+              30.11997
+            ],
+            [
+              120.23815,
+              30.121655
+            ],
+            [
+              120.239442,
+              30.123027
+            ],
+            [
+              120.241952,
+              30.128275
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133002630001",
+        "school_name": "萧山区通惠小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133002630001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002630001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:07.397526+00:00",
+          "http_status": 200,
+          "sha256": "382d68f50d8ad721f6c1e73078c477d23a45fba55814e34bd0d29e71cd3c8ae8"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.285854,
+              30.145219
+            ],
+            [
+              120.285818,
+              30.145281
+            ],
+            [
+              120.289043,
+              30.145989
+            ],
+            [
+              120.289779,
+              30.141078
+            ],
+            [
+              120.292917,
+              30.141041
+            ],
+            [
+              120.291609,
+              30.137925
+            ],
+            [
+              120.295232,
+              30.138603
+            ],
+            [
+              120.302255,
+              30.139517
+            ],
+            [
+              120.304845,
+              30.138055
+            ],
+            [
+              120.305028,
+              30.133495
+            ],
+            [
+              120.30208,
+              30.131632
+            ],
+            [
+              120.289302,
+              30.131284
+            ],
+            [
+              120.286302,
+              30.130032
+            ],
+            [
+              120.281193,
+              30.12786
+            ],
+            [
+              120.280665,
+              30.1385
+            ],
+            [
+              120.286322,
+              30.139221
+            ],
+            [
+              120.285514,
+              30.143114
+            ],
+            [
+              120.285854,
+              30.145219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133002712001",
+        "school_name": "萧山区金惠小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133002712001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002712001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:07.588397+00:00",
+          "http_status": 200,
+          "sha256": "8fc5d73378be56178faacf849e15a8f95e9c7a5e5a680ca2e6bef7077cd35f14"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.234371,
+              30.18562
+            ],
+            [
+              120.235473,
+              30.191
+            ],
+            [
+              120.236768,
+              30.190995
+            ],
+            [
+              120.243469,
+              30.190847
+            ],
+            [
+              120.243584,
+              30.188794
+            ],
+            [
+              120.243439,
+              30.187522
+            ],
+            [
+              120.243392,
+              30.185773
+            ],
+            [
+              120.248326,
+              30.185684
+            ],
+            [
+              120.248342,
+              30.184123
+            ],
+            [
+              120.248378,
+              30.183498
+            ],
+            [
+              120.248287,
+              30.182795
+            ],
+            [
+              120.248215,
+              30.182467
+            ],
+            [
+              120.248152,
+              30.181584
+            ],
+            [
+              120.248132,
+              30.179679
+            ],
+            [
+              120.248318,
+              30.177596
+            ],
+            [
+              120.250615,
+              30.175743
+            ],
+            [
+              120.249557,
+              30.175187
+            ],
+            [
+              120.248965,
+              30.174978
+            ],
+            [
+              120.248786,
+              30.17532
+            ],
+            [
+              120.247689,
+              30.176171
+            ],
+            [
+              120.246811,
+              30.176992
+            ],
+            [
+              120.243889,
+              30.179725
+            ],
+            [
+              120.241602,
+              30.18146
+            ],
+            [
+              120.239438,
+              30.182825
+            ],
+            [
+              120.236544,
+              30.18305
+            ],
+            [
+              120.234297,
+              30.183419
+            ],
+            [
+              120.234371,
+              30.18562
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005387001",
+        "school_name": "萧山区崇化小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005387001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005387001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:07.963522+00:00",
+          "http_status": 200,
+          "sha256": "e35c745b75af7df1704f332d5342e3c858e9397645a1b7b286c0ece05eb1e598"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.261037,
+              30.152428
+            ],
+            [
+              120.260312,
+              30.149722
+            ],
+            [
+              120.258971,
+              30.144548
+            ],
+            [
+              120.25736,
+              30.144523
+            ],
+            [
+              120.257485,
+              30.146414
+            ],
+            [
+              120.257557,
+              30.147742
+            ],
+            [
+              120.257467,
+              30.14949
+            ],
+            [
+              120.252919,
+              30.149569
+            ],
+            [
+              120.25016,
+              30.154427
+            ],
+            [
+              120.262785,
+              30.162537
+            ],
+            [
+              120.262112,
+              30.159098
+            ],
+            [
+              120.261539,
+              30.156808
+            ],
+            [
+              120.261037,
+              30.152428
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005391001",
+        "school_name": "萧山区劲松小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005391001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005391001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.040573+00:00",
+          "http_status": 200,
+          "sha256": "b7b388bdb3d97aba26898a655d2e8d4ed7e943a218a7208b0d6cd950b5180e9c"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.275065,
+              30.155772
+            ],
+            [
+              120.275056,
+              30.155756
+            ],
+            [
+              120.279805,
+              30.155745
+            ],
+            [
+              120.281639,
+              30.155743
+            ],
+            [
+              120.281666,
+              30.156079
+            ],
+            [
+              120.282588,
+              30.156086
+            ],
+            [
+              120.282786,
+              30.15804
+            ],
+            [
+              120.281587,
+              30.158053
+            ],
+            [
+              120.281569,
+              30.159536
+            ],
+            [
+              120.281578,
+              30.159794
+            ],
+            [
+              120.279628,
+              30.159833
+            ],
+            [
+              120.279584,
+              30.161581
+            ],
+            [
+              120.28132,
+              30.16189
+            ],
+            [
+              120.28133,
+              30.163514
+            ],
+            [
+              120.281357,
+              30.164475
+            ],
+            [
+              120.279541,
+              30.164625
+            ],
+            [
+              120.279469,
+              30.162809
+            ],
+            [
+              120.278485,
+              30.162574
+            ],
+            [
+              120.277392,
+              30.161032
+            ],
+            [
+              120.276882,
+              30.159844
+            ],
+            [
+              120.274369,
+              30.159885
+            ],
+            [
+              120.274083,
+              30.159153
+            ],
+            [
+              120.274199,
+              30.158422
+            ],
+            [
+              120.275065,
+              30.155772
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005395001",
+        "school_name": "萧山区育才小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005395001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005395001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.190943+00:00",
+          "http_status": 200,
+          "sha256": "55dcb56bfe2a8973ef5fd233b1ca8fc9c7d5087eb29953cd14e3fa43b18df41c"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.294127,
+              30.169457
+            ],
+            [
+              120.292192,
+              30.172473
+            ],
+            [
+              120.288428,
+              30.173001
+            ],
+            [
+              120.279975,
+              30.170355
+            ],
+            [
+              120.271208,
+              30.166481
+            ],
+            [
+              120.269598,
+              30.164952
+            ],
+            [
+              120.271494,
+              30.165206
+            ],
+            [
+              120.282655,
+              30.164589
+            ],
+            [
+              120.288242,
+              30.163631
+            ],
+            [
+              120.293872,
+              30.164771
+            ],
+            [
+              120.294127,
+              30.169457
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005397001",
+        "school_name": "萧山区回澜小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005397001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005397001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.217735+00:00",
+          "http_status": 200,
+          "sha256": "551e15a47899da258fbf44de6c2c7c9bdb361732d8ffe695f04261488ace69b5"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.281437,
+              30.164439
+            ],
+            [
+              120.281441,
+              30.164415
+            ],
+            [
+              120.282045,
+              30.164335
+            ],
+            [
+              120.282434,
+              30.164247
+            ],
+            [
+              120.28498,
+              30.163729
+            ],
+            [
+              120.285893,
+              30.16271
+            ],
+            [
+              120.288087,
+              30.162737
+            ],
+            [
+              120.289109,
+              30.162693
+            ],
+            [
+              120.289718,
+              30.162902
+            ],
+            [
+              120.294138,
+              30.162678
+            ],
+            [
+              120.292308,
+              30.161354
+            ],
+            [
+              120.2922,
+              30.160479
+            ],
+            [
+              120.293976,
+              30.160616
+            ],
+            [
+              120.295734,
+              30.161187
+            ],
+            [
+              120.295554,
+              30.158891
+            ],
+            [
+              120.291523,
+              30.159892
+            ],
+            [
+              120.288807,
+              30.16
+            ],
+            [
+              120.285556,
+              30.159966
+            ],
+            [
+              120.285251,
+              30.159544
+            ],
+            [
+              120.285201,
+              30.157736
+            ],
+            [
+              120.285196,
+              30.15605
+            ],
+            [
+              120.282873,
+              30.15608
+            ],
+            [
+              120.282645,
+              30.15626
+            ],
+            [
+              120.282121,
+              30.156193
+            ],
+            [
+              120.281625,
+              30.156475
+            ],
+            [
+              120.281558,
+              30.156766
+            ],
+            [
+              120.281093,
+              30.156822
+            ],
+            [
+              120.280802,
+              30.156235
+            ],
+            [
+              120.279634,
+              30.155904
+            ],
+            [
+              120.279527,
+              30.157315
+            ],
+            [
+              120.27934,
+              30.158893
+            ],
+            [
+              120.280584,
+              30.160405
+            ],
+            [
+              120.282767,
+              30.160032
+            ],
+            [
+              120.282092,
+              30.161041
+            ],
+            [
+              120.279766,
+              30.160704
+            ],
+            [
+              120.279829,
+              30.161153
+            ],
+            [
+              120.28033,
+              30.161314
+            ],
+            [
+              120.280401,
+              30.161487
+            ],
+            [
+              120.280786,
+              30.161536
+            ],
+            [
+              120.281095,
+              30.161549
+            ],
+            [
+              120.281421,
+              30.161526
+            ],
+            [
+              120.281381,
+              30.162045
+            ],
+            [
+              120.28135,
+              30.162466
+            ],
+            [
+              120.281355,
+              30.162622
+            ],
+            [
+              120.281422,
+              30.163053
+            ],
+            [
+              120.281437,
+              30.164439
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005399002",
+        "school_name": "萧山区高桥小学（南江校区）",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005399002.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005399002&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.222334+00:00",
+          "http_status": 200,
+          "sha256": "964cd3f7d56daeda9036c7b4f12c8a72f24b2f4d288467976210ceb4bcb80873"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.261385,
+              30.119523
+            ],
+            [
+              120.268646,
+              30.120061
+            ],
+            [
+              120.268033,
+              30.125484
+            ],
+            [
+              120.267132,
+              30.133492
+            ],
+            [
+              120.267054,
+              30.14417
+            ],
+            [
+              120.263406,
+              30.144041
+            ],
+            [
+              120.259971,
+              30.144169
+            ],
+            [
+              120.259685,
+              30.144165
+            ],
+            [
+              120.258112,
+              30.138831
+            ],
+            [
+              120.258044,
+              30.133209
+            ],
+            [
+              120.261385,
+              30.119523
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005401001",
+        "school_name": "萧山区湘湖小学（本部）",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005401001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005401001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.378601+00:00",
+          "http_status": 200,
+          "sha256": "12aa0ad36b5acb35ede726128b100b17cd9e0fdf1da592a6089cfb2211a2b5a0"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.226395,
+              30.169119
+            ],
+            [
+              120.226499,
+              30.164933
+            ],
+            [
+              120.228731,
+              30.161442
+            ],
+            [
+              120.232548,
+              30.159534
+            ],
+            [
+              120.234743,
+              30.159614
+            ],
+            [
+              120.237331,
+              30.156293
+            ],
+            [
+              120.241463,
+              30.153543
+            ],
+            [
+              120.245951,
+              30.153121
+            ],
+            [
+              120.244983,
+              30.155677
+            ],
+            [
+              120.245809,
+              30.15743
+            ],
+            [
+              120.247996,
+              30.156196
+            ],
+            [
+              120.250113,
+              30.159774
+            ],
+            [
+              120.251834,
+              30.160416
+            ],
+            [
+              120.252874,
+              30.161927
+            ],
+            [
+              120.2537,
+              30.165122
+            ],
+            [
+              120.2537,
+              30.165309
+            ],
+            [
+              120.252197,
+              30.167352
+            ],
+            [
+              120.253452,
+              30.168242
+            ],
+            [
+              120.254706,
+              30.169444
+            ],
+            [
+              120.255889,
+              30.169975
+            ],
+            [
+              120.25435,
+              30.171001
+            ],
+            [
+              120.249622,
+              30.173072
+            ],
+            [
+              120.246682,
+              30.174423
+            ],
+            [
+              120.243596,
+              30.174845
+            ],
+            [
+              120.242663,
+              30.175217
+            ],
+            [
+              120.242197,
+              30.176122
+            ],
+            [
+              120.244211,
+              30.1795
+            ],
+            [
+              120.241394,
+              30.180695
+            ],
+            [
+              120.236813,
+              30.182401
+            ],
+            [
+              120.233882,
+              30.182977
+            ],
+            [
+              120.230911,
+              30.182374
+            ],
+            [
+              120.226407,
+              30.18161
+            ],
+            [
+              120.225683,
+              30.178684
+            ],
+            [
+              120.222185,
+              30.178796
+            ],
+            [
+              120.222057,
+              30.177049
+            ],
+            [
+              120.221965,
+              30.175239
+            ],
+            [
+              120.22586,
+              30.175184
+            ],
+            [
+              120.226289,
+              30.172243
+            ],
+            [
+              120.226395,
+              30.169119
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005406001",
+        "school_name": "萧山区北干小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005406001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005406001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.458483+00:00",
+          "http_status": 200,
+          "sha256": "be4043298a95749709800cab5a2c12619fd38880789897fd798c4c38e077440e"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.277932,
+              30.175356
+            ],
+            [
+              120.278075,
+              30.175202
+            ],
+            [
+              120.277575,
+              30.176536
+            ],
+            [
+              120.277738,
+              30.178038
+            ],
+            [
+              120.277864,
+              30.179195
+            ],
+            [
+              120.277919,
+              30.180477
+            ],
+            [
+              120.273448,
+              30.180724
+            ],
+            [
+              120.270301,
+              30.181023
+            ],
+            [
+              120.266814,
+              30.180957
+            ],
+            [
+              120.267805,
+              30.170172
+            ],
+            [
+              120.270434,
+              30.170346
+            ],
+            [
+              120.273439,
+              30.171402
+            ],
+            [
+              120.276016,
+              30.173261
+            ],
+            [
+              120.277932,
+              30.175356
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005410001",
+        "school_name": "萧山区金山小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005410001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005410001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.652742+00:00",
+          "http_status": 200,
+          "sha256": "82c4a4ef7791b470a3738d85539e7881b6e67810d72bc5955d967ea63fa70cde"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.262462,
+              30.166188
+            ],
+            [
+              120.267398,
+              30.166527
+            ],
+            [
+              120.267186,
+              30.169709
+            ],
+            [
+              120.266554,
+              30.180876
+            ],
+            [
+              120.265986,
+              30.185362
+            ],
+            [
+              120.252242,
+              30.185584
+            ],
+            [
+              120.24385,
+              30.185208
+            ],
+            [
+              120.244276,
+              30.181088
+            ],
+            [
+              120.248004,
+              30.177051
+            ],
+            [
+              120.256955,
+              30.170782
+            ],
+            [
+              120.262462,
+              30.166188
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005416001",
+        "school_name": "萧山区城东小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005416001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005416001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.887347+00:00",
+          "http_status": 200,
+          "sha256": "8aedb7d6f9b8c6d4279e01a45348d65cbfcf35a292fb3a43dcdf15ed45273435"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.327961,
+              30.18268
+            ],
+            [
+              120.330705,
+              30.182659
+            ],
+            [
+              120.331743,
+              30.182203
+            ],
+            [
+              120.330068,
+              30.176887
+            ],
+            [
+              120.3411,
+              30.173177
+            ],
+            [
+              120.339843,
+              30.170481
+            ],
+            [
+              120.33195,
+              30.172425
+            ],
+            [
+              120.331055,
+              30.171036
+            ],
+            [
+              120.327637,
+              30.162786
+            ],
+            [
+              120.325305,
+              30.156864
+            ],
+            [
+              120.306963,
+              30.15919
+            ],
+            [
+              120.307918,
+              30.160721
+            ],
+            [
+              120.30828,
+              30.163771
+            ],
+            [
+              120.299494,
+              30.163102
+            ],
+            [
+              120.297861,
+              30.164467
+            ],
+            [
+              120.297047,
+              30.168439
+            ],
+            [
+              120.29862,
+              30.170417
+            ],
+            [
+              120.298797,
+              30.173056
+            ],
+            [
+              120.298538,
+              30.174125
+            ],
+            [
+              120.297911,
+              30.176224
+            ],
+            [
+              120.298812,
+              30.178848
+            ],
+            [
+              120.301431,
+              30.179176
+            ],
+            [
+              120.303067,
+              30.179344
+            ],
+            [
+              120.306179,
+              30.179735
+            ],
+            [
+              120.308959,
+              30.179239
+            ],
+            [
+              120.309457,
+              30.18135
+            ],
+            [
+              120.313762,
+              30.180929
+            ],
+            [
+              120.317288,
+              30.18277
+            ],
+            [
+              120.320482,
+              30.183539
+            ],
+            [
+              120.327961,
+              30.18268
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005418001",
+        "school_name": "萧山区新塘小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005418001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005418001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:09.029222+00:00",
+          "http_status": 200,
+          "sha256": "a1d5d8c09d1c5be236277b36acb3d43357345c4fabafa0e47cbdaf1c4067483f"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.297109,
+              30.145726
+            ],
+            [
+              120.298941,
+              30.142982
+            ],
+            [
+              120.304441,
+              30.143222
+            ],
+            [
+              120.304226,
+              30.141474
+            ],
+            [
+              120.308834,
+              30.138665
+            ],
+            [
+              120.313771,
+              30.138113
+            ],
+            [
+              120.31926,
+              30.127855
+            ],
+            [
+              120.329005,
+              30.127245
+            ],
+            [
+              120.333873,
+              30.134367
+            ],
+            [
+              120.341519,
+              30.142948
+            ],
+            [
+              120.340796,
+              30.148393
+            ],
+            [
+              120.338669,
+              30.157171
+            ],
+            [
+              120.328417,
+              30.156734
+            ],
+            [
+              120.312074,
+              30.157026
+            ],
+            [
+              120.305592,
+              30.156956
+            ],
+            [
+              120.295422,
+              30.157149
+            ],
+            [
+              120.296606,
+              30.152595
+            ],
+            [
+              120.297109,
+              30.145726
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005420001",
+        "school_name": "萧山区凤标小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005420001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005420001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:09.011173+00:00",
+          "http_status": 200,
+          "sha256": "baf208c214761e66b24f4efb2f607e704511a5a96bb8f41ff1254b7c79dd8e77"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.332259,
+              30.172053
+            ],
+            [
+              120.349982,
+              30.165866
+            ],
+            [
+              120.35077,
+              30.157818
+            ],
+            [
+              120.325805,
+              30.156591
+            ],
+            [
+              120.332259,
+              30.172053
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005422001",
+        "school_name": "萧山区楼塔镇中心小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005422001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005422001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:09.109320+00:00",
+          "http_status": 200,
+          "sha256": "c25cf375721bc94ce766eb0f840b9c24705a387ff12965ffd6d81a605a81f820"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.137682,
+              29.918784
+            ],
+            [
+              120.150685,
+              29.918193
+            ],
+            [
+              120.155549,
+              29.917939
+            ],
+            [
+              120.155729,
+              29.901383
+            ],
+            [
+              120.132238,
+              29.901033
+            ],
+            [
+              120.123514,
+              29.900303
+            ],
+            [
+              120.119319,
+              29.902269
+            ],
+            [
+              120.120235,
+              29.903341
+            ],
+            [
+              120.120217,
+              29.903349
+            ],
+            [
+              120.125423,
+              29.908708
+            ],
+            [
+              120.105398,
+              29.93063
+            ],
+            [
+              120.113488,
+              29.934119
+            ],
+            [
+              120.127277,
+              29.925233
+            ],
+            [
+              120.131362,
+              29.922702
+            ],
+            [
+              120.137682,
+              29.918784
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005423001",
+        "school_name": "萧山区楼塔镇大同中心小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005423001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005423001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:09.153336+00:00",
+          "http_status": 200,
+          "sha256": "ff0eb0beacdeade41071bea295a5d7762ad4065fd299aacd6912bb11df8f2074"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.117503,
+              29.859139
+            ],
+            [
+              120.140019,
+              29.868209
+            ],
+            [
+              120.14301,
+              29.882536
+            ],
+            [
+              120.139138,
+              29.891111
+            ],
+            [
+              120.108697,
+              29.886625
+            ],
+            [
+              120.117503,
+              29.859139
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005430001",
+        "school_name": "萧山区河上镇中心小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005430001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005430001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:10.167474+00:00",
+          "http_status": 200,
+          "sha256": "331ce2f14c57f52d34df4e859fa0297b905f65c79ccb0d372f189289f006198d"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.18295,
+              29.956887
+            ],
+            [
+              120.161722,
+              29.963598
+            ],
+            [
+              120.147943,
+              29.952305
+            ],
+            [
+              120.146308,
+              29.924979
+            ],
+            [
+              120.180836,
+              29.91752
+            ],
+            [
+              120.195963,
+              29.927167
+            ],
+            [
+              120.18295,
+              29.956887
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005434001",
+        "school_name": "萧山区戴村镇云石中心小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005434001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005434001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:09.648448+00:00",
+          "http_status": 200,
+          "sha256": "22bb6d2e73a4795011695c8cabfb8dc236f1bc641259d27d0a3d46926b356021"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.118803,
+              30.007979
+            ],
+            [
+              120.102266,
+              29.968094
+            ],
+            [
+              120.113645,
+              29.95323
+            ],
+            [
+              120.147923,
+              29.956504
+            ],
+            [
+              120.152778,
+              29.994384
+            ],
+            [
+              120.183153,
+              30.015698
+            ],
+            [
+              120.135581,
+              30.024224
+            ],
+            [
+              120.118803,
+              30.007979
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005438001",
+        "school_name": "萧山区所前镇第一小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005438001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005438001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:09.959490+00:00",
+          "http_status": 200,
+          "sha256": "d255bf550e1e942f1feca4cc812edfe71d8f296f51bde1655d0a18161987dc4b"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.264609,
+              30.083956
+            ],
+            [
+              120.30464,
+              30.097603
+            ],
+            [
+              120.321205,
+              30.093122
+            ],
+            [
+              120.32008,
+              30.074991
+            ],
+            [
+              120.306304,
+              30.064962
+            ],
+            [
+              120.286717,
+              30.06293
+            ],
+            [
+              120.290997,
+              30.060066
+            ],
+            [
+              120.28122,
+              30.062133
+            ],
+            [
+              120.264609,
+              30.083956
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005440001",
+        "school_name": "萧山区所前镇第二小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005440001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005440001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:10.080224+00:00",
+          "http_status": 200,
+          "sha256": "6c94f3b2281296cf6f528d3eff9f68f4174e468f2f47042cbd8c91647fefb486"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.288075,
+              30.100695
+            ],
+            [
+              120.286709,
+              30.106927
+            ],
+            [
+              120.291868,
+              30.110383
+            ],
+            [
+              120.297585,
+              30.117423
+            ],
+            [
+              120.300655,
+              30.118886
+            ],
+            [
+              120.303739,
+              30.126374
+            ],
+            [
+              120.297558,
+              30.126441
+            ],
+            [
+              120.297969,
+              30.128877
+            ],
+            [
+              120.296603,
+              30.129436
+            ],
+            [
+              120.295952,
+              30.130136
+            ],
+            [
+              120.295597,
+              30.131196
+            ],
+            [
+              120.295699,
+              30.132633
+            ],
+            [
+              120.296048,
+              30.133493
+            ],
+            [
+              120.294568,
+              30.133284
+            ],
+            [
+              120.291667,
+              30.132375
+            ],
+            [
+              120.288818,
+              30.131131
+            ],
+            [
+              120.281238,
+              30.127767
+            ],
+            [
+              120.277365,
+              30.126445
+            ],
+            [
+              120.27032,
+              30.125893
+            ],
+            [
+              120.272597,
+              30.09767
+            ],
+            [
+              120.259613,
+              30.095262
+            ],
+            [
+              120.250015,
+              30.093918
+            ],
+            [
+              120.251306,
+              30.087619
+            ],
+            [
+              120.260079,
+              30.088333
+            ],
+            [
+              120.269326,
+              30.090969
+            ],
+            [
+              120.271185,
+              30.09366
+            ],
+            [
+              120.274583,
+              30.092474
+            ],
+            [
+              120.278267,
+              30.092696
+            ],
+            [
+              120.277968,
+              30.091335
+            ],
+            [
+              120.279158,
+              30.090934
+            ],
+            [
+              120.281528,
+              30.092336
+            ],
+            [
+              120.28339,
+              30.092364
+            ],
+            [
+              120.28629,
+              30.096527
+            ],
+            [
+              120.288075,
+              30.100695
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005441001",
+        "school_name": "萧山区浦阳镇中心小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005441001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005441001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:10.151423+00:00",
+          "http_status": 200,
+          "sha256": "48e4c1243564fcf6df87954a6b941d1ad8e4f11c93ad6558329aa3fffb157ffb"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.249673,
+              30.006082
+            ],
+            [
+              120.239863,
+              30.000003
+            ],
+            [
+              120.235894,
+              29.996291
+            ],
+            [
+              120.233414,
+              29.993646
+            ],
+            [
+              120.228396,
+              29.988327
+            ],
+            [
+              120.225172,
+              29.986067
+            ],
+            [
+              120.212549,
+              29.964113
+            ],
+            [
+              120.214031,
+              29.942162
+            ],
+            [
+              120.231178,
+              29.941353
+            ],
+            [
+              120.243851,
+              29.940741
+            ],
+            [
+              120.257596,
+              29.939765
+            ],
+            [
+              120.265716,
+              29.937571
+            ],
+            [
+              120.266367,
+              29.926095
+            ],
+            [
+              120.279458,
+              29.925756
+            ],
+            [
+              120.293403,
+              29.93602
+            ],
+            [
+              120.290398,
+              29.942946
+            ],
+            [
+              120.288917,
+              29.950537
+            ],
+            [
+              120.28804,
+              29.952061
+            ],
+            [
+              120.285945,
+              29.952913
+            ],
+            [
+              120.281221,
+              29.955239
+            ],
+            [
+              120.286485,
+              29.956096
+            ],
+            [
+              120.288599,
+              29.956918
+            ],
+            [
+              120.289801,
+              29.958683
+            ],
+            [
+              120.2893,
+              29.959851
+            ],
+            [
+              120.288172,
+              29.960544
+            ],
+            [
+              120.285896,
+              29.959593
+            ],
+            [
+              120.279935,
+              29.960038
+            ],
+            [
+              120.275876,
+              29.961814
+            ],
+            [
+              120.276019,
+              29.963334
+            ],
+            [
+              120.278006,
+              29.966484
+            ],
+            [
+              120.280008,
+              29.977372
+            ],
+            [
+              120.275697,
+              29.978829
+            ],
+            [
+              120.2716,
+              29.981161
+            ],
+            [
+              120.267952,
+              29.981749
+            ],
+            [
+              120.265872,
+              29.989685
+            ],
+            [
+              120.268225,
+              29.997594
+            ],
+            [
+              120.265287,
+              30.00226
+            ],
+            [
+              120.260243,
+              30.002078
+            ],
+            [
+              120.257449,
+              30.004238
+            ],
+            [
+              120.249673,
+              30.006082
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005454001",
+        "school_name": "萧山区城山小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005454001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005454001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:10.554200+00:00",
+          "http_status": 200,
+          "sha256": "1eba88fbaf4477480fd992fd950d2598981a57dca97b746b4dd835988eb790a6"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.257588,
+              30.031659
+            ],
+            [
+              120.260093,
+              30.032637
+            ],
+            [
+              120.260093,
+              30.032637
+            ],
+            [
+              120.262061,
+              30.032248
+            ],
+            [
+              120.262061,
+              30.032248
+            ],
+            [
+              120.263618,
+              30.032713
+            ],
+            [
+              120.264047,
+              30.032877
+            ],
+            [
+              120.264655,
+              30.032513
+            ],
+            [
+              120.265245,
+              30.032211
+            ],
+            [
+              120.265853,
+              30.032051
+            ],
+            [
+              120.266586,
+              30.031955
+            ],
+            [
+              120.267355,
+              30.032079
+            ],
+            [
+              120.268249,
+              30.032377
+            ],
+            [
+              120.269054,
+              30.032689
+            ],
+            [
+              120.269734,
+              30.032921
+            ],
+            [
+              120.27052,
+              30.033155
+            ],
+            [
+              120.271093,
+              30.033385
+            ],
+            [
+              120.271504,
+              30.033689
+            ],
+            [
+              120.271915,
+              30.034166
+            ],
+            [
+              120.272058,
+              30.034372
+            ],
+            [
+              120.272184,
+              30.034797
+            ],
+            [
+              120.27213,
+              30.036109
+            ],
+            [
+              120.272989,
+              30.036813
+            ],
+            [
+              120.275994,
+              30.038119
+            ],
+            [
+              120.278928,
+              30.039186
+            ],
+            [
+              120.281648,
+              30.0402
+            ],
+            [
+              120.285194,
+              30.04147
+            ],
+            [
+              120.287414,
+              30.040966
+            ],
+            [
+              120.291608,
+              30.040382
+            ],
+            [
+              120.294082,
+              30.039742
+            ],
+            [
+              120.297779,
+              30.038568
+            ],
+            [
+              120.299287,
+              30.036444
+            ],
+            [
+              120.300328,
+              30.03238
+            ],
+            [
+              120.300472,
+              30.030316
+            ],
+            [
+              120.299358,
+              30.029128
+            ],
+            [
+              120.299646,
+              30.028096
+            ],
+            [
+              120.300688,
+              30.026814
+            ],
+            [
+              120.301838,
+              30.025687
+            ],
+            [
+              120.302882,
+              30.023809
+            ],
+            [
+              120.303638,
+              30.021899
+            ],
+            [
+              120.302883,
+              30.019776
+            ],
+            [
+              120.297637,
+              30.019621
+            ],
+            [
+              120.296309,
+              30.019117
+            ],
+            [
+              120.295699,
+              30.01777
+            ],
+            [
+              120.293043,
+              30.019945
+            ],
+            [
+              120.291106,
+              30.019586
+            ],
+            [
+              120.290067,
+              30.018889
+            ],
+            [
+              120.289207,
+              30.017755
+            ],
+            [
+              120.2891,
+              30.01716
+            ],
+            [
+              120.288957,
+              30.016596
+            ],
+            [
+              120.288993,
+              30.016065
+            ],
+            [
+              120.28946,
+              30.014881
+            ],
+            [
+              120.289461,
+              30.014162
+            ],
+            [
+              120.289676,
+              30.013539
+            ],
+            [
+              120.290107,
+              30.012699
+            ],
+            [
+              120.29018,
+              30.011355
+            ],
+            [
+              120.290037,
+              30.010666
+            ],
+            [
+              120.289679,
+              30.009537
+            ],
+            [
+              120.289536,
+              30.00916
+            ],
+            [
+              120.288067,
+              30.008801
+            ],
+            [
+              120.286886,
+              30.0081
+            ],
+            [
+              120.286026,
+              30.007745
+            ],
+            [
+              120.285024,
+              30.007451
+            ],
+            [
+              120.285168,
+              30.006452
+            ],
+            [
+              120.284739,
+              30.00554
+            ],
+            [
+              120.283129,
+              30.004266
+            ],
+            [
+              120.281304,
+              30.003551
+            ],
+            [
+              120.279085,
+              30.00339
+            ],
+            [
+              120.277582,
+              30.003927
+            ],
+            [
+              120.275183,
+              30.005916
+            ],
+            [
+              120.271495,
+              30.010224
+            ],
+            [
+              120.270386,
+              30.011298
+            ],
+            [
+              120.269241,
+              30.011401
+            ],
+            [
+              120.267275,
+              30.01052
+            ],
+            [
+              120.266418,
+              30.009347
+            ],
+            [
+              120.265273,
+              30.00895
+            ],
+            [
+              120.264594,
+              30.008438
+            ],
+            [
+              120.26252,
+              30.007275
+            ],
+            [
+              120.262271,
+              30.006458
+            ],
+            [
+              120.2622,
+              30.005206
+            ],
+            [
+              120.261879,
+              30.004638
+            ],
+            [
+              120.260841,
+              30.004526
+            ],
+            [
+              120.258801,
+              30.004837
+            ],
+            [
+              120.254862,
+              30.005373
+            ],
+            [
+              120.252355,
+              30.005593
+            ],
+            [
+              120.251063,
+              30.007048
+            ],
+            [
+              120.251634,
+              30.010181
+            ],
+            [
+              120.253921,
+              30.017367
+            ],
+            [
+              120.255424,
+              30.019982
+            ],
+            [
+              120.257464,
+              30.023513
+            ],
+            [
+              120.257785,
+              30.025644
+            ],
+            [
+              120.257588,
+              30.031659
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005455001",
+        "school_name": "萧山区欢潭小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005455001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005455001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:10.404204+00:00",
+          "http_status": 200,
+          "sha256": "9811298d301f30347d1929b2a5180884246abac695d163d0cc90dec3d4571230"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.330543,
+              29.971068
+            ],
+            [
+              120.332706,
+              29.958136
+            ],
+            [
+              120.321903,
+              29.946286
+            ],
+            [
+              120.322332,
+              29.941896
+            ],
+            [
+              120.322546,
+              29.939889
+            ],
+            [
+              120.320911,
+              29.938125
+            ],
+            [
+              120.313527,
+              29.928701
+            ],
+            [
+              120.307946,
+              29.931011
+            ],
+            [
+              120.301596,
+              29.931104
+            ],
+            [
+              120.298341,
+              29.936669
+            ],
+            [
+              120.29235,
+              29.940054
+            ],
+            [
+              120.291027,
+              29.944222
+            ],
+            [
+              120.290028,
+              29.948548
+            ],
+            [
+              120.28951,
+              29.950906
+            ],
+            [
+              120.288257,
+              29.952724
+            ],
+            [
+              120.287022,
+              29.953383
+            ],
+            [
+              120.283262,
+              29.954569
+            ],
+            [
+              120.287937,
+              29.955694
+            ],
+            [
+              120.288798,
+              29.956517
+            ],
+            [
+              120.290017,
+              29.957593
+            ],
+            [
+              120.290269,
+              29.959035
+            ],
+            [
+              120.290144,
+              29.959644
+            ],
+            [
+              120.289875,
+              29.960063
+            ],
+            [
+              120.289553,
+              29.960577
+            ],
+            [
+              120.288979,
+              29.960931
+            ],
+            [
+              120.287528,
+              29.961275
+            ],
+            [
+              120.285719,
+              29.960173
+            ],
+            [
+              120.283176,
+              29.960185
+            ],
+            [
+              120.280223,
+              29.960593
+            ],
+            [
+              120.278792,
+              29.961039
+            ],
+            [
+              120.278041,
+              29.961198
+            ],
+            [
+              120.277576,
+              29.961691
+            ],
+            [
+              120.277863,
+              29.962869
+            ],
+            [
+              120.278436,
+              29.964271
+            ],
+            [
+              120.279223,
+              29.966897
+            ],
+            [
+              120.280047,
+              29.972268
+            ],
+            [
+              120.281262,
+              29.978005
+            ],
+            [
+              120.270742,
+              29.982353
+            ],
+            [
+              120.273492,
+              29.988159
+            ],
+            [
+              120.282327,
+              29.990844
+            ],
+            [
+              120.289563,
+              29.990873
+            ],
+            [
+              120.297384,
+              29.990265
+            ],
+            [
+              120.330543,
+              29.971068
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005459001",
+        "school_name": "萧山区临浦镇东藩小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005459001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005459001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:10.837389+00:00",
+          "http_status": 200,
+          "sha256": "328a656163b748a2901ebeef3e0d24ed4a2c0b6a4770cf322a383c25ce4edaa5"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.233058,
+              30.080563
+            ],
+            [
+              120.22981,
+              30.069838
+            ],
+            [
+              120.231661,
+              30.047436
+            ],
+            [
+              120.253565,
+              30.044987
+            ],
+            [
+              120.255879,
+              30.068653
+            ],
+            [
+              120.233058,
+              30.080563
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005460001",
+        "school_name": "萧山区新街小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005460001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005460001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:10.992606+00:00",
+          "http_status": 200,
+          "sha256": "eef4d1a49506977d96ee212ae2c63bf419b7440dba127fd61ed6cbfa73f13e1b"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.337904,
+              30.191226
+            ],
+            [
+              120.34447,
+              30.191591
+            ],
+            [
+              120.345589,
+              30.194074
+            ],
+            [
+              120.348116,
+              30.199257
+            ],
+            [
+              120.341339,
+              30.203344
+            ],
+            [
+              120.334661,
+              30.19862
+            ],
+            [
+              120.333901,
+              30.195481
+            ],
+            [
+              120.338195,
+              30.194312
+            ],
+            [
+              120.337904,
+              30.191226
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005461001",
+        "school_name": "萧山区长山小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005461001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005461001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:10.970588+00:00",
+          "http_status": 200,
+          "sha256": "d740e403092eadf19a4c429fcc3b06efd90513af5f58c224b0351594a1c9aec4"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.3346,
+              30.18489
+            ],
+            [
+              120.334555,
+              30.187121
+            ],
+            [
+              120.334791,
+              30.188826
+            ],
+            [
+              120.332111,
+              30.188891
+            ],
+            [
+              120.328351,
+              30.193872
+            ],
+            [
+              120.324168,
+              30.200442
+            ],
+            [
+              120.31724,
+              30.201119
+            ],
+            [
+              120.312843,
+              30.203924
+            ],
+            [
+              120.311542,
+              30.197508
+            ],
+            [
+              120.311036,
+              30.195141
+            ],
+            [
+              120.308656,
+              30.19123
+            ],
+            [
+              120.297508,
+              30.190265
+            ],
+            [
+              120.297211,
+              30.180647
+            ],
+            [
+              120.297211,
+              30.180647
+            ],
+            [
+              120.303608,
+              30.180207
+            ],
+            [
+              120.303468,
+              30.184954
+            ],
+            [
+              120.310021,
+              30.186659
+            ],
+            [
+              120.309947,
+              30.185348
+            ],
+            [
+              120.3346,
+              30.18489
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005476001",
+        "school_name": "萧山区衙前农村小学校",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005476001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005476001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:11.522655+00:00",
+          "http_status": 200,
+          "sha256": "5eebdf21fffddea38a6ca0dbdd658bc43c9bb5ff74e5ca6f0fa556b9da9b3f9d"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.391436,
+              30.167541
+            ],
+            [
+              120.391436,
+              30.167541
+            ],
+            [
+              120.39079,
+              30.16503
+            ],
+            [
+              120.387782,
+              30.157728
+            ],
+            [
+              120.394683,
+              30.154486
+            ],
+            [
+              120.405673,
+              30.138425
+            ],
+            [
+              120.411193,
+              30.137516
+            ],
+            [
+              120.411193,
+              30.137516
+            ],
+            [
+              120.411908,
+              30.159193
+            ],
+            [
+              120.433264,
+              30.156079
+            ],
+            [
+              120.413849,
+              30.166451
+            ],
+            [
+              120.412633,
+              30.170503
+            ],
+            [
+              120.391436,
+              30.167541
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005486001",
+        "school_name": "萧山区瓜沥镇第三小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005486001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005486001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:11.718892+00:00",
+          "http_status": 200,
+          "sha256": "087ee01145a05d472b99dc4ee255310623dcc0286e032c27312a9f9babf7fde3"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.450391,
+              30.186409
+            ],
+            [
+              120.480421,
+              30.177078
+            ],
+            [
+              120.484667,
+              30.185784
+            ],
+            [
+              120.487796,
+              30.20501
+            ],
+            [
+              120.495962,
+              30.224165
+            ],
+            [
+              120.484395,
+              30.226286
+            ],
+            [
+              120.476785,
+              30.207218
+            ],
+            [
+              120.459563,
+              30.212176
+            ],
+            [
+              120.453241,
+              30.194294
+            ],
+            [
+              120.450391,
+              30.186409
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005489001",
+        "school_name": "萧山区瓜沥镇明德学校",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005489001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005489001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:11.734128+00:00",
+          "http_status": 200,
+          "sha256": "cd770fa63f5f73f4a3a6df885487f341e3c4ba354a8670523091b3737568eb6f"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.436471,
+              30.166348
+            ],
+            [
+              120.432757,
+              30.166178
+            ],
+            [
+              120.427533,
+              30.164292
+            ],
+            [
+              120.424006,
+              30.162501
+            ],
+            [
+              120.420651,
+              30.15852
+            ],
+            [
+              120.419572,
+              30.155803
+            ],
+            [
+              120.428815,
+              30.152423
+            ],
+            [
+              120.425865,
+              30.142702
+            ],
+            [
+              120.425076,
+              30.138647
+            ],
+            [
+              120.424591,
+              30.136725
+            ],
+            [
+              120.425123,
+              30.134954
+            ],
+            [
+              120.430047,
+              30.133426
+            ],
+            [
+              120.432695,
+              30.133347
+            ],
+            [
+              120.435344,
+              30.133552
+            ],
+            [
+              120.440322,
+              30.133227
+            ],
+            [
+              120.445592,
+              30.132447
+            ],
+            [
+              120.450936,
+              30.149327
+            ],
+            [
+              120.462052,
+              30.154472
+            ],
+            [
+              120.458843,
+              30.159427
+            ],
+            [
+              120.453574,
+              30.16002
+            ],
+            [
+              120.452965,
+              30.167183
+            ],
+            [
+              120.440186,
+              30.166603
+            ],
+            [
+              120.438175,
+              30.166249
+            ],
+            [
+              120.436471,
+              30.166348
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005493001",
+        "school_name": "萧山区瓜沥镇党山小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005493001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005493001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:11.959149+00:00",
+          "http_status": 200,
+          "sha256": "59fe6feeb27e7146e41d28158c9a67af8df8acfb31342781ee0fc4161f026844"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.518399,
+              30.16082
+            ],
+            [
+              120.499563,
+              30.177465
+            ],
+            [
+              120.502216,
+              30.182943
+            ],
+            [
+              120.505408,
+              30.191492
+            ],
+            [
+              120.522514,
+              30.204755
+            ],
+            [
+              120.558161,
+              30.203308
+            ],
+            [
+              120.555646,
+              30.189585
+            ],
+            [
+              120.549979,
+              30.181034
+            ],
+            [
+              120.554237,
+              30.167769
+            ],
+            [
+              120.537751,
+              30.159182
+            ],
+            [
+              120.537266,
+              30.158908
+            ],
+            [
+              120.532385,
+              30.159009
+            ],
+            [
+              120.525825,
+              30.154726
+            ],
+            [
+              120.522674,
+              30.155932
+            ],
+            [
+              120.518399,
+              30.16082
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005494001",
+        "school_name": "萧山区瓜沥镇长沙小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005494001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005494001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.000173+00:00",
+          "http_status": 200,
+          "sha256": "ad5a9942ce2ea7e2a45725493f4dbb2f2c31619b3c1c9686ebb77343758f86d4"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.488073,
+              30.195358
+            ],
+            [
+              120.488099,
+              30.194839
+            ],
+            [
+              120.488135,
+              30.194453
+            ],
+            [
+              120.488134,
+              30.193747
+            ],
+            [
+              120.488107,
+              30.193243
+            ],
+            [
+              120.488057,
+              30.192587
+            ],
+            [
+              120.487599,
+              30.191347
+            ],
+            [
+              120.485277,
+              30.187477
+            ],
+            [
+              120.482667,
+              30.18039
+            ],
+            [
+              120.48091,
+              30.17803
+            ],
+            [
+              120.48059,
+              30.177366
+            ],
+            [
+              120.479262,
+              30.17424
+            ],
+            [
+              120.488979,
+              30.172084
+            ],
+            [
+              120.488772,
+              30.171411
+            ],
+            [
+              120.491809,
+              30.170605
+            ],
+            [
+              120.495149,
+              30.169943
+            ],
+            [
+              120.496944,
+              30.170129
+            ],
+            [
+              120.497975,
+              30.172799
+            ],
+            [
+              120.499519,
+              30.177437
+            ],
+            [
+              120.503882,
+              30.175357
+            ],
+            [
+              120.506787,
+              30.18303
+            ],
+            [
+              120.508866,
+              30.188283
+            ],
+            [
+              120.513085,
+              30.187239
+            ],
+            [
+              120.51416,
+              30.189788
+            ],
+            [
+              120.520491,
+              30.188791
+            ],
+            [
+              120.524995,
+              30.208508
+            ],
+            [
+              120.52027,
+              30.20953
+            ],
+            [
+              120.517193,
+              30.210258
+            ],
+            [
+              120.515189,
+              30.210908
+            ],
+            [
+              120.511506,
+              30.211994
+            ],
+            [
+              120.488919,
+              30.218199
+            ],
+            [
+              120.486661,
+              30.211996
+            ],
+            [
+              120.484041,
+              30.204399
+            ],
+            [
+              120.482774,
+              30.200961
+            ],
+            [
+              120.481794,
+              30.198345
+            ],
+            [
+              120.480858,
+              30.19587
+            ],
+            [
+              120.484018,
+              30.195565
+            ],
+            [
+              120.488073,
+              30.195358
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005496001",
+        "school_name": "萧山区瓜沥镇坎山小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005496001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005496001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:11.968155+00:00",
+          "http_status": 200,
+          "sha256": "9cdf827d3fa2748a089f65783549d2a57ead64a3acd6ea9b5d1104a6a9c43fdc"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.427797,
+              30.200567
+            ],
+            [
+              120.423155,
+              30.200592
+            ],
+            [
+              120.415647,
+              30.200916
+            ],
+            [
+              120.404003,
+              30.19745
+            ],
+            [
+              120.404003,
+              30.19745
+            ],
+            [
+              120.404697,
+              30.191669
+            ],
+            [
+              120.406969,
+              30.188903
+            ],
+            [
+              120.41055,
+              30.185818
+            ],
+            [
+              120.410762,
+              30.182698
+            ],
+            [
+              120.412553,
+              30.180276
+            ],
+            [
+              120.412756,
+              30.177452
+            ],
+            [
+              120.412854,
+              30.176313
+            ],
+            [
+              120.412816,
+              30.174712
+            ],
+            [
+              120.415739,
+              30.173331
+            ],
+            [
+              120.41617,
+              30.173176
+            ],
+            [
+              120.41617,
+              30.173176
+            ],
+            [
+              120.433562,
+              30.190082
+            ],
+            [
+              120.43662,
+              30.193381
+            ],
+            [
+              120.438101,
+              30.195888
+            ],
+            [
+              120.435074,
+              30.199491
+            ],
+            [
+              120.431614,
+              30.200032
+            ],
+            [
+              120.427797,
+              30.200567
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005497001",
+        "school_name": "萧山区瓜沥镇光明小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005497001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005497001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.253329+00:00",
+          "http_status": 200,
+          "sha256": "c74261b9b7b94418c56e6c585ebe06ee259be4e34c02823130dc92862315fa75"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.370111,
+              30.205337
+            ],
+            [
+              120.370182,
+              30.204807
+            ],
+            [
+              120.367411,
+              30.188613
+            ],
+            [
+              120.384851,
+              30.188883
+            ],
+            [
+              120.394117,
+              30.193834
+            ],
+            [
+              120.402099,
+              30.199122
+            ],
+            [
+              120.410448,
+              30.204812
+            ],
+            [
+              120.416081,
+              30.20541
+            ],
+            [
+              120.416942,
+              30.214464
+            ],
+            [
+              120.409032,
+              30.214817
+            ],
+            [
+              120.406206,
+              30.224371
+            ],
+            [
+              120.398905,
+              30.222016
+            ],
+            [
+              120.390394,
+              30.219239
+            ],
+            [
+              120.382097,
+              30.21659
+            ],
+            [
+              120.37097,
+              30.218483
+            ],
+            [
+              120.371061,
+              30.212704
+            ],
+            [
+              120.370111,
+              30.205337
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005498001",
+        "school_name": "萧山区靖江第二小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005498001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005498001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.243587+00:00",
+          "http_status": 200,
+          "sha256": "b5d9d6a7b824eabb82281ef2a569dce18b4476dbb514eff3c39f2fdffd8cfd4c"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.481983,
+              30.222532
+            ],
+            [
+              120.483847,
+              30.227217
+            ],
+            [
+              120.486777,
+              30.240458
+            ],
+            [
+              120.495089,
+              30.244285
+            ],
+            [
+              120.503967,
+              30.241995
+            ],
+            [
+              120.507832,
+              30.239197
+            ],
+            [
+              120.507193,
+              30.234381
+            ],
+            [
+              120.506273,
+              30.223196
+            ],
+            [
+              120.503415,
+              30.213845
+            ],
+            [
+              120.4845,
+              30.215551
+            ],
+            [
+              120.483495,
+              30.216858
+            ],
+            [
+              120.483997,
+              30.218108
+            ],
+            [
+              120.481483,
+              30.218538
+            ],
+            [
+              120.481554,
+              30.219349
+            ],
+            [
+              120.47911,
+              30.220534
+            ],
+            [
+              120.481983,
+              30.222532
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005500001",
+        "school_name": "萧山区瓜沥镇联兴小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005500001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005500001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.376174+00:00",
+          "http_status": 200,
+          "sha256": "a723d606365c5b84ddb2cf94d6cbb4d3f1d13cce22be3ecbe9c5e66df3d23f69"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.385034,
+              30.172549
+            ],
+            [
+              120.386016,
+              30.189179
+            ],
+            [
+              120.390989,
+              30.19124
+            ],
+            [
+              120.396106,
+              30.194208
+            ],
+            [
+              120.39886,
+              30.192913
+            ],
+            [
+              120.400898,
+              30.191542
+            ],
+            [
+              120.39524,
+              30.185419
+            ],
+            [
+              120.405797,
+              30.185275
+            ],
+            [
+              120.40895,
+              30.185436
+            ],
+            [
+              120.412643,
+              30.185656
+            ],
+            [
+              120.413394,
+              30.183007
+            ],
+            [
+              120.414288,
+              30.180139
+            ],
+            [
+              120.414789,
+              30.178549
+            ],
+            [
+              120.408762,
+              30.17616
+            ],
+            [
+              120.394045,
+              30.170377
+            ],
+            [
+              120.385034,
+              30.172549
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005502001",
+        "school_name": "萧山区南阳小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005502001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005502001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.447615+00:00",
+          "http_status": 200,
+          "sha256": "d78fccbc9578638b9514ecef2bd526f04244b32ac07974c081ba269fc4737621"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.393356,
+              30.258138
+            ],
+            [
+              120.393356,
+              30.258138
+            ],
+            [
+              120.393356,
+              30.258138
+            ],
+            [
+              120.417284,
+              30.258557
+            ],
+            [
+              120.417284,
+              30.258557
+            ],
+            [
+              120.432535,
+              30.275576
+            ],
+            [
+              120.432535,
+              30.275576
+            ],
+            [
+              120.437878,
+              30.28773
+            ],
+            [
+              120.437878,
+              30.28773
+            ],
+            [
+              120.417222,
+              30.293614
+            ],
+            [
+              120.393356,
+              30.258138
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005505001",
+        "school_name": "萧山区益农镇中心小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005505001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005505001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.547251+00:00",
+          "http_status": 200,
+          "sha256": "06989ea4b729976842202784621c45c3d93bcdb499810dcb917bb0c15d12ccc2"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.593797,
+              30.170405
+            ],
+            [
+              120.593513,
+              30.17456
+            ],
+            [
+              120.602212,
+              30.173854
+            ],
+            [
+              120.595678,
+              30.180606
+            ],
+            [
+              120.593017,
+              30.183057
+            ],
+            [
+              120.592305,
+              30.190961
+            ],
+            [
+              120.624083,
+              30.188435
+            ],
+            [
+              120.65064,
+              30.227753
+            ],
+            [
+              120.629095,
+              30.226043
+            ],
+            [
+              120.621361,
+              30.234511
+            ],
+            [
+              120.599711,
+              30.232312
+            ],
+            [
+              120.58452,
+              30.231677
+            ],
+            [
+              120.573985,
+              30.230852
+            ],
+            [
+              120.576448,
+              30.201289
+            ],
+            [
+              120.562875,
+              30.202538
+            ],
+            [
+              120.550382,
+              30.182173
+            ],
+            [
+              120.573394,
+              30.175492
+            ],
+            [
+              120.586378,
+              30.171599
+            ],
+            [
+              120.593797,
+              30.170405
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005506001",
+        "school_name": "萧山区南翔小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005506001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005506001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.766456+00:00",
+          "http_status": 200,
+          "sha256": "cf1065720a22c2cee06d5801bd768a1775101600809d4a90a4789f04ea738e5d"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.424902,
+              30.264677
+            ],
+            [
+              120.427284,
+              30.251875
+            ],
+            [
+              120.430417,
+              30.252067
+            ],
+            [
+              120.430022,
+              30.250979
+            ],
+            [
+              120.433552,
+              30.251783
+            ],
+            [
+              120.446503,
+              30.253103
+            ],
+            [
+              120.459317,
+              30.252744
+            ],
+            [
+              120.460036,
+              30.256818
+            ],
+            [
+              120.459745,
+              30.260877
+            ],
+            [
+              120.459491,
+              30.264967
+            ],
+            [
+              120.458661,
+              30.269222
+            ],
+            [
+              120.4509,
+              30.270579
+            ],
+            [
+              120.447651,
+              30.270796
+            ],
+            [
+              120.447578,
+              30.269051
+            ],
+            [
+              120.443608,
+              30.26666
+            ],
+            [
+              120.442219,
+              30.265655
+            ],
+            [
+              120.440974,
+              30.265739
+            ],
+            [
+              120.439747,
+              30.265759
+            ],
+            [
+              120.440109,
+              30.262634
+            ],
+            [
+              120.435347,
+              30.263486
+            ],
+            [
+              120.428861,
+              30.26518
+            ],
+            [
+              120.424902,
+              30.264677
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005510001",
+        "school_name": "萧山区党湾镇第一小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005510001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005510001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.857939+00:00",
+          "http_status": 200,
+          "sha256": "64a5e4be616addedfa7eb5100b0657aa9c894c605ab19c08f77cb7c5ec7cb369"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.562202,
+              30.242391
+            ],
+            [
+              120.565245,
+              30.231061
+            ],
+            [
+              120.566258,
+              30.228796
+            ],
+            [
+              120.57305,
+              30.221369
+            ],
+            [
+              120.578612,
+              30.208288
+            ],
+            [
+              120.573918,
+              30.2001
+            ],
+            [
+              120.560454,
+              30.202437
+            ],
+            [
+              120.544277,
+              30.207611
+            ],
+            [
+              120.533967,
+              30.208601
+            ],
+            [
+              120.527262,
+              30.213707
+            ],
+            [
+              120.539257,
+              30.243982
+            ],
+            [
+              120.54019,
+              30.245978
+            ],
+            [
+              120.550339,
+              30.242588
+            ],
+            [
+              120.562202,
+              30.242391
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005512001",
+        "school_name": "萧山区党湾镇第二小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005512001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005512001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.968047+00:00",
+          "http_status": 200,
+          "sha256": "a5c5898a1be13f8bf72088cda3c5467d5315e5135e19109200b5d0857dabc52a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.54918,
+              30.252412
+            ],
+            [
+              120.529735,
+              30.219494
+            ],
+            [
+              120.527193,
+              30.212977
+            ],
+            [
+              120.523111,
+              30.211362
+            ],
+            [
+              120.52048,
+              30.211836
+            ],
+            [
+              120.510839,
+              30.215267
+            ],
+            [
+              120.503684,
+              30.219221
+            ],
+            [
+              120.50463,
+              30.222639
+            ],
+            [
+              120.517616,
+              30.239539
+            ],
+            [
+              120.530672,
+              30.256498
+            ],
+            [
+              120.54918,
+              30.252412
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005881001",
+        "school_name": "萧山区新街第三小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005881001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005881001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:13.096086+00:00",
+          "http_status": 200,
+          "sha256": "abed1d6c76ac0f321af42d752ba48abc39fe748d19c5a215766a4706aa2e1b5a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.361834,
+              30.170437
+            ],
+            [
+              120.373277,
+              30.171987
+            ],
+            [
+              120.384409,
+              30.172285
+            ],
+            [
+              120.385606,
+              30.189137
+            ],
+            [
+              120.376194,
+              30.187887
+            ],
+            [
+              120.366912,
+              30.188288
+            ],
+            [
+              120.351544,
+              30.188262
+            ],
+            [
+              120.34634,
+              30.172485
+            ],
+            [
+              120.361834,
+              30.170437
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005403001",
+        "school_name": "浙江省湘湖师范学校附属小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005403001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005403001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.446494+00:00",
+          "http_status": 200,
+          "sha256": "20fc054f80143b104d46c2f5905b96fdd8aaa7f68dd0393572edf6acaaa770ff"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.26954,
+                30.140103000000007
+              ],
+              [
+                120.269575,
+                30.141945999999994
+              ],
+              [
+                120.271828,
+                30.14258199999999
+              ],
+              [
+                120.27186299999998,
+                30.144455999999995
+              ],
+              [
+                120.272542,
+                30.144655999999998
+              ],
+              [
+                120.272578,
+                30.145906000000004
+              ],
+              [
+                120.272363,
+                30.147525999999996
+              ],
+              [
+                120.272363,
+                30.149724289727015
+              ],
+              [
+                120.27213640470474,
+                30.15267237499578
+              ],
+              [
+                120.272363,
+                30.150421327316906
+              ],
+              [
+                120.272363,
+                30.150758000000003
+              ],
+              [
+                120.27242206808586,
+                30.149834523472954
+              ],
+              [
+                120.27243641030347,
+                30.149692042141115
+              ],
+              [
+                120.272398,
+                30.150712
+              ],
+              [
+                120.27244787478625,
+                30.14957814923116
+              ],
+              [
+                120.27254099999999,
+                30.148653
+              ],
+              [
+                120.27257910303474,
+                30.14737938089249
+              ],
+              [
+                120.27275700000001,
+                30.144597999999995
+              ],
+              [
+                120.27260196607557,
+                30.146615160755825
+              ],
+              [
+                120.27265249238124,
+                30.1449262471695
+              ],
+              [
+                120.27286599999998,
+                30.140071999999986
+              ],
+              [
+                120.26954,
+                30.140103000000007
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.27213640470474,
+                30.15267237499578
+              ],
+              [
+                120.27213,
+                30.152735999999987
+              ],
+              [
+                120.27210642974222,
+                30.153062353304946
+              ],
+              [
+                120.27213640470474,
+                30.15267237499578
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.27210642974222,
+                30.153062353304946
+              ],
+              [
+                120.27206003965709,
+                30.15366589153591
+              ],
+              [
+                120.27206281443763,
+                30.15366624706951
+              ],
+              [
+                120.27210642974222,
+                30.153062353304946
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.27206003965709,
+                30.15366589153591
+              ],
+              [
+                120.270539,
+                30.153470999999993
+              ],
+              [
+                120.27054,
+                30.155751
+              ],
+              [
+                120.27189470138107,
+                30.155760968369272
+              ],
+              [
+                120.271452,
+                30.157048999999994
+              ],
+              [
+                120.27411699999999,
+                30.158301000000005
+              ],
+              [
+                120.275064,
+                30.155726
+              ],
+              [
+                120.279536,
+                30.155664000000012
+              ],
+              [
+                120.28556800000001,
+                30.155832000000014
+              ],
+              [
+                120.285656,
+                30.151852
+              ],
+              [
+                120.27969599999999,
+                30.151731999999985
+              ],
+              [
+                120.27969598145566,
+                30.151733070690693
+              ],
+              [
+                120.27257700000001,
+                30.151761
+              ],
+              [
+                120.27225599999998,
+                30.153690999999995
+              ],
+              [
+                120.27206281443763,
+                30.15366624706951
+              ],
+              [
+                120.27191600000002,
+                30.155699
+              ],
+              [
+                120.27190024140128,
+                30.15574484967452
+              ],
+              [
+                120.27206003965709,
+                30.15366589153591
+              ]
+            ],
+            [
+              [
+                120.27968708027291,
+                30.152246994661464
+              ],
+              [
+                120.279643,
+                30.154792
+              ],
+              [
+                120.278283,
+                30.15451899999999
+              ],
+              [
+                120.27844400000001,
+                30.153803000000007
+              ],
+              [
+                120.279607,
+                30.153776
+              ],
+              [
+                120.27968708027291,
+                30.152246994661464
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005437001",
+        "school_name": "萧山区义桥镇第二小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005437001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005437001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:10.554200+00:00",
+          "http_status": 200,
+          "sha256": "32c3ac29a1cc9003f2dc4158f34b4cc79f7fddaa91e0cc1abf4e4db2092175e0"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.218501,
+              30.044032000000005
+            ],
+            [
+              120.21403509139634,
+              30.044360426809348
+            ],
+            [
+              120.192503,
+              30.045879000000003
+            ],
+            [
+              120.19162,
+              30.045700999999987
+            ],
+            [
+              120.192645,
+              30.041562000000006
+            ],
+            [
+              120.189978,
+              30.041480999999994
+            ],
+            [
+              120.18477600000001,
+              30.039611000000004
+            ],
+            [
+              120.17958,
+              30.037323999999995
+            ],
+            [
+              120.17379900000002,
+              30.03488300000001
+            ],
+            [
+              120.16858099999999,
+              30.033183000000005
+            ],
+            [
+              120.16747000000001,
+              30.032467
+            ],
+            [
+              120.165661,
+              30.034789999999997
+            ],
+            [
+              120.16795600000002,
+              30.040680000000005
+            ],
+            [
+              120.162154,
+              30.040306000000005
+            ],
+            [
+              120.153442,
+              30.039280000000016
+            ],
+            [
+              120.15494400000001,
+              30.037604000000005
+            ],
+            [
+              120.152135,
+              30.034238000000006
+            ],
+            [
+              120.14745,
+              30.032726000000004
+            ],
+            [
+              120.145376,
+              30.034548000000008
+            ],
+            [
+              120.147755,
+              30.036327999999997
+            ],
+            [
+              120.148543,
+              30.040673000000005
+            ],
+            [
+              120.147292,
+              30.042321999999984
+            ],
+            [
+              120.151087,
+              30.04716199999999
+            ],
+            [
+              120.148623,
+              30.05207100000001
+            ],
+            [
+              120.148537,
+              30.054788999999992
+            ],
+            [
+              120.15159699999998,
+              30.057535999999992
+            ],
+            [
+              120.15691300000002,
+              30.061683000000002
+            ],
+            [
+              120.154877,
+              30.06464699999999
+            ],
+            [
+              120.15166,
+              30.066962999999987
+            ],
+            [
+              120.14458200000001,
+              30.07042499999999
+            ],
+            [
+              120.13291500000001,
+              30.07196399999999
+            ],
+            [
+              120.13316999999999,
+              30.077592999999986
+            ],
+            [
+              120.150957,
+              30.08707800000001
+            ],
+            [
+              120.178358,
+              30.099168000000002
+            ],
+            [
+              120.18040799999999,
+              30.087358
+            ],
+            [
+              120.18022500000001,
+              30.080076999999985
+            ],
+            [
+              120.18658699999999,
+              30.074492000000014
+            ],
+            [
+              120.20193,
+              30.060545000000005
+            ],
+            [
+              120.218811,
+              30.04782499999999
+            ],
+            [
+              120.218501,
+              30.044032000000005
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005483001",
+        "school_name": "萧山区任伯年小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005483001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005483001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:11.517766+00:00",
+          "http_status": 200,
+          "sha256": "27c931eec46948e3249ef851d4a10acec01d8f04140e86f1f4c9c175639d3b4a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.491072,
+              30.17042699999999
+            ],
+            [
+              120.490928,
+              30.17036299999999
+            ],
+            [
+              120.49106002882685,
+              30.17070774248469
+            ],
+            [
+              120.490641,
+              30.169923000000008
+            ],
+            [
+              120.490749,
+              30.169924000000012
+            ],
+            [
+              120.49082,
+              30.16989299999999
+            ],
+            [
+              120.49060500000002,
+              30.169828999999993
+            ],
+            [
+              120.49039,
+              30.169513999999992
+            ],
+            [
+              120.489313,
+              30.167317999999987
+            ],
+            [
+              120.46533699999999,
+              30.174842000000016
+            ],
+            [
+              120.46551699999999,
+              30.17393399999999
+            ],
+            [
+              120.465192,
+              30.173188999999994
+            ],
+            [
+              120.46443399999998,
+              30.172825000000007
+            ],
+            [
+              120.46353299999998,
+              30.172775000000012
+            ],
+            [
+              120.46421499999998,
+              30.169423999999992
+            ],
+            [
+              120.463348,
+              30.168250000000008
+            ],
+            [
+              120.46334699999998,
+              30.167032
+            ],
+            [
+              120.46319900000002,
+              30.161193999999995
+            ],
+            [
+              120.454431,
+              30.161153000000013
+            ],
+            [
+              120.452662,
+              30.161435999999984
+            ],
+            [
+              120.45056799999999,
+              30.162068999999995
+            ],
+            [
+              120.450101,
+              30.165450000000003
+            ],
+            [
+              120.44974299999998,
+              30.169391999999995
+            ],
+            [
+              120.44692599999999,
+              30.167976999999997
+            ],
+            [
+              120.445053,
+              30.172164999999993
+            ],
+            [
+              120.44566800000001,
+              30.174276999999996
+            ],
+            [
+              120.44451500000001,
+              30.176109000000015
+            ],
+            [
+              120.443362,
+              30.178191
+            ],
+            [
+              120.444012,
+              30.178928999999993
+            ],
+            [
+              120.44625000000002,
+              30.178825000000018
+            ],
+            [
+              120.44676,
+              30.182625000000005
+            ],
+            [
+              120.446547,
+              30.186500999999986
+            ],
+            [
+              120.449038,
+              30.186611000000013
+            ],
+            [
+              120.45784399999998,
+              30.184201
+            ],
+            [
+              120.466029,
+              30.181734999999996
+            ],
+            [
+              120.46545,
+              30.17968099999999
+            ],
+            [
+              120.465737,
+              30.17749200000001
+            ],
+            [
+              120.48314700000002,
+              30.172902000000004
+            ],
+            [
+              120.491323,
+              30.171084999999998
+            ],
+            [
+              120.49127132459907,
+              30.17094953257497
+            ],
+            [
+              120.49128700000001,
+              30.17092899999999
+            ],
+            [
+              120.49126042781306,
+              30.170920966550447
+            ],
+            [
+              120.491072,
+              30.17042699999999
+            ]
+          ],
+          [
+            [
+              120.49112614086035,
+              30.17088036817111
+            ],
+            [
+              120.491072,
+              30.170864000000012
+            ],
+            [
+              120.49112012818904,
+              30.170864668447063
+            ],
+            [
+              120.49112614086035,
+              30.17088036817111
+            ]
+          ],
+          [
+            [
+              120.49115621419112,
+              30.170958892797934
+            ],
+            [
+              120.49118,
+              30.171020999999996
+            ],
+            [
+              120.49103599999998,
+              30.170831999999987
+            ],
+            [
+              120.49115621419112,
+              30.170958892797934
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005433001",
+        "school_name": "萧山区戴村镇中心小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005433001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005433001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:09.452654+00:00",
+          "http_status": 200,
+          "sha256": "927a535445be61da50102d41513776468a67f500a68d46888bc24ce1b91953b3"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.17474500000002,
+                29.997585000000008
+              ],
+              [
+                120.16235700000001,
+                29.984701999999984
+              ],
+              [
+                120.111932,
+                29.966704000000014
+              ],
+              [
+                120.18973296307115,
+                30.013604680643528
+              ],
+              [
+                120.17474500000002,
+                29.997585000000008
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.21193695328188,
+                30.01075403468486
+              ],
+              [
+                120.214297,
+                30.006281999999995
+              ],
+              [
+                120.21128800000001,
+                30.00933699999999
+              ],
+              [
+                120.21193695328188,
+                30.01075403468486
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.19287798876351,
+                30.015500127482238
+              ],
+              [
+                120.18973296307115,
+                30.013604680643528
+              ],
+              [
+                120.19212300000001,
+                30.016158999999995
+              ],
+              [
+                120.19287798876351,
+                30.015500127482238
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.200797,
+                30.015720999999992
+              ],
+              [
+                120.198243,
+                30.010817999999993
+              ],
+              [
+                120.19287798876351,
+                30.015500127482238
+              ],
+              [
+                120.195224,
+                30.016914
+              ],
+              [
+                120.197091283593,
+                30.01907805689535
+              ],
+              [
+                120.200797,
+                30.015720999999992
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.21193695328188,
+                30.01075403468486
+              ],
+              [
+                120.207851,
+                30.018496
+              ],
+              [
+                120.20116332722108,
+                30.02379711954007
+              ],
+              [
+                120.208897,
+                30.03275900000001
+              ],
+              [
+                120.22038826271388,
+                30.02920620884309
+              ],
+              [
+                120.21193695328188,
+                30.01075403468486
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.19162800000001,
+                30.031355000000005
+              ],
+              [
+                120.20116332722108,
+                30.02379711954007
+              ],
+              [
+                120.197091283593,
+                30.01907805689535
+              ],
+              [
+                120.18381200000002,
+                30.03110699999999
+              ],
+              [
+                120.19162800000001,
+                30.031355000000005
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.22038826271388,
+                30.02920620884309
+              ],
+              [
+                120.22405,
+                30.037199999999984
+              ],
+              [
+                120.220997,
+                30.029018
+              ],
+              [
+                120.22038826271388,
+                30.02920620884309
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005412001",
+        "school_name": "萧山区朝晖小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005412001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005412001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.835351+00:00",
+          "http_status": 200,
+          "sha256": "9f4148b50774ddcf1ef28572f044d6a68e09a7195e609f7914e150e5882a9f4f"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.243253,
+                30.133026000000015
+              ],
+              [
+                120.240918,
+                30.127994000000015
+              ],
+              [
+                120.236551,
+                30.128062000000003
+              ],
+              [
+                120.23740900000001,
+                30.133821000000005
+              ],
+              [
+                120.24108388256734,
+                30.1333818776808
+              ],
+              [
+                120.243253,
+                30.133026000000015
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.23962299999998,
+                30.135894000000008
+              ],
+              [
+                120.24066400000001,
+                30.136861999999994
+              ],
+              [
+                120.24306306853009,
+                30.137039627691987
+              ],
+              [
+                120.24482899999998,
+                30.137060000000012
+              ],
+              [
+                120.257503,
+                30.137255999999997
+              ],
+              [
+                120.257578,
+                30.133072999999996
+              ],
+              [
+                120.250916,
+                30.132207000000008
+              ],
+              [
+                120.24108388256734,
+                30.1333818776808
+              ],
+              [
+                120.237359,
+                30.133992999999997
+              ],
+              [
+                120.23962299999998,
+                30.135894000000008
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.243319,
+                30.141738999999987
+              ],
+              [
+                120.24326499999998,
+                30.142363000000014
+              ],
+              [
+                120.242704,
+                30.142563999999993
+              ],
+              [
+                120.24356999999999,
+                30.144175000000004
+              ],
+              [
+                120.244144,
+                30.144551999999994
+              ],
+              [
+                120.24399999999999,
+                30.14583199999999
+              ],
+              [
+                120.244143,
+                30.148579999999992
+              ],
+              [
+                120.247265,
+                30.151282999999992
+              ],
+              [
+                120.249273,
+                30.150019000000007
+              ],
+              [
+                120.25271800000002,
+                30.149526999999996
+              ],
+              [
+                120.260362,
+                30.149652000000007
+              ],
+              [
+                120.260076,
+                30.147992000000006
+              ],
+              [
+                120.25954000000002,
+                30.14586
+              ],
+              [
+                120.25864599999998,
+                30.14272300000001
+              ],
+              [
+                120.25786100000002,
+                30.137464000000005
+              ],
+              [
+                120.24504,
+                30.137186
+              ],
+              [
+                120.24306306853009,
+                30.137039627691987
+              ],
+              [
+                120.241275,
+                30.137019000000002
+              ],
+              [
+                120.240644,
+                30.139828999999995
+              ],
+              [
+                120.243319,
+                30.141738999999987
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005425001",
+        "school_name": "萧山区楼塔镇岩山中心小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005425001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005425001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:09.240505+00:00",
+          "http_status": 200,
+          "sha256": "345d38fa8b9bf9536f08e365ce6bd46d9d118da84754f9718111f09e31728ed6"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.08335,
+              29.892248999999985
+            ],
+            [
+              120.08339797935676,
+              29.892359557852792
+            ],
+            [
+              120.083349,
+              29.892437000000015
+            ],
+            [
+              120.08339855190256,
+              29.892360877157685
+            ],
+            [
+              120.088216,
+              29.903460999999993
+            ],
+            [
+              120.09110299999999,
+              29.911295000000003
+            ],
+            [
+              120.09699600000002,
+              29.911751
+            ],
+            [
+              120.102642,
+              29.913819000000007
+            ],
+            [
+              120.10718700000001,
+              29.91862600000001
+            ],
+            [
+              120.11715700000002,
+              29.904386000000013
+            ],
+            [
+              120.115827,
+              29.90298999999999
+            ],
+            [
+              120.11365100000002,
+              29.901632000000014
+            ],
+            [
+              120.11095400000002,
+              29.896196999999997
+            ],
+            [
+              120.111201,
+              29.89086599999999
+            ],
+            [
+              120.10455600000002,
+              29.88762200000001
+            ],
+            [
+              120.102752,
+              29.869396000000002
+            ],
+            [
+              120.09502700000002,
+              29.873971
+            ],
+            [
+              120.08643488549691,
+              29.887557733079134
+            ],
+            [
+              120.08335,
+              29.892248999999985
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005394001",
+        "school_name": "萧山区江寺小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005394001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005394001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.060991+00:00",
+          "http_status": 200,
+          "sha256": "631dc19d90d3291382c4524a475ee33d3f27927e400d112eccad0b742bd66a9d"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.279394,
+                30.161485000000003
+              ],
+              [
+                120.27950100000001,
+                30.160362999999993
+              ],
+              [
+                120.27740800000001,
+                30.160232999999987
+              ],
+              [
+                120.276532,
+                30.16012399999999
+              ],
+              [
+                120.27536900000001,
+                30.16014999999999
+              ],
+              [
+                120.274368,
+                30.160240999999992
+              ],
+              [
+                120.273777,
+                30.15980899999999
+              ],
+              [
+                120.27173900000001,
+                30.159864000000002
+              ],
+              [
+                120.271113,
+                30.159929999999985
+              ],
+              [
+                120.27125600000001,
+                30.160714000000006
+              ],
+              [
+                120.271632,
+                30.161572000000014
+              ],
+              [
+                120.272188,
+                30.163128000000007
+              ],
+              [
+                120.270167,
+                30.163410000000006
+              ],
+              [
+                120.27026700000002,
+                30.164622000000012
+              ],
+              [
+                120.275694,
+                30.164949000000007
+              ],
+              [
+                120.27937988435116,
+                30.16464677203169
+              ],
+              [
+                120.27945800000002,
+                30.162595000000014
+              ],
+              [
+                120.279394,
+                30.161485000000003
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.28131000000002,
+                30.162593999999984
+              ],
+              [
+                120.28122000000002,
+                30.162546
+              ],
+              [
+                120.27952,
+                30.162534
+              ],
+              [
+                120.2794863035519,
+                30.164638046063516
+              ],
+              [
+                120.28136500000001,
+                30.164484
+              ],
+              [
+                120.28131000000002,
+                30.162593999999984
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.279486,
+                30.164657
+              ],
+              [
+                120.2794863035519,
+                30.164638046063516
+              ],
+              [
+                120.27937988435116,
+                30.16464677203169
+              ],
+              [
+                120.27937913161246,
+                30.164666543127048
+              ],
+              [
+                120.279486,
+                30.164657
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.27943199999999,
+                30.164671000000002
+              ],
+              [
+                120.28569700000001,
+                30.164124000000005
+              ],
+              [
+                120.285895,
+                30.166062999999987
+              ],
+              [
+                120.287203,
+                30.166469000000014
+              ],
+              [
+                120.28747,
+                30.16449
+              ],
+              [
+                120.286879,
+                30.163983000000005
+              ],
+              [
+                120.28600100000001,
+                30.164066000000002
+              ],
+              [
+                120.279379,
+                30.16467
+              ],
+              [
+                120.27937913161246,
+                30.164666543127048
+              ],
+              [
+                120.278019,
+                30.16478800000001
+              ],
+              [
+                120.27943199999999,
+                30.164671000000002
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005431001",
+        "school_name": "萧山区河上镇大桥中心小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005431001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005431001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:09.365092+00:00",
+          "http_status": 200,
+          "sha256": "dd0c646e92d3a70be01feb266e78ccdf87e46eb30e8f51003d068c373d2dedb5"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.20975300000002,
+                29.963493000000014
+              ],
+              [
+                120.209365,
+                29.93088600000001
+              ],
+              [
+                120.19406900000001,
+                29.933645000000006
+              ],
+              [
+                120.18190600000001,
+                29.938808999999992
+              ],
+              [
+                120.17545,
+                29.94875500000001
+              ],
+              [
+                120.15761599999999,
+                29.959497999999993
+              ],
+              [
+                120.179323,
+                29.99731599999999
+              ],
+              [
+                120.21147400000001,
+                29.994363999999997
+              ],
+              [
+                120.21999257828051,
+                29.98040444064088
+              ],
+              [
+                120.20975300000002,
+                29.963493000000014
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.22000199999998,
+                29.98042
+              ],
+              [
+                120.22000199999998,
+                29.980389000000002
+              ],
+              [
+                120.21999257828051,
+                29.98040444064088
+              ],
+              [
+                120.22000199999998,
+                29.98042
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005408001",
+        "school_name": "萧山区湖滨小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005408001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005408001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.597048+00:00",
+          "http_status": 200,
+          "sha256": "b5c3e32a699681122e411b6b30a0473a916a54c116685af77c9299899c5326ef"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.24989300000001,
+                30.191202
+              ],
+              [
+                120.265894,
+                30.19065800000001
+              ],
+              [
+                120.2666,
+                30.180961000000014
+              ],
+              [
+                120.252858,
+                30.181898000000004
+              ],
+              [
+                120.24576,
+                30.182460000000013
+              ],
+              [
+                120.244289,
+                30.182640000000013
+              ],
+              [
+                120.24378899999999,
+                30.184949000000007
+              ],
+              [
+                120.24379200000001,
+                30.188070999999987
+              ],
+              [
+                120.24376368245413,
+                30.190937943894657
+              ],
+              [
+                120.244728,
+                30.19126
+              ],
+              [
+                120.245302,
+                30.191075000000005
+              ],
+              [
+                120.24989300000001,
+                30.191202
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.24376368245413,
+                30.190937943894657
+              ],
+              [
+                120.243686,
+                30.190911999999997
+              ],
+              [
+                120.24370996748353,
+                30.193099201745273
+              ],
+              [
+                120.24375900000001,
+                30.19141199999999
+              ],
+              [
+                120.24376368245413,
+                30.190937943894657
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.243764,
+                30.199809999999992
+              ],
+              [
+                120.244985,
+                30.199846000000004
+              ],
+              [
+                120.249253,
+                30.19968799999999
+              ],
+              [
+                120.249396,
+                30.197660000000013
+              ],
+              [
+                120.24925000000002,
+                30.194629999999993
+              ],
+              [
+                120.243725,
+                30.194471
+              ],
+              [
+                120.24370996748353,
+                30.193099201745273
+              ],
+              [
+                120.243583,
+                30.197467999999994
+              ],
+              [
+                120.243764,
+                30.199809999999992
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133000614001",
+        "school_name": "萧山区湘师实验小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133000614001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000614001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:04.695583+00:00",
+          "http_status": 200,
+          "sha256": "36e00c6f6145d1ef2c0afcef724c57cc0d20d5a1ce257021e96452ad52768e79"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.25642600000002,
+                30.165547000000007
+              ],
+              [
+                120.25561300000001,
+                30.167464000000002
+              ],
+              [
+                120.25754600000002,
+                30.167554000000003
+              ],
+              [
+                120.259139,
+                30.168063000000007
+              ],
+              [
+                120.26391500000001,
+                30.166957999999987
+              ],
+              [
+                120.2620524678687,
+                30.170891675992564
+              ],
+              [
+                120.266861,
+                30.17182899999999
+              ],
+              [
+                120.26686999999998,
+                30.17182899999999
+              ],
+              [
+                120.267186,
+                30.165090000000006
+              ],
+              [
+                120.267195,
+                30.165082
+              ],
+              [
+                120.267793,
+                30.162930999999993
+              ],
+              [
+                120.26763,
+                30.159961000000006
+              ],
+              [
+                120.267648,
+                30.15978999999999
+              ],
+              [
+                120.271841,
+                30.159744000000014
+              ],
+              [
+                120.27139400000002,
+                30.159017999999993
+              ],
+              [
+                120.271107,
+                30.15807600000001
+              ],
+              [
+                120.271482,
+                30.15720800000001
+              ],
+              [
+                120.269086,
+                30.155836000000004
+              ],
+              [
+                120.26429300000001,
+                30.155777
+              ],
+              [
+                120.265562,
+                30.152007000000005
+              ],
+              [
+                120.261287,
+                30.152524000000014
+              ],
+              [
+                120.26323399999998,
+                30.164619000000002
+              ],
+              [
+                120.258404,
+                30.16541300000001
+              ],
+              [
+                120.25642600000002,
+                30.165547000000007
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.262049,
+                30.170890999999994
+              ],
+              [
+                120.262049,
+                30.170899
+              ],
+              [
+                120.2620524678687,
+                30.170891675992564
+              ],
+              [
+                120.262049,
+                30.170890999999994
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005479001",
+        "school_name": "萧山区衙前镇第二小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005479001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005479001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:11.634583+00:00",
+          "http_status": 200,
+          "sha256": "f69a1f1d54559ba18d75964cef439d8b9bc594f80f705a6c91e13b65c7705aa0"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.35451400275643,
+              30.153493862413868
+            ],
+            [
+              120.353864,
+              30.165499999999998
+            ],
+            [
+              120.36706021115111,
+              30.16247960653072
+            ],
+            [
+              120.37390000000002,
+              30.167377999999996
+            ],
+            [
+              120.38293499999999,
+              30.16297400000001
+            ],
+            [
+              120.35453500000001,
+              30.153105999999998
+            ],
+            [
+              120.35453170704504,
+              30.153166827773585
+            ],
+            [
+              120.35131699999998,
+              30.151203999999986
+            ],
+            [
+              120.35451400275643,
+              30.153493862413868
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005504001",
+        "school_name": "萧山区赭山小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005504001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005504001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.593748+00:00",
+          "http_status": 200,
+          "sha256": "3d9ba0aee51ec3f107ac5166e565198223b0af201e2cfb8ffb4a6430d8b3513a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.42497400000002,
+              30.264287000000007
+            ],
+            [
+              120.42829500000002,
+              30.248671000000012
+            ],
+            [
+              120.407905,
+              30.23747
+            ],
+            [
+              120.39801899999999,
+              30.24262800000001
+            ],
+            [
+              120.38906600000001,
+              30.255375000000008
+            ],
+            [
+              120.397518,
+              30.24299400000001
+            ],
+            [
+              120.388923,
+              30.255341
+            ],
+            [
+              120.391853,
+              30.259358000000006
+            ],
+            [
+              120.40244,
+              30.268523999999992
+            ],
+            [
+              120.40271367841929,
+              30.26847773978092
+            ],
+            [
+              120.40218900000002,
+              30.268676999999986
+            ],
+            [
+              120.40686730083478,
+              30.267775644907417
+            ],
+            [
+              120.42454200000002,
+              30.264788000000003
+            ],
+            [
+              120.42279924226239,
+              30.26470602038777
+            ],
+            [
+              120.42497400000002,
+              30.264287000000007
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005409001",
+        "school_name": "萧山区银河实验小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005409001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005409001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.835351+00:00",
+          "http_status": 200,
+          "sha256": "73971e96904a99b8fd77b27b111356dd7f6f230b695ecb3fe4c39ec0f123cc58"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.279076,
+                30.174922000000002
+              ],
+              [
+                120.27897296914028,
+                30.174952942240463
+              ],
+              [
+                120.27904038414309,
+                30.17496894599279
+              ],
+              [
+                120.279076,
+                30.174922000000002
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.27850833279928,
+                30.17509248176278
+              ],
+              [
+                120.27897296914028,
+                30.174952942240463
+              ],
+              [
+                120.27896899999999,
+                30.174951999999994
+              ],
+              [
+                120.27850833279928,
+                30.17509248176278
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.267065,
+                30.181070999999992
+              ],
+              [
+                120.27146300000001,
+                30.180779999999984
+              ],
+              [
+                120.27149918722603,
+                30.180777852827926
+              ],
+              [
+                120.27181700000001,
+                30.17713299999999
+              ],
+              [
+                120.27850833279928,
+                30.17509248176278
+              ],
+              [
+                120.27181700000001,
+                30.177101999999998
+              ],
+              [
+                120.267525,
+                30.176489999999994
+              ],
+              [
+                120.267065,
+                30.181070999999992
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.277901,
+                30.180398
+              ],
+              [
+                120.27149918722603,
+                30.180777852827926
+              ],
+              [
+                120.27149899999999,
+                30.180779999999984
+              ],
+              [
+                120.27149899999999,
+                30.180843000000007
+              ],
+              [
+                120.277901,
+                30.180398
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.27933,
+                30.178392999999986
+              ],
+              [
+                120.27782800000001,
+                30.178586000000013
+              ],
+              [
+                120.27793699999998,
+                30.18052399999999
+              ],
+              [
+                120.27772300000001,
+                30.180831999999988
+              ],
+              [
+                120.27787300000001,
+                30.187828999999997
+              ],
+              [
+                120.26639200000001,
+                30.187989999999996
+              ],
+              [
+                120.26643,
+                30.190300999999998
+              ],
+              [
+                120.27834,
+                30.190179
+              ],
+              [
+                120.290909,
+                30.189846999999986
+              ],
+              [
+                120.292656,
+                30.179526000000013
+              ],
+              [
+                120.285489,
+                30.179765999999997
+              ],
+              [
+                120.285987,
+                30.176618000000015
+              ],
+              [
+                120.27904038414309,
+                30.17496894599279
+              ],
+              [
+                120.278397,
+                30.175817000000006
+              ],
+              [
+                120.279115,
+                30.177702000000004
+              ],
+              [
+                120.27933,
+                30.178392999999986
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005499001",
+        "school_name": "萧山区靖江第三小学",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005499001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005499001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:12.253329+00:00",
+          "http_status": 200,
+          "sha256": "52a102220e2f67897f2b2054b7acf024a5241442ae733e8b2ad0d6d468d1457a"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.45544400000001,
+              30.243399000000007
+            ],
+            [
+              120.45545054974171,
+              30.243399111322297
+            ],
+            [
+              120.45546191300593,
+              30.243453086889335
+            ],
+            [
+              120.45545899999999,
+              30.243456000000002
+            ],
+            [
+              120.45546307769229,
+              30.243458619154215
+            ],
+            [
+              120.45551599999999,
+              30.243710000000014
+            ],
+            [
+              120.45546809856783,
+              30.243461844127072
+            ],
+            [
+              120.47407100000001,
+              30.255409999999994
+            ],
+            [
+              120.48445811927327,
+              30.24389213550015
+            ],
+            [
+              120.484862,
+              30.243899
+            ],
+            [
+              120.46638499999999,
+              30.23246700000001
+            ],
+            [
+              120.46638499999999,
+              30.232529000000003
+            ],
+            [
+              120.45554917270532,
+              30.243365824012994
+            ],
+            [
+              120.45547526055464,
+              30.243367353229893
+            ],
+            [
+              120.45544996010089,
+              30.243367876687564
+            ],
+            [
+              120.45544400000001,
+              30.24333699999999
+            ],
+            [
+              120.45544400000001,
+              30.243367999999986
+            ],
+            [
+              120.45544400000001,
+              30.243399000000007
+            ]
+          ],
+          [
+            [
+              120.45545600720284,
+              30.24339920407971
+            ],
+            [
+              120.45551479472098,
+              30.24340020325822
+            ],
+            [
+              120.45546568083589,
+              30.243449318923812
+            ],
+            [
+              120.45545600720284,
+              30.24339920407971
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330109:2133005399001",
+        "school_name": "萧山区高桥小学（文源校区）",
+        "district": "萧山区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330109_2133005399001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133005399001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:08.593202+00:00",
+          "http_status": 200,
+          "sha256": "8cebd6c36415a66b9934ddbb3275cbe49337c683ec608c52f4d2a01ee1e5f5a5"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.262395,
+                30.144481999999996
+              ],
+              [
+                120.262645,
+                30.145829000000003
+              ],
+              [
+                120.263396,
+                30.146872000000005
+              ],
+              [
+                120.263468,
+                30.146905000000007
+              ],
+              [
+                120.26461199999999,
+                30.151952999999995
+              ],
+              [
+                120.26460538397521,
+                30.151958859908415
+              ],
+              [
+                120.26432600000001,
+                30.150855000000004
+              ],
+              [
+                120.26404,
+                30.149445
+              ],
+              [
+                120.26396800000002,
+                30.149442999999994
+              ],
+              [
+                120.264004,
+                30.149413000000003
+              ],
+              [
+                120.262072,
+                30.149472000000006
+              ],
+              [
+                120.26228700000001,
+                30.150507
+              ],
+              [
+                120.264541,
+                30.151982999999987
+              ],
+              [
+                120.26457985726924,
+                30.15198146927614
+              ],
+              [
+                120.264577,
+                30.15198399999999
+              ],
+              [
+                120.26461137017945,
+                30.151982511562434
+              ],
+              [
+                120.26461079788628,
+                30.15198025041695
+              ],
+              [
+                120.26475782308773,
+                30.1519744585794
+              ],
+              [
+                120.26469879950751,
+                30.151978725341365
+              ],
+              [
+                120.26519504977044,
+                30.151957234687313
+              ],
+              [
+                120.2666473067072,
+                30.151900025172832
+              ],
+              [
+                120.26665086939232,
+                30.151894188817895
+              ],
+              [
+                120.268618,
+                30.15180900000001
+              ],
+              [
+                120.26912703091139,
+                30.15180234002807
+              ],
+              [
+                120.272588,
+                30.151666000000006
+              ],
+              [
+                120.278454,
+                30.151553999999994
+              ],
+              [
+                120.278812,
+                30.14650099999999
+              ],
+              [
+                120.27895499999998,
+                30.145222999999998
+              ],
+              [
+                120.27702300000001,
+                30.145096000000006
+              ],
+              [
+                120.27688,
+                30.146436000000012
+              ],
+              [
+                120.27455571578449,
+                30.14633321563503
+              ],
+              [
+                120.27459100000002,
+                30.14486500000001
+              ],
+              [
+                120.267582,
+                30.14454499999999
+              ],
+              [
+                120.262395,
+                30.144481999999996
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.26461137017945,
+                30.151982511562434
+              ],
+              [
+                120.26461199999999,
+                30.151984999999993
+              ],
+              [
+                120.26469879950751,
+                30.151978725341365
+              ],
+              [
+                120.26461137017945,
+                30.151982511562434
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.270621,
+                30.15581299999999
+              ],
+              [
+                120.270545,
+                30.153267
+              ],
+              [
+                120.272185,
+                30.15345000000001
+              ],
+              [
+                120.272516,
+                30.151757999999987
+              ],
+              [
+                120.26912703091139,
+                30.15180234002807
+              ],
+              [
+                120.2666473067072,
+                30.151900025172832
+              ],
+              [
+                120.264255,
+                30.15581899999999
+              ],
+              [
+                120.26761699999999,
+                30.155755999999993
+              ],
+              [
+                120.270621,
+                30.15581299999999
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

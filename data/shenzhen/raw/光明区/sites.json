@@ -1,0 +1,4181 @@
+[
+  {
+    "coordinate_group_id": "bd09:acc19eec840920d56283a282",
+    "representative_point_bd09": [
+      113.935798,
+      22.740888
+    ],
+    "representative_point_wgs84": [
+      113.92436125485818,
+      22.73818179116172
+    ],
+    "building_id": "fdc:sz:4863",
+    "building_name": "光明1号",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4863"
+    ],
+    "coordinate_group_building_names": [
+      "光明1号"
+    ],
+    "row_index": 0,
+    "site_id": "bd09:acc19eec840920d56283a282",
+    "group_id": "bd09:acc19eec840920d56283a282",
+    "x": 184092.1048540683,
+    "y": 2517816.4936473737,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:2f6f29d8d9f765e461531f24",
+    "representative_point_bd09": [
+      113.902269,
+      22.779286
+    ],
+    "representative_point_wgs84": [
+      113.89094420531968,
+      22.77606031353339
+    ],
+    "building_id": "fdc:sz:4870",
+    "building_name": "天汇时代花园一期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4870"
+    ],
+    "coordinate_group_building_names": [
+      "天汇时代花园一期"
+    ],
+    "row_index": 1,
+    "site_id": "bd09:2f6f29d8d9f765e461531f24",
+    "group_id": "bd09:2f6f29d8d9f765e461531f24",
+    "x": 180745.567465988,
+    "y": 2522085.5881596077,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:8436525730d77d9862cb02a7",
+    "representative_point_bd09": [
+      113.941387,
+      22.751391
+    ],
+    "representative_point_wgs84": [
+      113.92994938969761,
+      22.748717525959005
+    ],
+    "building_id": "fdc:sz:4877",
+    "building_name": "龙光玖龙台一期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4877"
+    ],
+    "coordinate_group_building_names": [
+      "龙光玖龙台一期"
+    ],
+    "row_index": 2,
+    "site_id": "bd09:8436525730d77d9862cb02a7",
+    "group_id": "bd09:8436525730d77d9862cb02a7",
+    "x": 184690.67442675144,
+    "y": 2518972.0234260326,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:afe98c94cc486847d4850c80",
+    "representative_point_bd09": [
+      113.904964,
+      22.771239
+    ],
+    "representative_point_wgs84": [
+      113.89363493649734,
+      22.768054592697357
+    ],
+    "building_id": "fdc:sz:4879",
+    "building_name": "奥园和平广场",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4879"
+    ],
+    "coordinate_group_building_names": [
+      "奥园和平广场"
+    ],
+    "row_index": 3,
+    "site_id": "bd09:afe98c94cc486847d4850c80",
+    "group_id": "bd09:afe98c94cc486847d4850c80",
+    "x": 181003.422021352,
+    "y": 2521192.652123014,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:7c08de815fac9977779d214b",
+    "representative_point_bd09": [
+      113.905425,
+      22.782801
+    ],
+    "representative_point_wgs84": [
+      113.8940937179542,
+      22.77961966361251
+    ],
+    "building_id": "fdc:sz:4881",
+    "building_name": "福盈中央山",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4881"
+    ],
+    "coordinate_group_building_names": [
+      "福盈中央山"
+    ],
+    "row_index": 4,
+    "site_id": "bd09:7c08de815fac9977779d214b",
+    "group_id": "bd09:7c08de815fac9977779d214b",
+    "x": 181077.48570233642,
+    "y": 2522473.202696375,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:269523da7c4f805cbfff310a",
+    "representative_point_bd09": [
+      113.883606,
+      22.788435
+    ],
+    "representative_point_wgs84": [
+      113.8722686043041,
+      22.785084165434903
+    ],
+    "building_id": "fdc:sz:4884",
+    "building_name": "宏发嘉域",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4884"
+    ],
+    "coordinate_group_building_names": [
+      "宏发嘉域"
+    ],
+    "row_index": 5,
+    "site_id": "bd09:269523da7c4f805cbfff310a",
+    "group_id": "bd09:269523da7c4f805cbfff310a",
+    "x": 178847.67522566137,
+    "y": 2523126.0232630814,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:71ab697deb79c100e82496d0",
+    "representative_point_bd09": [
+      113.949734,
+      22.766312
+    ],
+    "representative_point_wgs84": [
+      113.93829872767854,
+      22.763631533875834
+    ],
+    "building_id": "fdc:sz:4887",
+    "building_name": "新地中央花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4887"
+    ],
+    "coordinate_group_building_names": [
+      "新地中央花园"
+    ],
+    "row_index": 6,
+    "site_id": "bd09:71ab697deb79c100e82496d0",
+    "group_id": "bd09:71ab697deb79c100e82496d0",
+    "x": 185582.96146913024,
+    "y": 2520606.8405857603,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:519291183ff01bb44ebdc426",
+    "representative_point_bd09": [
+      113.926509,
+      22.775751
+    ],
+    "representative_point_wgs84": [
+      113.91511981817598,
+      22.77292777559128
+    ],
+    "building_id": "fdc:sz:4889",
+    "building_name": "正兆景嘉园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4889"
+    ],
+    "coordinate_group_building_names": [
+      "正兆景嘉园"
+    ],
+    "row_index": 7,
+    "site_id": "bd09:519291183ff01bb44ebdc426",
+    "group_id": "bd09:519291183ff01bb44ebdc426",
+    "x": 183222.50503923988,
+    "y": 2521686.438768742,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:b88acecd39cebb236d386f42",
+    "representative_point_bd09": [
+      113.894051,
+      22.782127
+    ],
+    "representative_point_wgs84": [
+      113.88273075244248,
+      22.778811481087857
+    ],
+    "building_id": "fdc:sz:4892",
+    "building_name": "中粮云景花园南区",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4892"
+    ],
+    "coordinate_group_building_names": [
+      "中粮云景花园南区"
+    ],
+    "row_index": 8,
+    "site_id": "bd09:b88acecd39cebb236d386f42",
+    "group_id": "bd09:b88acecd39cebb236d386f42",
+    "x": 179908.00812695012,
+    "y": 2522408.2218288383,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:c926e66e122e11d0507a145c",
+    "representative_point_bd09": [
+      113.911064,
+      22.771866
+    ],
+    "representative_point_wgs84": [
+      113.89972118167324,
+      22.768780869348653
+    ],
+    "building_id": "fdc:sz:4895",
+    "building_name": "益田假日府邸",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4895"
+    ],
+    "coordinate_group_building_names": [
+      "益田假日府邸"
+    ],
+    "row_index": 9,
+    "site_id": "bd09:c926e66e122e11d0507a145c",
+    "group_id": "bd09:c926e66e122e11d0507a145c",
+    "x": 181630.54402260034,
+    "y": 2521260.008536438,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:500d9ce39fa450207d6f005e",
+    "representative_point_bd09": [
+      113.894562,
+      22.783644
+    ],
+    "representative_point_wgs84": [
+      113.88324116670321,
+      22.78033189222949
+    ],
+    "building_id": "fdc:sz:4898",
+    "building_name": "中粮云景广场",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4898"
+    ],
+    "coordinate_group_building_names": [
+      "中粮云景广场"
+    ],
+    "row_index": 10,
+    "site_id": "bd09:500d9ce39fa450207d6f005e",
+    "group_id": "bd09:500d9ce39fa450207d6f005e",
+    "x": 179964.0077855098,
+    "y": 2522575.5960717397,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:6cf311d86fa7f3a51bff6a6f",
+    "representative_point_bd09": [
+      113.912954,
+      22.788037
+    ],
+    "representative_point_wgs84": [
+      113.90160171173099,
+      22.78497880620958
+    ],
+    "building_id": "fdc:sz:4901",
+    "building_name": "宏发上域",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4901"
+    ],
+    "coordinate_group_building_names": [
+      "宏发上域"
+    ],
+    "row_index": 11,
+    "site_id": "bd09:6cf311d86fa7f3a51bff6a6f",
+    "group_id": "bd09:6cf311d86fa7f3a51bff6a6f",
+    "x": 181861.4043561162,
+    "y": 2523050.8650759216,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3818b12702b267f0f70bc4c3",
+    "representative_point_bd09": [
+      113.950249,
+      22.747095
+    ],
+    "representative_point_wgs84": [
+      113.93879881255478,
+      22.744414839579456
+    ],
+    "building_id": "fdc:sz:4905",
+    "building_name": "光明大第",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4905"
+    ],
+    "coordinate_group_building_names": [
+      "光明大第"
+    ],
+    "row_index": 12,
+    "site_id": "bd09:3818b12702b267f0f70bc4c3",
+    "group_id": "bd09:3818b12702b267f0f70bc4c3",
+    "x": 185590.30639635253,
+    "y": 2518476.4168063947,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:c8ab67926f819690343e1f46",
+    "representative_point_bd09": [
+      113.904889,
+      22.771287
+    ],
+    "representative_point_wgs84": [
+      113.89356008495602,
+      22.76810145057296
+    ],
+    "building_id": "fdc:sz:4908",
+    "building_name": "光明峰荟",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4908"
+    ],
+    "coordinate_group_building_names": [
+      "光明峰荟"
+    ],
+    "row_index": 13,
+    "site_id": "bd09:c8ab67926f819690343e1f46",
+    "group_id": "bd09:c8ab67926f819690343e1f46",
+    "x": 180995.83916459163,
+    "y": 2521198.006057598,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:e47f4a07fa9d1eb89b2511ac",
+    "representative_point_bd09": [
+      113.912478,
+      22.785978
+    ],
+    "representative_point_wgs84": [
+      113.90112831845134,
+      22.78291237394763
+    ],
+    "building_id": "fdc:sz:4911",
+    "building_name": "宏发雍景城",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4911"
+    ],
+    "coordinate_group_building_names": [
+      "宏发雍景城"
+    ],
+    "row_index": 14,
+    "site_id": "bd09:e47f4a07fa9d1eb89b2511ac",
+    "group_id": "bd09:e47f4a07fa9d1eb89b2511ac",
+    "x": 181807.96286869142,
+    "y": 2522822.901628935,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:33709e0ad551fb4eb5dd4172",
+    "representative_point_bd09": [
+      113.94846,
+      22.749422
+    ],
+    "representative_point_wgs84": [
+      113.93701285518078,
+      22.746749206692147
+    ],
+    "building_id": "fdc:sz:4912",
+    "building_name": "深房传麒山西区",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4912"
+    ],
+    "coordinate_group_building_names": [
+      "深房传麒山西区"
+    ],
+    "row_index": 15,
+    "site_id": "bd09:33709e0ad551fb4eb5dd4172",
+    "group_id": "bd09:33709e0ad551fb4eb5dd4172",
+    "x": 185412.1026993653,
+    "y": 2518738.8794487626,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:b07c5e26ab9ec27550e74385",
+    "representative_point_bd09": [
+      113.914611,
+      22.782435
+    ],
+    "representative_point_wgs84": [
+      113.9032569876147,
+      22.779408509704066
+    ],
+    "building_id": "fdc:sz:4915",
+    "building_name": "宏发美域",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4915"
+    ],
+    "coordinate_group_building_names": [
+      "宏发美域"
+    ],
+    "row_index": 16,
+    "site_id": "bd09:b07c5e26ab9ec27550e74385",
+    "group_id": "bd09:b07c5e26ab9ec27550e74385",
+    "x": 182018.55092827586,
+    "y": 2522430.052060843,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:67cea1409aa389f6074e03b6",
+    "representative_point_bd09": [
+      113.950846,
+      22.749432
+    ],
+    "representative_point_wgs84": [
+      113.93939785949357,
+      22.74674837754087
+    ],
+    "building_id": "fdc:sz:4918",
+    "building_name": "深房传麒山东区",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4918"
+    ],
+    "coordinate_group_building_names": [
+      "深房传麒山东区"
+    ],
+    "row_index": 17,
+    "site_id": "bd09:67cea1409aa389f6074e03b6",
+    "group_id": "bd09:67cea1409aa389f6074e03b6",
+    "x": 185657.22018630558,
+    "y": 2518733.717915631,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:2b861a0f469013b3a73d49bb",
+    "representative_point_bd09": [
+      113.901003,
+      22.787207
+    ],
+    "representative_point_wgs84": [
+      113.88967639369143,
+      22.783961328542752
+    ],
+    "building_id": "fdc:sz:4924",
+    "building_name": "宏汇阁",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4924"
+    ],
+    "coordinate_group_building_names": [
+      "宏汇阁"
+    ],
+    "row_index": 18,
+    "site_id": "bd09:2b861a0f469013b3a73d49bb",
+    "group_id": "bd09:2b861a0f469013b3a73d49bb",
+    "x": 180633.7126294683,
+    "y": 2522963.853043929,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:534be3297ab5a88ef4b012a7",
+    "representative_point_bd09": [
+      113.894398,
+      22.772232
+    ],
+    "representative_point_wgs84": [
+      113.88307902395712,
+      22.76892257298347
+    ],
+    "building_id": "fdc:sz:4927",
+    "building_name": "碧桂园星荟",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4927"
+    ],
+    "coordinate_group_building_names": [
+      "碧桂园星荟"
+    ],
+    "row_index": 19,
+    "site_id": "bd09:534be3297ab5a88ef4b012a7",
+    "group_id": "bd09:534be3297ab5a88ef4b012a7",
+    "x": 179920.6958228611,
+    "y": 2521311.6563263973,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:e56f2f48830424de4c3ae927",
+    "representative_point_bd09": [
+      113.899652,
+      22.732093
+    ],
+    "representative_point_wgs84": [
+      113.88830082871452,
+      22.728841983431284
+    ],
+    "building_id": "fdc:sz:4930",
+    "building_name": "明发光明轩",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4930"
+    ],
+    "coordinate_group_building_names": [
+      "明发光明轩"
+    ],
+    "row_index": 20,
+    "site_id": "bd09:e56f2f48830424de4c3ae927",
+    "group_id": "bd09:e56f2f48830424de4c3ae927",
+    "x": 180363.93262921425,
+    "y": 2516858.9668027787,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:d8f0e569290fe2db815bb4a8",
+    "representative_point_bd09": [
+      113.945169,
+      22.766706
+    ],
+    "representative_point_wgs84": [
+      113.93373724083433,
+      22.764036389020553
+    ],
+    "building_id": "fdc:sz:4933",
+    "building_name": "星河天地一期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4933"
+    ],
+    "coordinate_group_building_names": [
+      "星河天地一期"
+    ],
+    "row_index": 21,
+    "site_id": "bd09:d8f0e569290fe2db815bb4a8",
+    "group_id": "bd09:d8f0e569290fe2db815bb4a8",
+    "x": 185115.14064344985,
+    "y": 2520661.4105420676,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:5b510aa5b6e796146e5d865c",
+    "representative_point_bd09": [
+      113.948214,
+      22.758388
+    ],
+    "representative_point_wgs84": [
+      113.93677475184,
+      22.755714894469108
+    ],
+    "building_id": "fdc:sz:4935",
+    "building_name": "和润家园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4935"
+    ],
+    "coordinate_group_building_names": [
+      "和润家园"
+    ],
+    "row_index": 22,
+    "site_id": "bd09:5b510aa5b6e796146e5d865c",
+    "group_id": "bd09:5b510aa5b6e796146e5d865c",
+    "x": 185408.1923382716,
+    "y": 2519732.855312525,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:8dca08284db0a819d48f7d51",
+    "representative_point_bd09": [
+      113.897991,
+      22.796149
+    ],
+    "representative_point_wgs84": [
+      113.88665998069573,
+      22.79286335699914
+    ],
+    "building_id": "fdc:sz:4938",
+    "building_name": "百世珑庭",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4938"
+    ],
+    "coordinate_group_building_names": [
+      "百世珑庭"
+    ],
+    "row_index": 23,
+    "site_id": "bd09:8dca08284db0a819d48f7d51",
+    "group_id": "bd09:8dca08284db0a819d48f7d51",
+    "x": 180344.55651480425,
+    "y": 2523956.829989445,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:33b4c3875e0e48f1fa1f40da",
+    "representative_point_bd09": [
+      113.952678,
+      22.764045
+    ],
+    "representative_point_wgs84": [
+      113.94124102649423,
+      22.761347275603335
+    ],
+    "building_id": "fdc:sz:4941",
+    "building_name": "高正豪景花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4941"
+    ],
+    "coordinate_group_building_names": [
+      "高正豪景花园"
+    ],
+    "row_index": 24,
+    "site_id": "bd09:33b4c3875e0e48f1fa1f40da",
+    "group_id": "bd09:33b4c3875e0e48f1fa1f40da",
+    "x": 185880.08605900954,
+    "y": 2520347.472412504,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:a76511b2aa65e1e3f75a5b53",
+    "representative_point_bd09": [
+      113.899062,
+      22.787306
+    ],
+    "representative_point_wgs84": [
+      113.88773733408371,
+      22.78403663246565
+    ],
+    "building_id": "fdc:sz:4943",
+    "building_name": "南星大厦",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4943"
+    ],
+    "coordinate_group_building_names": [
+      "南星大厦"
+    ],
+    "row_index": 25,
+    "site_id": "bd09:a76511b2aa65e1e3f75a5b53",
+    "group_id": "bd09:a76511b2aa65e1e3f75a5b53",
+    "x": 180434.64875363093,
+    "y": 2522976.391601648,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:93f1fa8dd5d9ca562b25b256",
+    "representative_point_bd09": [
+      113.894002,
+      22.771928
+    ],
+    "representative_point_wgs84": [
+      113.8826829252665,
+      22.768615572141606
+    ],
+    "building_id": "fdc:sz:4945",
+    "building_name": "时间谷创意大厦",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4945"
+    ],
+    "coordinate_group_building_names": [
+      "时间谷创意大厦"
+    ],
+    "row_index": 26,
+    "site_id": "bd09:93f1fa8dd5d9ca562b25b256",
+    "group_id": "bd09:93f1fa8dd5d9ca562b25b256",
+    "x": 179879.27474993898,
+    "y": 2521278.494806069,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f07715bda286cffa81119400",
+    "representative_point_bd09": [
+      113.940942,
+      22.739286
+    ],
+    "representative_point_wgs84": [
+      113.92949370079634,
+      22.736612102069753
+    ],
+    "building_id": "fdc:sz:4948",
+    "building_name": "融域名城",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4948"
+    ],
+    "coordinate_group_building_names": [
+      "融域名城"
+    ],
+    "row_index": 27,
+    "site_id": "bd09:f07715bda286cffa81119400",
+    "group_id": "bd09:f07715bda286cffa81119400",
+    "x": 184616.0239334143,
+    "y": 2517631.612139997,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:61753fc63b9ebcc784993dbf",
+    "representative_point_bd09": [
+      113.949048,
+      22.761625
+    ],
+    "representative_point_wgs84": [
+      113.93761052875442,
+      22.75894840484305
+    ],
+    "building_id": "fdc:sz:4984",
+    "building_name": "美景花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4984"
+    ],
+    "coordinate_group_building_names": [
+      "美景花园"
+    ],
+    "row_index": 28,
+    "site_id": "bd09:61753fc63b9ebcc784993dbf",
+    "group_id": "bd09:61753fc63b9ebcc784993dbf",
+    "x": 185501.49911820667,
+    "y": 2520089.3762852834,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:12c9c929f1a26ddf7526041a",
+    "representative_point_bd09": [
+      113.898564,
+      22.772018
+    ],
+    "representative_point_wgs84": [
+      113.88724359002764,
+      22.76874862783907
+    ],
+    "building_id": "fdc:sz:4993",
+    "building_name": "锦鸿花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:4993"
+    ],
+    "coordinate_group_building_names": [
+      "锦鸿花园"
+    ],
+    "row_index": 29,
+    "site_id": "bd09:12c9c929f1a26ddf7526041a",
+    "group_id": "bd09:12c9c929f1a26ddf7526041a",
+    "x": 180348.2500519263,
+    "y": 2521283.367961178,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:5fc1d8937497ab5b73dc58b9",
+    "representative_point_bd09": [
+      113.89363,
+      22.791056
+    ],
+    "representative_point_wgs84": [
+      113.88230432556261,
+      22.787733355465466
+    ],
+    "building_id": "fdc:sz:5039",
+    "building_name": "海信花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5039"
+    ],
+    "coordinate_group_building_names": [
+      "海信花园"
+    ],
+    "row_index": 30,
+    "site_id": "bd09:5fc1d8937497ab5b73dc58b9",
+    "group_id": "bd09:5fc1d8937497ab5b73dc58b9",
+    "x": 179885.04410539177,
+    "y": 2523397.799042262,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:81a7cf94cde576940918eeb7",
+    "representative_point_bd09": [
+      113.91078,
+      22.762756
+    ],
+    "representative_point_wgs84": [
+      113.8994344217844,
+      22.75966808358866
+    ],
+    "building_id": "fdc:sz:5043",
+    "building_name": "将石佳园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5043"
+    ],
+    "coordinate_group_building_names": [
+      "将石佳园"
+    ],
+    "row_index": 31,
+    "site_id": "bd09:81a7cf94cde576940918eeb7",
+    "group_id": "bd09:81a7cf94cde576940918eeb7",
+    "x": 181579.9108460123,
+    "y": 2520250.830980462,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:94c88642371fc2476dbcad11",
+    "representative_point_bd09": [
+      113.913797,
+      22.779611
+    ],
+    "representative_point_wgs84": [
+      113.90244627645204,
+      22.776571180785886
+    ],
+    "building_id": "fdc:sz:5053",
+    "building_name": "合众豪庭",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5053"
+    ],
+    "coordinate_group_building_names": [
+      "合众豪庭"
+    ],
+    "row_index": 32,
+    "site_id": "bd09:94c88642371fc2476dbcad11",
+    "group_id": "bd09:94c88642371fc2476dbcad11",
+    "x": 181928.6605277903,
+    "y": 2522117.3907647408,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:0f8adbe577736be70a53dfbb",
+    "representative_point_bd09": [
+      113.880894,
+      22.776524
+    ],
+    "representative_point_wgs84": [
+      113.86955382766112,
+      22.773185396174114
+    ],
+    "building_id": "fdc:sz:5054",
+    "building_name": "根竹园花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5054"
+    ],
+    "coordinate_group_building_names": [
+      "根竹园花园"
+    ],
+    "row_index": 33,
+    "site_id": "bd09:0f8adbe577736be70a53dfbb",
+    "group_id": "bd09:0f8adbe577736be70a53dfbb",
+    "x": 178540.80835229496,
+    "y": 2521813.38848264,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:67d643381287e6fe85039c96",
+    "representative_point_bd09": [
+      113.912421,
+      22.792064
+    ],
+    "representative_point_wgs84": [
+      113.90106716695452,
+      22.788994527044814
+    ],
+    "building_id": "fdc:sz:5056",
+    "building_name": "御景新城",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5056"
+    ],
+    "coordinate_group_building_names": [
+      "御景新城"
+    ],
+    "row_index": 34,
+    "site_id": "bd09:67d643381287e6fe85039c96",
+    "group_id": "bd09:67d643381287e6fe85039c96",
+    "x": 181815.8112443969,
+    "y": 2523497.0023145005,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f43ac4414c122e63fe4df882",
+    "representative_point_bd09": [
+      113.880866,
+      22.772538
+    ],
+    "representative_point_wgs84": [
+      113.86952567138225,
+      22.769200745964262
+    ],
+    "building_id": "fdc:sz:5058",
+    "building_name": "伟林雅苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5058"
+    ],
+    "coordinate_group_building_names": [
+      "伟林雅苑"
+    ],
+    "row_index": 35,
+    "site_id": "bd09:f43ac4414c122e63fe4df882",
+    "group_id": "bd09:f43ac4414c122e63fe4df882",
+    "x": 178528.56790847558,
+    "y": 2521371.898255775,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3f933731d3551b06b0177f18",
+    "representative_point_bd09": [
+      113.912733,
+      22.766192
+    ],
+    "representative_point_wgs84": [
+      113.90138394770577,
+      22.763137359170113
+    ],
+    "building_id": "fdc:sz:5061",
+    "building_name": "秋园雅苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5061"
+    ],
+    "coordinate_group_building_names": [
+      "秋园雅苑"
+    ],
+    "row_index": 36,
+    "site_id": "bd09:3f933731d3551b06b0177f18",
+    "group_id": "bd09:3f933731d3551b06b0177f18",
+    "x": 181788.31162480637,
+    "y": 2520631.066460595,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:137cd9182e2eafbd5aa7b89d",
+    "representative_point_bd09": [
+      113.96042,
+      22.759652
+    ],
+    "representative_point_wgs84": [
+      113.94898400751605,
+      22.756871445686908
+    ],
+    "building_id": "fdc:sz:5062",
+    "building_name": "卫光花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5062"
+    ],
+    "coordinate_group_building_names": [
+      "卫光花园"
+    ],
+    "row_index": 37,
+    "site_id": "bd09:137cd9182e2eafbd5aa7b89d",
+    "group_id": "bd09:137cd9182e2eafbd5aa7b89d",
+    "x": 186665.5576051604,
+    "y": 2519835.088757249,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:0d1f35fd359853ffa1518c29",
+    "representative_point_bd09": [
+      113.929165,
+      22.733594
+    ],
+    "representative_point_wgs84": [
+      113.9177392582039,
+      22.730815185891966
+    ],
+    "building_id": "fdc:sz:5064",
+    "building_name": "红星创智广场",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5064"
+    ],
+    "coordinate_group_building_names": [
+      "红星创智广场"
+    ],
+    "row_index": 38,
+    "site_id": "bd09:0d1f35fd359853ffa1518c29",
+    "group_id": "bd09:0d1f35fd359853ffa1518c29",
+    "x": 183394.49004803546,
+    "y": 2517014.357123878,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:6c614f44dde21eecccbff5a2",
+    "representative_point_bd09": [
+      113.952947,
+      22.758519
+    ],
+    "representative_point_wgs84": [
+      113.9415064633037,
+      22.755820212412445
+    ],
+    "building_id": "fdc:sz:5066",
+    "building_name": "明安花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5066"
+    ],
+    "coordinate_group_building_names": [
+      "明安花园"
+    ],
+    "row_index": 39,
+    "site_id": "bd09:6c614f44dde21eecccbff5a2",
+    "group_id": "bd09:6c614f44dde21eecccbff5a2",
+    "x": 185894.70412081794,
+    "y": 2519734.467430548,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:172d604e87cbaf0913c82814",
+    "representative_point_bd09": [
+      113.929424,
+      22.79215
+    ],
+    "representative_point_wgs84": [
+      113.91801855163393,
+      22.789361042391445
+    ],
+    "building_id": "fdc:sz:5068",
+    "building_name": "楼村花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5068"
+    ],
+    "coordinate_group_building_names": [
+      "楼村花园"
+    ],
+    "row_index": 40,
+    "site_id": "bd09:172d604e87cbaf0913c82814",
+    "group_id": "bd09:172d604e87cbaf0913c82814",
+    "x": 183558.33523119643,
+    "y": 2523501.191905769,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:66e5fc39f5f1e7b81c33894b",
+    "representative_point_bd09": [
+      113.950641,
+      22.746449
+    ],
+    "representative_point_wgs84": [
+      113.93919007186288,
+      22.7437668253581
+    ],
+    "building_id": "fdc:sz:5071",
+    "building_name": "觀山88號院",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5071"
+    ],
+    "coordinate_group_building_names": [
+      "觀山88號院"
+    ],
+    "row_index": 41,
+    "site_id": "bd09:66e5fc39f5f1e7b81c33894b",
+    "group_id": "bd09:66e5fc39f5f1e7b81c33894b",
+    "x": 185629.03437421942,
+    "y": 2518403.7804418993,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f4e91e7e62ce87cab9cdfe44",
+    "representative_point_bd09": [
+      113.912613,
+      22.713144
+    ],
+    "representative_point_wgs84": [
+      113.90123112035005,
+      22.710095616698545
+    ],
+    "building_id": "fdc:sz:5073",
+    "building_name": "星湖明居",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5073"
+    ],
+    "coordinate_group_building_names": [
+      "星湖明居"
+    ],
+    "row_index": 42,
+    "site_id": "bd09:f4e91e7e62ce87cab9cdfe44",
+    "group_id": "bd09:f4e91e7e62ce87cab9cdfe44",
+    "x": 181649.6248747034,
+    "y": 2514753.8176710987,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:0f4c064cf422bbaaf1d70193",
+    "representative_point_bd09": [
+      113.910008,
+      22.793162
+    ],
+    "representative_point_wgs84": [
+      113.89865961667572,
+      22.790050280723925
+    ],
+    "building_id": "fdc:sz:5075",
+    "building_name": "九紫东景",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5075"
+    ],
+    "coordinate_group_building_names": [
+      "九紫东景"
+    ],
+    "row_index": 43,
+    "site_id": "bd09:0f4c064cf422bbaaf1d70193",
+    "group_id": "bd09:0f4c064cf422bbaaf1d70193",
+    "x": 181570.90020943817,
+    "y": 2523619.181002533,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3caca9c040fdcbee9d1c5861",
+    "representative_point_bd09": [
+      113.885206,
+      22.785614
+    ],
+    "representative_point_wgs84": [
+      113.87387404013927,
+      22.78226310554323
+    ],
+    "building_id": "fdc:sz:5083",
+    "building_name": "骏星名苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5083"
+    ],
+    "coordinate_group_building_names": [
+      "骏星名苑"
+    ],
+    "row_index": 44,
+    "site_id": "bd09:3caca9c040fdcbee9d1c5861",
+    "group_id": "bd09:3caca9c040fdcbee9d1c5861",
+    "x": 179006.02334387787,
+    "y": 2522809.923364806,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:c228d3b40116f24d3d012d77",
+    "representative_point_bd09": [
+      113.914554,
+      22.770608
+    ],
+    "representative_point_wgs84": [
+      113.90320123085866,
+      22.767584451014248
+    ],
+    "building_id": "fdc:sz:5085",
+    "building_name": "星海大厦",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5085"
+    ],
+    "coordinate_group_building_names": [
+      "星海大厦"
+    ],
+    "row_index": 45,
+    "site_id": "bd09:c228d3b40116f24d3d012d77",
+    "group_id": "bd09:c228d3b40116f24d3d012d77",
+    "x": 181985.3820900111,
+    "y": 2521119.940606878,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:22857c34b5b9de3e3ae1d58f",
+    "representative_point_bd09": [
+      113.901775,
+      22.73219
+    ],
+    "representative_point_wgs84": [
+      113.89042145619898,
+      22.72896579488294
+    ],
+    "building_id": "fdc:sz:5087",
+    "building_name": "新宝轩V立方",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5087"
+    ],
+    "coordinate_group_building_names": [
+      "新宝轩V立方"
+    ],
+    "row_index": 46,
+    "site_id": "bd09:22857c34b5b9de3e3ae1d58f",
+    "group_id": "bd09:22857c34b5b9de3e3ae1d58f",
+    "x": 180582.20419829764,
+    "y": 2516868.1094181994,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:6c83ef1426f84c19c859070f",
+    "representative_point_bd09": [
+      113.953189,
+      22.757669
+    ],
+    "representative_point_wgs84": [
+      113.94174782875744,
+      22.754968458153982
+    ],
+    "building_id": "fdc:sz:5088",
+    "building_name": "富安花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5088"
+    ],
+    "coordinate_group_building_names": [
+      "富安花园"
+    ],
+    "row_index": 47,
+    "site_id": "bd09:6c83ef1426f84c19c859070f",
+    "group_id": "bd09:6c83ef1426f84c19c859070f",
+    "x": 185917.55834979116,
+    "y": 2519639.573917469,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:429ca33ff5a89407c5428f14",
+    "representative_point_bd09": [
+      113.898721,
+      22.752055
+    ],
+    "representative_point_wgs84": [
+      113.88738860476779,
+      22.748791074728068
+    ],
+    "building_id": "fdc:sz:5090",
+    "building_name": "阳光雅苑小区",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5090"
+    ],
+    "coordinate_group_building_names": [
+      "阳光雅苑小区"
+    ],
+    "row_index": 48,
+    "site_id": "bd09:429ca33ff5a89407c5428f14",
+    "group_id": "bd09:429ca33ff5a89407c5428f14",
+    "x": 180316.62842787884,
+    "y": 2519071.5247248095,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:33ad0450c49ac4f7647e0d6b",
+    "representative_point_bd09": [
+      113.929129,
+      22.742383
+    ],
+    "representative_point_wgs84": [
+      113.91771095706345,
+      22.739602744796354
+    ],
+    "building_id": "fdc:sz:5169",
+    "building_name": "南太云创谷园区",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5169"
+    ],
+    "coordinate_group_building_names": [
+      "南太云创谷园区"
+    ],
+    "row_index": 49,
+    "site_id": "bd09:33ad0450c49ac4f7647e0d6b",
+    "group_id": "bd09:33ad0450c49ac4f7647e0d6b",
+    "x": 183411.84566728247,
+    "y": 2517988.1599570415,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:97fe2858d1761089a357761f",
+    "representative_point_bd09": [
+      113.941749,
+      22.754216
+    ],
+    "representative_point_wgs84": [
+      113.93031335369061,
+      22.751543394048515
+    ],
+    "building_id": "fdc:sz:5172",
+    "building_name": "华强ideapark",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5172"
+    ],
+    "coordinate_group_building_names": [
+      "华强ideapark"
+    ],
+    "row_index": 50,
+    "site_id": "bd09:97fe2858d1761089a357761f",
+    "group_id": "bd09:97fe2858d1761089a357761f",
+    "x": 184734.57449159736,
+    "y": 2519284.377635589,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:4425758e5e911ed92b8a5dde",
+    "representative_point_bd09": [
+      113.901576,
+      22.788981
+    ],
+    "representative_point_wgs84": [
+      113.89024748288254,
+      22.78574196562993
+    ],
+    "building_id": "fdc:sz:5175",
+    "building_name": "长春花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5175"
+    ],
+    "coordinate_group_building_names": [
+      "长春花园"
+    ],
+    "row_index": 51,
+    "site_id": "bd09:4425758e5e911ed92b8a5dde",
+    "group_id": "bd09:4425758e5e911ed92b8a5dde",
+    "x": 180696.5439285417,
+    "y": 2523159.933766547,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:b533ccb959b6d387c9a6741f",
+    "representative_point_bd09": [
+      113.912406,
+      22.77869
+    ],
+    "representative_point_wgs84": [
+      113.90105940092218,
+      22.775626028043593
+    ],
+    "building_id": "fdc:sz:5177",
+    "building_name": "璟悦轩小巨蛋",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5177"
+    ],
+    "coordinate_group_building_names": [
+      "璟悦轩小巨蛋"
+    ],
+    "row_index": 52,
+    "site_id": "bd09:b533ccb959b6d387c9a6741f",
+    "group_id": "bd09:b533ccb959b6d387c9a6741f",
+    "x": 181783.95658526506,
+    "y": 2522015.6439005854,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:a7bef7f74910f52884cbca07",
+    "representative_point_bd09": [
+      113.946816,
+      22.764952
+    ],
+    "representative_point_wgs84": [
+      113.9353818956804,
+      22.762281167990604
+    ],
+    "building_id": "fdc:sz:5198",
+    "building_name": "星河天地公馆",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5198"
+    ],
+    "coordinate_group_building_names": [
+      "星河天地公馆"
+    ],
+    "row_index": 53,
+    "site_id": "bd09:a7bef7f74910f52884cbca07",
+    "group_id": "bd09:a7bef7f74910f52884cbca07",
+    "x": 185280.12042467558,
+    "y": 2520463.4155078414,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f9855a6fdbc0a720c62b1697",
+    "representative_point_bd09": [
+      113.935836,
+      22.773371
+    ],
+    "representative_point_wgs84": [
+      113.92442162466308,
+      22.770659877823686
+    ],
+    "building_id": "fdc:sz:5207",
+    "building_name": "乐府花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5207"
+    ],
+    "coordinate_group_building_names": [
+      "乐府花园"
+    ],
+    "row_index": 54,
+    "site_id": "bd09:f9855a6fdbc0a720c62b1697",
+    "group_id": "bd09:f9855a6fdbc0a720c62b1697",
+    "x": 184173.1025055219,
+    "y": 2521415.2254885347,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:82c2022511627885f3b59ce3",
+    "representative_point_bd09": [
+      113.900001,
+      22.753831
+    ],
+    "representative_point_wgs84": [
+      113.8886690453386,
+      22.750581885291453
+    ],
+    "building_id": "fdc:sz:5253",
+    "building_name": "圳发云府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5253"
+    ],
+    "coordinate_group_building_names": [
+      "圳发云府"
+    ],
+    "row_index": 55,
+    "site_id": "bd09:82c2022511627885f3b59ce3",
+    "group_id": "bd09:82c2022511627885f3b59ce3",
+    "x": 180452.39973764826,
+    "y": 2519267.200356768,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:fa5cde4de3b3327dc8199db5",
+    "representative_point_bd09": [
+      113.899928,
+      22.780098
+    ],
+    "representative_point_wgs84": [
+      113.88860586178788,
+      22.776841862528073
+    ],
+    "building_id": "fdc:sz:5254",
+    "building_name": "天汇时代花园二期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5254"
+    ],
+    "coordinate_group_building_names": [
+      "天汇时代花园二期"
+    ],
+    "row_index": 56,
+    "site_id": "bd09:fa5cde4de3b3327dc8199db5",
+    "group_id": "bd09:fa5cde4de3b3327dc8199db5",
+    "x": 180507.10999534297,
+    "y": 2522177.2474542456,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3a758da5cd50f045b07afe46",
+    "representative_point_bd09": [
+      113.880226,
+      22.780878
+    ],
+    "representative_point_wgs84": [
+      113.86888283709504,
+      22.7775406531111
+    ],
+    "building_id": "fdc:sz:5261",
+    "building_name": "华润公园九里花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5261"
+    ],
+    "coordinate_group_building_names": [
+      "华润公园九里花园"
+    ],
+    "row_index": 57,
+    "site_id": "bd09:3a758da5cd50f045b07afe46",
+    "group_id": "bd09:3a758da5cd50f045b07afe46",
+    "x": 178482.07765662076,
+    "y": 2522297.4683053326,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:38c7a7968bfe1cf2914c7ed0",
+    "representative_point_bd09": [
+      113.948686,
+      22.769376
+    ],
+    "representative_point_wgs84": [
+      113.93725233082166,
+      22.76669911635614
+    ],
+    "building_id": "fdc:sz:5262",
+    "building_name": "绿地新都会",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5262"
+    ],
+    "coordinate_group_building_names": [
+      "绿地新都会"
+    ],
+    "row_index": 58,
+    "site_id": "bd09:38c7a7968bfe1cf2914c7ed0",
+    "group_id": "bd09:38c7a7968bfe1cf2914c7ed0",
+    "x": 185482.46882855316,
+    "y": 2520948.979305464,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:d0ac7bc69f46d8dddb238757",
+    "representative_point_bd09": [
+      113.938345,
+      22.751989
+    ],
+    "representative_point_wgs84": [
+      113.92691334504225,
+      22.749300548493103
+    ],
+    "building_id": "fdc:sz:5288",
+    "building_name": "金融街华发·融御花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5288"
+    ],
+    "coordinate_group_building_names": [
+      "金融街华发·融御花园"
+    ],
+    "row_index": 59,
+    "site_id": "bd09:d0ac7bc69f46d8dddb238757",
+    "group_id": "bd09:d0ac7bc69f46d8dddb238757",
+    "x": 184379.98792222235,
+    "y": 2519043.1020213543,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:0baa7544b1c3547e29f7f086",
+    "representative_point_bd09": [
+      113.948637,
+      22.748138
+    ],
+    "representative_point_wgs84": [
+      113.93718853547716,
+      22.745464724887647
+    ],
+    "building_id": "fdc:sz:5291",
+    "building_name": "中海寰宇时代花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5291"
+    ],
+    "coordinate_group_building_names": [
+      "中海寰宇时代花园"
+    ],
+    "row_index": 60,
+    "site_id": "bd09:0baa7544b1c3547e29f7f086",
+    "group_id": "bd09:0baa7544b1c3547e29f7f086",
+    "x": 185427.21365585644,
+    "y": 2518596.175183103,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:595e38c6282723b7fe752205",
+    "representative_point_bd09": [
+      113.997609,
+      22.739211
+    ],
+    "representative_point_wgs84": [
+      113.98619062552528,
+      22.735776821997582
+    ],
+    "building_id": "fdc:sz:5317",
+    "building_name": "富民广场",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5317"
+    ],
+    "coordinate_group_building_names": [
+      "富民广场"
+    ],
+    "row_index": 61,
+    "site_id": "bd09:595e38c6282723b7fe752205",
+    "group_id": "bd09:595e38c6282723b7fe752205",
+    "x": 190441.53741439543,
+    "y": 2517419.36001738,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:fad3c797aa0e810ff96c2d1b",
+    "representative_point_bd09": [
+      113.998566,
+      22.743612
+    ],
+    "representative_point_wgs84": [
+      113.98715083062852,
+      22.740167243420597
+    ],
+    "building_id": "fdc:sz:5320",
+    "building_name": "富民花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5320"
+    ],
+    "coordinate_group_building_names": [
+      "富民花园"
+    ],
+    "row_index": 62,
+    "site_id": "bd09:fad3c797aa0e810ff96c2d1b",
+    "group_id": "bd09:fad3c797aa0e810ff96c2d1b",
+    "x": 190550.12426149874,
+    "y": 2517903.829186929,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:24a061c06f4074e632099095",
+    "representative_point_bd09": [
+      113.906789,
+      22.79189
+    ],
+    "representative_point_wgs84": [
+      113.89544920033607,
+      22.788725839391084
+    ],
+    "building_id": "fdc:sz:5321",
+    "building_name": "百晟上府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5321"
+    ],
+    "coordinate_group_building_names": [
+      "百晟上府"
+    ],
+    "row_index": 63,
+    "site_id": "bd09:24a061c06f4074e632099095",
+    "group_id": "bd09:24a061c06f4074e632099095",
+    "x": 181237.96113443538,
+    "y": 2523479.3443925614,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:c52af408fc9be2dfa9ce4eea",
+    "representative_point_bd09": [
+      113.963487,
+      22.745318
+    ],
+    "representative_point_wgs84": [
+      113.95204168125949,
+      22.742493124476788
+    ],
+    "building_id": "fdc:sz:5322",
+    "building_name": "华强科技生态园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5322"
+    ],
+    "coordinate_group_building_names": [
+      "华强科技生态园"
+    ],
+    "row_index": 64,
+    "site_id": "bd09:c52af408fc9be2dfa9ce4eea",
+    "group_id": "bd09:c52af408fc9be2dfa9ce4eea",
+    "x": 186946.97860840132,
+    "y": 2518235.3970628018,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:b99c6e80cf68b7926c8fbae7",
+    "representative_point_bd09": [
+      113.871286,
+      22.786982
+    ],
+    "representative_point_wgs84": [
+      113.85990348389863,
+      22.783714187694915
+    ],
+    "building_id": "fdc:sz:5345",
+    "building_name": "金地明峯府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5345"
+    ],
+    "coordinate_group_building_names": [
+      "金地明峯府"
+    ],
+    "row_index": 65,
+    "site_id": "bd09:b99c6e80cf68b7926c8fbae7",
+    "group_id": "bd09:b99c6e80cf68b7926c8fbae7",
+    "x": 177573.91721866105,
+    "y": 2523001.1513897167,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:c0acd1bfdd89d14a67a4515d",
+    "representative_point_bd09": [
+      113.901252,
+      22.781613
+    ],
+    "representative_point_wgs84": [
+      113.88992787501248,
+      22.778372906071002
+    ],
+    "building_id": "fdc:sz:5350",
+    "building_name": "天汇城一期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5350"
+    ],
+    "coordinate_group_building_names": [
+      "天汇城一期"
+    ],
+    "row_index": 66,
+    "site_id": "bd09:c0acd1bfdd89d14a67a4515d",
+    "group_id": "bd09:c0acd1bfdd89d14a67a4515d",
+    "x": 180646.52365057112,
+    "y": 2522344.046759597,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:a2a0bb184061e15d26379077",
+    "representative_point_bd09": [
+      113.941521,
+      22.785391
+    ],
+    "representative_point_wgs84": [
+      113.93009273487166,
+      22.782709390943094
+    ],
+    "building_id": "fdc:sz:5372",
+    "building_name": "玺云著花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5372"
+    ],
+    "coordinate_group_building_names": [
+      "玺云著花园"
+    ],
+    "row_index": 67,
+    "site_id": "bd09:a2a0bb184061e15d26379077",
+    "group_id": "bd09:a2a0bb184061e15d26379077",
+    "x": 184783.57722239732,
+    "y": 2522738.3083757237,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:d5e454931e9b34fef6717d8b",
+    "representative_point_bd09": [
+      113.911836,
+      22.768123
+    ],
+    "representative_point_wgs84": [
+      113.90049017123705,
+      22.76505222743808
+    ],
+    "building_id": "fdc:sz:5374",
+    "building_name": "兆邦基·端慧苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5374"
+    ],
+    "coordinate_group_building_names": [
+      "兆邦基·端慧苑"
+    ],
+    "row_index": 68,
+    "site_id": "bd09:d5e454931e9b34fef6717d8b",
+    "group_id": "bd09:d5e454931e9b34fef6717d8b",
+    "x": 181700.90820896352,
+    "y": 2520845.1785826967,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:07e527e0c6dc3db87dc161ea",
+    "representative_point_bd09": [
+      113.937836,
+      22.743275
+    ],
+    "representative_point_wgs84": [
+      113.92639710723678,
+      22.740584116168876
+    ],
+    "building_id": "fdc:sz:5381",
+    "building_name": "科裕新村",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5381"
+    ],
+    "coordinate_group_building_names": [
+      "科裕新村"
+    ],
+    "row_index": 69,
+    "site_id": "bd09:07e527e0c6dc3db87dc161ea",
+    "group_id": "bd09:07e527e0c6dc3db87dc161ea",
+    "x": 184306.88014109922,
+    "y": 2518078.347500582,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f8ecbe58cedb62214b05174c",
+    "representative_point_bd09": [
+      113.939461,
+      22.772124
+    ],
+    "representative_point_wgs84": [
+      113.9280390378396,
+      22.769438254483067
+    ],
+    "building_id": "fdc:sz:5382",
+    "building_name": "金茂公园里",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5382"
+    ],
+    "coordinate_group_building_names": [
+      "金茂公园里"
+    ],
+    "row_index": 70,
+    "site_id": "bd09:f8ecbe58cedb62214b05174c",
+    "group_id": "bd09:f8ecbe58cedb62214b05174c",
+    "x": 184542.0091659004,
+    "y": 2521272.1330611585,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3e90a4c19bac43e6cf2f13b8",
+    "representative_point_bd09": [
+      113.940541,
+      22.77129
+    ],
+    "representative_point_wgs84": [
+      113.92911699814148,
+      22.768609651461063
+    ],
+    "building_id": "fdc:sz:5383",
+    "building_name": "民轩.揽翠台",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5383"
+    ],
+    "coordinate_group_building_names": [
+      "民轩.揽翠台"
+    ],
+    "row_index": 71,
+    "site_id": "bd09:3e90a4c19bac43e6cf2f13b8",
+    "group_id": "bd09:3e90a4c19bac43e6cf2f13b8",
+    "x": 184650.87271008966,
+    "y": 2521178.0162697467,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:fc9a2109963c41bc68110019",
+    "representative_point_bd09": [
+      113.947253,
+      22.771508
+    ],
+    "representative_point_wgs84": [
+      113.93582076086486,
+      22.768834713958817
+    ],
+    "building_id": "fdc:sz:5388",
+    "building_name": "佳兆业云峰汇",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5388"
+    ],
+    "coordinate_group_building_names": [
+      "佳兆业云峰汇"
+    ],
+    "row_index": 72,
+    "site_id": "bd09:fc9a2109963c41bc68110019",
+    "group_id": "bd09:fc9a2109963c41bc68110019",
+    "x": 185340.26261632895,
+    "y": 2521188.667754664,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:b4f6db3446e700a11cc3b27b",
+    "representative_point_bd09": [
+      113.900738,
+      22.77212
+    ],
+    "representative_point_wgs84": [
+      113.88941551923897,
+      22.768876525288885
+    ],
+    "building_id": "fdc:sz:5433",
+    "building_name": "深业云筑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5433"
+    ],
+    "coordinate_group_building_names": [
+      "深业云筑"
+    ],
+    "row_index": 73,
+    "site_id": "bd09:b4f6db3446e700a11cc3b27b",
+    "group_id": "bd09:b4f6db3446e700a11cc3b27b",
+    "x": 180571.7401289477,
+    "y": 2521292.844696657,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:dbdafc76e1ccb60fbb956138",
+    "representative_point_bd09": [
+      113.919262,
+      22.727439
+    ],
+    "representative_point_wgs84": [
+      113.90786265066147,
+      22.72450480840648
+    ],
+    "building_id": "fdc:sz:5449",
+    "building_name": "勤诚达正大城乐园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5449"
+    ],
+    "coordinate_group_building_names": [
+      "勤诚达正大城乐园"
+    ],
+    "row_index": 74,
+    "site_id": "bd09:dbdafc76e1ccb60fbb956138",
+    "group_id": "bd09:dbdafc76e1ccb60fbb956138",
+    "x": 182364.68987183244,
+    "y": 2516336.2625942174,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:36564bac556b290bb52df08a",
+    "representative_point_bd09": [
+      113.942606,
+      22.77237
+    ],
+    "representative_point_wgs84": [
+      113.93117895547287,
+      22.769696171919115
+    ],
+    "building_id": "fdc:sz:5450",
+    "building_name": "万科光年四季",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5450"
+    ],
+    "coordinate_group_building_names": [
+      "万科光年四季"
+    ],
+    "row_index": 75,
+    "site_id": "bd09:36564bac556b290bb52df08a",
+    "group_id": "bd09:36564bac556b290bb52df08a",
+    "x": 184865.25622833736,
+    "y": 2521294.0141648953,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:d8556dc105ad2f6bc1edd0d6",
+    "representative_point_bd09": [
+      113.938246,
+      22.754338
+    ],
+    "representative_point_wgs84": [
+      113.92681662703087,
+      22.75164864232498
+    ],
+    "building_id": "fdc:sz:5455",
+    "building_name": "乐府广场",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5455"
+    ],
+    "coordinate_group_building_names": [
+      "乐府广场"
+    ],
+    "row_index": 76,
+    "site_id": "bd09:d8556dc105ad2f6bc1edd0d6",
+    "group_id": "bd09:d8556dc105ad2f6bc1edd0d6",
+    "x": 184375.45004574617,
+    "y": 2519303.4975575884,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:fc8ec062ac44eb86f7b73782",
+    "representative_point_bd09": [
+      113.945392,
+      22.760767
+    ],
+    "representative_point_wgs84": [
+      113.93395676969136,
+      22.758098493579308
+    ],
+    "building_id": "fdc:sz:5456",
+    "building_name": "万悦山办公楼",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5456",
+      "fdc:sz:6796",
+      "fdc:sz:6802"
+    ],
+    "coordinate_group_building_names": [
+      "万悦山办公楼",
+      "宏发万悦山二期",
+      "宏发万悦山一期"
+    ],
+    "row_index": 77,
+    "site_id": "bd09:fc8ec062ac44eb86f7b73782",
+    "group_id": "bd09:fc8ec062ac44eb86f7b73782",
+    "x": 185124.06459122285,
+    "y": 2520002.97511139,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:589ecb64d82dfd018dcdc4bc",
+    "representative_point_bd09": [
+      113.902722,
+      22.779787
+    ],
+    "representative_point_wgs84": [
+      113.89139641410041,
+      22.776567353109545
+    ],
+    "building_id": "fdc:sz:5458",
+    "building_name": "天汇城二期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5458"
+    ],
+    "coordinate_group_building_names": [
+      "天汇城二期"
+    ],
+    "row_index": 78,
+    "site_id": "bd09:589ecb64d82dfd018dcdc4bc",
+    "group_id": "bd09:589ecb64d82dfd018dcdc4bc",
+    "x": 180793.216123375,
+    "y": 2522140.7969540195,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:d1966425cbbb4e3343426db5",
+    "representative_point_bd09": [
+      113.941542,
+      22.768222
+    ],
+    "representative_point_wgs84": [
+      113.93011556426028,
+      22.76554625501867
+    ],
+    "building_id": "fdc:sz:5469",
+    "building_name": "金地峰境瑞府二期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5469"
+    ],
+    "coordinate_group_building_names": [
+      "金地峰境瑞府二期"
+    ],
+    "row_index": 79,
+    "site_id": "bd09:d1966425cbbb4e3343426db5",
+    "group_id": "bd09:d1966425cbbb4e3343426db5",
+    "x": 184746.43955411064,
+    "y": 2520836.4354414004,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:42da2c1cb8bf1cf773653cca",
+    "representative_point_bd09": [
+      113.955617,
+      22.736664
+    ],
+    "representative_point_wgs84": [
+      113.94415732700544,
+      22.733943959381694
+    ],
+    "building_id": "fdc:sz:5481",
+    "building_name": "中海观园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5481"
+    ],
+    "coordinate_group_building_names": [
+      "中海观园"
+    ],
+    "row_index": 80,
+    "site_id": "bd09:42da2c1cb8bf1cf773653cca",
+    "group_id": "bd09:42da2c1cb8bf1cf773653cca",
+    "x": 186117.09474353353,
+    "y": 2517304.7897430896,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:6c17129e53e0d5909b0f62a0",
+    "representative_point_bd09": [
+      113.943042,
+      22.757202
+    ],
+    "representative_point_wgs84": [
+      113.93160696377656,
+      22.75453225869648
+    ],
+    "building_id": "fdc:sz:5497",
+    "building_name": "电建地产洺悦府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5497"
+    ],
+    "coordinate_group_building_names": [
+      "电建地产洺悦府"
+    ],
+    "row_index": 81,
+    "site_id": "bd09:6c17129e53e0d5909b0f62a0",
+    "group_id": "bd09:6c17129e53e0d5909b0f62a0",
+    "x": 184874.3879651496,
+    "y": 2519612.8120619347,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:feb8c70f2f5f24ad97ba23de",
+    "representative_point_bd09": [
+      113.943695,
+      22.76862
+    ],
+    "representative_point_wgs84": [
+      113.93226565427379,
+      22.765949124523193
+    ],
+    "building_id": "fdc:sz:5498",
+    "building_name": "星河天地华邸",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5498"
+    ],
+    "coordinate_group_building_names": [
+      "星河天地华邸"
+    ],
+    "row_index": 82,
+    "site_id": "bd09:feb8c70f2f5f24ad97ba23de",
+    "group_id": "bd09:feb8c70f2f5f24ad97ba23de",
+    "x": 184968.3120217726,
+    "y": 2520876.4929975644,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:4634dab66b0229de1b279ee6",
+    "representative_point_bd09": [
+      113.967208,
+      22.799769
+    ],
+    "representative_point_wgs84": [
+      113.95577105278151,
+      22.79686416168713
+    ],
+    "building_id": "fdc:sz:5499",
+    "building_name": "中信凯旋君庭",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5499"
+    ],
+    "coordinate_group_building_names": [
+      "中信凯旋君庭"
+    ],
+    "row_index": 83,
+    "site_id": "bd09:4634dab66b0229de1b279ee6",
+    "group_id": "bd09:4634dab66b0229de1b279ee6",
+    "x": 187454.28042580973,
+    "y": 2524252.1900048805,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:c15504dff7fdba24487468e8",
+    "representative_point_bd09": [
+      113.963499,
+      22.793377
+    ],
+    "representative_point_wgs84": [
+      113.95206325870014,
+      22.790538957333823
+    ],
+    "building_id": "fdc:sz:5500",
+    "building_name": "云科府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5500"
+    ],
+    "coordinate_group_building_names": [
+      "云科府"
+    ],
+    "row_index": 84,
+    "site_id": "bd09:c15504dff7fdba24487468e8",
+    "group_id": "bd09:c15504dff7fdba24487468e8",
+    "x": 187058.89639409073,
+    "y": 2523559.165714968,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:c3cb32c0cc7aae1f4cd73cd2",
+    "representative_point_bd09": [
+      113.953687,
+      22.733978
+    ],
+    "representative_point_wgs84": [
+      113.94222467994734,
+      22.73127604761669
+    ],
+    "building_id": "fdc:sz:5501",
+    "building_name": "观月台",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5501"
+    ],
+    "coordinate_group_building_names": [
+      "观月台"
+    ],
+    "row_index": 85,
+    "site_id": "bd09:c3cb32c0cc7aae1f4cd73cd2",
+    "group_id": "bd09:c3cb32c0cc7aae1f4cd73cd2",
+    "x": 185912.34595782933,
+    "y": 2517013.2650397276,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:aa844871bb52e3deabdb720f",
+    "representative_point_bd09": [
+      113.912999,
+      22.753503
+    ],
+    "representative_point_wgs84": [
+      113.90164042544365,
+      22.75045510718452
+    ],
+    "building_id": "fdc:sz:5529",
+    "building_name": "松茂御城",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5529"
+    ],
+    "coordinate_group_building_names": [
+      "松茂御城"
+    ],
+    "row_index": 86,
+    "site_id": "bd09:aa844871bb52e3deabdb720f",
+    "group_id": "bd09:aa844871bb52e3deabdb720f",
+    "x": 181785.2430220183,
+    "y": 2519225.186618079,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:63540182d2adb9730cd90eeb",
+    "representative_point_bd09": [
+      113.936553,
+      22.732727
+    ],
+    "representative_point_wgs84": [
+      113.92510774414902,
+      22.730027899059053
+    ],
+    "building_id": "fdc:sz:5537",
+    "building_name": "深铁瑞城",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5537"
+    ],
+    "coordinate_group_building_names": [
+      "深铁瑞城"
+    ],
+    "row_index": 87,
+    "site_id": "bd09:63540182d2adb9730cd90eeb",
+    "group_id": "bd09:63540182d2adb9730cd90eeb",
+    "x": 184150.07374522724,
+    "y": 2516911.3786570234,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:4d56805a5c556bb7599159be",
+    "representative_point_bd09": [
+      113.949938,
+      22.803128
+    ],
+    "representative_point_wgs84": [
+      113.93848600271049,
+      22.80043139638179
+    ],
+    "building_id": "fdc:sz:5555",
+    "building_name": "瑞丰苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5555"
+    ],
+    "coordinate_group_building_names": [
+      "瑞丰苑"
+    ],
+    "row_index": 88,
+    "site_id": "bd09:4d56805a5c556bb7599159be",
+    "group_id": "bd09:4d56805a5c556bb7599159be",
+    "x": 185686.659533569,
+    "y": 2524684.166428264,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:e2db1bdbc98637423c380444",
+    "representative_point_bd09": [
+      113.955816,
+      22.756707
+    ],
+    "representative_point_wgs84": [
+      113.94437468915237,
+      22.75398276759245
+    ],
+    "building_id": "fdc:sz:5560",
+    "building_name": "电建洺悦鹏著花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5560"
+    ],
+    "coordinate_group_building_names": [
+      "电建洺悦鹏著花园"
+    ],
+    "row_index": 89,
+    "site_id": "bd09:e2db1bdbc98637423c380444",
+    "group_id": "bd09:e2db1bdbc98637423c380444",
+    "x": 186185.26232898503,
+    "y": 2519524.775639683,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:1fb5fe0e956bdea45f48c528",
+    "representative_point_bd09": [
+      113.955989,
+      22.740931
+    ],
+    "representative_point_wgs84": [
+      113.9445332535514,
+      22.738206702910208
+    ],
+    "building_id": "fdc:sz:5568",
+    "building_name": "润晖府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5568"
+    ],
+    "coordinate_group_building_names": [
+      "润晖府"
+    ],
+    "row_index": 90,
+    "site_id": "bd09:1fb5fe0e956bdea45f48c528",
+    "group_id": "bd09:1fb5fe0e956bdea45f48c528",
+    "x": 186165.47876588162,
+    "y": 2517776.3354594917,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:d1d449a4fe5f570048e1883d",
+    "representative_point_bd09": [
+      113.945646,
+      22.765978
+    ],
+    "representative_point_wgs84": [
+      113.93421343944286,
+      22.763308359785302
+    ],
+    "building_id": "fdc:sz:5579",
+    "building_name": "星河天地华府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5579"
+    ],
+    "coordinate_group_building_names": [
+      "星河天地华府"
+    ],
+    "row_index": 91,
+    "site_id": "bd09:d1d449a4fe5f570048e1883d",
+    "group_id": "bd09:d1d449a4fe5f570048e1883d",
+    "x": 185162.40417705307,
+    "y": 2520579.724654754,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:ebd7f319a8b5c06e7c7ebaea",
+    "representative_point_bd09": [
+      113.941182,
+      22.7681
+    ],
+    "representative_point_wgs84": [
+      113.9297560925018,
+      22.765423021796494
+    ],
+    "building_id": "fdc:sz:5580",
+    "building_name": "金地峰境瑞府一期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:5580"
+    ],
+    "coordinate_group_building_names": [
+      "金地峰境瑞府一期"
+    ],
+    "row_index": 92,
+    "site_id": "bd09:ebd7f319a8b5c06e7c7ebaea",
+    "group_id": "bd09:ebd7f319a8b5c06e7c7ebaea",
+    "x": 184709.21621075983,
+    "y": 2520823.5468125404,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3017760cf36057835f1f10c5",
+    "representative_point_bd09": [
+      113.914791,
+      22.784733
+    ],
+    "representative_point_wgs84": [
+      113.90343540202244,
+      22.781708752035563
+    ],
+    "building_id": "fdc:sz:6743",
+    "building_name": "远恒佳教师公寓",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6743"
+    ],
+    "coordinate_group_building_names": [
+      "远恒佳教师公寓"
+    ],
+    "row_index": 93,
+    "site_id": "bd09:3017760cf36057835f1f10c5",
+    "group_id": "bd09:3017760cf36057835f1f10c5",
+    "x": 182042.22280597396,
+    "y": 2522684.5594875664,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f9598b5acd731807a2218541",
+    "representative_point_bd09": [
+      113.904528,
+      22.779609
+    ],
+    "representative_point_wgs84": [
+      113.89319947240611,
+      22.77641537807284
+    ],
+    "building_id": "fdc:sz:6744",
+    "building_name": "红花丽苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6744"
+    ],
+    "coordinate_group_building_names": [
+      "红花丽苑"
+    ],
+    "row_index": 94,
+    "site_id": "bd09:f9598b5acd731807a2218541",
+    "group_id": "bd09:f9598b5acd731807a2218541",
+    "x": 180978.1372078663,
+    "y": 2522120.062060886,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:8cab253d5fed9d8559ed93a0",
+    "representative_point_bd09": [
+      113.898433,
+      22.786613
+    ],
+    "representative_point_wgs84": [
+      113.88710926050942,
+      22.783336835178936
+    ],
+    "building_id": "fdc:sz:6745",
+    "building_name": "天鸿大厦",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6745"
+    ],
+    "coordinate_group_building_names": [
+      "天鸿大厦"
+    ],
+    "row_index": 95,
+    "site_id": "bd09:8cab253d5fed9d8559ed93a0",
+    "group_id": "bd09:8cab253d5fed9d8559ed93a0",
+    "x": 180368.48062226817,
+    "y": 2522900.2047425346,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:401deb6dd6eca7c7dc0fd8b6",
+    "representative_point_bd09": [
+      113.911521,
+      22.754028
+    ],
+    "representative_point_wgs84": [
+      113.9001669327892,
+      22.750954200981006
+    ],
+    "building_id": "fdc:sz:6746",
+    "building_name": "吉祥名苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6746"
+    ],
+    "coordinate_group_building_names": [
+      "吉祥名苑"
+    ],
+    "row_index": 96,
+    "site_id": "bd09:401deb6dd6eca7c7dc0fd8b6",
+    "group_id": "bd09:401deb6dd6eca7c7dc0fd8b6",
+    "x": 181634.96309373534,
+    "y": 2519283.662346957,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:cb9a3b9e1bf2e0414e60de6d",
+    "representative_point_bd09": [
+      113.916863,
+      22.782859
+    ],
+    "representative_point_wgs84": [
+      113.90550208341958,
+      22.779872315973694
+    ],
+    "building_id": "fdc:sz:6747",
+    "building_name": "明景园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6747"
+    ],
+    "coordinate_group_building_names": [
+      "明景园"
+    ],
+    "row_index": 97,
+    "site_id": "bd09:cb9a3b9e1bf2e0414e60de6d",
+    "group_id": "bd09:cb9a3b9e1bf2e0414e60de6d",
+    "x": 182250.3170170724,
+    "y": 2522476.6160773733,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:48709044f52380d98ad2819d",
+    "representative_point_bd09": [
+      113.917811,
+      22.782536
+    ],
+    "representative_point_wgs84": [
+      113.90644731292717,
+      22.77956621434319
+    ],
+    "building_id": "fdc:sz:6748",
+    "building_name": "伟业轩大厦",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6748"
+    ],
+    "coordinate_group_building_names": [
+      "伟业轩大厦"
+    ],
+    "row_index": 98,
+    "site_id": "bd09:48709044f52380d98ad2819d",
+    "group_id": "bd09:48709044f52380d98ad2819d",
+    "x": 182346.7319350125,
+    "y": 2522440.664057461,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:61ad087040de87691282fac6",
+    "representative_point_bd09": [
+      113.888871,
+      22.785799
+    ],
+    "representative_point_wgs84": [
+      113.87754521695653,
+      22.782453668850437
+    ],
+    "building_id": "fdc:sz:6749",
+    "building_name": "富锦豪苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6749"
+    ],
+    "coordinate_group_building_names": [
+      "富锦豪苑"
+    ],
+    "row_index": 99,
+    "site_id": "bd09:61ad087040de87691282fac6",
+    "group_id": "bd09:61ad087040de87691282fac6",
+    "x": 179383.69310330146,
+    "y": 2522823.0669600554,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:ba04cfde8b24bbaae93eabbc",
+    "representative_point_bd09": [
+      113.904779,
+      22.791652
+    ],
+    "representative_point_wgs84": [
+      113.89344338556975,
+      22.788456895912972
+    ],
+    "building_id": "fdc:sz:6750",
+    "building_name": "潤興樓",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6750"
+    ],
+    "coordinate_group_building_names": [
+      "潤興樓"
+    ],
+    "row_index": 100,
+    "site_id": "bd09:ba04cfde8b24bbaae93eabbc",
+    "group_id": "bd09:ba04cfde8b24bbaae93eabbc",
+    "x": 181031.2439047906,
+    "y": 2523453.8734046137,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:ed3d804f5f373d8b834b6d47",
+    "representative_point_bd09": [
+      113.911502,
+      22.787678
+    ],
+    "representative_point_wgs84": [
+      113.90015392648262,
+      22.7845945905729
+    ],
+    "building_id": "fdc:sz:6751",
+    "building_name": "御山公馆",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6751"
+    ],
+    "coordinate_group_building_names": [
+      "御山公馆"
+    ],
+    "row_index": 101,
+    "site_id": "bd09:ed3d804f5f373d8b834b6d47",
+    "group_id": "bd09:ed3d804f5f373d8b834b6d47",
+    "x": 181711.7528990747,
+    "y": 2523011.408989164,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:e826dba68951027721d38a95",
+    "representative_point_bd09": [
+      113.875109,
+      22.786871
+    ],
+    "representative_point_wgs84": [
+      113.8637439602823,
+      22.783565028057485
+    ],
+    "building_id": "fdc:sz:6752",
+    "building_name": "福庄花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6752"
+    ],
+    "coordinate_group_building_names": [
+      "福庄花园"
+    ],
+    "row_index": 102,
+    "site_id": "bd09:e826dba68951027721d38a95",
+    "group_id": "bd09:e826dba68951027721d38a95",
+    "x": 177968.18566817802,
+    "y": 2522976.2439067233,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:deec6b4625e226a9174768a4",
+    "representative_point_bd09": [
+      113.907828,
+      22.790576
+    ],
+    "representative_point_wgs84": [
+      113.89648696595862,
+      22.7874292137961
+    ],
+    "building_id": "fdc:sz:6753",
+    "building_name": "红花公馆",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6753"
+    ],
+    "coordinate_group_building_names": [
+      "红花公馆"
+    ],
+    "row_index": 103,
+    "site_id": "bd09:deec6b4625e226a9174768a4",
+    "group_id": "bd09:deec6b4625e226a9174768a4",
+    "x": 181341.570546525,
+    "y": 2523333.4239710853,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:633c0bf93be1987a4e7badfd",
+    "representative_point_bd09": [
+      113.912278,
+      22.744789
+    ],
+    "representative_point_wgs84": [
+      113.90091321394847,
+      22.74172935940102
+    ],
+    "building_id": "fdc:sz:6754",
+    "building_name": "龙晟苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6754"
+    ],
+    "coordinate_group_building_names": [
+      "龙晟苑"
+    ],
+    "row_index": 104,
+    "site_id": "bd09:633c0bf93be1987a4e7badfd",
+    "group_id": "bd09:633c0bf93be1987a4e7badfd",
+    "x": 181690.2624777769,
+    "y": 2518259.8465332626,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:78b7ade9c92a1a77ce6dfb98",
+    "representative_point_bd09": [
+      113.90796,
+      22.780137
+    ],
+    "representative_point_wgs84": [
+      113.89662430450348,
+      22.776996874280734
+    ],
+    "building_id": "fdc:sz:6755",
+    "building_name": "德辉阁",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6755"
+    ],
+    "coordinate_group_building_names": [
+      "德辉阁"
+    ],
+    "row_index": 105,
+    "site_id": "bd09:78b7ade9c92a1a77ce6dfb98",
+    "group_id": "bd09:78b7ade9c92a1a77ce6dfb98",
+    "x": 181331.41135067743,
+    "y": 2522177.1075062035,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3ace463d7aba0812489a8b02",
+    "representative_point_bd09": [
+      113.907104,
+      22.791087
+    ],
+    "representative_point_wgs84": [
+      113.89576417176337,
+      22.7879282611109
+    ],
+    "building_id": "fdc:sz:6756",
+    "building_name": "永盛大厦",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6756"
+    ],
+    "coordinate_group_building_names": [
+      "永盛大厦"
+    ],
+    "row_index": 106,
+    "site_id": "bd09:3ace463d7aba0812489a8b02",
+    "group_id": "bd09:3ace463d7aba0812489a8b02",
+    "x": 181268.46684611263,
+    "y": 2523390.283837256,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:6ee17165747c8be58d8a9371",
+    "representative_point_bd09": [
+      113.893811,
+      22.791429
+    ],
+    "representative_point_wgs84": [
+      113.88248507095363,
+      22.7881075123006
+    ],
+    "building_id": "fdc:sz:6757",
+    "building_name": "供销楼",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6757"
+    ],
+    "coordinate_group_building_names": [
+      "供销楼"
+    ],
+    "row_index": 107,
+    "site_id": "bd09:6ee17165747c8be58d8a9371",
+    "group_id": "bd09:6ee17165747c8be58d8a9371",
+    "x": 179904.49002168071,
+    "y": 2523438.868444339,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3e67a985a22be80d23dcabc2",
+    "representative_point_bd09": [
+      113.916628,
+      22.783078
+    ],
+    "representative_point_wgs84": [
+      113.90526770357096,
+      22.78008706000124
+    ],
+    "building_id": "fdc:sz:6758",
+    "building_name": "中志智谷大厦",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6758"
+    ],
+    "coordinate_group_building_names": [
+      "中志智谷大厦"
+    ],
+    "row_index": 108,
+    "site_id": "bd09:3e67a985a22be80d23dcabc2",
+    "group_id": "bd09:3e67a985a22be80d23dcabc2",
+    "x": 182226.73203697545,
+    "y": 2522500.9161213976,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:1ed5b2ccd4547900ca1cdddf",
+    "representative_point_bd09": [
+      113.895746,
+      22.771613
+    ],
+    "representative_point_wgs84": [
+      113.88442686160208,
+      22.768315210052197
+    ],
+    "building_id": "fdc:sz:6759",
+    "building_name": "钟表基地公寓",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6759"
+    ],
+    "coordinate_group_building_names": [
+      "钟表基地公寓"
+    ],
+    "row_index": 109,
+    "site_id": "bd09:1ed5b2ccd4547900ca1cdddf",
+    "group_id": "bd09:1ed5b2ccd4547900ca1cdddf",
+    "x": 180057.7849175185,
+    "y": 2521241.434846556,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:e248819f0027e411c1d6d618",
+    "representative_point_bd09": [
+      113.880767,
+      22.787889
+    ],
+    "representative_point_wgs84": [
+      113.86942206171733,
+      22.7845463766733
+    ],
+    "building_id": "fdc:sz:6760",
+    "building_name": "胜富楼",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6760"
+    ],
+    "coordinate_group_building_names": [
+      "胜富楼"
+    ],
+    "row_index": 110,
+    "site_id": "bd09:e248819f0027e411c1d6d618",
+    "group_id": "bd09:e248819f0027e411c1d6d618",
+    "x": 178553.92781516258,
+    "y": 2523072.6216528257,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:a4d477f67b3dca8f0ef425ad",
+    "representative_point_bd09": [
+      113.886118,
+      22.787878
+    ],
+    "representative_point_wgs84": [
+      113.87478650387494,
+      22.78452636624042
+    ],
+    "building_id": "fdc:sz:6761",
+    "building_name": "海悦花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6761"
+    ],
+    "coordinate_group_building_names": [
+      "海悦花园"
+    ],
+    "row_index": 111,
+    "site_id": "bd09:a4d477f67b3dca8f0ef425ad",
+    "group_id": "bd09:a4d477f67b3dca8f0ef425ad",
+    "x": 179105.08447258046,
+    "y": 2523058.739095156,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:bf98353b2a5e32310ba7258e",
+    "representative_point_bd09": [
+      113.901365,
+      22.786231
+    ],
+    "representative_point_wgs84": [
+      113.89003853838159,
+      22.78299044913446
+    ],
+    "building_id": "fdc:sz:6762",
+    "building_name": "广雅花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6762"
+    ],
+    "coordinate_group_building_names": [
+      "广雅花园"
+    ],
+    "row_index": 112,
+    "site_id": "bd09:bf98353b2a5e32310ba7258e",
+    "group_id": "bd09:bf98353b2a5e32310ba7258e",
+    "x": 180668.65955305926,
+    "y": 2522855.485249055,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:936d690ff9e7f8f063834967",
+    "representative_point_bd09": [
+      113.882031,
+      22.775591
+    ],
+    "representative_point_wgs84": [
+      113.87069423277967,
+      22.772248789934775
+    ],
+    "building_id": "fdc:sz:6763",
+    "building_name": "怡景花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6763"
+    ],
+    "coordinate_group_building_names": [
+      "怡景花园"
+    ],
+    "row_index": 113,
+    "site_id": "bd09:936d690ff9e7f8f063834967",
+    "group_id": "bd09:936d690ff9e7f8f063834967",
+    "x": 178655.8000119187,
+    "y": 2521707.119843041,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3e819683c984ca80f6729bbc",
+    "representative_point_bd09": [
+      113.955205,
+      22.735487
+    ],
+    "representative_point_wgs84": [
+      113.9437442125406,
+      22.732771166487566
+    ],
+    "building_id": "fdc:sz:6797",
+    "building_name": "龙光玖瑞府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6797"
+    ],
+    "coordinate_group_building_names": [
+      "龙光玖瑞府"
+    ],
+    "row_index": 114,
+    "site_id": "bd09:3e819683c984ca80f6729bbc",
+    "group_id": "bd09:3e819683c984ca80f6729bbc",
+    "x": 186071.95159965707,
+    "y": 2517175.7118571764,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:e34b1db1bf702026769ceef2",
+    "representative_point_bd09": [
+      113.948428,
+      22.759662
+    ],
+    "representative_point_wgs84": [
+      113.93698955103831,
+      22.756988001101544
+    ],
+    "building_id": "fdc:sz:6798",
+    "building_name": "牛山路15号",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6798"
+    ],
+    "coordinate_group_building_names": [
+      "牛山路15号"
+    ],
+    "row_index": 115,
+    "site_id": "bd09:e34b1db1bf702026769ceef2",
+    "group_id": "bd09:e34b1db1bf702026769ceef2",
+    "x": 185433.18695022672,
+    "y": 2519873.4687750028,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3df3ee19b4a8c6b2dffdd8bb",
+    "representative_point_bd09": [
+      113.950127,
+      22.75967
+    ],
+    "representative_point_wgs84": [
+      113.93868775111153,
+      22.75698890390467
+    ],
+    "building_id": "fdc:sz:6799",
+    "building_name": "新围花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6799"
+    ],
+    "coordinate_group_building_names": [
+      "新围花园"
+    ],
+    "row_index": 116,
+    "site_id": "bd09:3df3ee19b4a8c6b2dffdd8bb",
+    "group_id": "bd09:3df3ee19b4a8c6b2dffdd8bb",
+    "x": 185607.70891014417,
+    "y": 2519869.957351131,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:a4ce74bef7c5ee5255e2af68",
+    "representative_point_bd09": [
+      113.947615,
+      22.759664
+    ],
+    "representative_point_wgs84": [
+      113.93617708239316,
+      22.75699240399937
+    ],
+    "building_id": "fdc:sz:6800",
+    "building_name": "牛山路13号",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6800"
+    ],
+    "coordinate_group_building_names": [
+      "牛山路13号"
+    ],
+    "row_index": 117,
+    "site_id": "bd09:a4ce74bef7c5ee5255e2af68",
+    "group_id": "bd09:a4ce74bef7c5ee5255e2af68",
+    "x": 185349.70155650732,
+    "y": 2519875.685191643,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:68672b2ba85a81df2589ca1d",
+    "representative_point_bd09": [
+      113.952901,
+      22.764873
+    ],
+    "representative_point_wgs84": [
+      113.94146445639107,
+      22.762173431893228
+    ],
+    "building_id": "fdc:sz:6801",
+    "building_name": "光明街道清怡小区",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6801"
+    ],
+    "coordinate_group_building_names": [
+      "光明街道清怡小区"
+    ],
+    "row_index": 118,
+    "site_id": "bd09:68672b2ba85a81df2589ca1d",
+    "group_id": "bd09:68672b2ba85a81df2589ca1d",
+    "x": 185904.93914279266,
+    "y": 2520438.542226251,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:97b71449c85ff63afaff0b5c",
+    "representative_point_bd09": [
+      113.953804,
+      22.769114
+    ],
+    "representative_point_wgs84": [
+      113.94236922425395,
+      22.766406209204554
+    ],
+    "building_id": "fdc:sz:6803",
+    "building_name": "光明中心城",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6803"
+    ],
+    "coordinate_group_building_names": [
+      "光明中心城"
+    ],
+    "row_index": 119,
+    "site_id": "bd09:97b71449c85ff63afaff0b5c",
+    "group_id": "bd09:97b71449c85ff63afaff0b5c",
+    "x": 186007.61055923335,
+    "y": 2520905.6445588265,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:a399b9ae692c8c289d5246fe",
+    "representative_point_bd09": [
+      113.944799,
+      22.762217
+    ],
+    "representative_point_wgs84": [
+      113.93336533024153,
+      22.75954829485339
+    ],
+    "building_id": "fdc:sz:6804",
+    "building_name": "国泰花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6804"
+    ],
+    "coordinate_group_building_names": [
+      "国泰花园"
+    ],
+    "row_index": 120,
+    "site_id": "bd09:a399b9ae692c8c289d5246fe",
+    "group_id": "bd09:a399b9ae692c8c289d5246fe",
+    "x": 185066.61368636374,
+    "y": 2520164.8846448474,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:7551c62863706c1a5c17ea3c",
+    "representative_point_bd09": [
+      113.942762,
+      22.766569
+    ],
+    "representative_point_wgs84": [
+      113.93133313445277,
+      22.76389700003106
+    ],
+    "building_id": "fdc:sz:6805",
+    "building_name": "华明苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6805"
+    ],
+    "coordinate_group_building_names": [
+      "华明苑"
+    ],
+    "row_index": 121,
+    "site_id": "bd09:7551c62863706c1a5c17ea3c",
+    "group_id": "bd09:7551c62863706c1a5c17ea3c",
+    "x": 184867.76795965375,
+    "y": 2520651.0878586257,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:d55665a3a557c3fec9a55ec8",
+    "representative_point_bd09": [
+      113.950758,
+      22.767281
+    ],
+    "representative_point_wgs84": [
+      113.93932277751692,
+      22.76459508087417
+    ],
+    "building_id": "fdc:sz:6806",
+    "building_name": "滨河苑小区",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6806"
+    ],
+    "coordinate_group_building_names": [
+      "滨河苑小区"
+    ],
+    "row_index": 122,
+    "site_id": "bd09:d55665a3a557c3fec9a55ec8",
+    "group_id": "bd09:d55665a3a557c3fec9a55ec8",
+    "x": 185690.4044162589,
+    "y": 2520711.431613684,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:74837d98f43b54f67078f754",
+    "representative_point_bd09": [
+      113.997853,
+      22.742812
+    ],
+    "representative_point_wgs84": [
+      113.98643775045929,
+      22.739374800135696
+    ],
+    "building_id": "fdc:sz:6807",
+    "building_name": "裕民花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6807"
+    ],
+    "coordinate_group_building_names": [
+      "裕民花园"
+    ],
+    "row_index": 123,
+    "site_id": "bd09:74837d98f43b54f67078f754",
+    "group_id": "bd09:74837d98f43b54f67078f754",
+    "x": 190475.04921787005,
+    "y": 2517817.5143734063,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:91a4c1b64564ec254aa5aa6d",
+    "representative_point_bd09": [
+      113.955628,
+      22.760505
+    ],
+    "representative_point_wgs84": [
+      113.94418943569363,
+      22.757782095491745
+    ],
+    "building_id": "fdc:sz:6808",
+    "building_name": "侨新花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6808"
+    ],
+    "coordinate_group_building_names": [
+      "侨新花园"
+    ],
+    "row_index": 124,
+    "site_id": "bd09:91a4c1b64564ec254aa5aa6d",
+    "group_id": "bd09:91a4c1b64564ec254aa5aa6d",
+    "x": 186174.91736024857,
+    "y": 2519946.1626101555,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:db80d4a21ddef233ff83d4db",
+    "representative_point_bd09": [
+      113.999566,
+      22.746071
+    ],
+    "representative_point_wgs84": [
+      113.98815208038363,
+      22.742616240793552
+    ],
+    "building_id": "fdc:sz:6809",
+    "building_name": "民鑫花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6809"
+    ],
+    "coordinate_group_building_names": [
+      "民鑫花园"
+    ],
+    "row_index": 125,
+    "site_id": "bd09:db80d4a21ddef233ff83d4db",
+    "group_id": "bd09:db80d4a21ddef233ff83d4db",
+    "x": 190658.5489699532,
+    "y": 2518173.0949127194,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:dfac537a0831dd6e6fbf8f06",
+    "representative_point_bd09": [
+      113.997625,
+      22.745631
+    ],
+    "representative_point_wgs84": [
+      113.98621264832477,
+      22.74219600366954
+    ],
+    "building_id": "fdc:sz:6810",
+    "building_name": "民盛花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6810"
+    ],
+    "coordinate_group_building_names": [
+      "民盛花园"
+    ],
+    "row_index": 126,
+    "site_id": "bd09:dfac537a0831dd6e6fbf8f06",
+    "group_id": "bd09:dfac537a0831dd6e6fbf8f06",
+    "x": 190458.2759746014,
+    "y": 2518130.5865942957,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:18a1e1efa4e98055cc651cdc",
+    "representative_point_bd09": [
+      113.930626,
+      22.741728
+    ],
+    "representative_point_wgs84": [
+      113.91920312208788,
+      22.738967172993856
+    ],
+    "building_id": "fdc:sz:6811",
+    "building_name": "星悦居",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6811"
+    ],
+    "coordinate_group_building_names": [
+      "星悦居"
+    ],
+    "row_index": 127,
+    "site_id": "bd09:18a1e1efa4e98055cc651cdc",
+    "group_id": "bd09:18a1e1efa4e98055cc651cdc",
+    "x": 183563.7480913247,
+    "y": 2517914.5412433515,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:ea389269c18e3c538821f0dd",
+    "representative_point_bd09": [
+      113.956692,
+      22.760945
+    ],
+    "representative_point_wgs84": [
+      113.94525420327912,
+      22.75821081748208
+    ],
+    "building_id": "fdc:sz:6812",
+    "building_name": "碧雅苑",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6812"
+    ],
+    "coordinate_group_building_names": [
+      "碧雅苑"
+    ],
+    "row_index": 128,
+    "site_id": "bd09:ea389269c18e3c538821f0dd",
+    "group_id": "bd09:ea389269c18e3c538821f0dd",
+    "x": 186285.32052572642,
+    "y": 2519991.4088511136,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f339a98c907309dfb8802d93",
+    "representative_point_bd09": [
+      113.892314,
+      22.799044
+    ],
+    "representative_point_wgs84": [
+      113.8809804613683,
+      22.795708327211518
+    ],
+    "building_id": "fdc:sz:6926",
+    "building_name": "东宝华庭",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6926"
+    ],
+    "coordinate_group_building_names": [
+      "东宝华庭"
+    ],
+    "row_index": 129,
+    "site_id": "bd09:f339a98c907309dfb8802d93",
+    "group_id": "bd09:f339a98c907309dfb8802d93",
+    "x": 179767.6740671157,
+    "y": 2524284.3955445606,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:b79a5344294bc4678afe88c0",
+    "representative_point_bd09": [
+      113.897925,
+      22.784304
+    ],
+    "representative_point_wgs84": [
+      113.88660287541765,
+      22.78102330358712
+    ],
+    "building_id": "fdc:sz:6927",
+    "building_name": "中泰花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6927"
+    ],
+    "coordinate_group_building_names": [
+      "中泰花园"
+    ],
+    "row_index": 130,
+    "site_id": "bd09:b79a5344294bc4678afe88c0",
+    "group_id": "bd09:b79a5344294bc4678afe88c0",
+    "x": 180311.04916112695,
+    "y": 2522644.93369063,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:bb18d97a1426838ed6aa22c2",
+    "representative_point_bd09": [
+      113.896722,
+      22.796436
+    ],
+    "representative_point_wgs84": [
+      113.88539136195247,
+      22.79313715667728
+    ],
+    "building_id": "fdc:sz:6928",
+    "building_name": "美庭花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6928"
+    ],
+    "coordinate_group_building_names": [
+      "美庭花园"
+    ],
+    "row_index": 131,
+    "site_id": "bd09:bb18d97a1426838ed6aa22c2",
+    "group_id": "bd09:bb18d97a1426838ed6aa22c2",
+    "x": 180214.8530023861,
+    "y": 2523989.9174225084,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:40c1e975ab5ca723eb9ee8c2",
+    "representative_point_bd09": [
+      113.886712,
+      22.785142
+    ],
+    "representative_point_wgs84": [
+      113.87538324251032,
+      22.781792164358308
+    ],
+    "building_id": "fdc:sz:6929",
+    "building_name": "明爱楼",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6929"
+    ],
+    "coordinate_group_building_names": [
+      "明爱楼"
+    ],
+    "row_index": 132,
+    "site_id": "bd09:40c1e975ab5ca723eb9ee8c2",
+    "group_id": "bd09:40c1e975ab5ca723eb9ee8c2",
+    "x": 179159.99507435068,
+    "y": 2522754.45817207,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:aac2bbd42b27d701684b7d65",
+    "representative_point_bd09": [
+      113.898013,
+      22.794904
+    ],
+    "representative_point_wgs84": [
+      113.88668313525842,
+      22.791619241338015
+    ],
+    "building_id": "fdc:sz:6930",
+    "building_name": "雅庭居花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6930"
+    ],
+    "coordinate_group_building_names": [
+      "雅庭居花园"
+    ],
+    "row_index": 133,
+    "site_id": "bd09:aac2bbd42b27d701684b7d65",
+    "group_id": "bd09:aac2bbd42b27d701684b7d65",
+    "x": 180344.0306055331,
+    "y": 2523818.916865641,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:e9e0b3d5ffe6d59c357c5bf4",
+    "representative_point_bd09": [
+      113.907731,
+      22.790692
+    ],
+    "representative_point_wgs84": [
+      113.89639009512469,
+      22.78754357798033
+    ],
+    "building_id": "fdc:sz:6931",
+    "building_name": "祺園",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6931"
+    ],
+    "coordinate_group_building_names": [
+      "祺園"
+    ],
+    "row_index": 134,
+    "site_id": "bd09:e9e0b3d5ffe6d59c357c5bf4",
+    "group_id": "bd09:e9e0b3d5ffe6d59c357c5bf4",
+    "x": 181331.88345406757,
+    "y": 2523346.305836023,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:955aa0344e03f82846d7310b",
+    "representative_point_bd09": [
+      113.901583,
+      22.786934
+    ],
+    "representative_point_wgs84": [
+      113.8902558327626,
+      22.783695996934345
+    ],
+    "building_id": "fdc:sz:6932",
+    "building_name": "公明民政大厦",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6932"
+    ],
+    "coordinate_group_building_names": [
+      "公明民政大厦"
+    ],
+    "row_index": 135,
+    "site_id": "bd09:955aa0344e03f82846d7310b",
+    "group_id": "bd09:955aa0344e03f82846d7310b",
+    "x": 180692.63170934777,
+    "y": 2522933.1984407105,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:3fd43dbd8b5e509f4b7d97a8",
+    "representative_point_bd09": [
+      113.884112,
+      22.785
+    ],
+    "representative_point_wgs84": [
+      113.87277791780305,
+      22.78165003162123
+    ],
+    "building_id": "fdc:sz:6933",
+    "building_name": "马田第一花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6933"
+    ],
+    "coordinate_group_building_names": [
+      "马田第一花园"
+    ],
+    "row_index": 136,
+    "site_id": "bd09:3fd43dbd8b5e509f4b7d97a8",
+    "group_id": "bd09:3fd43dbd8b5e509f4b7d97a8",
+    "x": 178891.9562497788,
+    "y": 2522744.369252166,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:81cf203cf3b5b4d0cb635fb7",
+    "representative_point_bd09": [
+      113.911427,
+      22.729775
+    ],
+    "representative_point_wgs84": [
+      113.90005195757182,
+      22.726702242579773
+    ],
+    "building_id": "fdc:sz:6934",
+    "building_name": "锦田湾",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6934"
+    ],
+    "coordinate_group_building_names": [
+      "锦田湾"
+    ],
+    "row_index": 137,
+    "site_id": "bd09:81cf203cf3b5b4d0cb635fb7",
+    "group_id": "bd09:81cf203cf3b5b4d0cb635fb7",
+    "x": 181566.8898350165,
+    "y": 2516596.537498376,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:99c838c25ea5b90a80bee5ab",
+    "representative_point_bd09": [
+      113.929682,
+      22.729242
+    ],
+    "representative_point_wgs84": [
+      113.91825184799714,
+      22.72647063644151
+    ],
+    "building_id": "fdc:sz:6989",
+    "building_name": "润曦府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6989"
+    ],
+    "coordinate_group_building_names": [
+      "润曦府"
+    ],
+    "row_index": 138,
+    "site_id": "bd09:99c838c25ea5b90a80bee5ab",
+    "group_id": "bd09:99c838c25ea5b90a80bee5ab",
+    "x": 183437.16413650283,
+    "y": 2516531.8453604784,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:ee38997cc2d6e82c70924532",
+    "representative_point_bd09": [
+      113.993343,
+      22.739326
+    ],
+    "representative_point_wgs84": [
+      113.98192676962483,
+      22.735945881652892
+    ],
+    "building_id": "fdc:sz:6990",
+    "building_name": "富裕居花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6990"
+    ],
+    "coordinate_group_building_names": [
+      "富裕居花园"
+    ],
+    "row_index": 139,
+    "site_id": "bd09:ee38997cc2d6e82c70924532",
+    "group_id": "bd09:ee38997cc2d6e82c70924532",
+    "x": 190003.6783125145,
+    "y": 2517447.016389367,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:7598e42da2320d519f9de606",
+    "representative_point_bd09": [
+      113.944213,
+      22.767088
+    ],
+    "representative_point_wgs84": [
+      113.93278247014183,
+      22.764418015100517
+    ],
+    "building_id": "fdc:sz:6991",
+    "building_name": "星河天地二期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6991"
+    ],
+    "coordinate_group_building_names": [
+      "星河天地二期"
+    ],
+    "row_index": 140,
+    "site_id": "bd09:7598e42da2320d519f9de606",
+    "group_id": "bd09:7598e42da2320d519f9de606",
+    "x": 185017.90273978637,
+    "y": 2520705.7319015577,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:7136cf4ad0b568575ddea3dc",
+    "representative_point_bd09": [
+      113.952513,
+      22.747144
+    ],
+    "representative_point_wgs84": [
+      113.94106244988058,
+      22.74444981828908
+    ],
+    "building_id": "fdc:sz:6992",
+    "building_name": "深房光明里",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6992"
+    ],
+    "coordinate_group_building_names": [
+      "深房光明里"
+    ],
+    "row_index": 141,
+    "site_id": "bd09:7136cf4ad0b568575ddea3dc",
+    "group_id": "bd09:7136cf4ad0b568575ddea3dc",
+    "x": 185823.03604861326,
+    "y": 2518475.4841451775,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:34741340755c42eb60dd1f1f",
+    "representative_point_bd09": [
+      113.947192,
+      22.774728
+    ],
+    "representative_point_wgs84": [
+      113.93576008884445,
+      22.77205389546163
+    ],
+    "building_id": "fdc:sz:6993",
+    "building_name": "深业颐瑞府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6993"
+    ],
+    "coordinate_group_building_names": [
+      "深业颐瑞府"
+    ],
+    "row_index": 142,
+    "site_id": "bd09:34741340755c42eb60dd1f1f",
+    "group_id": "bd09:34741340755c42eb60dd1f1f",
+    "x": 185341.41887310531,
+    "y": 2521545.5086896336,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:5a2d87db2e0af04b4e16475f",
+    "representative_point_bd09": [
+      113.932667,
+      22.763092
+    ],
+    "representative_point_wgs84": [
+      113.92125689651576,
+      22.760352449028186
+    ],
+    "building_id": "fdc:sz:6994",
+    "building_name": "研祥智谷",
+    "coordinate_group_building_ids": [
+      "fdc:sz:6994"
+    ],
+    "coordinate_group_building_names": [
+      "研祥智谷"
+    ],
+    "row_index": 143,
+    "site_id": "bd09:5a2d87db2e0af04b4e16475f",
+    "group_id": "bd09:5a2d87db2e0af04b4e16475f",
+    "x": 183824.1282788377,
+    "y": 2520279.8337434945,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f60fd76d0950480c06337b3a",
+    "representative_point_bd09": [
+      113.957478,
+      22.740713
+    ],
+    "representative_point_wgs84": [
+      113.94602281674217,
+      22.7379723218039
+    ],
+    "building_id": "fdc:sz:7071",
+    "building_name": "润曜府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7071"
+    ],
+    "coordinate_group_building_names": [
+      "润曜府"
+    ],
+    "row_index": 144,
+    "site_id": "bd09:f60fd76d0950480c06337b3a",
+    "group_id": "bd09:f60fd76d0950480c06337b3a",
+    "x": 186318.04224837344,
+    "y": 2517747.2063532053,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:7243a7dab8f69b2983f72177",
+    "representative_point_bd09": [
+      113.926918,
+      22.773664
+    ],
+    "representative_point_wgs84": [
+      113.91552757611977,
+      22.77084747988155
+    ],
+    "building_id": "fdc:sz:7072",
+    "building_name": "富森大厦",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7072"
+    ],
+    "coordinate_group_building_names": [
+      "富森大厦"
+    ],
+    "row_index": 145,
+    "site_id": "bd09:7243a7dab8f69b2983f72177",
+    "group_id": "bd09:7243a7dab8f69b2983f72177",
+    "x": 183259.59701502306,
+    "y": 2521455.047763497,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:c7ef5973931b0acbdbc2d8e8",
+    "representative_point_bd09": [
+      113.914099,
+      22.747508
+    ],
+    "representative_point_wgs84": [
+      113.90273171314833,
+      22.74448017177289
+    ],
+    "building_id": "fdc:sz:7086",
+    "building_name": "庭辉",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7086"
+    ],
+    "coordinate_group_building_names": [
+      "庭辉"
+    ],
+    "row_index": 146,
+    "site_id": "bd09:c7ef5973931b0acbdbc2d8e8",
+    "group_id": "bd09:c7ef5973931b0acbdbc2d8e8",
+    "x": 181883.5471258122,
+    "y": 2518560.754162127,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:ea13c63b19555d9a8d47eeab",
+    "representative_point_bd09": [
+      113.887519,
+      22.784785
+    ],
+    "representative_point_wgs84": [
+      113.87619179955828,
+      22.781436617080196
+    ],
+    "building_id": "fdc:sz:7087",
+    "building_name": "嘉陽楼",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7087"
+    ],
+    "coordinate_group_building_names": [
+      "嘉陽楼"
+    ],
+    "row_index": 147,
+    "site_id": "bd09:ea13c63b19555d9a8d47eeab",
+    "group_id": "bd09:ea13c63b19555d9a8d47eeab",
+    "x": 179242.24424120795,
+    "y": 2522713.3030251865,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:96950184c6b2a3a75a4cc082",
+    "representative_point_bd09": [
+      113.924102,
+      22.766512
+    ],
+    "representative_point_wgs84": [
+      113.91271844167076,
+      22.763654050443577
+    ],
+    "building_id": "fdc:sz:7088",
+    "building_name": "富荣阁",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7088"
+    ],
+    "coordinate_group_building_names": [
+      "富荣阁"
+    ],
+    "row_index": 148,
+    "site_id": "bd09:96950184c6b2a3a75a4cc082",
+    "group_id": "bd09:96950184c6b2a3a75a4cc082",
+    "x": 182954.29616955045,
+    "y": 2520663.968083826,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:ab56bea5d0e2f2e5fc824986",
+    "representative_point_bd09": [
+      113.885594,
+      22.785917
+    ],
+    "representative_point_wgs84": [
+      113.8742626761457,
+      22.782565997533215
+    ],
+    "building_id": "fdc:sz:7089",
+    "building_name": "幸福·花园里",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7089"
+    ],
+    "coordinate_group_building_names": [
+      "幸福·花园里"
+    ],
+    "row_index": 149,
+    "site_id": "bd09:ab56bea5d0e2f2e5fc824986",
+    "group_id": "bd09:ab56bea5d0e2f2e5fc824986",
+    "x": 179046.6665935042,
+    "y": 2522842.6431922154,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:ed669806206dbd16d502e4ea",
+    "representative_point_bd09": [
+      113.901203,
+      22.755066
+    ],
+    "representative_point_wgs84": [
+      113.88987075420569,
+      22.75183183724771
+    ],
+    "building_id": "fdc:sz:7111",
+    "building_name": "景湖壹号",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7111"
+    ],
+    "coordinate_group_building_names": [
+      "景湖壹号"
+    ],
+    "row_index": 150,
+    "site_id": "bd09:ed669806206dbd16d502e4ea",
+    "group_id": "bd09:ed669806206dbd16d502e4ea",
+    "x": 180578.81675069267,
+    "y": 2519403.1135558207,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:12c79ef14d8df0db7a6d54d9",
+    "representative_point_bd09": [
+      113.943138,
+      22.77475
+    ],
+    "representative_point_wgs84": [
+      113.93171037457373,
+      22.77207655526217
+    ],
+    "building_id": "fdc:sz:7238",
+    "building_name": "满京华金硕华府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7238"
+    ],
+    "coordinate_group_building_names": [
+      "满京华金硕华府"
+    ],
+    "row_index": 151,
+    "site_id": "bd09:12c79ef14d8df0db7a6d54d9",
+    "group_id": "bd09:12c79ef14d8df0db7a6d54d9",
+    "x": 184925.336444453,
+    "y": 2521556.6479170774,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:b7fcc797ea42f2cac11f0e9e",
+    "representative_point_bd09": [
+      113.933586,
+      22.775513
+    ],
+    "representative_point_wgs84": [
+      113.92217703864935,
+      22.772780077824923
+    ],
+    "building_id": "fdc:sz:7239",
+    "building_name": "联发悦尚居",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7239"
+    ],
+    "coordinate_group_building_names": [
+      "联发悦尚居"
+    ],
+    "row_index": 152,
+    "site_id": "bd09:b7fcc797ea42f2cac11f0e9e",
+    "group_id": "bd09:b7fcc797ea42f2cac11f0e9e",
+    "x": 183947.3423660861,
+    "y": 2521654.9616369703,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:06538b797b9843c230fb1913",
+    "representative_point_bd09": [
+      113.999406,
+      22.738865
+    ],
+    "representative_point_wgs84": [
+      113.9879855002568,
+      22.735412467448267
+    ],
+    "building_id": "fdc:sz:7255",
+    "building_name": "花润里花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7255"
+    ],
+    "coordinate_group_building_names": [
+      "花润里花园"
+    ],
+    "row_index": 153,
+    "site_id": "bd09:06538b797b9843c230fb1913",
+    "group_id": "bd09:06538b797b9843c230fb1913",
+    "x": 190625.19399062888,
+    "y": 2517375.235348184,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f0f8ac8a3af88c231dea4911",
+    "representative_point_bd09": [
+      113.959323,
+      22.742582
+    ],
+    "representative_point_wgs84": [
+      113.94787086169903,
+      22.73981828511344
+    ],
+    "building_id": "fdc:sz:7257",
+    "building_name": "中海时光境花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7257"
+    ],
+    "coordinate_group_building_names": [
+      "中海时光境花园"
+    ],
+    "row_index": 154,
+    "site_id": "bd09:f0f8ac8a3af88c231dea4911",
+    "group_id": "bd09:f0f8ac8a3af88c231dea4911",
+    "x": 186512.2023401042,
+    "y": 2517947.8362181108,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:aed0256aa008b197ddee7eb2",
+    "representative_point_bd09": [
+      113.919937,
+      22.727217
+    ],
+    "representative_point_wgs84": [
+      113.90853543240404,
+      22.72429457281628
+    ],
+    "building_id": "fdc:sz:7275",
+    "building_name": "勤诚达正大城悦园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7275"
+    ],
+    "coordinate_group_building_names": [
+      "勤诚达正大城悦园"
+    ],
+    "row_index": 155,
+    "site_id": "bd09:aed0256aa008b197ddee7eb2",
+    "group_id": "bd09:aed0256aa008b197ddee7eb2",
+    "x": 182433.36174451938,
+    "y": 2516311.5233793347,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:6efb8c06f1bc20ee2f9c89d6",
+    "representative_point_bd09": [
+      113.919989,
+      22.725803
+    ],
+    "representative_point_wgs84": [
+      113.90858660104803,
+      22.722881720722647
+    ],
+    "building_id": "fdc:sz:7276",
+    "building_name": "勤诚达正大城和园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7276"
+    ],
+    "coordinate_group_building_names": [
+      "勤诚达正大城和园"
+    ],
+    "row_index": 156,
+    "site_id": "bd09:6efb8c06f1bc20ee2f9c89d6",
+    "group_id": "bd09:6efb8c06f1bc20ee2f9c89d6",
+    "x": 182435.35535754048,
+    "y": 2516154.855854047,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:6f6ee97016ee7492d5ecee72",
+    "representative_point_bd09": [
+      113.922018,
+      22.726635
+    ],
+    "representative_point_wgs84": [
+      113.91060962881082,
+      22.72374815445029
+    ],
+    "building_id": "fdc:sz:7277",
+    "building_name": "勤诚达正大城花园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7277"
+    ],
+    "coordinate_group_building_names": [
+      "勤诚达正大城花园"
+    ],
+    "row_index": 157,
+    "site_id": "bd09:6f6ee97016ee7492d5ecee72",
+    "group_id": "bd09:6f6ee97016ee7492d5ecee72",
+    "x": 182645.3143988782,
+    "y": 2516246.5280187,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:bc0d8f952de2da6d92bfca41",
+    "representative_point_bd09": [
+      113.940541,
+      22.752237
+    ],
+    "representative_point_wgs84": [
+      113.92910554516193,
+      22.7495601456845
+    ],
+    "building_id": "fdc:sz:7308",
+    "building_name": "龙光玖龙台三期(公寓)",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7308"
+    ],
+    "coordinate_group_building_names": [
+      "龙光玖龙台三期(公寓)"
+    ],
+    "row_index": 158,
+    "site_id": "bd09:bc0d8f952de2da6d92bfca41",
+    "group_id": "bd09:bc0d8f952de2da6d92bfca41",
+    "x": 184605.88590242952,
+    "y": 2519067.1917828824,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:75ae5a5af22514bfdd7be82b",
+    "representative_point_bd09": [
+      113.941111,
+      22.751123
+    ],
+    "representative_point_wgs84": [
+      113.92967358369937,
+      22.748448557941355
+    ],
+    "building_id": "fdc:sz:7313",
+    "building_name": "龙光玖龙台二期",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7313"
+    ],
+    "coordinate_group_building_names": [
+      "龙光玖龙台二期"
+    ],
+    "row_index": 159,
+    "site_id": "bd09:75ae5a5af22514bfdd7be82b",
+    "group_id": "bd09:75ae5a5af22514bfdd7be82b",
+    "x": 184661.71046581282,
+    "y": 2518942.807414783,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:16a696ad193011b7945a380d",
+    "representative_point_bd09": [
+      113.972403,
+      22.806448
+    ],
+    "representative_point_wgs84": [
+      113.96096693937758,
+      22.803440262569875
+    ],
+    "building_id": "fdc:sz:7318",
+    "building_name": "羌下松园居",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7318"
+    ],
+    "coordinate_group_building_names": [
+      "羌下松园居"
+    ],
+    "row_index": 160,
+    "site_id": "bd09:16a696ad193011b7945a380d",
+    "group_id": "bd09:16a696ad193011b7945a380d",
+    "x": 188003.07774172118,
+    "y": 2524969.87552819,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f96318f22be4840aa21a8571",
+    "representative_point_bd09": [
+      113.948,
+      22.772551
+    ],
+    "representative_point_wgs84": [
+      113.93656738314509,
+      22.769875498561948
+    ],
+    "building_id": "fdc:sz:7319",
+    "building_name": "汇银绿城桂语兰庭",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7319"
+    ],
+    "coordinate_group_building_names": [
+      "汇银绿城桂语兰庭"
+    ],
+    "row_index": 161,
+    "site_id": "bd09:f96318f22be4840aa21a8571",
+    "group_id": "bd09:f96318f22be4840aa21a8571",
+    "x": 185419.3733752679,
+    "y": 2521302.4058714174,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:dc04665315bfa447f59bd348",
+    "representative_point_bd09": [
+      113.915683,
+      22.748811
+    ],
+    "representative_point_wgs84": [
+      113.90431231423331,
+      22.745811151837945
+    ],
+    "building_id": "fdc:sz:7327",
+    "building_name": "光明润宏城",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7327"
+    ],
+    "coordinate_group_building_names": [
+      "光明润宏城"
+    ],
+    "row_index": 162,
+    "site_id": "bd09:dc04665315bfa447f59bd348",
+    "group_id": "bd09:dc04665315bfa447f59bd348",
+    "x": 182049.08420096862,
+    "y": 2518704.842697081,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:e7349a38bcde46a5e8ac4ed6",
+    "representative_point_bd09": [
+      113.907639,
+      22.781794
+    ],
+    "representative_point_wgs84": [
+      113.89630348877728,
+      22.778648005773224
+    ],
+    "building_id": "fdc:sz:7348",
+    "building_name": "宏发悦见公园里",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7348"
+    ],
+    "coordinate_group_building_names": [
+      "宏发悦见公园里"
+    ],
+    "row_index": 163,
+    "site_id": "bd09:e7349a38bcde46a5e8ac4ed6",
+    "group_id": "bd09:e7349a38bcde46a5e8ac4ed6",
+    "x": 181302.28680567053,
+    "y": 2522360.763337465,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:f6f1f5a318789b7d786e3a7c",
+    "representative_point_bd09": [
+      113.957652,
+      22.769528
+    ],
+    "representative_point_wgs84": [
+      113.94621884095285,
+      22.76678107254094
+    ],
+    "building_id": "fdc:sz:7349",
+    "building_name": "金地峰境誉府",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7349"
+    ],
+    "coordinate_group_building_names": [
+      "金地峰境誉府"
+    ],
+    "row_index": 164,
+    "site_id": "bd09:f6f1f5a318789b7d786e3a7c",
+    "group_id": "bd09:f6f1f5a318789b7d786e3a7c",
+    "x": 186404.05491479026,
+    "y": 2520939.010134226,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:8689c3e3719e65c29f36cd4b",
+    "representative_point_bd09": [
+      113.918531,
+      22.754351
+    ],
+    "representative_point_wgs84": [
+      113.9071567148909,
+      22.751400923334167
+    ],
+    "building_id": "fdc:sz:7362",
+    "building_name": "润雅园",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7362"
+    ],
+    "coordinate_group_building_names": [
+      "润雅园"
+    ],
+    "row_index": 165,
+    "site_id": "bd09:8689c3e3719e65c29f36cd4b",
+    "group_id": "bd09:8689c3e3719e65c29f36cd4b",
+    "x": 182354.36835061532,
+    "y": 2519318.135489422,
+    "epsg": 32650
+  },
+  {
+    "coordinate_group_id": "bd09:d8f82a80f44e9b9d6a1c8374",
+    "representative_point_bd09": [
+      113.875903,
+      22.785945
+    ],
+    "representative_point_wgs84": [
+      113.86454180185993,
+      22.78263281932555
+    ],
+    "building_id": "fdc:sz:7365",
+    "building_name": "龙湖御湖境",
+    "coordinate_group_building_ids": [
+      "fdc:sz:7365"
+    ],
+    "coordinate_group_building_names": [
+      "龙湖御湖境"
+    ],
+    "row_index": 166,
+    "site_id": "bd09:d8f82a80f44e9b9d6a1c8374",
+    "group_id": "bd09:d8f82a80f44e9b9d6a1c8374",
+    "x": 178047.97463981842,
+    "y": 2522871.2031972986,
+    "epsg": 32650
+  }
+]

@@ -1,0 +1,3089 @@
+{
+  "schema": "furong_policy_transcription_v1",
+  "district": "长沙市芙蓉区",
+  "policy_year": 2026,
+  "title": "关于2026年芙蓉区公办小学学区范围及覆盖具体楼盘信息的公告（芙蓉区2026年公办小学学区划分方案）",
+  "source_file": "选区核查_20260924/furong_scope26.txt",
+  "source_sha256": "d05a9a0e2da3d128bd36e58ea6d8b3ba313f3df36d4fbe909d06c227fa09c08c",
+  "source_record": {
+    "url": "http://furong.gov.cn/affairs/xxgk/gov1/jyj/notice/202603/t20260330_12347964.html",
+    "checked_at": "2026-09-24T16:53:33.275983+00:00",
+    "status": 200,
+    "final_url": "http://furong.gov.cn/affairs/xxgk/gov1/jyj/notice/202603/t20260330_12347964.html",
+    "sha256": "f7585515af9b7cf51dac9afecf97e3d491712e0adf15b40115aed4a73b3f7050",
+    "title": "关于2026年芙蓉区公办小学学区范围及覆盖具体楼盘信息的公告-芙蓉区政府门户网站",
+    "links": [
+      {
+        "text": "首页",
+        "url": "http://furong.gov.cn/"
+      },
+      {
+        "text": "政府信息公开",
+        "url": "http://furong.gov.cn/affairs/"
+      },
+      {
+        "text": "各部门信息公开目录",
+        "url": "http://furong.gov.cn/affairs/xxgk/"
+      },
+      {
+        "text": "政府工作部门",
+        "url": "http://furong.gov.cn/affairs/xxgk/gov1/"
+      },
+      {
+        "text": "教育局",
+        "url": "http://furong.gov.cn/affairs/xxgk/gov1/jyj/"
+      },
+      {
+        "text": "公示公告",
+        "url": "http://furong.gov.cn/affairs/xxgk/gov1/jyj/notice/"
+      },
+      {
+        "text": "【打印】",
+        "url": "javascript:;"
+      },
+      {
+        "text": "【关闭】",
+        "url": "javascript:;"
+      },
+      {
+        "text": "湘公网安备4301022000538号",
+        "url": "http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=43010202000538"
+      },
+      {
+        "text": "湘ICP备05000206号",
+        "url": "https://beian.miit.gov.cn"
+      },
+      {
+        "text": "站点地图",
+        "url": "http://www.furong.gov.cn/assist/map/"
+      }
+    ],
+    "images": [
+      {
+        "alt": "",
+        "url": "http://furong.gov.cn/images/wz_A+.png"
+      },
+      {
+        "alt": "",
+        "url": "http://furong.gov.cn/images/wz_A.png"
+      },
+      {
+        "alt": "",
+        "url": "http://furong.gov.cn/images/wz_A-.png"
+      },
+      {
+        "alt": "湘公网安备",
+        "url": "http://furong.gov.cn/images/footer_beian.png"
+      },
+      {
+        "alt": "网站纠错热线 0731-84683301",
+        "url": "http://furong.gov.cn/images/jcrx.png"
+      }
+    ],
+    "search_results": []
+  },
+  "method": "逐行切分网页正文：校名和顺序对照 roster.json；每校依次是电话、学区范围、名单、备注；网页里句中的换行直接接上。每校各部分拼回去，去掉空白后与原文逐字相同。范围按\"1．2．3．\"分段，逐段保留原文，并标出方位词、\"不含\"的内容。",
+  "not_done": "分段范围没有落到地图上执行；\"不含\"里写成一片区域的没有拆成名字；没有补充别名。",
+  "summary": {
+    "schools": 38,
+    "schools_with_named_list": 37,
+    "schools_with_scope_clauses": 33,
+    "schools_with_two_or_more_clauses": 28,
+    "clauses": 79,
+    "clauses_by_kind": {
+      "area": 59,
+      "named": 14,
+      "named_with_locator": 6
+    },
+    "area_clauses_with_four_sides_each_given_once": 43,
+    "schools_whose_whole_scope_is_one_four_sided_area": [
+      "楚怡学校",
+      "蓉园小学",
+      "大同古汉城小学"
+    ],
+    "exclusion_notes": 23,
+    "exclusion_notes_listing_names": 20,
+    "excluded_names": 46,
+    "schools_without_geographic_scope": [
+      "农大子小"
+    ]
+  },
+  "schools": [
+    {
+      "source_number": 1,
+      "school_name": "修业学校",
+      "school_name_normalized": "修业学校",
+      "school_index": 53,
+      "school_id": "changsha2026:map410",
+      "phone": "82229950",
+      "scope_transcribed": "蔡锷南路以东、芙蓉路以西、解放西路以南的芙蓉区所属区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "蔡锷南路以东、芙蓉路以西、解放西路以南的芙蓉区所属区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "蔡锷南路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "芙蓉路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "解放西路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "东茅街巷（蔡锷南路以东）、东门捷径、都正街、凤凰山、凤凰台、古稻田、古家巷、光华里、桂花井、吉庆街、吉庆巷、建湘路（单号：105—227，双号：102—162）、建湘巷、金沙里、马王街、堂皇里、堂皇巷、天心华庭、万顺家园、县正街、小瀛洲巷、蚪老阁、鲇鱼套等。",
+      "named_list_text": "东茅街巷（蔡锷南路以东）、东门捷径、都正街、凤凰山、凤凰台、古稻田、古家巷、光华里、桂花井、吉庆街、吉庆巷、建湘路（单号：105—227，双号：102—162）、建湘巷、金沙里、马王街、堂皇里、堂皇巷、天心华庭、万顺家园、县正街、小瀛洲巷、蚪老阁、鲇鱼套",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 2,
+      "school_name": "浏正街小学",
+      "school_name_normalized": "浏正街小学",
+      "school_index": 54,
+      "school_id": "changsha2026:map411",
+      "phone": "82228840",
+      "scope_transcribed": "1.黄兴路以东、芙蓉路以西、五一路以南、解放西路以北区域。2.黄兴路步行街以东、蔡锷南路以西、解放西路以南的芙蓉区所属区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "黄兴路以东、芙蓉路以西、五一路以南、解放西路以北区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "黄兴路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "芙蓉路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "五一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "解放西路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "黄兴路",
+            "东": "芙蓉路",
+            "北": "五一路",
+            "南": "解放西路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "黄兴路步行街以东、蔡锷南路以西、解放西路以南的芙蓉区所属区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "黄兴路步行街",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "蔡锷南路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "解放西路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "丽都大厦、水月林公寓、定王台公寓、省茶叶公司宿舍、湘域城邦、省人民银行宿舍、市委老干部局宿舍、五一华府、省供销社宿舍、新世界商贸城、城市生活家、蚂蚁工房、青年公寓、蔡锷路居民点、园中园公寓、长郡公寓、工商联宿舍、开发公司宿舍、棉麻公司宿舍、民主党派机关宿舍、南门口国税局宿舍、省财贸医院宿舍、省纺织厅宿舍、省机械厅宿舍、省劳动厅宿舍、粮食局宿舍、省人民医院宿舍1-4栋、市房产局宿舍、市公安局宿舍、市劳动局宿舍、市审计局宿舍、税务局宿舍、邮电宿舍、鸿盛大厦、天平大厦、西罗亚商厦、新青年、新天地、星光大厦、印象天心、鑫溪大厦等。",
+      "named_list_text": "丽都大厦、水月林公寓、定王台公寓、省茶叶公司宿舍、湘域城邦、省人民银行宿舍、市委老干部局宿舍、五一华府、省供销社宿舍、新世界商贸城、城市生活家、蚂蚁工房、青年公寓、蔡锷路居民点、园中园公寓、长郡公寓、工商联宿舍、开发公司宿舍、棉麻公司宿舍、民主党派机关宿舍、南门口国税局宿舍、省财贸医院宿舍、省纺织厅宿舍、省机械厅宿舍、省劳动厅宿舍、粮食局宿舍、省人民医院宿舍1-4栋、市房产局宿舍、市公安局宿舍、市劳动局宿舍、市审计局宿舍、税务局宿舍、邮电宿舍、鸿盛大厦、天平大厦、西罗亚商厦、新青年、新天地、星光大厦、印象天心、鑫溪大厦",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 3,
+      "school_name": "楚怡学校",
+      "school_name_normalized": "楚怡学校",
+      "school_index": 55,
+      "school_id": "changsha2026:map412",
+      "phone": "84453992",
+      "scope_transcribed": "黄兴路以东、建湘路以西、中山路以南、五一路以北区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "黄兴路以东、建湘路以西、中山路以南、五一路以北区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "黄兴路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "建湘路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "中山路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "五一路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "黄兴路",
+            "东": "建湘路",
+            "北": "中山路",
+            "南": "五一路"
+          },
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "宝南街社区、鸿运花苑、湖南省农垦局宿舍、华联商住楼、黄泥街社区、南阳街社区、泉晟同福公寓、三角花园·星城、新大新大厦、壹号公馆、英尚国际公寓、曼哈顿大厦、中天广场国际公寓等。",
+      "named_list_text": "宝南街社区、鸿运花苑、湖南省农垦局宿舍、华联商住楼、黄泥街社区、南阳街社区、泉晟同福公寓、三角花园·星城、新大新大厦、壹号公馆、英尚国际公寓、曼哈顿大厦、中天广场国际公寓",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 4,
+      "school_name": "长沙市一中附属小学",
+      "school_name_normalized": "长沙市一中附属小学",
+      "school_index": 56,
+      "school_id": "changsha2026:map413",
+      "phone": "82223913",
+      "scope_transcribed": "1．建湘路以东、迎宾路以西、八一路以南、五一路以北区域；2．迎宾路以东、煤炭厅以西、八一路以南、桐荫里路以北区域（不含煤炭厅宿舍、粮贸大厦、亚大时代）；3．迎宾路以东、韶山路以西、年嘉湖隧道以南、八一路以北区域（不含省委接待办）。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "建湘路以东、迎宾路以西、八一路以南、五一路以北区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "建湘路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "迎宾路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "八一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "五一路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "建湘路",
+            "东": "迎宾路",
+            "北": "八一路",
+            "南": "五一路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "迎宾路以东、煤炭厅以西、八一路以南、桐荫里路以北区域（不含煤炭厅宿舍、粮贸大厦、亚大时代）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "迎宾路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "煤炭厅",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "八一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "桐荫里路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "迎宾路",
+            "东": "煤炭厅",
+            "北": "八一路",
+            "南": "桐荫里路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含煤炭厅宿舍、粮贸大厦、亚大时代）",
+              "kind": "names",
+              "terms": [
+                "煤炭厅宿舍",
+                "粮贸大厦",
+                "亚大时代"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 3,
+          "text": "迎宾路以东、韶山路以西、年嘉湖隧道以南、八一路以北区域（不含省委接待办）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "迎宾路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "韶山路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "年嘉湖隧道",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "八一路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "迎宾路",
+            "东": "韶山路",
+            "北": "年嘉湖隧道",
+            "南": "八一路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含省委接待办）",
+              "kind": "names",
+              "terms": [
+                "省委接待办"
+              ]
+            }
+          ]
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "八一桥社区居民宿舍、国防科工办宿舍、湖南宾馆职工宿舍、省军区宿舍、桐荫里社区居民宿舍、昊天大厦、韭菜园嘉苑、桐荫里小区、信息苑、长城公寓、417大院、鹏程世家、中电小区、军区机关医院小区等。",
+      "named_list_text": "八一桥社区居民宿舍、国防科工办宿舍、湖南宾馆职工宿舍、省军区宿舍、桐荫里社区居民宿舍、昊天大厦、韭菜园嘉苑、桐荫里小区、信息苑、长城公寓、417大院、鹏程世家、中电小区、军区机关医院小区",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 5,
+      "school_name": "五一中路小学",
+      "school_name_normalized": "五一中路小学",
+      "school_index": 57,
+      "school_id": "changsha2026:map414",
+      "phone": "82565485",
+      "scope_transcribed": "1．韭菜园路以东、韶山路以西、五一中路以南、解放中路以北区域（不含省政府机关二院大院、长沙勘测设计院宿舍、长沙市纺织公司宿舍、鸿富大厦）。2．迎宾路以东、韶山路以西、八一路以南、五一中路以北区域（不含桐荫里路以北、煤炭厅以西的区域）。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "韭菜园路以东、韶山路以西、五一中路以南、解放中路以北区域（不含省政府机关二院大院、长沙勘测设计院宿舍、长沙市纺织公司宿舍、鸿富大厦）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "韭菜园路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "韶山路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "五一中路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "解放中路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "韭菜园路",
+            "东": "韶山路",
+            "北": "五一中路",
+            "南": "解放中路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含省政府机关二院大院、长沙勘测设计院宿舍、长沙市纺织公司宿舍、鸿富大厦）",
+              "kind": "names",
+              "terms": [
+                "省政府机关二院大院",
+                "长沙勘测设计院宿舍",
+                "长沙市纺织公司宿舍",
+                "鸿富大厦"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "迎宾路以东、韶山路以西、八一路以南、五一中路以北区域（不含桐荫里路以北、煤炭厅以西的区域）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "迎宾路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "韶山路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "八一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "五一中路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "迎宾路",
+            "东": "韶山路",
+            "北": "八一路",
+            "南": "五一中路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含桐荫里路以北、煤炭厅以西的区域）",
+              "kind": "area",
+              "terms": []
+            }
+          ]
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "城管局宿舍、工商银行宿舍、省建设厅宿舍、交通设计院宿舍、粮贸大厦、农行宿舍、区政府宿舍、邮电宿舍、省国土局宿舍、省金属回收公司宿舍、省经济建设投资公司宿舍、省煤炭厅宿舍、省统计局宿舍、文物商店住宅、物资厅宿舍、省制式服装有限公司宿舍、市电子研究所宿舍、市开发公司宿舍、天心大厦、文华印刷厂宿舍、文艺公寓（市容环境卫生管理局宿舍）、物贸大厦、湘运宿舍、亚细亚大楼、邮电储汇局宿舍、鑫天大厦、金烨融府、华美欧大厦、艺信大厦、亚大时代大厦等。",
+      "named_list_text": "城管局宿舍、工商银行宿舍、省建设厅宿舍、交通设计院宿舍、粮贸大厦、农行宿舍、区政府宿舍、邮电宿舍、省国土局宿舍、省金属回收公司宿舍、省经济建设投资公司宿舍、省煤炭厅宿舍、省统计局宿舍、文物商店住宅、物资厅宿舍、省制式服装有限公司宿舍、市电子研究所宿舍、市开发公司宿舍、天心大厦、文华印刷厂宿舍、文艺公寓（市容环境卫生管理局宿舍）、物贸大厦、湘运宿舍、亚细亚大楼、邮电储汇局宿舍、鑫天大厦、金烨融府、华美欧大厦、艺信大厦、亚大时代大厦",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 6,
+      "school_name": "育才学校",
+      "school_name_normalized": "育才学校",
+      "school_index": 58,
+      "school_id": "changsha2026:map415",
+      "phone": "85860067",
+      "scope_transcribed": "1．南元宫巷以东、韶山北路以西、解放中路以南、人民路以北的区域（不含省纺织公司宿舍、省农资公司宿舍）；2．文艺新村社区以东、南元宫巷以西、解放中路以南、黄泥坑巷以北的区域；3．湖南省政府机关二院大院内西区18栋，东区22栋；湘雅二医院文艺村6栋、劳动村4栋。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "南元宫巷以东、韶山北路以西、解放中路以南、人民路以北的区域（不含省纺织公司宿舍、省农资公司宿舍）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "南元宫巷",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "韶山北路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "解放中路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "南元宫巷",
+            "东": "韶山北路",
+            "北": "解放中路",
+            "南": "人民路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含省纺织公司宿舍、省农资公司宿舍）",
+              "kind": "names",
+              "terms": [
+                "省纺织公司宿舍",
+                "省农资公司宿舍"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "文艺新村社区以东、南元宫巷以西、解放中路以南、黄泥坑巷以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "文艺新村社区",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "南元宫巷",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "解放中路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "黄泥坑巷",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "文艺新村社区",
+            "东": "南元宫巷",
+            "北": "解放中路",
+            "南": "黄泥坑巷"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "湖南省政府机关二院大院内西区18栋，东区22栋；湘雅二医院文艺村6栋、劳动村4栋",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "省政府机关二院大院东区、西区宿舍、长沙有色冶金设计院宿舍、南元宫巷教师宿舍、维一星城、城市花园、金佛大厦、三湘万千、湘雅二医院文艺村宿舍、湘雅二医院劳动村宿舍、长沙银行宿舍等。",
+      "named_list_text": "省政府机关二院大院东区、西区宿舍、长沙有色冶金设计院宿舍、南元宫巷教师宿舍、维一星城、城市花园、金佛大厦、三湘万千、湘雅二医院文艺村宿舍、湘雅二医院劳动村宿舍、长沙银行宿舍",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 7,
+      "school_name": "育华小学",
+      "school_name_normalized": "育华小学",
+      "school_index": 59,
+      "school_id": "changsha2026:map416",
+      "phone": "84452021",
+      "scope_transcribed": "1．芙蓉路以东、南元宫巷以西、解放中路以南、人民路以北的区域（不含黄泥坑巷以北、文艺新村社区以东的区域）。2．芙蓉路以东、韭菜园路以西、五一路以南、解放中路以北的区域。3．鸿富大厦。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "芙蓉路以东、南元宫巷以西、解放中路以南、人民路以北的区域（不含黄泥坑巷以北、文艺新村社区以东的区域）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "芙蓉路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "南元宫巷",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "解放中路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "芙蓉路",
+            "东": "南元宫巷",
+            "北": "解放中路",
+            "南": "人民路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含黄泥坑巷以北、文艺新村社区以东的区域）",
+              "kind": "area",
+              "terms": []
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "芙蓉路以东、韭菜园路以西、五一路以南、解放中路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "芙蓉路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "韭菜园路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "五一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "解放中路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "芙蓉路",
+            "东": "韭菜园路",
+            "北": "五一路",
+            "南": "解放中路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "鸿富大厦",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "鸿富大厦、新富城、建行宿舍、五机厂宿舍、环卫宿舍、市一医院宿舍、国土局宿舍、华菱大厦、东成大厦、科达名居、华天新城、银港大厦、广济桥、汽车动力机厂宿舍、广播器材公司宿舍、文艺新村社区、南元宫社区居民宿舍等。",
+      "named_list_text": "鸿富大厦、新富城、建行宿舍、五机厂宿舍、环卫宿舍、市一医院宿舍、国土局宿舍、华菱大厦、东成大厦、科达名居、华天新城、银港大厦、广济桥、汽车动力机厂宿舍、广播器材公司宿舍、文艺新村社区、南元宫社区居民宿舍",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 8,
+      "school_name": "大同小学",
+      "school_name_normalized": "大同小学",
+      "school_index": 60,
+      "school_id": "changsha2026:map417",
+      "phone": "82215490",
+      "scope_transcribed": "1．韶山路以东、车站北路以西、年嘉湖隧道以南、八一路以北以及省委南边围墙和竹园路以北的区域；2．省委接待办宿舍、省委四区宿舍、省委五区宿舍、省司法厅宿舍；3．旭华仪表厂宿舍。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "韶山路以东、车站北路以西、年嘉湖隧道以南、八一路以北以及省委南边围墙和竹园路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "韶山路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "车站北路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "年嘉湖隧道",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "八一路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            },
+            {
+              "feature": "以及省委南边围墙和竹园路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "省委接待办宿舍、省委四区宿舍、省委五区宿舍、省司法厅宿舍",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "旭华仪表厂宿舍",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "73分局小区、大同小学宿舍、三湘大院、省司法厅宿舍、省委大院宿舍、省委接待办宿舍、向阳苑、旭华仪表厂宿舍等。",
+      "named_list_text": "73分局小区、大同小学宿舍、三湘大院、省司法厅宿舍、省委大院宿舍、省委接待办宿舍、向阳苑、旭华仪表厂宿舍",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 9,
+      "school_name": "燕山小学",
+      "school_name_normalized": "燕山小学",
+      "school_index": 61,
+      "school_id": "changsha2026:map418",
+      "phone": "82560205",
+      "scope_transcribed": "1．韶山路以东、车站北路以西、省委南边围墙和竹园路以南、五一路以北（不含旭华仪表厂宿舍和省委五区宿舍）；2．车站路以东、铁路以西、远大路以南，火车站广场以北。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "韶山路以东、车站北路以西、省委南边围墙和竹园路以南、五一路以北（不含旭华仪表厂宿舍和省委五区宿舍）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "韶山路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "车站北路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "省委南边围墙和竹园路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "五一路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": [
+            {
+              "text": "（不含旭华仪表厂宿舍和省委五区宿舍）",
+              "kind": "names",
+              "terms": [
+                "旭华仪表厂宿舍",
+                "省委五区宿舍"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "车站路以东、铁路以西、远大路以南，火车站广场以北",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "车站路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "铁路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "火车站广场",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "车站路",
+            "东": "铁路",
+            "北": "远大路",
+            "南": "火车站广场"
+          },
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "省公安厅宿舍、军区第一干休所宿舍、空招宿舍、监狱管理局宿舍、长沙县公路管理局宿舍、科技宿舍、越界天佑、瑞安大厦、向阳门第、京电花园、省文联宿舍、燕山街居民区、天扶华庭、潇湘国际、香格里嘉园、晓园路老外贸宿舍、晓园大厦、晓园路湘运宿舍、老干部局活动中心宿舍、省粮油公司宿舍、华联花园、竹园公寓、瑞丰苑、纺织品公司宿舍、湘绣研究所宿舍、日出东方、锦华时代、火车站邮政宿舍、蒸菜一条街居民区、壹廷、鸿飞大厦等。",
+      "named_list_text": "省公安厅宿舍、军区第一干休所宿舍、空招宿舍、监狱管理局宿舍、长沙县公路管理局宿舍、科技宿舍、越界天佑、瑞安大厦、向阳门第、京电花园、省文联宿舍、燕山街居民区、天扶华庭、潇湘国际、香格里嘉园、晓园路老外贸宿舍、晓园大厦、晓园路湘运宿舍、老干部局活动中心宿舍、省粮油公司宿舍、华联花园、竹园公寓、瑞丰苑、纺织品公司宿舍、湘绣研究所宿舍、日出东方、锦华时代、火车站邮政宿舍、蒸菜一条街居民区、壹廷、鸿飞大厦",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 10,
+      "school_name": "育英学校",
+      "school_name_normalized": "育英学校",
+      "school_index": 62,
+      "school_id": "changsha2026:map419",
+      "phone": "84111315－8868",
+      "scope_transcribed": "1．韶山北路以东、向韶街以西、五一路以南、解放东路以北区域（不含向韶村）；2．韶山路以西的长沙勘测设计院宿舍、市纺织公司宿舍、省农资公司宿舍。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "韶山北路以东、向韶街以西、五一路以南、解放东路以北区域（不含向韶村）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "韶山北路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "向韶街",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "五一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "解放东路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "韶山北路",
+            "东": "向韶街",
+            "北": "五一路",
+            "南": "解放东路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含向韶村）",
+              "kind": "names",
+              "terms": [
+                "向韶村"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "韶山路以西的长沙勘测设计院宿舍、市纺织公司宿舍、省农资公司宿舍",
+          "kind": "named_with_locator",
+          "sides": [
+            {
+              "feature": "韶山路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "长沙市液化气公司宿舍、华天大酒店内宿舍、长沙勘测设计院宿舍（含文艺路宿舍区）、长沙市第六中学老校区内宿舍、袁家岭新华书店宿舍、曙光路粮店宿舍、市纺织公司宿舍、省农资公司宿舍、君临天厦商住楼、育英教师宿舍、湘域中央等。",
+      "named_list_text": "长沙市液化气公司宿舍、华天大酒店内宿舍、长沙勘测设计院宿舍（含文艺路宿舍区）、长沙市第六中学老校区内宿舍、袁家岭新华书店宿舍、曙光路粮店宿舍、市纺织公司宿舍、省农资公司宿舍、君临天厦商住楼、育英教师宿舍、湘域中央",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 11,
+      "school_name": "曙光路小学",
+      "school_name_normalized": "曙光路小学",
+      "school_index": 83,
+      "school_id": "changsha2026:map440",
+      "phone": "84125370－3",
+      "scope_transcribed": "1．韶山路以东、朝阳路以西、解放路以南、人民路以北的区域（不含通发公寓）；2．向韶街以东、平安街（即长铁一中南北垂直线）以西、五一路以南、解放路以北的区域（不含曙光路粮店宿舍）。3．向韶街以西的向韶村。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "韶山路以东、朝阳路以西、解放路以南、人民路以北的区域（不含通发公寓）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "韶山路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "朝阳路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "解放路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "韶山路",
+            "东": "朝阳路",
+            "北": "解放路",
+            "南": "人民路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含通发公寓）",
+              "kind": "names",
+              "terms": [
+                "通发公寓"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "向韶街以东、平安街（即长铁一中南北垂直线）以西、五一路以南、解放路以北的区域（不含曙光路粮店宿舍）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "向韶街",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "五一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "解放路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": [
+            {
+              "text": "（不含曙光路粮店宿舍）",
+              "kind": "names",
+              "terms": [
+                "曙光路粮店宿舍"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 3,
+          "text": "向韶街以西的向韶村",
+          "kind": "named_with_locator",
+          "sides": [
+            {
+              "feature": "向韶街",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "长沙市建设银行宿舍、湖南省地震局宿舍、微波站宿舍、曙光电子管厂宿舍、798城市体验馆宿舍、湖南省图书馆宿舍、湖南省铁路建设银行宿舍、湖南省花鼓剧院宿舍、湘剧院宿舍、湖南省京剧团宿舍、人民新村社区、曙光社区、二里牌社区原向韶村1-31栋、向韶社区32-53栋、长铁高层等。",
+      "named_list_text": "长沙市建设银行宿舍、湖南省地震局宿舍、微波站宿舍、曙光电子管厂宿舍、798城市体验馆宿舍、湖南省图书馆宿舍、湖南省铁路建设银行宿舍、湖南省花鼓剧院宿舍、湘剧院宿舍、湖南省京剧团宿舍、人民新村社区、曙光社区、二里牌社区原向韶村1-31栋、向韶社区32-53栋、长铁高层",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 12,
+      "school_name": "芙蓉区朝阳小学",
+      "school_name_normalized": "芙蓉区朝阳小学",
+      "school_index": 63,
+      "school_id": "changsha2026:map420",
+      "phone": "84153071",
+      "scope_transcribed": "1．朝阳路以东、车站路以西、五一路以南、人民路以北的区域；2．平安街（即长铁一中南北垂直线）以东、朝阳路以西、五一路以南、解放东路以北的区域；3．东方之珠住宅小区、通发公寓。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "朝阳路以东、车站路以西、五一路以南、人民路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "朝阳路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "车站路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "五一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "朝阳路",
+            "东": "车站路",
+            "北": "五一路",
+            "南": "人民路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "平安街（即长铁一中南北垂直线）以东、朝阳路以西、五一路以南、解放东路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "朝阳路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "五一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "解放东路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "东方之珠住宅小区、通发公寓",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "五一东村、向韶村54-80栋、朝阳二村、朝阳丽园、凯通国际城、凯通公馆、凯通朝庭、宇成朝阳广场、国储电脑城、华海3C、朝阳菜市场、省建六公司宿舍、民基大厦、民航局宿舍、铁路局宿舍、金色华庭、天心公司宿舍、电子研究所宿舍、华瑞大厦、东方之珠住宅小区、通发公寓等。",
+      "named_list_text": "五一东村、向韶村54-80栋、朝阳二村、朝阳丽园、凯通国际城、凯通公馆、凯通朝庭、宇成朝阳广场、国储电脑城、华海3C、朝阳菜市场、省建六公司宿舍、民基大厦、民航局宿舍、铁路局宿舍、金色华庭、天心公司宿舍、电子研究所宿舍、华瑞大厦、东方之珠住宅小区、通发公寓",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 13,
+      "school_name": "东晖小学",
+      "school_name_normalized": "东晖小学",
+      "school_index": 64,
+      "school_id": "changsha2026:map421",
+      "phone": "82230756",
+      "scope_transcribed": "1．车站路以东、铁路以西、火车站广场以南、人民路以北的区域；2．铁路以东、二环以西、远大路以南、人民路以北的区域；3．二环线以东的保利苑、天心饲料公司宿舍、天心丽城。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "车站路以东、铁路以西、火车站广场以南、人民路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "车站路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "铁路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "火车站广场",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "车站路",
+            "东": "铁路",
+            "北": "火车站广场",
+            "南": "人民路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "铁路以东、二环以西、远大路以南、人民路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "铁路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "二环",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "铁路",
+            "东": "二环",
+            "北": "远大路",
+            "南": "人民路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "二环线以东的保利苑、天心饲料公司宿舍、天心丽城",
+          "kind": "named_with_locator",
+          "sides": [
+            {
+              "feature": "二环线",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "朝阳一村、杨家山市直机关宿舍、东福小区、广铁电务公司宿舍、南铁佳苑、紫东苑小区、新兴小区、雨花区卫生局宿舍、雨花区法院宿舍、长沙市治安大队宿舍、宝庆金都、曙光宿舍、锦泰家园、邮电新村、长沙县建管站宿舍、马王堆建筑公司宿舍、保利苑、天心饲料公司宿舍、天心丽城、湘域东方家园、锦泰东环国际等。",
+      "named_list_text": "朝阳一村、杨家山市直机关宿舍、东福小区、广铁电务公司宿舍、南铁佳苑、紫东苑小区、新兴小区、雨花区卫生局宿舍、雨花区法院宿舍、长沙市治安大队宿舍、宝庆金都、曙光宿舍、锦泰家园、邮电新村、长沙县建管站宿舍、马王堆建筑公司宿舍、保利苑、天心饲料公司宿舍、天心丽城、湘域东方家园、锦泰东环国际",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 14,
+      "school_name": "蓉园小学",
+      "school_name_normalized": "蓉园小学",
+      "school_index": 65,
+      "school_id": "changsha2026:map422",
+      "phone": "82195595",
+      "scope_transcribed": "车站北路以东、二环线以西、晚报大道以南、远大路以北区域（不含星典时代及二环线沿线的月桂社区、凌霄社区居民）。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "车站北路以东、二环线以西、晚报大道以南、远大路以北区域（不含星典时代及二环线沿线的月桂社区、凌霄社区居民）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "车站北路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "二环线",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "晚报大道",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "车站北路",
+            "东": "二环线",
+            "北": "晚报大道",
+            "南": "远大路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含星典时代及二环线沿线的月桂社区、凌霄社区居民）",
+              "kind": "names",
+              "terms": [
+                "星典时代",
+                "二环线沿线的月桂社区",
+                "凌霄社区居民"
+              ]
+            }
+          ]
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "万象新天、三湘金地、金利苑、金泉公寓、乐嘉花园、中信银行宿舍、佳和苑、火星信用社宿舍、畜牧水产局宿舍、裕华公寓、海威大厦、五里牌干休所、新天宾馆、省劳教局宿舍、湘湖自建房（晚报大道以南）、二污水处理厂宿舍、市国土局宿舍、安全厅宿舍、泰时新雅园、幸福人家、都市先锋、和光公寓、上东印象、盾华公寓、华信小区、省土畜宿舍等。",
+      "named_list_text": "万象新天、三湘金地、金利苑、金泉公寓、乐嘉花园、中信银行宿舍、佳和苑、火星信用社宿舍、畜牧水产局宿舍、裕华公寓、海威大厦、五里牌干休所、新天宾馆、省劳教局宿舍、湘湖自建房（晚报大道以南）、二污水处理厂宿舍、市国土局宿舍、安全厅宿舍、泰时新雅园、幸福人家、都市先锋、和光公寓、上东印象、盾华公寓、华信小区、省土畜宿舍",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 15,
+      "school_name": "大同崇文小学南校区",
+      "school_name_normalized": "大同崇文小学南校区",
+      "school_index": 66,
+      "school_id": "changsha2026:map423",
+      "phone": "82245838",
+      "scope_transcribed": "1．东二环线以东、紫薇路以西、和顺路及龙柏路以南、远大路以北的区域；2．三湘东路以东、二环线以西、留园路以南、远大路以北的区域；3．二环线以东、恒达路以西、远大路以南、东荷街以北的区域；4．德政街以东、恒达路以西、东荷街以南、映荷街以北的区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "东二环线以东、紫薇路以西、和顺路及龙柏路以南、远大路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "东二环线",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "紫薇路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "和顺路及龙柏路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "三湘东路以东、二环线以西、留园路以南、远大路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "三湘东路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "二环线",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "留园路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "三湘东路",
+            "东": "二环线",
+            "北": "留园路",
+            "南": "远大路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "二环线以东、恒达路以西、远大路以南、东荷街以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "二环线",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "恒达路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "东荷街",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "二环线",
+            "东": "恒达路",
+            "北": "远大路",
+            "南": "东荷街"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 4,
+          "text": "德政街以东、恒达路以西、东荷街以南、映荷街以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "德政街",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "恒达路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "东荷街",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "映荷街",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "德政街",
+            "东": "恒达路",
+            "北": "东荷街",
+            "南": "映荷街"
+          },
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "火星一片至五片、天泰馨园、天泰花园、公安厅机关二院宿舍、矿冶局宿舍、科技火星宿舍、紫薇公寓、火星计生委宿舍、中国科学器材进出口公司宿舍、紫芸阁、省残联宿舍、省旅游局宿舍、省旅游汽车总公司宿舍、省审计科研培训所宿舍、资兴矿务局宿舍、农行宿舍、建设局宿舍、市环境监测站宿舍、外贸公司宿舍、国安苑、都市晨光、海招宿舍、烟草公司宿舍、黄兴医院宿舍、市邮政局职工宿舍、长邮一村、紫来阁、金竹苑、紫薇花园、椰林公寓、天域新都、和顺园、工行宿舍、星典时代、省农办火星宿舍区、火星镇市场监督管理局宿舍、火星镇政府宿舍、城北电力局宿舍、旺强农贸市场宿舍、长沙环卫机械厂、东方银座、东方摩卡、乡镇企业单位宿舍、湖南机械大院、省进出口公司单位宿舍、安泰小区、安泰牛奶公司宿舍、市公安局荷花园小区、宾佳乐宿舍、运通尊苑、中扬华苑等。",
+      "named_list_text": "火星一片至五片、天泰馨园、天泰花园、公安厅机关二院宿舍、矿冶局宿舍、科技火星宿舍、紫薇公寓、火星计生委宿舍、中国科学器材进出口公司宿舍、紫芸阁、省残联宿舍、省旅游局宿舍、省旅游汽车总公司宿舍、省审计科研培训所宿舍、资兴矿务局宿舍、农行宿舍、建设局宿舍、市环境监测站宿舍、外贸公司宿舍、国安苑、都市晨光、海招宿舍、烟草公司宿舍、黄兴医院宿舍、市邮政局职工宿舍、长邮一村、紫来阁、金竹苑、紫薇花园、椰林公寓、天域新都、和顺园、工行宿舍、星典时代、省农办火星宿舍区、火星镇市场监督管理局宿舍、火星镇政府宿舍、城北电力局宿舍、旺强农贸市场宿舍、长沙环卫机械厂、东方银座、东方摩卡、乡镇企业单位宿舍、湖南机械大院、省进出口公司单位宿舍、安泰小区、安泰牛奶公司宿舍、市公安局荷花园小区、宾佳乐宿舍、运通尊苑、中扬华苑",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 16,
+      "school_name": "育才双新小学",
+      "school_name_normalized": "育才双新小学",
+      "school_index": 67,
+      "school_id": "changsha2026:map424",
+      "phone": "84725189",
+      "scope_transcribed": "1．万家丽路以东、浏阳河大道以西、古汉路以南、远大路以北（不含银港水晶城ABCD区）；2．嘉雨路以东、浏阳河大道以西、远大路以南、长嘉路以北的区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "万家丽路以东、浏阳河大道以西、古汉路以南、远大路以北（不含银港水晶城ABCD区）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "万家丽路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "浏阳河大道",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "古汉路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "万家丽路",
+            "东": "浏阳河大道",
+            "北": "古汉路",
+            "南": "远大路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含银港水晶城ABCD区）",
+              "kind": "names",
+              "terms": [
+                "银港水晶城ABCD区"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "嘉雨路以东、浏阳河大道以西、远大路以南、长嘉路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "嘉雨路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "浏阳河大道",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "长嘉路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "嘉雨路",
+            "东": "浏阳河大道",
+            "北": "远大路",
+            "南": "长嘉路"
+          },
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "银港水晶城E区、中星苑、金湘北苑、天伦公寓、环达公寓、山水华景、新桥小区、国杰大厦、高速公路管理局宿舍、马王堆汽配城（新合村6、7、8队安置房）、新合安置房（新合村4队安置房）、防水市场（新合村4、5、6队安置房）、火星安置房（6栋）、新桥家园（1-16栋）（新桥村5、6、7、9、10队安置房）、新桥安置房（2-3栋、2-4栋、2-7栋、2-8栋、5-1栋）（新桥村5、6、7、9、10队安置房）、长沙市血液中心宿舍楼、西源鑫大厦、汇城尚东、楚天熙苑、农村公路管理局宿舍楼、金科佳苑、锦绣中星、物质局宿舍楼、鑫科明珠（2-11栋）、鑫湘佳园、佳远小区、新合六村、农科家园B区、农商行宿舍、同鑫家园、尚东·金河湾、农广校宿舍、税务所宿舍、检疫中心宿舍、潇湘华府（青云上府）等。",
+      "named_list_text": "银港水晶城E区、中星苑、金湘北苑、天伦公寓、环达公寓、山水华景、新桥小区、国杰大厦、高速公路管理局宿舍、马王堆汽配城（新合村6、7、8队安置房）、新合安置房（新合村4队安置房）、防水市场（新合村4、5、6队安置房）、火星安置房（6栋）、新桥家园（1-16栋）（新桥村5、6、7、9、10队安置房）、新桥安置房（2-3栋、2-4栋、2-7栋、2-8栋、5-1栋）（新桥村5、6、7、9、10队安置房）、长沙市血液中心宿舍楼、西源鑫大厦、汇城尚东、楚天熙苑、农村公路管理局宿舍楼、金科佳苑、锦绣中星、物质局宿舍楼、鑫科明珠（2-11栋）、鑫湘佳园、佳远小区、新合六村、农科家园B区、农商行宿舍、同鑫家园、尚东·金河湾、农广校宿舍、税务所宿舍、检疫中心宿舍、潇湘华府（青云上府）",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 17,
+      "school_name": "燕山二小",
+      "school_name_normalized": "燕山二小",
+      "school_index": 68,
+      "school_id": "changsha2026:map425",
+      "phone": "88829471",
+      "scope_transcribed": "1．二环线以东、万家丽路以西、浏阳河大道以南、晚报大道以北的区域（不含火炬二片)；2．长园路以东、二环线以西、浏阳河大道以南、火炬路以北的区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "二环线以东、万家丽路以西、浏阳河大道以南、晚报大道以北的区域（不含火炬二片)",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "二环线",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "万家丽路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "浏阳河大道",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "晚报大道",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "二环线",
+            "东": "万家丽路",
+            "北": "浏阳河大道",
+            "南": "晚报大道"
+          },
+          "exclusions": [
+            {
+              "text": "（不含火炬二片)",
+              "kind": "names",
+              "terms": [
+                "火炬二片"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "长园路以东、二环线以西、浏阳河大道以南、火炬路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "长园路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "二环线",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "浏阳河大道",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "火炬路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "长园路",
+            "东": "二环线",
+            "北": "浏阳河大道",
+            "南": "火炬路"
+          },
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "火炬三片、火炬四片、上东辛顿、芙蓉苑、省高院宿舍（天平公寓）、丽景新贵、南天家园、电信花园、省检察院宿舍、绕城高速宿舍、东来苑、中山集团宿舍、运通馨苑、万象凯旋湾、省经委宿舍、农村商业宿舍、富力园康新天地等。",
+      "named_list_text": "火炬三片、火炬四片、上东辛顿、芙蓉苑、省高院宿舍（天平公寓）、丽景新贵、南天家园、电信花园、省检察院宿舍、绕城高速宿舍、东来苑、中山集团宿舍、运通馨苑、万象凯旋湾、省经委宿舍、农村商业宿舍、富力园康新天地",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 18,
+      "school_name": "育英二小",
+      "school_name_normalized": "育英二小",
+      "school_index": 84,
+      "school_id": "changsha2026:map441",
+      "phone": "82237023－8885",
+      "scope_transcribed": "1．马王堆路以东、万家丽路以西、远大路以南、荷花路以北的区域；2．二环线以东、德政街以西、东荷街以南、荷花路以北的区域；3．德政街以东、马王堆路以西、荷花园安置房A、C区以南、荷花路以北的区域（含荷花园安置房A、C区）；4．恒达路以东、马王堆路以西、远大路以南、长郡芙蓉中学以北的区域；5．东方新城。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "马王堆路以东、万家丽路以西、远大路以南、荷花路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "马王堆路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "万家丽路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "荷花路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "马王堆路",
+            "东": "万家丽路",
+            "北": "远大路",
+            "南": "荷花路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "二环线以东、德政街以西、东荷街以南、荷花路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "二环线",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "德政街",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "东荷街",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "荷花路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "二环线",
+            "东": "德政街",
+            "北": "东荷街",
+            "南": "荷花路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "德政街以东、马王堆路以西、荷花园安置房A、C区以南、荷花路以北的区域（含荷花园安置房A、C区）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "德政街",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "马王堆路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "C区",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "荷花路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "德政街",
+            "东": "马王堆路",
+            "北": "C区",
+            "南": "荷花路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 4,
+          "text": "恒达路以东、马王堆路以西、远大路以南、长郡芙蓉中学以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "恒达路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "马王堆路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "长郡芙蓉中学",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "恒达路",
+            "东": "马王堆路",
+            "北": "远大路",
+            "南": "长郡芙蓉中学"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 5,
+          "text": "东方新城",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "东方新城小区、东玺门小区、湘运新村、警校新村、申湘宿舍、铁通宿舍、地税局宿舍、惠泽园小区、荷花园安置房A、B、C区、城北供电局宿舍、种子公司宿舍、规划发展征稽处宿舍、发展公司宿舍、众立小区、惠通才庭（现名：惠通才郡）、百纳公寓、东方芙蓉、荷花园派出所宿舍等。",
+      "named_list_text": "东方新城小区、东玺门小区、湘运新村、警校新村、申湘宿舍、铁通宿舍、地税局宿舍、惠泽园小区、荷花园安置房A、B、C区、城北供电局宿舍、种子公司宿舍、规划发展征稽处宿舍、发展公司宿舍、众立小区、惠通才庭（现名：惠通才郡）、百纳公寓、东方芙蓉、荷花园派出所宿舍",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 19,
+      "school_name": "东郡小学",
+      "school_name_normalized": "东郡小学",
+      "school_index": 69,
+      "school_id": "changsha2026:map426",
+      "phone": "84720946",
+      "scope_transcribed": "1．东二环线以东、万家丽路以西、荷花路以南、人民路以北的区域（不包含东方新城、东方之珠、天心丽城、保利苑、天心饲料公司宿舍）；2．新世纪家园。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "东二环线以东、万家丽路以西、荷花路以南、人民路以北的区域（不包含东方新城、东方之珠、天心丽城、保利苑、天心饲料公司宿舍）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "东二环线",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "万家丽路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "荷花路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "东二环线",
+            "东": "万家丽路",
+            "北": "荷花路",
+            "南": "人民路"
+          },
+          "exclusions": [
+            {
+              "text": "（不包含东方新城、东方之珠、天心丽城、保利苑、天心饲料公司宿舍）",
+              "kind": "names",
+              "terms": [
+                "东方新城",
+                "东方之珠",
+                "天心丽城",
+                "保利苑",
+                "天心饲料公司宿舍"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "新世纪家园",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "长房东郡小区、东郡华城、蔚蓝天空、振湘园、德政园畅心苑、原东屯渡农场3栋居民楼、德政园小区、诺亚方舟大厦、市林业局宿舍、市农业局宿舍、恒达花园、市直教师村、荷花园居民区、区教师村、老区政府宿舍、电信宿舍（电信花园）、保险公司宿舍、出租公司宿舍、邮政局宿舍、航空油料公司宿舍、恒业雅苑、宏华花苑、荷晏小区、新世纪家园等。",
+      "named_list_text": "长房东郡小区、东郡华城、蔚蓝天空、振湘园、德政园畅心苑、原东屯渡农场3栋居民楼、德政园小区、诺亚方舟大厦、市林业局宿舍、市农业局宿舍、恒达花园、市直教师村、荷花园居民区、区教师村、老区政府宿舍、电信宿舍（电信花园）、保险公司宿舍、出租公司宿舍、邮政局宿舍、航空油料公司宿舍、恒业雅苑、宏华花苑、荷晏小区、新世纪家园",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 20,
+      "school_name": "育才二小",
+      "school_name_normalized": "育才二小",
+      "school_index": 70,
+      "school_id": "changsha2026:map427",
+      "phone": "84713175",
+      "scope_transcribed": "1．嘉雨路以东、浏阳河大道以西、长嘉路以南、人民路以北的区域；2．万家丽中路以东、嘉雨路以西、荷花路以南、人民路以北的区域（不含新世纪家园）3．富家花园A区。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "嘉雨路以东、浏阳河大道以西、长嘉路以南、人民路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "嘉雨路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "浏阳河大道",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "长嘉路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "嘉雨路",
+            "东": "浏阳河大道",
+            "北": "长嘉路",
+            "南": "人民路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "万家丽中路以东、嘉雨路以西、荷花路以南、人民路以北的区域（不含新世纪家园）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "万家丽中路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "嘉雨路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "荷花路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "万家丽中路",
+            "东": "嘉雨路",
+            "北": "荷花路",
+            "南": "人民路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含新世纪家园）",
+              "kind": "names",
+              "terms": [
+                "新世纪家园"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 3,
+          "text": "富家花园A区",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "枫树小区、高岭小区、三和家园、芙蓉上河图、湘域熙岸、师家老屋、扬帆小区（B、D、E、F区）、工商局宿舍、世嘉国际华城、东南雅苑、芙蓉公寓、塑料研究宿舍、长房白沙湾、富家花园（A区、C区）、中惠锦堂、农科家园A区、新合四村、旭日东升等。",
+      "named_list_text": "枫树小区、高岭小区、三和家园、芙蓉上河图、湘域熙岸、师家老屋、扬帆小区（B、D、E、F区）、工商局宿舍、世嘉国际华城、东南雅苑、芙蓉公寓、塑料研究宿舍、长房白沙湾、富家花园（A区、C区）、中惠锦堂、农科家园A区、新合四村、旭日东升",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 21,
+      "school_name": "育英西垅小学",
+      "school_name_normalized": "育英西垅小学",
+      "school_index": 71,
+      "school_id": "changsha2026:map428",
+      "phone": "84680466",
+      "scope_transcribed": "1.浏阳河以东、双杨路以西、桐西路以北的芙蓉区区域；2.浏阳河以东、农园路以西、桐西路以南、远大路以北的区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "浏阳河以东、双杨路以西、桐西路以北的芙蓉区区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "浏阳河",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "双杨路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "桐西路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "浏阳河以东、农园路以西、桐西路以南、远大路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "浏阳河",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "农园路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "桐西路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "浏阳河",
+            "东": "农园路",
+            "北": "桐西路",
+            "南": "远大路"
+          },
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括:",
+      "named_list_text_verbatim": "西龙村一至七组、九组、十组、渔场组、高合组、兴隆组、上湾组、合胜组、农科组居民区、西龙苑安置小区、辉煌国际城、I尚国际、城建职校等。",
+      "named_list_text": "西龙村一至七组、九组、十组、渔场组、高合组、兴隆组、上湾组、合胜组、农科组居民区、西龙苑安置小区、辉煌国际城、I尚国际、城建职校",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 22,
+      "school_name": "育才东屯小学",
+      "school_name_normalized": "育才东屯小学",
+      "school_index": 72,
+      "school_id": "changsha2026:map429",
+      "phone": "84613566",
+      "scope_transcribed": "1．邮电路以东、京珠高速以西、远大一路以南、人民路以北的区域；2．远大路两侧的东屯村居民区；3．京珠高速以东的东屯村居民区（不含东驿竹园）。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "邮电路以东、京珠高速以西、远大一路以南、人民路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "邮电路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "京珠高速",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大一路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "邮电路",
+            "东": "京珠高速",
+            "北": "远大一路",
+            "南": "人民路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "远大路两侧的东屯村居民区",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "京珠高速以东的东屯村居民区（不含东驿竹园）",
+          "kind": "named_with_locator",
+          "sides": [
+            {
+              "feature": "京珠高速",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": [
+            {
+              "text": "（不含东驿竹园）",
+              "kind": "names",
+              "terms": [
+                "东驿竹园"
+              ]
+            }
+          ]
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "东屯村居民区、东屯安置小区、东岸城邦、东岸小区、东岸梅园安置小区、远大路1292号（原湖南移动邮电工业公司宿舍，现湖南计划生育研究所内）、远通苑、东大门农贸市场、东大门服装市场、东大门皮革市场等。",
+      "named_list_text": "东屯村居民区、东屯安置小区、东岸城邦、东岸小区、东岸梅园安置小区、远大路1292号（原湖南移动邮电工业公司宿舍，现湖南计划生育研究所内）、远通苑、东大门农贸市场、东大门服装市场、东大门皮革市场",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 23,
+      "school_name": "芙蓉区东风小学",
+      "school_name_normalized": "芙蓉区东风小学",
+      "school_index": 86,
+      "school_id": "changsha2026:map443",
+      "phone": "82228176",
+      "scope_transcribed": "1．双杨路以东、长星路以西、远大路以北的芙蓉区范围（不含西垅村、湖南师大张公岭校区树达学院宿舍、东岸锦城、东方人家、锦林社区）；2．长星路以东、复合路以西、隆园路以北的芙蓉区范围。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "双杨路以东、长星路以西、远大路以北的芙蓉区范围（不含西垅村、湖南师大张公岭校区树达学院宿舍、东岸锦城、东方人家、锦林社区）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "双杨路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "长星路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": [
+            {
+              "text": "（不含西垅村、湖南师大张公岭校区树达学院宿舍、东岸锦城、东方人家、锦林社区）",
+              "kind": "names",
+              "terms": [
+                "西垅村",
+                "湖南师大张公岭校区树达学院宿舍",
+                "东岸锦城",
+                "东方人家",
+                "锦林社区"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "长星路以东、复合路以西、隆园路以北的芙蓉区范围",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "长星路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "复合路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "隆园路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "东宜兰园、东宜新园、环卫公寓、张公岭安置小区、张公岭村配套安置房（金园小区）、省军区八一小区、新安村10组配套安置房、浏京石材城、天雄皮革市场、消防中队宿舍等",
+      "named_list_text": "东宜兰园、东宜新园、环卫公寓、张公岭安置小区、张公岭村配套安置房（金园小区）、省军区八一小区、新安村10组配套安置房、浏京石材城、天雄皮革市场、消防中队宿舍",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 24,
+      "school_name": "育英滨河小学",
+      "school_name_normalized": "育英滨河小学",
+      "school_index": 73,
+      "school_id": "changsha2026:map430",
+      "phone": "84614145",
+      "scope_transcribed": "1.湘语洺悦、美的云樾、长房云河玖叙、龙湖天璞；2.杉木村;3.东岸村一、二、三、八、九、十组。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "湘语洺悦、美的云樾、长房云河玖叙、龙湖天璞",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "杉木村",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "东岸村一、二、三、八、九、十组",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "",
+      "named_list_text_verbatim": "",
+      "named_list_text": "湘语洺悦、美的云樾、长房云河玖叙、龙湖天璞、杉木村、东岸村一、二、三、八、九、十组",
+      "named_list_basis": "政策没有单列名单，范围各段本身就是楼盘和村组名，直接作名单",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 25,
+      "school_name": "大同三小",
+      "school_name_normalized": "大同三小",
+      "school_index": 74,
+      "school_id": "changsha2026:map431",
+      "phone": "84691104",
+      "scope_transcribed": "1．红旗路以东、远大路以南、人民路以北的芙蓉区范围（不含省农科院）；2．人民路以南的东湖村、姚托湾社区、省生物机电职业技术学院东湖分校区宿舍（不含湖南农大）。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "红旗路以东、远大路以南、人民路以北的芙蓉区范围（不含省农科院）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "红旗路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": [
+            {
+              "text": "（不含省农科院）",
+              "kind": "names",
+              "terms": [
+                "省农科院"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "人民路以南的东湖村、姚托湾社区、省生物机电职业技术学院东湖分校区宿舍（不含湖南农大）",
+          "kind": "named_with_locator",
+          "sides": [
+            {
+              "feature": "人民路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": [
+            {
+              "text": "（不含湖南农大）",
+              "kind": "names",
+              "terms": [
+                "湖南农大"
+              ]
+            }
+          ]
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "合平安置小区、韶光社区、省蚕桑科学研究所宿舍、芙蓉区东湖老干所、省生物机电职业技术学院东湖分校区宿舍、星城福邸、千江锦园、东湖一号、星湖雅苑（又名星都汇）、东合新苑、梨江璟园（又名东宸上品）、东湖·梓境台、万象春樾和景等。",
+      "named_list_text": "合平安置小区、韶光社区、省蚕桑科学研究所宿舍、芙蓉区东湖老干所、省生物机电职业技术学院东湖分校区宿舍、星城福邸、千江锦园、东湖一号、星湖雅苑（又名星都汇）、东合新苑、梨江璟园（又名东宸上品）、东湖·梓境台、万象春樾和景",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 26,
+      "school_name": "马坡岭小学",
+      "school_name_normalized": "马坡岭小学",
+      "school_index": 75,
+      "school_id": "changsha2026:map432",
+      "phone": "84611670",
+      "scope_transcribed": "1．京珠高速以东、红旗路以西、远大路以南、人民路以北的区域（不含省茶叶研究所宿舍、丰收花园、省农科院自建房、东屯村居民区、中房瑞致、盛隆家园、长房东云台）；2．京珠高速以东、复合路以西、隆园路以南、远大路以北的区域（不含张公岭村范围）。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "京珠高速以东、红旗路以西、远大路以南、人民路以北的区域（不含省茶叶研究所宿舍、丰收花园、省农科院自建房、东屯村居民区、中房瑞致、盛隆家园、长房东云台）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "京珠高速",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "红旗路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "京珠高速",
+            "东": "红旗路",
+            "北": "远大路",
+            "南": "人民路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含省茶叶研究所宿舍、丰收花园、省农科院自建房、东屯村居民区、中房瑞致、盛隆家园、长房东云台）",
+              "kind": "names",
+              "terms": [
+                "省茶叶研究所宿舍",
+                "丰收花园",
+                "省农科院自建房",
+                "东屯村居民区",
+                "中房瑞致",
+                "盛隆家园",
+                "长房东云台"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 2,
+          "text": "京珠高速以东、复合路以西、隆园路以南、远大路以北的区域（不含张公岭村范围）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "京珠高速",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "复合路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "隆园路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "京珠高速",
+            "东": "复合路",
+            "北": "隆园路",
+            "南": "远大路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含张公岭村范围）",
+              "kind": "area",
+              "terms": []
+            }
+          ]
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "湖南师大张公岭校区树达学院宿舍、东岸锦城、东方人家、果林场、红十字会医院、县二机宿舍、湘训宿舍、省生物机电职业技术学院张公岭校区宿舍、劳动人事学校宿舍、教导大队家属区、望龙村、天园假日、馨苑、嘉盛和园、东驿竹园、紫御江山、鑫苑芙蓉鑫家、唐桂家园、金塘家园、旭日嘉苑、望远嘉苑等。",
+      "named_list_text": "湖南师大张公岭校区树达学院宿舍、东岸锦城、东方人家、果林场、红十字会医院、县二机宿舍、湘训宿舍、省生物机电职业技术学院张公岭校区宿舍、劳动人事学校宿舍、教导大队家属区、望龙村、天园假日、馨苑、嘉盛和园、东驿竹园、紫御江山、鑫苑芙蓉鑫家、唐桂家园、金塘家园、旭日嘉苑、望远嘉苑",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 27,
+      "school_name": "大同二小",
+      "school_name_normalized": "大同二小",
+      "school_index": 76,
+      "school_id": "changsha2026:map433",
+      "phone": "82199217",
+      "scope_transcribed": "1.车站路以东、二环线以西、火炬路以南、晚报大道以北的区域；2.车站路以东、长园路以西、浏阳河大道以南、火炬路以北的区域；3.车站路以西、晚报大道以北的芙蓉区范围。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "车站路以东、二环线以西、火炬路以南、晚报大道以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "车站路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "二环线",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "火炬路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "晚报大道",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "车站路",
+            "东": "二环线",
+            "北": "火炬路",
+            "南": "晚报大道"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "车站路以东、长园路以西、浏阳河大道以南、火炬路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "车站路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "长园路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "浏阳河大道",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "火炬路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "车站路",
+            "东": "长园路",
+            "北": "浏阳河大道",
+            "南": "火炬路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "车站路以西、晚报大道以北的芙蓉区范围",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "车站路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "晚报大道",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "西南明苑、东湖新寓、市委办公厅宿舍、佳天雅苑、金铎嘉苑、瑞丰家园、雍景园、王府花园、梦泽园、新华联家园、长沙港务局小区、少儿出版社宿舍、省证券委宿舍、滨湖嘉园、向阳湖小区、芙蓉区国土局宿舍、芙蓉区国税局宿舍、移动锦源小区、东南明苑、晚报宿舍、时速风标、经典名家（长盛上东区）、园康云顶苑、三湘南湖佳苑等。",
+      "named_list_text": "西南明苑、东湖新寓、市委办公厅宿舍、佳天雅苑、金铎嘉苑、瑞丰家园、雍景园、王府花园、梦泽园、新华联家园、长沙港务局小区、少儿出版社宿舍、省证券委宿舍、滨湖嘉园、向阳湖小区、芙蓉区国土局宿舍、芙蓉区国税局宿舍、移动锦源小区、东南明苑、晚报宿舍、时速风标、经典名家（长盛上东区）、园康云顶苑、三湘南湖佳苑",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 28,
+      "school_name": "大同崇文小学北校区",
+      "school_name_normalized": "大同崇文小学北校区",
+      "school_index": 77,
+      "school_id": "changsha2026:map434",
+      "phone": "84475582",
+      "scope_transcribed": "1．紫薇路以东、马王堆路以西、古汉路以南、远大路以北的区域；2．紫薇路以东、万家丽路以西、晚报大道以南、古汉路以北的区域（不含马王堆疗养院和马王堆干休所宿舍）；3．东二环以东、紫薇路以西、晚报大道以南、和顺路及龙柏路以北的区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "紫薇路以东、马王堆路以西、古汉路以南、远大路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "紫薇路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "马王堆路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "古汉路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "紫薇路",
+            "东": "马王堆路",
+            "北": "古汉路",
+            "南": "远大路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "紫薇路以东、万家丽路以西、晚报大道以南、古汉路以北的区域（不含马王堆疗养院和马王堆干休所宿舍）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "紫薇路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "万家丽路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "晚报大道",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "古汉路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "紫薇路",
+            "东": "万家丽路",
+            "北": "晚报大道",
+            "南": "古汉路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含马王堆疗养院和马王堆干休所宿舍）",
+              "kind": "names",
+              "terms": [
+                "马王堆疗养院",
+                "马王堆干休所宿舍"
+              ]
+            }
+          ]
+        },
+        {
+          "clause": 3,
+          "text": "东二环以东、紫薇路以西、晚报大道以南、和顺路及龙柏路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "东二环",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "紫薇路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "晚报大道",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "和顺路及龙柏路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "铁银花园宿舍、省地调所宿舍、皮革研究所宿舍、省假肢厂宿舍、卫生防疫站宿舍、晨光花园小区、火星七片小区、龙柏小区、涂料城、油漆城、鸿基花园小区、南湖干休所、古汉国际广场、崇文阁小区、火星六片、火星四片、紫东公寓、紫欣公寓、军安苑小区、马王堆社区九片、省教育厅宿舍、鸿基公寓、湖南省金属回收公司宿舍、工商银行马王堆支行宿舍、富民商住楼原信用社宿舍、长沙市公安局宿舍、长沙市雨花区人民法院马王堆宿舍等。",
+      "named_list_text": "铁银花园宿舍、省地调所宿舍、皮革研究所宿舍、省假肢厂宿舍、卫生防疫站宿舍、晨光花园小区、火星七片小区、龙柏小区、涂料城、油漆城、鸿基花园小区、南湖干休所、古汉国际广场、崇文阁小区、火星六片、火星四片、紫东公寓、紫欣公寓、军安苑小区、马王堆社区九片、省教育厅宿舍、鸿基公寓、湖南省金属回收公司宿舍、工商银行马王堆支行宿舍、富民商住楼原信用社宿舍、长沙市公安局宿舍、长沙市雨花区人民法院马王堆宿舍",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 29,
+      "school_name": "马王堆小学",
+      "school_name_normalized": "马王堆小学",
+      "school_index": 78,
+      "school_id": "changsha2026:map435",
+      "phone": "84824450",
+      "scope_transcribed": "1．马王堆路以东、万家丽路以西、古汉路以南、远大路以北的区域；2．马王堆疗养院和马王堆干休所宿舍，浏阳河畔小区，银港水晶城A、B、C、D区，东门壹号，嘉盛逸林园；3．万家丽路以东、嘉雨路以西、远大路以南、荷花路以北的区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "马王堆路以东、万家丽路以西、古汉路以南、远大路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "马王堆路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "万家丽路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "古汉路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "马王堆路",
+            "东": "万家丽路",
+            "北": "古汉路",
+            "南": "远大路"
+          },
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "马王堆疗养院和马王堆干休所宿舍，浏阳河畔小区，银港水晶城A、B、C、D区，东门壹号，嘉盛逸林园",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 3,
+          "text": "万家丽路以东、嘉雨路以西、远大路以南、荷花路以北的区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "万家丽路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "嘉雨路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "远大路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "荷花路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "万家丽路",
+            "东": "嘉雨路",
+            "北": "远大路",
+            "南": "荷花路"
+          },
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "马王堆陶瓷城、新合社区、银港水晶城A、B、C、D区、马王堆疗养院宿舍、古汉名居、东门壹号、嘉盛逸林园、浏阳河畔、泰禹公馆、雄居都市东家、博耐特、银力家园、马王堆商贸城、富家花园、建安新商汇、东盈商业广场、马王堆服装城、马王堆海鲜水产市场、湘果公寓、东汉公寓等。",
+      "named_list_text": "马王堆陶瓷城、新合社区、银港水晶城A、B、C、D区、马王堆疗养院宿舍、古汉名居、东门壹号、嘉盛逸林园、浏阳河畔、泰禹公馆、雄居都市东家、博耐特、银力家园、马王堆商贸城、富家花园、建安新商汇、东盈商业广场、马王堆服装城、马王堆海鲜水产市场、湘果公寓、东汉公寓",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 30,
+      "school_name": "大同古汉城小学",
+      "school_name_normalized": "大同古汉城小学",
+      "school_index": 79,
+      "school_id": "changsha2026:map436",
+      "phone": "89900666",
+      "scope_transcribed": "万家丽路以东、浏阳河大道以西、晚报大道以南、古汉路以北的区域（不含浏阳河畔、东门壹号、嘉盛逸林园）。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "万家丽路以东、浏阳河大道以西、晚报大道以南、古汉路以北的区域（不含浏阳河畔、东门壹号、嘉盛逸林园）",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "万家丽路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "浏阳河大道",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "晚报大道",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            },
+            {
+              "feature": "古汉路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": true,
+          "boundaries_if_four_sided": {
+            "西": "万家丽路",
+            "东": "浏阳河大道",
+            "北": "晚报大道",
+            "南": "古汉路"
+          },
+          "exclusions": [
+            {
+              "text": "（不含浏阳河畔、东门壹号、嘉盛逸林园）",
+              "kind": "names",
+              "terms": [
+                "浏阳河畔",
+                "东门壹号",
+                "嘉盛逸林园"
+              ]
+            }
+          ]
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "先锋东外滩、省审计厅宿舍1-6栋、沁园小区A1－A9栋、沁园小区B1－B19栋、沁园小区C1－C15栋、沁园小区D1－D5栋、沁园小区E1－E8栋、沁园小区K5栋、市蔬菜公司宿舍1、2栋、省残疾人康复中心宿舍、省邮政局宿舍、市邮政局宿舍、佳兆业时代广场、红橡华园等。",
+      "named_list_text": "先锋东外滩、省审计厅宿舍1-6栋、沁园小区A1－A9栋、沁园小区B1－B19栋、沁园小区C1－C15栋、沁园小区D1－D5栋、沁园小区E1－E8栋、沁园小区K5栋、市蔬菜公司宿舍1、2栋、省残疾人康复中心宿舍、省邮政局宿舍、市邮政局宿舍、佳兆业时代广场、红橡华园",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 31,
+      "school_name": "育才三小",
+      "school_name_normalized": "育才三小",
+      "school_index": 82,
+      "school_id": "changsha2026:map439",
+      "phone": "89920431",
+      "scope_transcribed": "万家丽路以东、圭塘河以西、人民路以南的芙蓉区区域。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "万家丽路以东、圭塘河以西、人民路以南的芙蓉区区域",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "万家丽路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "圭塘河",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            },
+            {
+              "feature": "人民路",
+              "direction_word": "以南",
+              "boundary_side": "北"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "万科西街花园、西街庭院、仁和香堤雅境、凯乐湘园、水云间、长房·星城世家、中庭国际。",
+      "named_list_text": "万科西街花园、西街庭院、仁和香堤雅境、凯乐湘园、水云间、长房·星城世家、中庭国际",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 32,
+      "school_name": "一中双语隆平学校（小学部）",
+      "school_name_normalized": "一中双语隆平学校(小学部)",
+      "school_index": 87,
+      "school_id": "changsha2026:map444",
+      "phone": "89607450",
+      "scope_transcribed": "",
+      "scope_clauses": [],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "中房瑞致国际、中交中央公园(D1区-D5区)、盛隆佳园、长房·东云台。",
+      "named_list_text": "中房瑞致国际、中交中央公园(D1区-D5区)、盛隆佳园、长房·东云台",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 33,
+      "school_name": "芙蓉区实验小学",
+      "school_name_normalized": "芙蓉区实验小学",
+      "school_index": 80,
+      "school_id": "changsha2026:map437",
+      "phone": "85573286",
+      "scope_transcribed": "1.万家丽路以东、晚报大道以北的芙蓉区范围；2.万家丽路以西：火炬二片、嘉雨兴园小区。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "万家丽路以东、晚报大道以北的芙蓉区范围",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "万家丽路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "晚报大道",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "万家丽路以西：火炬二片、嘉雨兴园小区",
+          "kind": "named_with_locator",
+          "sides": [
+            {
+              "feature": "万家丽路",
+              "direction_word": "以西",
+              "boundary_side": "东"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "金域蓝湾、火炬一片、火炬二片、保利中环广场 、嘉雨兴园小区、嘉雨东苑等。",
+      "named_list_text": "金域蓝湾、火炬一片、火炬二片、保利中环广场 、嘉雨兴园小区、嘉雨东苑",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 34,
+      "school_name": "东郡二小",
+      "school_name_normalized": "东郡二小",
+      "school_index": 81,
+      "school_id": "changsha2026:map438",
+      "phone": "84680151",
+      "scope_transcribed": "1.复合路以东、远大二路以北的芙蓉区范围；2.省农科院。",
+      "scope_clauses": [
+        {
+          "clause": 1,
+          "text": "复合路以东、远大二路以北的芙蓉区范围",
+          "kind": "area",
+          "sides": [
+            {
+              "feature": "复合路",
+              "direction_word": "以东",
+              "boundary_side": "西"
+            },
+            {
+              "feature": "远大二路",
+              "direction_word": "以北",
+              "boundary_side": "南"
+            }
+          ],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        },
+        {
+          "clause": 2,
+          "text": "省农科院",
+          "kind": "named",
+          "sides": [],
+          "four_sides_each_given_once": false,
+          "boundaries_if_four_sided": null,
+          "exclusions": []
+        }
+      ],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "新安小区、新园小区、才子佳郡、汇一城、东业上城、丰泽小区、丰润小区、丰裕小区、稻和家园、富园小区、园艺所、蔬菜研究所宿舍、杂优所、作物所、亚热带研究所宿舍、省茶叶研究所宿舍、丰收花园、省农科院自建房等。",
+      "named_list_text": "新安小区、新园小区、才子佳郡、汇一城、东业上城、丰泽小区、丰润小区、丰裕小区、稻和家园、富园小区、园艺所、蔬菜研究所宿舍、杂优所、作物所、亚热带研究所宿舍、省茶叶研究所宿舍、丰收花园、省农科院自建房",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 35,
+      "school_name": "育英三小",
+      "school_name_normalized": "育英三小",
+      "school_index": 85,
+      "school_id": "changsha2026:map442",
+      "phone": "85310228",
+      "scope_transcribed": "",
+      "scope_clauses": [],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "南益名士豪庭小区、龙湖碧桂园天宸原著小区、时代印记小区、金茂建发观悦小区、佳兆业四季佳苑（滨江四季）小区、雄天芙蓉星苑（芙蓉星城）小区、美的·云璟小区、绿城·柳畔听澜小区等。",
+      "named_list_text": "南益名士豪庭小区、龙湖碧桂园天宸原著小区、时代印记小区、金茂建发观悦小区、佳兆业四季佳苑（滨江四季）小区、雄天芙蓉星苑（芙蓉星城）小区、美的·云璟小区、绿城·柳畔听澜小区",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 36,
+      "school_name": "大同实验小学",
+      "school_name_normalized": "大同实验小学",
+      "school_index": 89,
+      "school_id": "changsha2026:map446",
+      "phone": "85593106",
+      "scope_transcribed": "",
+      "scope_clauses": [],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "中建·桃李九章小区。",
+      "named_list_text": "中建·桃李九章小区",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 37,
+      "school_name": "潇湘芙蓉实验学校",
+      "school_name_normalized": "潇湘芙蓉实验学校",
+      "school_index": 90,
+      "school_id": "changsha2026:map450",
+      "phone": null,
+      "scope_transcribed": "",
+      "scope_clauses": [],
+      "named_list_marker": "主要小区、楼盘或单位宿舍包括：",
+      "named_list_text_verbatim": "恒大江湾、芙蓉万国城。",
+      "named_list_text": "恒大江湾、芙蓉万国城",
+      "named_list_basis": "政策的\"主要小区、楼盘或单位宿舍包括\"一栏，只去掉末尾的\"等\"",
+      "notes": "",
+      "eligible_geographic": true
+    },
+    {
+      "source_number": 38,
+      "school_name": "农大子小",
+      "school_name_normalized": "农大子小",
+      "school_index": 88,
+      "school_id": "changsha2026:map445",
+      "phone": "84673990",
+      "scope_transcribed": "",
+      "scope_clauses": [],
+      "named_list_marker": "",
+      "named_list_text_verbatim": "",
+      "named_list_text": "",
+      "named_list_basis": "政策没有给名单",
+      "notes": "主要面向湖南农大子弟招生，有富余学位可以对外招收周边适龄儿童入学就读。",
+      "eligible_geographic": false
+    }
+  ]
+}

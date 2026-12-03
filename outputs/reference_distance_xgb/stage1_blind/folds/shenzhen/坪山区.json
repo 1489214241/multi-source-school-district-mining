@@ -1,0 +1,3736 @@
+{
+  "inputs_id": "26b24f76250e207dce870b2a5cdd64e090bfb050d64cf001f71c003ae5f72a34",
+  "audit": {
+    "target": "坪山区",
+    "sources": [
+      "龙华区",
+      "龙岗区",
+      "光明区"
+    ],
+    "source_supervision_sha256": {
+      "龙华区": "7bc011fabb929de93a86983e2e7c2ddffdfa06ca9280a28b2a9d83720e17d45f",
+      "龙岗区": "3d845a2ccd634ceb0708ca8d7c9aba6ac54baaa3bed1f33dc5638d6681c417e9",
+      "光明区": "14c7f6472a66fdfd03d94553a03490442dfbe4b10ab98c640d8577c8ef59722f"
+    },
+    "opened_supervision": [
+      "data/shenzhen/source_supervision/光明区.npz",
+      "data/shenzhen/source_supervision/龙华区.npz",
+      "data/shenzhen/source_supervision/龙岗区.npz"
+    ],
+    "g1_units": 44,
+    "school_columns": 31,
+    "reference_groups_sha256": "38888bcf3d81c0884a8b2fca1098f4d41fcb67170584d6572739ec59834086a0",
+    "reference_school_matrix_sha256": "2651bcc19abc5c9930c21ae0211b845b81b8658c9c865f97951f870e9de11741",
+    "school_catalog_sha256": "3ef4a2986ed490adf83654c0115612a8556ed40d34bf2bab3781cf71e858eaa2",
+    "queries": 107,
+    "shared_target_logits_sha256": "50281227ced5f712e67b7123dc0cd35b1c108d17874c0fbc093973154f02e177",
+    "shared_decoder": {
+      "declared_city_regime": "auto_zero_decl",
+      "ablation_regime": null,
+      "chosen_policy_channel": "hard",
+      "selected_pubref_weights": [
+        0.0,
+        0.0
+      ],
+      "ref_k": 16,
+      "alpha_sp": 0.0,
+      "base_cfg": {
+        "tau_lik": 0.8,
+        "eta_thresh": -0.35,
+        "rho_excl": 2.0,
+        "kappa_card": 0.65
+      },
+      "disc_cfg": [
+        "M2_WeakRef_Pol",
+        0.35,
+        0.35,
+        0.35,
+        0.5,
+        0.8,
+        0.35,
+        0.4,
+        true
+      ],
+      "tau_rc": null,
+      "comm_prior_weight": 0.35,
+      "source_val_metrics": {
+        "groups": 267.0,
+        "single_groups": 110.0,
+        "multi_groups": 157.0,
+        "jaccard": 0.775104,
+        "precision": 0.911049,
+        "recall": 0.799563,
+        "exact": 0.614232,
+        "pr_sum": 1.710612,
+        "single_jaccard": 0.909091,
+        "single_exact": 0.881818,
+        "multi_jaccard": 0.681228
+      },
+      "target_pool_regime": {
+        "pool_units": 44,
+        "pool_free_multi_units": 0,
+        "pool_raw_free_multi_rate": 0.0,
+        "pi_dist_free_multi": 0.089085,
+        "explicit_cozoned_school_pairs": 111,
+        "policy_explicit_share_ratio": 1.0
+      },
+      "theta": null,
+      "cozoning_prop_cfg": null
+    },
+    "geometry": {
+      "eligible_pairs": 4664,
+      "checked_pairs": 906,
+      "penalized_pairs": 831,
+      "pairs_by_class": [
+        436,
+        515,
+        514,
+        573
+      ]
+    },
+    "arm_audits": {
+      "XGB_StraightRef": {
+        "queries": 107,
+        "empty_predictions": 0,
+        "policy_violations": 0,
+        "multischool_predictions": 102,
+        "multischool_rate": 0.953271,
+        "rule_known_queries": 46,
+        "mean_unknown_pi_free_q": 0.121541
+      },
+      "XGB_BarrierRef": {
+        "queries": 107,
+        "empty_predictions": 0,
+        "policy_violations": 0,
+        "multischool_predictions": 101,
+        "multischool_rate": 0.943925,
+        "rule_known_queries": 46,
+        "mean_unknown_pi_free_q": 0.123069
+      }
+    }
+  },
+  "rows": [
+    {
+      "district": "坪山区",
+      "q": 0,
+      "site_id": "bd09:10f8dd3dd08c846335a15ceb",
+      "group": "bd09:10f8dd3dd08c846335a15ceb",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:00e19f7c4a5eedf524c1ac05",
+            "straight_m": 547.47,
+            "penalty_m": 500.0
+          },
+          {
+            "group": "bd09:608db5493ca8ff8b234b4a8a",
+            "straight_m": 610.34,
+            "penalty_m": 380.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 1,
+      "site_id": "bd09:2e02a60cad8d10731f7f5a36",
+      "group": "bd09:2e02a60cad8d10731f7f5a36",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:c934d6cc569edfd1c729354b",
+            "straight_m": 180.92,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:c934d6cc569edfd1c729354b",
+            "straight_m": 180.92,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 2,
+      "site_id": "bd09:5d5671e2b76c0305f376853a",
+      "group": "bd09:5d5671e2b76c0305f376853a",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 225.61,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 225.61,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 3,
+      "site_id": "bd09:d5e61963ec77ad1ed84877a1",
+      "group": "bd09:d5e61963ec77ad1ed84877a1",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 152.95,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 152.95,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 4,
+      "site_id": "bd09:a47610350eb25745b4821724",
+      "group": "bd09:a47610350eb25745b4821724",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:d0d6d4ab7e621e201c72cfd9",
+            "straight_m": 192.82,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:d0d6d4ab7e621e201c72cfd9",
+            "straight_m": 192.82,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 5,
+      "site_id": "bd09:43c5f2cbac97b67e1417cf81",
+      "group": "bd09:43c5f2cbac97b67e1417cf81",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 779.09,
+            "penalty_m": 300.0
+          },
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 779.09,
+            "penalty_m": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 6,
+      "site_id": "bd09:628cc1e4d88c3431b0106edd",
+      "group": "bd09:628cc1e4d88c3431b0106edd",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:380836ddfc2728ee7159eea1",
+            "straight_m": 294.96,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:380836ddfc2728ee7159eea1",
+            "straight_m": 294.96,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 7,
+      "site_id": "bd09:43933320f281096fa3047a97",
+      "group": "bd09:43933320f281096fa3047a97",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0179"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0179"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:e3833fdb73df5062a42fc80e",
+            "straight_m": 1445.32,
+            "penalty_m": 160.0
+          },
+          {
+            "group": "bd09:e3833fdb73df5062a42fc80e",
+            "straight_m": 1445.32,
+            "penalty_m": 160.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 8,
+      "site_id": "bd09:d63773d615b66dd6811487f2",
+      "group": "bd09:d63773d615b66dd6811487f2",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5886a7c517258c2e17b0c98d",
+            "straight_m": 326.76,
+            "penalty_m": 380.0
+          },
+          {
+            "group": "bd09:5886a7c517258c2e17b0c98d",
+            "straight_m": 326.76,
+            "penalty_m": 380.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 9,
+      "site_id": "bd09:a63293412402cfcad663c2f4",
+      "group": "bd09:a63293412402cfcad663c2f4",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5e39d1cbb4f6cec1dd28df53",
+            "straight_m": 712.64,
+            "penalty_m": 420.0
+          },
+          {
+            "group": "bd09:5e39d1cbb4f6cec1dd28df53",
+            "straight_m": 712.64,
+            "penalty_m": 420.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 10,
+      "site_id": "bd09:f7dec7711451324d8efdc616",
+      "group": "bd09:f7dec7711451324d8efdc616",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:a41463072a5706a662638cb9",
+            "straight_m": 222.58,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:a41463072a5706a662638cb9",
+            "straight_m": 222.58,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 11,
+      "site_id": "bd09:5886a7c517258c2e17b0c98d",
+      "group": "bd09:5886a7c517258c2e17b0c98d",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:d63773d615b66dd6811487f2",
+            "straight_m": 326.76,
+            "penalty_m": 380.0
+          },
+          {
+            "group": "bd09:d63773d615b66dd6811487f2",
+            "straight_m": 326.76,
+            "penalty_m": 380.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 12,
+      "site_id": "bd09:d0d6d4ab7e621e201c72cfd9",
+      "group": "bd09:d0d6d4ab7e621e201c72cfd9",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:ee19eea1e60006f705529da9",
+            "straight_m": 205.29,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:ee19eea1e60006f705529da9",
+            "straight_m": 205.29,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 13,
+      "site_id": "bd09:02313669ab86a0c50ea5c2ab",
+      "group": "bd09:02313669ab86a0c50ea5c2ab",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:d0d6d4ab7e621e201c72cfd9",
+            "straight_m": 228.82,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:d0d6d4ab7e621e201c72cfd9",
+            "straight_m": 228.82,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 14,
+      "site_id": "bd09:5bbd8cddb68c59d1a611710a",
+      "group": "bd09:5bbd8cddb68c59d1a611710a",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 723.57,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 908.61,
+            "penalty_m": 120.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 15,
+      "site_id": "bd09:3fe1487b1fdbc87f9ee3d7ba",
+      "group": "bd09:3fe1487b1fdbc87f9ee3d7ba",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 333.75,
+            "penalty_m": 300.0
+          },
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 333.75,
+            "penalty_m": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 16,
+      "site_id": "bd09:12ad33c089a1170e7e44eb70",
+      "group": "bd09:12ad33c089a1170e7e44eb70",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 783.79,
+            "penalty_m": 160.0
+          },
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 783.79,
+            "penalty_m": 160.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 17,
+      "site_id": "bd09:1df3657302346b5d0479a9bf",
+      "group": "bd09:1df3657302346b5d0479a9bf",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 736.41,
+            "penalty_m": 300.0
+          },
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 736.41,
+            "penalty_m": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 18,
+      "site_id": "bd09:b9429a8136e1f84956e24324",
+      "group": "bd09:b9429a8136e1f84956e24324",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2e02a60cad8d10731f7f5a36",
+            "straight_m": 267.26,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:2e02a60cad8d10731f7f5a36",
+            "straight_m": 267.26,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 19,
+      "site_id": "bd09:fc6c0054a417d8676433cc19",
+      "group": "bd09:fc6c0054a417d8676433cc19",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:02313669ab86a0c50ea5c2ab",
+            "straight_m": 194.52,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:02313669ab86a0c50ea5c2ab",
+            "straight_m": 194.52,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 20,
+      "site_id": "bd09:05601d71ff867f9a4cf543d1",
+      "group": "bd09:05601d71ff867f9a4cf543d1",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:b25b7855fdc863286e125da6",
+            "straight_m": 207.42,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:b25b7855fdc863286e125da6",
+            "straight_m": 207.42,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 21,
+      "site_id": "bd09:242696d7b7bd8aa18eee89ad",
+      "group": "bd09:242696d7b7bd8aa18eee89ad",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:abdf3a69b4436996616d5109",
+            "straight_m": 232.2,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:abdf3a69b4436996616d5109",
+            "straight_m": 232.2,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 22,
+      "site_id": "bd09:70b5142a139ab72e37f192d6",
+      "group": "bd09:70b5142a139ab72e37f192d6",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 372.52,
+            "penalty_m": 300.0
+          },
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 372.52,
+            "penalty_m": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 23,
+      "site_id": "bd09:abdf3a69b4436996616d5109",
+      "group": "bd09:abdf3a69b4436996616d5109",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2cb3c2d0f5053bf2f226af8b",
+            "straight_m": 223.3,
+            "penalty_m": 120.0
+          },
+          {
+            "group": "bd09:242696d7b7bd8aa18eee89ad",
+            "straight_m": 232.2,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 24,
+      "site_id": "bd09:beadcb5a3231e163be2c006e",
+      "group": "bd09:beadcb5a3231e163be2c006e",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 693.05,
+            "penalty_m": 420.0
+          },
+          {
+            "group": "bd09:e3833fdb73df5062a42fc80e",
+            "straight_m": 948.8,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 25,
+      "site_id": "bd09:0540beda9b4d3ae5a4fcc4f4",
+      "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:c0b7cdf62eaaf2c70de58c0d",
+            "straight_m": 1025.77,
+            "penalty_m": 540.0
+          },
+          {
+            "group": "bd09:c0b7cdf62eaaf2c70de58c0d",
+            "straight_m": 1025.77,
+            "penalty_m": 540.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 26,
+      "site_id": "bd09:90b22d92b9bd2b80014ec90b",
+      "group": "bd09:90b22d92b9bd2b80014ec90b",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 370.04,
+            "penalty_m": 380.0
+          },
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 370.04,
+            "penalty_m": 380.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 27,
+      "site_id": "bd09:afffb8a8ab471e30aa4990b2",
+      "group": "bd09:afffb8a8ab471e30aa4990b2",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 561.82,
+            "penalty_m": 300.0
+          },
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 561.82,
+            "penalty_m": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 28,
+      "site_id": "bd09:380836ddfc2728ee7159eea1",
+      "group": "bd09:380836ddfc2728ee7159eea1",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2e02a60cad8d10731f7f5a36",
+            "straight_m": 260.12,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:ee19eea1e60006f705529da9",
+            "straight_m": 285.65,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 29,
+      "site_id": "bd09:34792a4ac94a6ea2670982c7",
+      "group": "bd09:34792a4ac94a6ea2670982c7",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:a08bd7d9f1124a48b6b757f0",
+            "straight_m": 265.84,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:a08bd7d9f1124a48b6b757f0",
+            "straight_m": 265.84,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 30,
+      "site_id": "bd09:f009b02b10a909a3336474b0",
+      "group": "bd09:f009b02b10a909a3336474b0",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5f844ea1e62bdec3a301eb08",
+            "straight_m": 56.78,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:5f844ea1e62bdec3a301eb08",
+            "straight_m": 56.78,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 31,
+      "site_id": "bd09:2ea4d7a3e14368bb7858ec70",
+      "group": "bd09:2ea4d7a3e14368bb7858ec70",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 665.32,
+            "penalty_m": 760.0
+          },
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 961.24,
+            "penalty_m": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 32,
+      "site_id": "bd09:de832f70c3406e8b2ac9894a",
+      "group": "bd09:de832f70c3406e8b2ac9894a",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 580.32,
+            "penalty_m": 160.0
+          },
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 580.32,
+            "penalty_m": 160.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 33,
+      "site_id": "bd09:40cd0606ae2029c836b4aece",
+      "group": "bd09:40cd0606ae2029c836b4aece",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2cb3c2d0f5053bf2f226af8b",
+            "straight_m": 99.91,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:2cb3c2d0f5053bf2f226af8b",
+            "straight_m": 99.91,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 34,
+      "site_id": "bd09:5f844ea1e62bdec3a301eb08",
+      "group": "bd09:5f844ea1e62bdec3a301eb08",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 618.28,
+            "penalty_m": 640.0
+          },
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 618.28,
+            "penalty_m": 640.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 35,
+      "site_id": "bd09:21fd008e8d40e81b88658dce",
+      "group": "bd09:21fd008e8d40e81b88658dce",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 581.68,
+            "penalty_m": 160.0
+          },
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 581.68,
+            "penalty_m": 160.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 36,
+      "site_id": "bd09:360782617e04921d86a78a9e",
+      "group": "bd09:360782617e04921d86a78a9e",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0179"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0179"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:e3833fdb73df5062a42fc80e",
+            "straight_m": 1480.17,
+            "penalty_m": 160.0
+          },
+          {
+            "group": "bd09:e3833fdb73df5062a42fc80e",
+            "straight_m": 1480.17,
+            "penalty_m": 160.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 37,
+      "site_id": "bd09:de4ff4a42d93d33dd27eda89",
+      "group": "bd09:de4ff4a42d93d33dd27eda89",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0177",
+          "sz:pingshan:school:sz_2026_primary_scope_0178"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0177",
+          "sz:pingshan:school:sz_2026_primary_scope_0178"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:23cceb5a35b45a629fd12222",
+            "straight_m": 441.37,
+            "penalty_m": 640.0
+          },
+          {
+            "group": "bd09:0a871e73d8228790fb0c45da",
+            "straight_m": 611.96,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 38,
+      "site_id": "bd09:2cb3c2d0f5053bf2f226af8b",
+      "group": "bd09:2cb3c2d0f5053bf2f226af8b",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:abdf3a69b4436996616d5109",
+            "straight_m": 223.3,
+            "penalty_m": 120.0
+          },
+          {
+            "group": "bd09:abdf3a69b4436996616d5109",
+            "straight_m": 223.3,
+            "penalty_m": 120.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 39,
+      "site_id": "bd09:00e19f7c4a5eedf524c1ac05",
+      "group": "bd09:00e19f7c4a5eedf524c1ac05",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:ee68110112f89a6a16725b4e",
+            "straight_m": 453.59,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:ee68110112f89a6a16725b4e",
+            "straight_m": 453.59,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 40,
+      "site_id": "bd09:5d83052f5be4d16f288cf651",
+      "group": "bd09:5d83052f5be4d16f288cf651",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:608db5493ca8ff8b234b4a8a",
+            "straight_m": 237.02,
+            "penalty_m": 380.0
+          },
+          {
+            "group": "bd09:608db5493ca8ff8b234b4a8a",
+            "straight_m": 237.02,
+            "penalty_m": 380.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 41,
+      "site_id": "bd09:ee19eea1e60006f705529da9",
+      "group": "bd09:ee19eea1e60006f705529da9",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:d0d6d4ab7e621e201c72cfd9",
+            "straight_m": 205.29,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:d0d6d4ab7e621e201c72cfd9",
+            "straight_m": 205.29,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 42,
+      "site_id": "bd09:8d0b66d7e2e22067f7164cd5",
+      "group": "bd09:8d0b66d7e2e22067f7164cd5",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0192"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0192"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:f2afef4780edb2699ecc62a6",
+            "straight_m": 693.87,
+            "penalty_m": 420.0
+          },
+          {
+            "group": "bd09:f2afef4780edb2699ecc62a6",
+            "straight_m": 693.87,
+            "penalty_m": 420.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 43,
+      "site_id": "bd09:6779f779b245cc51620b6117",
+      "group": "bd09:6779f779b245cc51620b6117",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:92bce31b3244b0260dbae199",
+            "straight_m": 132.43,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:92bce31b3244b0260dbae199",
+            "straight_m": 132.43,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 44,
+      "site_id": "bd09:23cceb5a35b45a629fd12222",
+      "group": "bd09:23cceb5a35b45a629fd12222",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:0a871e73d8228790fb0c45da",
+            "straight_m": 424.96,
+            "penalty_m": 640.0
+          },
+          {
+            "group": "bd09:0a871e73d8228790fb0c45da",
+            "straight_m": 424.96,
+            "penalty_m": 640.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 45,
+      "site_id": "bd09:f2afef4780edb2699ecc62a6",
+      "group": "bd09:f2afef4780edb2699ecc62a6",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:b25b7855fdc863286e125da6",
+            "straight_m": 255.68,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:b25b7855fdc863286e125da6",
+            "straight_m": 255.68,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 46,
+      "site_id": "bd09:b25b7855fdc863286e125da6",
+      "group": "bd09:b25b7855fdc863286e125da6",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:05601d71ff867f9a4cf543d1",
+            "straight_m": 207.42,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:05601d71ff867f9a4cf543d1",
+            "straight_m": 207.42,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 47,
+      "site_id": "bd09:a08bd7d9f1124a48b6b757f0",
+      "group": "bd09:a08bd7d9f1124a48b6b757f0",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:92bce31b3244b0260dbae199",
+            "straight_m": 485.25,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:92bce31b3244b0260dbae199",
+            "straight_m": 485.25,
+            "penalty_m": 680.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 48,
+      "site_id": "bd09:e3833fdb73df5062a42fc80e",
+      "group": "bd09:e3833fdb73df5062a42fc80e",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:d9538023cfd2200a4cd358e2",
+            "straight_m": 482.92,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:d9538023cfd2200a4cd358e2",
+            "straight_m": 482.92,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 49,
+      "site_id": "bd09:0dcc730030d9ef8b34ed127d",
+      "group": "bd09:0dcc730030d9ef8b34ed127d",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:6779f779b245cc51620b6117",
+            "straight_m": 1146.9,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:6779f779b245cc51620b6117",
+            "straight_m": 1146.9,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 50,
+      "site_id": "bd09:c0b7cdf62eaaf2c70de58c0d",
+      "group": "bd09:c0b7cdf62eaaf2c70de58c0d",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:b0ff3746ae854bb571ee275d",
+            "straight_m": 295.37,
+            "penalty_m": 160.0
+          },
+          {
+            "group": "bd09:b0ff3746ae854bb571ee275d",
+            "straight_m": 295.37,
+            "penalty_m": 160.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 51,
+      "site_id": "bd09:8f2da1ba30799927b5fb800c",
+      "group": "bd09:8f2da1ba30799927b5fb800c",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:92bce31b3244b0260dbae199",
+            "straight_m": 472.69,
+            "penalty_m": 640.0
+          },
+          {
+            "group": "bd09:a08bd7d9f1124a48b6b757f0",
+            "straight_m": 579.6,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 52,
+      "site_id": "bd09:ee32ad530ab8cd1f056c5610",
+      "group": "bd09:ee32ad530ab8cd1f056c5610",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0188",
+          "sz:pingshan:school:sz_2026_primary_scope_0187"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0188",
+          "sz:pingshan:school:sz_2026_primary_scope_0187"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": false,
+        "nearest": [
+          {
+            "group": "bd09:0998e960cbda6ec6f83d36b7",
+            "straight_m": 3642.37,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:0998e960cbda6ec6f83d36b7",
+            "straight_m": 3642.37,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 53,
+      "site_id": "bd09:e81b38c95431281653956926",
+      "group": "bd09:e81b38c95431281653956926",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:242696d7b7bd8aa18eee89ad",
+            "straight_m": 78.92,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:242696d7b7bd8aa18eee89ad",
+            "straight_m": 78.92,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 54,
+      "site_id": "bd09:0998e960cbda6ec6f83d36b7",
+      "group": "bd09:0998e960cbda6ec6f83d36b7",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0188",
+          "sz:pingshan:school:sz_2026_primary_scope_0187"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0188",
+          "sz:pingshan:school:sz_2026_primary_scope_0187"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": false,
+        "nearest": [
+          {
+            "group": "bd09:a08bd7d9f1124a48b6b757f0",
+            "straight_m": 2767.92,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:a08bd7d9f1124a48b6b757f0",
+            "straight_m": 2767.92,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 55,
+      "site_id": "bd09:15b05d14bb75e2e81b8904ea",
+      "group": "bd09:15b05d14bb75e2e81b8904ea",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0173"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0173"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:10f8dd3dd08c846335a15ceb",
+            "straight_m": 83.09,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:10f8dd3dd08c846335a15ceb",
+            "straight_m": 83.09,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 56,
+      "site_id": "bd09:2fc8c1df7d376f5e6ba1af5e",
+      "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:916bfcf19b2224764f502231",
+            "straight_m": 730.19,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:916bfcf19b2224764f502231",
+            "straight_m": 730.19,
+            "penalty_m": 680.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 57,
+      "site_id": "bd09:670ddc57d5a3d45ce703bc87",
+      "group": "bd09:670ddc57d5a3d45ce703bc87",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:ee68110112f89a6a16725b4e",
+            "straight_m": 89.71,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:ee68110112f89a6a16725b4e",
+            "straight_m": 89.71,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 58,
+      "site_id": "bd09:50626f3d82c75e9d2ff8b5e1",
+      "group": "bd09:50626f3d82c75e9d2ff8b5e1",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2e02a60cad8d10731f7f5a36",
+            "straight_m": 241.65,
+            "penalty_m": 120.0
+          },
+          {
+            "group": "bd09:2e02a60cad8d10731f7f5a36",
+            "straight_m": 241.65,
+            "penalty_m": 120.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 59,
+      "site_id": "bd09:c4a9049efb4e45bd4a41fe8d",
+      "group": "bd09:c4a9049efb4e45bd4a41fe8d",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 292.27,
+            "penalty_m": 300.0
+          },
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 292.27,
+            "penalty_m": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 60,
+      "site_id": "bd09:93a2733cb11e4fd347bca741",
+      "group": "bd09:93a2733cb11e4fd347bca741",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 430.36,
+            "penalty_m": 760.0
+          },
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 573.56,
+            "penalty_m": 500.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 61,
+      "site_id": "bd09:608db5493ca8ff8b234b4a8a",
+      "group": "bd09:608db5493ca8ff8b234b4a8a",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 237.02,
+            "penalty_m": 380.0
+          },
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 237.02,
+            "penalty_m": 380.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 62,
+      "site_id": "bd09:c934d6cc569edfd1c729354b",
+      "group": "bd09:c934d6cc569edfd1c729354b",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2e02a60cad8d10731f7f5a36",
+            "straight_m": 180.92,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:2e02a60cad8d10731f7f5a36",
+            "straight_m": 180.92,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 63,
+      "site_id": "bd09:0a871e73d8228790fb0c45da",
+      "group": "bd09:0a871e73d8228790fb0c45da",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0177",
+          "sz:pingshan:school:sz_2026_primary_scope_0178"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0177",
+          "sz:pingshan:school:sz_2026_primary_scope_0178"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:23cceb5a35b45a629fd12222",
+            "straight_m": 424.96,
+            "penalty_m": 640.0
+          },
+          {
+            "group": "bd09:23cceb5a35b45a629fd12222",
+            "straight_m": 424.96,
+            "penalty_m": 640.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 64,
+      "site_id": "bd09:c6ec769eca41336b6983ff70",
+      "group": "bd09:c6ec769eca41336b6983ff70",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5e39d1cbb4f6cec1dd28df53",
+            "straight_m": 492.19,
+            "penalty_m": 380.0
+          },
+          {
+            "group": "bd09:5e39d1cbb4f6cec1dd28df53",
+            "straight_m": 492.19,
+            "penalty_m": 380.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 65,
+      "site_id": "bd09:bf6b0b822517b692ecfbe238",
+      "group": "bd09:bf6b0b822517b692ecfbe238",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:6779f779b245cc51620b6117",
+            "straight_m": 535.8,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:6779f779b245cc51620b6117",
+            "straight_m": 535.8,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 66,
+      "site_id": "bd09:80d42808c15ab500482b9d87",
+      "group": "bd09:80d42808c15ab500482b9d87",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:a41463072a5706a662638cb9",
+            "straight_m": 1350.85,
+            "penalty_m": 800.0
+          },
+          {
+            "group": "bd09:a41463072a5706a662638cb9",
+            "straight_m": 1350.85,
+            "penalty_m": 800.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 67,
+      "site_id": "bd09:ee68110112f89a6a16725b4e",
+      "group": "bd09:ee68110112f89a6a16725b4e",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:670ddc57d5a3d45ce703bc87",
+            "straight_m": 89.71,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:670ddc57d5a3d45ce703bc87",
+            "straight_m": 89.71,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 68,
+      "site_id": "bd09:97eb29fc3fb1660fb3f48d05",
+      "group": "bd09:97eb29fc3fb1660fb3f48d05",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 1029.28,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:5e39d1cbb4f6cec1dd28df53",
+            "straight_m": 1323.8,
+            "penalty_m": 160.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 69,
+      "site_id": "bd09:a41463072a5706a662638cb9",
+      "group": "bd09:a41463072a5706a662638cb9",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:b0ff3746ae854bb571ee275d",
+            "straight_m": 181.46,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:b0ff3746ae854bb571ee275d",
+            "straight_m": 181.46,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 70,
+      "site_id": "bd09:6de7944bfb2cc4e8705c4775",
+      "group": "bd09:6de7944bfb2cc4e8705c4775",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:242696d7b7bd8aa18eee89ad",
+            "straight_m": 1497.3,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:242696d7b7bd8aa18eee89ad",
+            "straight_m": 1497.3,
+            "penalty_m": 680.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 71,
+      "site_id": "bd09:d87993929d7e351a3d8f37dc",
+      "group": "bd09:d87993929d7e351a3d8f37dc",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 1207.65,
+            "penalty_m": 160.0
+          },
+          {
+            "group": "bd09:51b447509fe7a941d9283a42",
+            "straight_m": 1207.65,
+            "penalty_m": 160.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 72,
+      "site_id": "bd09:916bfcf19b2224764f502231",
+      "group": "bd09:916bfcf19b2224764f502231",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0188",
+          "sz:pingshan:school:sz_2026_primary_scope_0187"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0188",
+          "sz:pingshan:school:sz_2026_primary_scope_0187"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 730.19,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 730.19,
+            "penalty_m": 680.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 73,
+      "site_id": "bd09:4fe42fe7cb154032ece5fc8d",
+      "group": "bd09:4fe42fe7cb154032ece5fc8d",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:b25b7855fdc863286e125da6",
+            "straight_m": 553.79,
+            "penalty_m": 160.0
+          },
+          {
+            "group": "bd09:05601d71ff867f9a4cf543d1",
+            "straight_m": 559.11,
+            "penalty_m": 120.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 74,
+      "site_id": "bd09:5e39d1cbb4f6cec1dd28df53",
+      "group": "bd09:5e39d1cbb4f6cec1dd28df53",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 500.33,
+            "penalty_m": 500.0
+          },
+          {
+            "group": "bd09:608db5493ca8ff8b234b4a8a",
+            "straight_m": 541.66,
+            "penalty_m": 120.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 75,
+      "site_id": "bd09:d026f2a6301dd7e5b0b3ec23",
+      "group": "bd09:d026f2a6301dd7e5b0b3ec23",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:d63773d615b66dd6811487f2",
+            "straight_m": 792.73,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:d63773d615b66dd6811487f2",
+            "straight_m": 792.73,
+            "penalty_m": 680.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 76,
+      "site_id": "bd09:d2ee4e2332917049ec233cb9",
+      "group": "bd09:d2ee4e2332917049ec233cb9",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 344.57,
+            "penalty_m": 120.0
+          },
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 344.57,
+            "penalty_m": 120.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 77,
+      "site_id": "bd09:2d115a8ffc84cf3edf69a220",
+      "group": "bd09:2d115a8ffc84cf3edf69a220",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 840.43,
+            "penalty_m": 500.0
+          },
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 840.43,
+            "penalty_m": 500.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 78,
+      "site_id": "bd09:1c3309d50b7f6bd682d817f2",
+      "group": "bd09:1c3309d50b7f6bd682d817f2",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:00e19f7c4a5eedf524c1ac05",
+            "straight_m": 156.81,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:00e19f7c4a5eedf524c1ac05",
+            "straight_m": 156.81,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 79,
+      "site_id": "bd09:7088aaf90b6864f82498c7f7",
+      "group": "bd09:7088aaf90b6864f82498c7f7",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:ee68110112f89a6a16725b4e",
+            "straight_m": 546.61,
+            "penalty_m": 120.0
+          },
+          {
+            "group": "bd09:b9429a8136e1f84956e24324",
+            "straight_m": 550.24,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 80,
+      "site_id": "bd09:aa5395d204c8a524c1c132a8",
+      "group": "bd09:aa5395d204c8a524c1c132a8",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0180",
+          "sz:pingshan:school:sz_2026_primary_scope_0181",
+          "sz:pingshan:school:sz_2026_primary_scope_0183",
+          "sz:pingshan:school:sz_2026_primary_scope_0182"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0179"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:916bfcf19b2224764f502231",
+            "straight_m": 1182.38,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:916bfcf19b2224764f502231",
+            "straight_m": 1182.38,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 81,
+      "site_id": "bd09:d9538023cfd2200a4cd358e2",
+      "group": "bd09:d9538023cfd2200a4cd358e2",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:e3833fdb73df5062a42fc80e",
+            "straight_m": 482.92,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:e3833fdb73df5062a42fc80e",
+            "straight_m": 482.92,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 82,
+      "site_id": "bd09:afe2c3ecb57eb32203780aa9",
+      "group": "bd09:afe2c3ecb57eb32203780aa9",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 815.28,
+            "penalty_m": 540.0
+          },
+          {
+            "group": "bd09:c0b7cdf62eaaf2c70de58c0d",
+            "straight_m": 829.27,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 83,
+      "site_id": "bd09:5ea2cff77d15e8e5f224ba67",
+      "group": "bd09:5ea2cff77d15e8e5f224ba67",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:c6a5f52ea8862f58b41b8d2c",
+            "straight_m": 332.57,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:c6a5f52ea8862f58b41b8d2c",
+            "straight_m": 332.57,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 84,
+      "site_id": "bd09:c6a5f52ea8862f58b41b8d2c",
+      "group": "bd09:c6a5f52ea8862f58b41b8d2c",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5ea2cff77d15e8e5f224ba67",
+            "straight_m": 332.57,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:5ea2cff77d15e8e5f224ba67",
+            "straight_m": 332.57,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 85,
+      "site_id": "bd09:1803a98aec54ee4472f01817",
+      "group": "bd09:1803a98aec54ee4472f01817",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:92bce31b3244b0260dbae199",
+            "straight_m": 675.73,
+            "penalty_m": 640.0
+          },
+          {
+            "group": "bd09:a08bd7d9f1124a48b6b757f0",
+            "straight_m": 801.32,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 86,
+      "site_id": "bd09:860898699a5de7d8a92f07f7",
+      "group": "bd09:860898699a5de7d8a92f07f7",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 802.88,
+            "penalty_m": 500.0
+          },
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 802.88,
+            "penalty_m": 500.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 87,
+      "site_id": "bd09:b2c4f6607a1d000c71cdda49",
+      "group": "bd09:b2c4f6607a1d000c71cdda49",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:c0b7cdf62eaaf2c70de58c0d",
+            "straight_m": 579.01,
+            "penalty_m": 540.0
+          },
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 748.39,
+            "penalty_m": 160.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 88,
+      "site_id": "bd09:0a1083fd943eb63e8d3a23fb",
+      "group": "bd09:0a1083fd943eb63e8d3a23fb",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:abdf3a69b4436996616d5109",
+            "straight_m": 263.24,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:abdf3a69b4436996616d5109",
+            "straight_m": 263.24,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 89,
+      "site_id": "bd09:9affd5a8dd9c74a136b304f8",
+      "group": "bd09:9affd5a8dd9c74a136b304f8",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:00e19f7c4a5eedf524c1ac05",
+            "straight_m": 317.39,
+            "penalty_m": 640.0
+          },
+          {
+            "group": "bd09:00e19f7c4a5eedf524c1ac05",
+            "straight_m": 317.39,
+            "penalty_m": 640.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 90,
+      "site_id": "bd09:5bd4d94e6d90cc87e53b6dca",
+      "group": "bd09:5bd4d94e6d90cc87e53b6dca",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0201"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0201"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 1886.87,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 1886.87,
+            "penalty_m": 680.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 91,
+      "site_id": "bd09:1ecab2ea8cf053ef73cc3225",
+      "group": "bd09:1ecab2ea8cf053ef73cc3225",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0195",
+          "sz:pingshan:school:sz_2026_primary_scope_0196",
+          "sz:pingshan:school:sz_2026_primary_scope_0194",
+          "sz:pingshan:school:sz_2026_primary_scope_0193"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5ea2cff77d15e8e5f224ba67",
+            "straight_m": 661.53,
+            "penalty_m": 120.0
+          },
+          {
+            "group": "bd09:5ea2cff77d15e8e5f224ba67",
+            "straight_m": 661.53,
+            "penalty_m": 120.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 92,
+      "site_id": "bd09:e9f3c16d47de49d5442a03b9",
+      "group": "bd09:e9f3c16d47de49d5442a03b9",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:e3833fdb73df5062a42fc80e",
+            "straight_m": 517.67,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:e3833fdb73df5062a42fc80e",
+            "straight_m": 517.67,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 93,
+      "site_id": "bd09:ffdb2d3887891b51160873bd",
+      "group": "bd09:ffdb2d3887891b51160873bd",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2cb3c2d0f5053bf2f226af8b",
+            "straight_m": 1139.09,
+            "penalty_m": 380.0
+          },
+          {
+            "group": "bd09:2cb3c2d0f5053bf2f226af8b",
+            "straight_m": 1139.09,
+            "penalty_m": 380.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 94,
+      "site_id": "bd09:51b447509fe7a941d9283a42",
+      "group": "bd09:51b447509fe7a941d9283a42",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0175",
+          "sz:pingshan:school:sz_2026_primary_scope_0176",
+          "sz:pingshan:school:sz_2026_primary_scope_0174"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 541.08,
+            "penalty_m": 640.0
+          },
+          {
+            "group": "bd09:5d83052f5be4d16f288cf651",
+            "straight_m": 541.08,
+            "penalty_m": 640.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 95,
+      "site_id": "bd09:19b0fb97a4970ecf2773e17d",
+      "group": "bd09:19b0fb97a4970ecf2773e17d",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0201"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0201"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 1599.96,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 1599.96,
+            "penalty_m": 680.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 96,
+      "site_id": "bd09:022efa34388fdfc49e76e2aa",
+      "group": "bd09:022efa34388fdfc49e76e2aa",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 103.4,
+            "penalty_m": 380.0
+          },
+          {
+            "group": "bd09:0540beda9b4d3ae5a4fcc4f4",
+            "straight_m": 103.4,
+            "penalty_m": 380.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 97,
+      "site_id": "bd09:b0ff3746ae854bb571ee275d",
+      "group": "bd09:b0ff3746ae854bb571ee275d",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0197",
+          "sz:pingshan:school:sz_2026_primary_scope_0200"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:a41463072a5706a662638cb9",
+            "straight_m": 181.46,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:a41463072a5706a662638cb9",
+            "straight_m": 181.46,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 98,
+      "site_id": "bd09:fff1df8616ee5039e876a6a0",
+      "group": "bd09:fff1df8616ee5039e876a6a0",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0173"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0173"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:5f844ea1e62bdec3a301eb08",
+            "straight_m": 444.35,
+            "penalty_m": 640.0
+          },
+          {
+            "group": "bd09:10f8dd3dd08c846335a15ceb",
+            "straight_m": 505.5,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 99,
+      "site_id": "bd09:cf4a5247168b9c50871e1435",
+      "group": "bd09:cf4a5247168b9c50871e1435",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:23cceb5a35b45a629fd12222",
+            "straight_m": 1564.76,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:f2afef4780edb2699ecc62a6",
+            "straight_m": 2088.62,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 100,
+      "site_id": "bd09:68ac0f83bd27fbcbdd3b9e7b",
+      "group": "bd09:68ac0f83bd27fbcbdd3b9e7b",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:6779f779b245cc51620b6117",
+            "straight_m": 956.27,
+            "penalty_m": 380.0
+          },
+          {
+            "group": "bd09:a08bd7d9f1124a48b6b757f0",
+            "straight_m": 1030.76,
+            "penalty_m": 300.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 101,
+      "site_id": "bd09:28e6e03ccd888f413062d52a",
+      "group": "bd09:28e6e03ccd888f413062d52a",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0171"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:b9429a8136e1f84956e24324",
+            "straight_m": 232.98,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:b9429a8136e1f84956e24324",
+            "straight_m": 232.98,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 102,
+      "site_id": "bd09:92bce31b3244b0260dbae199",
+      "group": "bd09:92bce31b3244b0260dbae199",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:6779f779b245cc51620b6117",
+            "straight_m": 132.43,
+            "penalty_m": 40.0
+          },
+          {
+            "group": "bd09:6779f779b245cc51620b6117",
+            "straight_m": 132.43,
+            "penalty_m": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 103,
+      "site_id": "bd09:c70d1701387f692b27e9263c",
+      "group": "bd09:c70d1701387f692b27e9263c",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0173"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0172",
+          "sz:pingshan:school:sz_2026_primary_scope_0173"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": true,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:10f8dd3dd08c846335a15ceb",
+            "straight_m": 271.65,
+            "penalty_m": 0.0
+          },
+          {
+            "group": "bd09:10f8dd3dd08c846335a15ceb",
+            "straight_m": 271.65,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 104,
+      "site_id": "bd09:b0ecbbed06c6f4c911ceeb59",
+      "group": "bd09:b0ecbbed06c6f4c911ceeb59",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:05601d71ff867f9a4cf543d1",
+            "straight_m": 1679.61,
+            "penalty_m": 540.0
+          },
+          {
+            "group": "bd09:0a871e73d8228790fb0c45da",
+            "straight_m": 2001.95,
+            "penalty_m": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 105,
+      "site_id": "bd09:b9a2d4f91c8659c5d9edccf4",
+      "group": "bd09:b9a2d4f91c8659c5d9edccf4",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0191",
+          "sz:pingshan:school:sz_2026_primary_scope_0189",
+          "sz:pingshan:school:sz_2026_primary_scope_0190"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:242696d7b7bd8aa18eee89ad",
+            "straight_m": 544.79,
+            "penalty_m": 260.0
+          },
+          {
+            "group": "bd09:242696d7b7bd8aa18eee89ad",
+            "straight_m": 544.79,
+            "penalty_m": 260.0
+          }
+        ]
+      }
+    },
+    {
+      "district": "坪山区",
+      "q": 106,
+      "site_id": "bd09:4445447f4ae7095e99bf9226",
+      "group": "bd09:4445447f4ae7095e99bf9226",
+      "predictions": {
+        "XGB_StraightRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ],
+        "XGB_BarrierRef": [
+          "sz:pingshan:school:sz_2026_primary_scope_0184",
+          "sz:pingshan:school:sz_2026_primary_scope_0185",
+          "sz:pingshan:school:sz_2026_primary_scope_0186"
+        ]
+      },
+      "retrieval": {
+        "top16_changed": false,
+        "vote_changed": true,
+        "nearest": [
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 690.13,
+            "penalty_m": 680.0
+          },
+          {
+            "group": "bd09:2fc8c1df7d376f5e6ba1af5e",
+            "straight_m": 690.13,
+            "penalty_m": 680.0
+          }
+        ]
+      }
+    }
+  ]
+}

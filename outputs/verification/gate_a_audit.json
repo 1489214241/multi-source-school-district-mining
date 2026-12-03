@@ -1,0 +1,13 @@
+{
+  "schema": "multisource_zoning_gate_a_audit_v2_pure_policy",
+  "audited_utc": "2026-12-02T12:47:19Z",
+  "passed": true,
+  "issues": [],
+  "stage1_mode": "reload",
+  "stage1_seal_sha256": "52bbcf389444309caa535e16199e14440d478f4e053cf87eed850e80bf9c8c49",
+  "opened_files_checked": 92,
+  "checkpoints_verified": 36,
+  "max_reload_err": 0.0,
+  "zero_policy_and_empty_violations": true,
+  "stage1_elapsed_sec": 1423.59
+}

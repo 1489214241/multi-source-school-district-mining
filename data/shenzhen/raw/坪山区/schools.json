@@ -1,0 +1,1420 @@
+[
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0175",
+    "school_name": "深圳市坪山高级中学教育集团坪山区第二外国语学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0175"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:1b973229fd3e48c3a364b673bbf5b7d1"
+    ],
+    "source_school_ids": [
+      "1b973229fd3e48c3a364b673bbf5b7d1"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "1b973229fd3e48c3a364b673bbf5b7d1",
+        "coordinates_bd09": [
+          114.352391,
+          22.68892
+        ],
+        "coordinates_wgs84": [
+          114.34103007006934,
+          22.685389480579566
+        ],
+        "address": "深圳市坪山区马峦街道坪环社区均田二路1号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "explicit_name_alias_review",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.34103007006934,
+      22.685389480579566
+    ],
+    "school_point_bd09": [
+      114.352391,
+      22.68892
+    ],
+    "column_index": 0,
+    "x": 226807.9143078414,
+    "y": 2511139.17342524,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0180",
+    "school_name": "深圳市中山小学教育集团中山小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0180"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E7A5558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E7A5558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E7A5558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.338984,
+          22.68317
+        ],
+        "coordinates_wgs84": [
+          114.32760800534535,
+          22.679876438629606
+        ],
+        "address": "深圳市坪山区泰安路3号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.32760800534535,
+      22.679876438629606
+    ],
+    "school_point_bd09": [
+      114.338984,
+      22.68317
+    ],
+    "column_index": 1,
+    "x": 225417.1845299343,
+    "y": 2510553.2109591877,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0179",
+    "school_name": "马峦小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0179"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:61251119035a4e3c9976cc02b70c2287"
+    ],
+    "source_school_ids": [
+      "61251119035a4e3c9976cc02b70c2287"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "61251119035a4e3c9976cc02b70c2287",
+        "coordinates_bd09": [
+          114.359907,
+          22.672538
+        ],
+        "coordinates_wgs84": [
+          114.34856581473869,
+          22.668931681453373
+        ],
+        "address": "坪山区马峦街道坪环社区马峦北路3号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.34856581473869,
+      22.668931681453373
+    ],
+    "school_point_bd09": [
+      114.359907,
+      22.672538
+    ],
+    "column_index": 2,
+    "x": 227550.0038354984,
+    "y": 2509302.137793646,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0172",
+    "school_name": "东北师范大学深圳坪山实验 学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0172"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:9c3d79a065d84861803bb201fbfb4742"
+    ],
+    "source_school_ids": [
+      "9c3d79a065d84861803bb201fbfb4742"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "9c3d79a065d84861803bb201fbfb4742",
+        "coordinates_bd09": [
+          114.349474,
+          22.70307
+        ],
+        "coordinates_wgs84": [
+          114.33809665833628,
+          22.699577033875787
+        ],
+        "address": "广东省深圳市坪山区坪山街道和飞路11号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "same_school_same_site_supported_no_separate_campus_evidence",
+    "identity_evidence": "来源存档/深圳市/光明坪山身份复核_20261115/pingshan_school_directory.json",
+    "path_relation": "near_identical_overlapping_paths_probable_historical_duplicate",
+    "path_relation_certainty": "inference_not_official_database_version_explanation",
+    "archived_zone_ids": [
+      "sz:pingshan:zone:3b78a6bd342d48898983203c5335d0b5"
+    ],
+    "archived_source_school_ids": [
+      "3b78a6bd342d48898983203c5335d0b5"
+    ],
+    "archived_map_markers": [
+      {
+        "source_school_id": "3b78a6bd342d48898983203c5335d0b5",
+        "coordinates_bd09": [
+          114.349815,
+          22.703179
+        ],
+        "coordinates_wgs84": [
+          114.33843801324491,
+          22.699680624351508
+        ],
+        "address": null,
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "school_point_wgs84": [
+      114.33809665833628,
+      22.699577033875787
+    ],
+    "school_point_bd09": [
+      114.349474,
+      22.70307
+    ],
+    "column_index": 3,
+    "x": 226534.56213209056,
+    "y": 2512716.2739131656,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0191",
+    "school_name": "深圳技术大学附属坪山实验学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0191"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:ff8dd74b3d2242f9991a90cc854d05b9"
+    ],
+    "source_school_ids": [
+      "ff8dd74b3d2242f9991a90cc854d05b9"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "ff8dd74b3d2242f9991a90cc854d05b9",
+        "coordinates_bd09": [
+          114.378746,
+          22.708669
+        ],
+        "coordinates_wgs84": [
+          114.36734023164364,
+          22.705066443200067
+        ],
+        "address": null,
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.36734023164364,
+      22.705066443200067
+    ],
+    "school_point_bd09": [
+      114.378746,
+      22.708669
+    ],
+    "column_index": 4,
+    "x": 229551.13853268255,
+    "y": 2513270.7489969647,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0184",
+    "school_name": "科源实验学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0184"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E6D5558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E6D5558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E6D5558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.320915,
+          22.676257
+        ],
+        "coordinates_wgs84": [
+          114.30951414061667,
+          22.67329430210744
+        ],
+        "address": "深圳市坪山区碧岭街道同裕路123号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.30951414061667,
+      22.67329430210744
+    ],
+    "school_point_bd09": [
+      114.320915,
+      22.676257
+    ],
+    "column_index": 5,
+    "x": 223543.90253138682,
+    "y": 2509857.6215541926,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0177",
+    "school_name": "坪山第二小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0177"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E745558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E745558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E745558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.382387,
+          22.693456
+        ],
+        "coordinates_wgs84": [
+          114.37098101982083,
+          22.689898718075423
+        ],
+        "address": "深圳市坪山区马峦街道东纵路7号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "official_search_address_corroborated_alias",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.37098101982083,
+      22.689898718075423
+    ],
+    "school_point_bd09": [
+      114.382387,
+      22.693456
+    ],
+    "column_index": 6,
+    "x": 229895.56572195358,
+    "y": 2511583.862979245,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0201",
+    "school_name": "深圳市坪山外国语教育集团龙田小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0201"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E755558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E755558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E755558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.366059,
+          22.761674
+        ],
+        "coordinates_wgs84": [
+          114.35470992355684,
+          22.75801325735741
+        ],
+        "address": "深圳市坪山区龙田街道龙兴北路51号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.35470992355684,
+      22.75801325735741
+    ],
+    "school_point_bd09": [
+      114.366059,
+      22.761674
+    ],
+    "column_index": 7,
+    "x": 228357.71375321026,
+    "y": 2519159.256623749,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0197",
+    "school_name": "锦绣实验学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0197"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:531b4e6d159446c98be973740e0c8465"
+    ],
+    "source_school_ids": [
+      "531b4e6d159446c98be973740e0c8465"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "531b4e6d159446c98be973740e0c8465",
+        "coordinates_bd09": [
+          114.411175,
+          22.739762
+        ],
+        "coordinates_wgs84": [
+          114.39966612134636,
+          22.73664210673168
+        ],
+        "address": "深圳市坪山区坑梓街道金沙社区聚青路10号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.39966612134636,
+      22.73664210673168
+    ],
+    "school_point_bd09": [
+      114.411175,
+      22.739762
+    ],
+    "column_index": 8,
+    "x": 232934.90426198475,
+    "y": 2516709.982943989,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0189",
+    "school_name": "深圳中学坪山创新学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0189"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:bfe72615f8ad45588e45e359125db03c"
+    ],
+    "source_school_ids": [
+      "bfe72615f8ad45588e45e359125db03c"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "bfe72615f8ad45588e45e359125db03c",
+        "coordinates_bd09": [
+          114.388054,
+          22.703713
+        ],
+        "coordinates_wgs84": [
+          114.37661836928622,
+          22.70022942600715
+        ],
+        "address": "广东省深圳市坪山区石井街道石井社区玉田路2号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.37661836928622,
+      22.70022942600715
+    ],
+    "school_point_bd09": [
+      114.388054,
+      22.703713
+    ],
+    "column_index": 9,
+    "x": 230495.26269726374,
+    "y": 2512718.0207910086,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0173",
+    "school_name": "深圳市中山小学教育集团六联小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0173"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E6C5558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E6C5558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E6C5558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.346137,
+          22.698061
+        ],
+        "coordinates_wgs84": [
+          114.33475882200808,
+          22.694625994831256
+        ],
+        "address": "深圳市坪山区坪山街道迎春路45号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.33475882200808,
+      22.694625994831256
+    ],
+    "school_point_bd09": [
+      114.346137,
+      22.698061
+    ],
+    "column_index": 10,
+    "x": 226181.62935544457,
+    "y": 2512173.956009275,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0195",
+    "school_name": "深圳市聚龙科学中学教育集团外国语文源学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0195"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:7908e65690774c5aaec7801410a059f5"
+    ],
+    "source_school_ids": [
+      "7908e65690774c5aaec7801410a059f5"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "7908e65690774c5aaec7801410a059f5",
+        "coordinates_bd09": [
+          114.406792,
+          22.714148
+        ],
+        "coordinates_wgs84": [
+          114.39528296594054,
+          22.710971247455536
+        ],
+        "address": "深圳市坪山区坪河北路8号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.39528296594054,
+      22.710971247455536
+    ],
+    "school_point_bd09": [
+      114.406792,
+      22.714148
+    ],
+    "column_index": 11,
+    "x": 232434.54325946752,
+    "y": 2513874.162088358,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0190",
+    "school_name": "深圳外国语学校坪山学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0190"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:838a2762dc154e7699ce607f53741597"
+    ],
+    "source_school_ids": [
+      "838a2762dc154e7699ce607f53741597"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "838a2762dc154e7699ce607f53741597",
+        "coordinates_bd09": [
+          114.371848,
+          22.703643
+        ],
+        "coordinates_wgs84": [
+          114.36046301536415,
+          22.699997220669474
+        ],
+        "address": null,
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.36046301536415,
+      22.699997220669474
+    ],
+    "school_point_bd09": [
+      114.371848,
+      22.703643
+    ],
+    "column_index": 12,
+    "x": 228834.30861113803,
+    "y": 2512721.7489236565,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0181",
+    "school_name": "深圳市坪山实验教育集团锦龙小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0181"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:b0b17aee8a784921b94e3128b36cce83"
+    ],
+    "source_school_ids": [
+      "b0b17aee8a784921b94e3128b36cce83"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "b0b17aee8a784921b94e3128b36cce83",
+        "coordinates_bd09": [
+          114.33858,
+          22.672915
+        ],
+        "coordinates_wgs84": [
+          114.3272133451597,
+          22.669633647671585
+        ],
+        "address": "深圳市坪山区马峦街道振碧路1号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.3272133451597,
+      22.669633647671585
+    ],
+    "school_point_bd09": [
+      114.33858,
+      22.672915
+    ],
+    "column_index": 13,
+    "x": 225356.19266877358,
+    "y": 2509419.2401402695,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0183",
+    "school_name": "深圳市中山小学教育集团日新小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0183"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:d7358e1a08f749a0be67939342973f18"
+    ],
+    "source_school_ids": [
+      "d7358e1a08f749a0be67939342973f18"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "d7358e1a08f749a0be67939342973f18",
+        "coordinates_bd09": [
+          114.341468,
+          22.694185
+        ],
+        "coordinates_wgs84": [
+          114.33008517293615,
+          22.690838122376938
+        ],
+        "address": "深圳市坪山区坪山街道六联向阳路36号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.33008517293615,
+      22.690838122376938
+    ],
+    "school_point_bd09": [
+      114.341468,
+      22.694185
+    ],
+    "column_index": 14,
+    "x": 225693.67874627298,
+    "y": 2511762.969505257,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0196",
+    "school_name": "深圳市聚龙科学中学教育集团东部湾区实验学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0196"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:12dd59fd255a47d29034f96510bdd89e"
+    ],
+    "source_school_ids": [
+      "12dd59fd255a47d29034f96510bdd89e"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "12dd59fd255a47d29034f96510bdd89e",
+        "coordinates_bd09": [
+          114.365198,
+          22.728608
+        ],
+        "coordinates_wgs84": [
+          114.35382208887569,
+          22.724953412716122
+        ],
+        "address": "广东省深圳市坪山区龙田街道丹坑路3号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.35382208887569,
+      22.724953412716122
+    ],
+    "school_point_bd09": [
+      114.365198,
+      22.728608
+    ],
+    "column_index": 15,
+    "x": 228201.06326502416,
+    "y": 2515498.5343747097,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0176",
+    "school_name": "树人实验学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0176"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:40aa6fdb95e849e288d66a7ae77af6e5"
+    ],
+    "source_school_ids": [
+      "40aa6fdb95e849e288d66a7ae77af6e5"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "40aa6fdb95e849e288d66a7ae77af6e5",
+        "coordinates_bd09": [
+          114.359378,
+          22.684972
+        ],
+        "coordinates_wgs84": [
+          114.34802447500527,
+          22.68136478185226
+        ],
+        "address": "深圳市坪山区马峦街道江岭社区禾场头路13号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.34802447500527,
+      22.68136478185226
+    ],
+    "school_point_bd09": [
+      114.359378,
+      22.684972
+    ],
+    "column_index": 16,
+    "x": 227518.94402478816,
+    "y": 2510680.4593507955,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0178",
+    "school_name": "东纵小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0178"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:5677e5a14f2d40a6863b7a8e633e7db2"
+    ],
+    "source_school_ids": [
+      "5677e5a14f2d40a6863b7a8e633e7db2"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "5677e5a14f2d40a6863b7a8e633e7db2",
+        "coordinates_bd09": [
+          114.372223,
+          22.69142
+        ],
+        "coordinates_wgs84": [
+          114.36084811528451,
+          22.68778066294767
+        ],
+        "address": "广东省深圳市坪山区沙新路6号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.36084811528451,
+      22.68778066294767
+    ],
+    "school_point_bd09": [
+      114.372223,
+      22.69142
+    ],
+    "column_index": 17,
+    "x": 228849.82321464224,
+    "y": 2511367.7124473224,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0194",
+    "school_name": "南方科技大学附属坪山学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0194"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:02d68e2b37ac422387cd683a24d916f6"
+    ],
+    "source_school_ids": [
+      "02d68e2b37ac422387cd683a24d916f6"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "02d68e2b37ac422387cd683a24d916f6",
+        "coordinates_bd09": [
+          114.391475,
+          22.730421
+        ],
+        "coordinates_wgs84": [
+          114.3800257384632,
+          22.72698473163528
+        ],
+        "address": "深圳市坪山区聚翠路7号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.3800257384632,
+      22.72698473163528
+    ],
+    "school_point_bd09": [
+      114.391475,
+      22.730421
+    ],
+    "column_index": 18,
+    "x": 230897.84918467083,
+    "y": 2515675.719298393,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0185",
+    "school_name": "深圳市坪山实验教育集团科悦实验小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0185"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:30e32a742fb1465fa21031bea8def52d"
+    ],
+    "source_school_ids": [
+      "30e32a742fb1465fa21031bea8def52d"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "30e32a742fb1465fa21031bea8def52d",
+        "coordinates_bd09": [
+          114.308469,
+          22.671445
+        ],
+        "coordinates_wgs84": [
+          114.29706966280571,
+          22.668596204322274
+        ],
+        "address": "深圳市坪山区碧岭街道同富路66号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.29706966280571,
+      22.668596204322274
+    ],
+    "school_point_bd09": [
+      114.308469,
+      22.671445
+    ],
+    "column_index": 19,
+    "x": 222255.0516249183,
+    "y": 2509360.38441664,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0174",
+    "school_name": "坪山中心小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0174"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E6F5558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E6F5558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E6F5558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.351645,
+          22.692973
+        ],
+        "coordinates_wgs84": [
+          114.34027907543403,
+          22.689451291109847
+        ],
+        "address": "深圳市坪山区坪山街道东纵路342号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.34027907543403,
+      22.689451291109847
+    ],
+    "school_point_bd09": [
+      114.351645,
+      22.692973
+    ],
+    "column_index": 20,
+    "x": 226738.77761353657,
+    "y": 2511590.522750967,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0192",
+    "school_name": "深圳高级中学（集团）东校区（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0192"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:b85c3917c0214eb793272b96e104ff1c"
+    ],
+    "source_school_ids": [
+      "b85c3917c0214eb793272b96e104ff1c"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "b85c3917c0214eb793272b96e104ff1c",
+        "coordinates_bd09": [
+          114.408813,
+          22.700193
+        ],
+        "coordinates_wgs84": [
+          114.39730552542132,
+          22.697050760601748
+        ],
+        "address": "深圳市坪山区创景路8号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.39730552542132,
+      22.697050760601748
+    ],
+    "school_point_bd09": [
+      114.408813,
+      22.700193
+    ],
+    "column_index": 21,
+    "x": 232615.35280256567,
+    "y": 2512328.451672381,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0199",
+    "school_name": "深圳技术大学附属坪山创新学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0199"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:0d3be52a5c9a4f4285f3835946eae10c"
+    ],
+    "source_school_ids": [
+      "0d3be52a5c9a4f4285f3835946eae10c"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "0d3be52a5c9a4f4285f3835946eae10c",
+        "coordinates_bd09": [
+          114.413403,
+          22.764564
+        ],
+        "coordinates_wgs84": [
+          114.40191042883207,
+          22.76146791720877
+        ],
+        "address": null,
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.40191042883207,
+      22.76146791720877
+    ],
+    "school_point_bd09": [
+      114.413403,
+      22.764564
+    ],
+    "column_index": 22,
+    "x": 233213.77193335438,
+    "y": 2519456.0549412095,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0171",
+    "school_name": "深圳市坪山实验教育集团坪山实验学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0171"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E6E5558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E6E5558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E6E5558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.347782,
+          22.711595
+        ],
+        "coordinates_wgs84": [
+          114.33639800114268,
+          22.708126679685897
+        ],
+        "address": "深圳市坪山区坪山街道兰竹西路坪山实验学校",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.33639800114268,
+      22.708126679685897
+    ],
+    "school_point_bd09": [
+      114.347782,
+      22.711595
+    ],
+    "column_index": 23,
+    "x": 226376.97196149267,
+    "y": 2513666.538821868,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0193",
+    "school_name": "深圳市坪山外国语教育集团坪山区外国语学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0193"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E765558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E765558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E765558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.39194,
+          22.736677
+        ],
+        "coordinates_wgs84": [
+          114.38049358793478,
+          22.733247604269103
+        ],
+        "address": "坪山区坑梓街道老坑社区锦绣路旁（聚龙山公园后门）",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.38049358793478,
+      22.733247604269103
+    ],
+    "school_point_bd09": [
+      114.39194,
+      22.736677
+    ],
+    "column_index": 24,
+    "x": 230958.19117667509,
+    "y": 2516368.6560257687,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0198",
+    "school_name": "深圳市坪山外国语教育集团金田小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0198"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E785558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E785558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E785558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.407591,
+          22.758154
+        ],
+        "coordinates_wgs84": [
+          114.39610794232831,
+          22.75498252810685
+        ],
+        "address": "深圳市坪山区坑梓街道办事处金康路69号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.39610794232831,
+      22.75498252810685
+    ],
+    "school_point_bd09": [
+      114.407591,
+      22.758154
+    ],
+    "column_index": 25,
+    "x": 232605.01200596459,
+    "y": 2518748.1000197222,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0188",
+    "school_name": "深圳实验坪山学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0188"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:e256936103f946ffafa6b60f82a47a6d"
+    ],
+    "source_school_ids": [
+      "e256936103f946ffafa6b60f82a47a6d"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "e256936103f946ffafa6b60f82a47a6d",
+        "coordinates_bd09": [
+          114.300184,
+          22.668708
+        ],
+        "coordinates_wgs84": [
+          114.28879818214256,
+          22.665855370250906
+        ],
+        "address": null,
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.28879818214256,
+      22.665855370250906
+    ],
+    "school_point_bd09": [
+      114.300184,
+      22.668708
+    ],
+    "column_index": 26,
+    "x": 221399.1095723192,
+    "y": 2509072.2437492292,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0186",
+    "school_name": "深圳市坪山实验教育集团坪山区未来学校",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0186"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:febdebcde7af42ab8b92351a8d3e12f3"
+    ],
+    "source_school_ids": [
+      "febdebcde7af42ab8b92351a8d3e12f3"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "febdebcde7af42ab8b92351a8d3e12f3",
+        "coordinates_bd09": [
+          114.315597,
+          22.673667
+        ],
+        "coordinates_wgs84": [
+          114.30419459068975,
+          22.67076949095707
+        ],
+        "address": null,
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.30419459068975,
+      22.67076949095707
+    ],
+    "school_point_bd09": [
+      114.315597,
+      22.673667
+    ],
+    "column_index": 27,
+    "x": 222991.93991657457,
+    "y": 2509587.8346198434,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0187",
+    "school_name": "碧岭实验学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0187"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E705558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E705558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E705558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.29369,
+          22.670044
+        ],
+        "coordinates_wgs84": [
+          114.28231918984197,
+          22.667143284396815
+        ],
+        "address": "深圳市龙岗区坪山街道碧岭社区坑边路22号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.28231918984197,
+      22.667143284396815
+    ],
+    "school_point_bd09": [
+      114.29369,
+      22.670044
+    ],
+    "column_index": 28,
+    "x": 220735.5905208357,
+    "y": 2509227.0935741398,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0200",
+    "school_name": "坑梓中心小学",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0200"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:496FFFE16E7B5558E053BC09A8C0A5ED"
+    ],
+    "source_school_ids": [
+      "496FFFE16E7B5558E053BC09A8C0A5ED"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "496FFFE16E7B5558E053BC09A8C0A5ED",
+        "coordinates_bd09": [
+          114.375299,
+          22.742081
+        ],
+        "coordinates_wgs84": [
+          114.36391514008206,
+          22.738444197796902
+        ],
+        "address": "深圳市坪山区坑梓街道办吉康西路",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.36391514008206,
+      22.738444197796902
+    ],
+    "school_point_bd09": [
+      114.375299,
+      22.742081
+    ],
+    "column_index": 29,
+    "x": 229264.86520589306,
+    "y": 2516974.543327343,
+    "epsg": 32650
+  },
+  {
+    "school_id": "sz:pingshan:school:sz_2026_primary_scope_0182",
+    "school_name": "新合实验学校（小学部）",
+    "district": "坪山区",
+    "stage": "小学",
+    "policy_record_ids": [
+      "sz_2026_primary_scope_0182"
+    ],
+    "zone_ids": [
+      "sz:pingshan:zone:77ce5a6248924f5d8a24dac29b41540b"
+    ],
+    "source_school_ids": [
+      "77ce5a6248924f5d8a24dac29b41540b"
+    ],
+    "map_markers": [
+      {
+        "source_school_id": "77ce5a6248924f5d8a24dac29b41540b",
+        "coordinates_bd09": [
+          114.345494,
+          22.683377
+        ],
+        "coordinates_wgs84": [
+          114.33412993405247,
+          22.679959808846796
+        ],
+        "address": "深圳市坪山区马峦街道文合路1号",
+        "point_role": "官方地图标记点，不是学区polygon"
+      }
+    ],
+    "geometry_status": "has_area",
+    "identity_status": "unique_name_normalization",
+    "archived_zone_ids": [],
+    "school_point_wgs84": [
+      114.33412993405247,
+      22.679959808846796
+    ],
+    "school_point_bd09": [
+      114.345494,
+      22.683377
+    ],
+    "column_index": 30,
+    "x": 226087.80781089584,
+    "y": 2510550.394854468,
+    "epsg": 32650
+  }
+]

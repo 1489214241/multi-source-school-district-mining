@@ -1,0 +1,1569 @@
+[
+  {
+    "source_number": 1,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      85,
+      159
+    ],
+    "ocr_scope_cell": "东至：黄兴中路；南至：人民西路；西至：湘江；北至：五一大道主要小区、楼盘或单位宿舍包括：BOBO国际、青和君临国际、上味舫大厦、华远华中心、五一新干线、汀兰雅苑、三兴小区、永安宝苑、信丰民居、嘉顿新天地、锦绣中环、景江东方、三王丽都、福临阁",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85815431"
+    ],
+    "column_index": 0,
+    "school_id": "tianxin2026:01",
+    "school_name": "铜铺街小学",
+    "boundaries": {
+      "东": "黄兴中路",
+      "南": "人民西路",
+      "西": "湘江",
+      "北": "五一大道"
+    },
+    "scope_transcribed": "东至：黄兴中路；南至：人民西路；西至：湘江；北至：五一大道",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "BOBO国际、青和君临国际、上味舫大厦、华远华中心、五一新干线、汀兰雅苑、三兴小区、永安宝苑、信丰民居、嘉顿新天地、锦绣中环、景江东方、三王丽都、福临阁",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 2,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      159,
+      199
+    ],
+    "ocr_scope_cell": "东至：黄兴南路；南至：劳动西路；西至：湘江；北至：人民西路主要小区、楼盘或单位宿舍包括：鸿信大厦、景泰雅苑、西湖大厦、碧湘佳苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85129589"
+    ],
+    "column_index": 1,
+    "school_id": "tianxin2026:02",
+    "school_name": "文庙坪小学",
+    "boundaries": {
+      "东": "黄兴南路",
+      "南": "劳动西路",
+      "西": "湘江",
+      "北": "人民西路"
+    },
+    "scope_transcribed": "东至：黄兴南路；南至：劳动西路；西至：湘江；北至：人民西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "鸿信大厦、景泰雅苑、西湖大厦、碧湘佳苑",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 3,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      199,
+      253
+    ],
+    "ocr_scope_cell": "东至：白沙路；南至：劳动西路；西至：黄兴南路；北至：天心区与芙蓉区交界线主要小区、楼盘或单位宿舍包括：恩瑞公寓、佳兴公寓、政力大厦、中力商住楼、白沙公寓、燕子岭小区、中正檀府",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85122956"
+    ],
+    "column_index": 2,
+    "school_id": "tianxin2026:03",
+    "school_name": "幼幼小学",
+    "boundaries": {
+      "东": "白沙路",
+      "南": "劳动西路",
+      "西": "黄兴南路",
+      "北": "天心区与芙蓉区交界线"
+    },
+    "scope_transcribed": "东至：白沙路；南至：劳动西路；西至：黄兴南路；北至：天心区与芙蓉区交界线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "恩瑞公寓、佳兴公寓、政力大厦、中力商住楼、白沙公寓、燕子岭小区、中正檀府",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 4,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      253,
+      293
+    ],
+    "ocr_scope_cell": "东至：劳动西路-白沙路；南至：白沙路；西至：湘江；北至：劳动西路主要小区、楼盘或单位宿舍包括：创远景园、书完观邸",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85145049"
+    ],
+    "column_index": 3,
+    "school_id": "tianxin2026:04",
+    "school_name": "书院小学",
+    "boundaries": {
+      "东": "劳动西路—白沙路",
+      "南": "白沙路",
+      "西": "湘江",
+      "北": "劳动西路"
+    },
+    "scope_transcribed": "东至：劳动西路—白沙路；南至：白沙路；西至：湘江；北至：劳动西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "创远景园、书院观邸",
+    "named_ocr_corrections": [
+      [
+        "书完观邸",
+        "书院观邸"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "source_number": 5,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      293,
+      366
+    ],
+    "ocr_scope_cell": "东至：书院路一杏花园巷-书院南路；南至：望岳村街；西至：湘江；北至：白沙路主要小区、楼盘或单位宿舍包括：都江新苑、望江佳园、保利国际广场、颐美沁园、三和公寓、书苑花园、中建：江山壹号、南湖东怡大厦、卓越江岸、招商华发天汇、金岸雅苑（一期）、君合天玺、江颂华庭、凤起麓鸣府、观江佳园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85182189"
+    ],
+    "column_index": 4,
+    "school_id": "tianxin2026:05",
+    "school_name": "青园南湖小学",
+    "boundaries": {
+      "东": "书院路—杏花园巷—书院南路",
+      "南": "望岳村街",
+      "西": "湘江",
+      "北": "白沙路"
+    },
+    "scope_transcribed": "东至：书院路—杏花园巷—书院南路；南至：望岳村街；西至：湘江；北至：白沙路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "都江新苑、望江佳园、保利国际广场、颐美沁园、三和公寓、书苑花园、中建·江山壹号、南湖东怡大厦、卓越江岸、招商华发天汇、金岸雅苑（一期）、君合天玺、江颂华庭、凤起麓鸣府、观江佳园",
+    "named_ocr_corrections": [
+      [
+        "中建：江山壹号",
+        "中建·江山壹号"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "source_number": 6,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      366,
+      433
+    ],
+    "ocr_scope_cell": "东至：长坡二街；南至：长沙理工大学北向围墙；西至：书院南路；北至：南湖路（含森宇佳园小区、永宏家园小区）主要小区、楼盘或单位宿舍包括：森宇佳园、永宏家园、南湖公寓、南锦家园、长征花园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85207199"
+    ],
+    "column_index": 5,
+    "school_id": "tianxin2026:06",
+    "school_name": "沙湖桥小学",
+    "boundaries": {
+      "东": "长坡二街",
+      "南": "长沙理工大学北向围墙",
+      "西": "书院南路",
+      "北": "南湖路（含森宇佳园小区、永宏家园小区）"
+    },
+    "scope_transcribed": "东至：长坡二街；南至：长沙理工大学北向围墙；西至：书院南路；北至：南湖路（含森宇佳园小区、永宏家园小区）",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "森宇佳园、永宏家园、南湖公寓、南锦家园、长征花园",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 7,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      433,
+      491
+    ],
+    "ocr_scope_cell": "东至：芙蓉中路；南至：劳动西路；西至：白沙路；北至：人民西路主要小区、楼盘或单位宿舍包括：嘉盛国际广场、新世纪花苑、智邦家园、摩天一号、众东国际",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85112017"
+    ],
+    "column_index": 6,
+    "school_id": "tianxin2026:07",
+    "school_name": "黄兴小学",
+    "boundaries": {
+      "东": "芙蓉中路",
+      "南": "劳动西路",
+      "西": "白沙路",
+      "北": "人民西路"
+    },
+    "scope_transcribed": "东至：芙蓉中路；南至：劳动西路；西至：白沙路；北至：人民西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "嘉盛国际广场、新世纪花苑、智邦家园、摩天一号、众东国际",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 8,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      491,
+      560
+    ],
+    "ocr_scope_cell": "东至：芙蓉中路；南至：南湖路；西至：石子村巷-向东南路一天剑路；北至：劳动西路主要小区、楼盘或单位宿舍包括：华宫大厦、城市风情、嘉盛奥美城、江山资源大厦、明媚星城、友阿光大大厦、佳逸豪园、顺安大厦、钱隆首府",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85811439"
+    ],
+    "column_index": 7,
+    "school_id": "tianxin2026:08",
+    "school_name": "仰天湖小学",
+    "boundaries": {
+      "东": "芙蓉中路",
+      "南": "南湖路",
+      "西": "石子村巷—向东南路—天剑路",
+      "北": "劳动西路"
+    },
+    "scope_transcribed": "东至：芙蓉中路；南至：南湖路；西至：石子村巷—向东南路—天剑路；北至：劳动西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "华宫大厦、城市风情、嘉盛奥美城、江山资源大厦、明媚星城、友阿光大大厦、佳逸豪园、顺安大厦、钱隆首府",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 9,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      560,
+      630
+    ],
+    "ocr_scope_cell": "东至：石子村巷-向东南路天剑路；南至：南湖路；西至：书院路-杏花园巷一书院路；北至：白沙路-劳动西路主要小区、楼盘或单位宿舍包括：金泰小区、润沁园、星城书香苑、南建公寓、杏花园公寓、成达花园、白沙晶城、城市森林、新族公寓、蓝湾国际、振业悦江府",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85131347"
+    ],
+    "column_index": 8,
+    "school_id": "tianxin2026:09",
+    "school_name": "曙光小学",
+    "boundaries": {
+      "东": "石子村巷—向东南路—天剑路",
+      "南": "南湖路",
+      "西": "书院路—杏花园巷—书院路",
+      "北": "白沙路—劳动西路"
+    },
+    "scope_transcribed": "东至：石子村巷—向东南路—天剑路；南至：南湖路；西至：书院路—杏花园巷—书院路；北至：白沙路—劳动西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "金泰小区、润沁园、星城书香苑、南建公寓、杏花园公寓、成达花园、白沙晶城、城市森林、新族公寓、蓝湾国际、振业悦江府",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 10,
+    "source_image": "tianxin_official26_0.png",
+    "source_y_range": [
+      630,
+      718
+    ],
+    "ocr_scope_cell": "东至：芙蓉中路；南至：南二环线；西至：白沙花园东向围墙-通用家园西向围墙一公交金盆小区东向围墙-湖开小区东向围墙-湖开路-星誉府北向围墙-星誉府西向围墙-星誉府北向围墙-星誉府东向围墙；北至：赤岭路-新建西路主要小区、楼盘或单位宿舍包括：通用家园、华盛家园、玮苑、层上观邸、香墅美地家园、建鸿达巧克力空间、静谧园、华菱蓝调国际、湖凯逸景苑、星宇V立方、岭福佳苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "88653717"
+    ],
+    "column_index": 9,
+    "school_id": "tianxin2026:10",
+    "school_name": "仰天湖赤岭小学",
+    "boundaries": {
+      "东": "芙蓉中路",
+      "南": "南二环线",
+      "西": "白沙花园东向围墙—通用家园西向围墙—公交金盆小区东向围墙—湖开小区东向围墙—湖开路—星誉府北向围墙—星誉府西向围墙—星誉府北向围墙—星誉府东向围墙",
+      "北": "赤岭路—新建西路"
+    },
+    "scope_transcribed": "东至：芙蓉中路；南至：南二环线；西至：白沙花园东向围墙—通用家园西向围墙—公交金盆小区东向围墙—湖开小区东向围墙—湖开路—星誉府北向围墙—星誉府西向围墙—星誉府北向围墙—星誉府东向围墙；北至：赤岭路—新建西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "通用家园、华盛家园、玮苑、层上观邸、香墅美地家园、建鸿达巧克力空间、静谧园、华菱蓝调国际、湖凯逸景苑、星宇V立方、岭福佳苑",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 11,
+    "source_image": "tianxin_official26_1.png",
+    "source_y_range": [
+      84,
+      177
+    ],
+    "ocr_scope_cell": "东至：芙蓉中路；南至：赤岭路-新建西路；西至：长坡二街及南向延长线长沙理工大学北向围墙一书院南路；北至：南湖路主要小区、楼盘或单位宿舍包括：白沙家园、都市春天、汇金苑、金苑商住楼、欧园、蓉苑商住楼、湘计花园、兴威名城、星电花园、金碧文华、金碧文苑、湘银嘉园、南湖花园、荣盛花语书苑、天悦鑫苑、天龙花园、远能锦座、二机小区",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85210887"
+    ],
+    "column_index": 10,
+    "school_id": "tianxin2026:11",
+    "school_name": "黄土岭小学",
+    "boundaries": {
+      "东": "芙蓉中路",
+      "南": "赤岭路—新建西路",
+      "西": "长坡二街及南向延长线—长沙理工大学北向围墙—书院南路",
+      "北": "南湖路"
+    },
+    "scope_transcribed": "东至：芙蓉中路；南至：赤岭路—新建西路；西至：长坡二街及南向延长线—长沙理工大学北向围墙—书院南路；北至：南湖路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "白沙家园、都市春天、汇金苑、金苑商住楼、欧园、蓉苑商住楼、湘计花园、兴威名城、星电花园、金碧文华、金碧文苑、湘银嘉园、南湖花园、荣盛花语书苑、天悦鑫苑、天龙花园、远能锦座、二机小区",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 12,
+    "source_image": "tianxin_official26_1.png",
+    "source_y_range": [
+      177,
+      262
+    ],
+    "ocr_scope_cell": "东至：书院南路-天心大道；南至：富绿新村小区北向围墙-华新小区南向围墙及西向延长线；西至：湘江；北至：望岳村街主要小区、楼盘或单位宿舍包括：乾城嘉园、华丽家族、华新花苑、上源湘江华庭、广厦新村、南湖明珠嘉园、泰龙华府",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "81889378"
+    ],
+    "column_index": 11,
+    "school_id": "tianxin2026:12",
+    "school_name": "仰天湖金峰小学",
+    "boundaries": {
+      "东": "书院南路—天心大道",
+      "南": "富绿新村小区北向围墙—华新小区南向围墙及西向延长线",
+      "西": "湘江",
+      "北": "望岳村街"
+    },
+    "scope_transcribed": "东至：书院南路—天心大道；南至：富绿新村小区北向围墙—华新小区南向围墙及西向延长线；西至：湘江；北至：望岳村街",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "乾城嘉园、华丽家族、华新花苑、上源湘江华庭、广厦新村、南湖明珠嘉园、泰龙华府",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 13,
+    "source_image": "tianxin_official26_1.png",
+    "source_y_range": [
+      262,
+      347
+    ],
+    "ocr_scope_cell": "东至：白沙花园东向围墙-通用家园西向围墙一公交金盆小区东向围墙-湖开小区东向围墙-湖开路一星誉府北向围墙-星誉府西向围墙-星誉府北向围墙-星誉府东向围墙；南至：南二环线；西至：天心大道；北至：赤岭路主要小区、楼盘或单位宿舍包括：星誉府、兴威帕克水岸、翡翠林居、鑫悦嘉园、白沙花园、万事佳景园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "[咨询手机号已省略]"
+    ],
+    "column_index": 12,
+    "school_id": "tianxin2026:13",
+    "school_name": "中雅培粹求真学校（小学部）",
+    "boundaries": {
+      "东": "白沙花园东向围墙—通用家园西向围墙—公交金盆小区东向围墙—湖开小区东向围墙—湖开路—星誉府北向围墙—星誉府西向围墙—星誉府北向围墙—星誉府东向围墙",
+      "南": "南二环线",
+      "西": "天心大道",
+      "北": "赤岭路"
+    },
+    "scope_transcribed": "东至：白沙花园东向围墙—通用家园西向围墙—公交金盆小区东向围墙—湖开小区东向围墙—湖开路—星誉府北向围墙—星誉府西向围墙—星誉府北向围墙—星誉府东向围墙；南至：南二环线；西至：天心大道；北至：赤岭路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "星誉府、兴威帕克水岸、翡翠林居、鑫悦嘉园、白沙花园、万事佳景园",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 14,
+    "source_image": "tianxin_official26_1.png",
+    "source_y_range": [
+      347,
+      439
+    ],
+    "ocr_scope_cell": "东至：芙蓉南路；南至：木莲西路；西至：新姚北路-博林金谷东围墙-银杏家园西围墙；北至：南二环线主要小区、楼盘或单位宿舍包括：BOBO天下城、和庄公寓、佳馨园小区、金秋小区、兰亭玥岛、柠檬丽都、申奥美域、美域公寓、银杏家园、南国嘉苑，莲花山小区、新悦家园、湘中海星之都、丽水熙园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "81867730"
+    ],
+    "column_index": 13,
+    "school_id": "tianxin2026:14",
+    "school_name": "红卫小学",
+    "boundaries": {
+      "东": "芙蓉南路",
+      "南": "木莲西路",
+      "西": "新姚北路—博林金谷东围墙—银杏家园西围墙",
+      "北": "南二环线"
+    },
+    "scope_transcribed": "东至：芙蓉南路；南至：木莲西路；西至：新姚北路—博林金谷东围墙—银杏家园西围墙；北至：南二环线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "BOBO天下城、和庄公寓、佳馨园小区、金秋小区、兰亭玥岛、柠檬丽都、申奥美域、美域公寓、银杏家园、南国嘉苑，莲花山小区、新悦家园、湘中海星之都、丽水熙园",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 15,
+    "source_image": "tianxin_official26_1.png",
+    "source_y_range": [
+      439,
+      533
+    ],
+    "ocr_scope_cell": "东至：新姚北路-木莲西路-芙蓉南路；南至：友谊路；西至：书香路；北至：中建钰和城北向围墙主要小区、楼盘或单位宿舍包括：中建钰和城、长城雅苑、建工新城、童话里家园、龙囊佳苑、枫景公寓、圣悦嘉园、银杏嘉园、海利科院佳园、水墨林溪、鑫隆家园、新新花园、龙湖春江曜园、长机铸造厂宿舍",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "82566606"
+    ],
+    "column_index": 14,
+    "school_id": "tianxin2026:15",
+    "school_name": "湖南师大附中双语实验学校（南校区小学部）",
+    "boundaries": {
+      "东": "新姚北路—木莲西路—芙蓉南路",
+      "南": "友谊路",
+      "西": "书香路",
+      "北": "中建钰和城北向围墙"
+    },
+    "scope_transcribed": "东至：新姚北路—木莲西路—芙蓉南路；南至：友谊路；西至：书香路；北至：中建钰和城北向围墙",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "中建钰和城、长城雅苑、建工新城、童话里家园、龙骧佳苑、枫景公寓、圣悦嘉园、银杏嘉园、海利科院佳园、水墨林溪、鑫隆家园、新新花园、龙湖春江曜园、长机铸造厂宿舍",
+    "named_ocr_corrections": [
+      [
+        "龙囊佳苑",
+        "龙骧佳苑"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "source_number": 16,
+    "source_image": "tianxin_official26_1.png",
+    "source_y_range": [
+      533,
+      600
+    ],
+    "ocr_scope_cell": "东至：书香路；南至：友谊路；西至：湘江-丽江路一柏家河路-天心大道；北至：万科紫台及丽江翠园北围墙-木莲西路主要小区、楼盘或单位宿舍包括：万科紫台、丽江翠园、新天小区、福满新城、克拉美丽山庄、天欣润府",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "81864573"
+    ],
+    "column_index": 15,
+    "school_id": "tianxin2026:16",
+    "school_name": "湖南师大附中双语实验学校（北校区小学部）",
+    "boundaries": {
+      "东": "书香路",
+      "南": "友谊路",
+      "西": "湘江—丽江路—柏家河路—天心大道",
+      "北": "万科紫台及丽江翠园北围墙—木莲西路"
+    },
+    "scope_transcribed": "东至：书香路；南至：友谊路；西至：湘江—丽江路—柏家河路—天心大道；北至：万科紫台及丽江翠园北围墙—木莲西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "万科紫台、丽江翠园、新天小区、福满新城、克拉美丽山庄、天欣润府",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 17,
+    "source_image": "tianxin_official26_1.png",
+    "source_y_range": [
+      600,
+      685
+    ],
+    "ocr_scope_cell": "东至：丁家城铁路宿舍东侧围墙延长线一长盛岚庭东围墙-博林金谷北围墙-博林金谷东围墙：南至：南围墙-新姚路：西至：湘江：北至：南二环线主要小区、楼盘或单位宿舍包括：博林金谷、仁和家园、南大桥安居城、盛世康城、长盛岚庭、天翔新新家园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "88761658"
+    ],
+    "column_index": 16,
+    "school_id": "tianxin2026:17",
+    "school_name": "湖南师大附中双语海棠小学",
+    "boundaries": {
+      "东": "丁家城铁路宿舍东侧围墙延长线—长盛岚庭东围墙—博林金谷北围墙—博林金谷东围墙",
+      "南": "万科紫台及丽江翠园北向围墙线—木莲西路—书香路—中建钰和城北围墙—博林云栖西围墙—博林云栖南围墙—新姚路",
+      "西": "湘江",
+      "北": "南二环线"
+    },
+    "scope_transcribed": "东至：丁家城铁路宿舍东侧围墙延长线—长盛岚庭东围墙—博林金谷北围墙—博林金谷东围墙；南至：万科紫台及丽江翠园北向围墙线—木莲西路—书香路—中建钰和城北围墙—博林云栖西围墙—博林云栖南围墙—新姚路；西至：湘江；北至：南二环线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "博林金谷、仁和家园、南大桥安居城、盛世康城、长盛岚庭、天翔新新家园",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 18,
+    "source_image": "tianxin_official26_1.png",
+    "source_y_range": [
+      685,
+      739
+    ],
+    "ocr_scope_cell": "东至：芙蓉南路；南至：新韶中路-新韶西路-天心大道-湘府西路；西至：湘江；北至：丽江路-柏家河路-天心大道-友谊路主要小区、楼盘或单位宿舍包括：金石蓉园、鑫远杰座、印江雅居",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85469899"
+    ],
+    "column_index": 17,
+    "school_id": "tianxin2026:18",
+    "school_name": "新天小学",
+    "boundaries": {
+      "东": "芙蓉南路",
+      "南": "新韶中路—新韶西路—天心大道—湘府西路",
+      "西": "湘江",
+      "北": "丽江路—柏家河路—天心大道—友谊路"
+    },
+    "scope_transcribed": "东至：芙蓉南路；南至：新韶中路—新韶西路—天心大道—湘府西路；西至：湘江；北至：丽江路—柏家河路—天心大道—友谊路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "金石蓉园、鑫远杰座、印江雅居",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 19,
+    "source_image": "tianxin_official26_2.png",
+    "source_y_range": [
+      73,
+      160
+    ],
+    "ocr_scope_cell": "东至：芙蓉南路；南至：湘府西路；西至：天心大道；北至：新韶西路新韶中路主要小区、楼盘或单位宿舍包括：鑫远御文台、文景领秀、湘江雅颂居（一、二期）、福晟学府、逸园、鑫宸公寓、鑫远熙山园、御文雅苑、文景领秀苑、华菱园、盛湘家园、兴泰公寓、湘水熙园、湖光山色、湘园小区、青山小区、及第府、春江悦茗、昕悦府、湘江花苑小区、云颂苑、兴铁湘府和园、润屋紫悦华庭",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "81830094"
+    ],
+    "column_index": 18,
+    "school_id": "tianxin2026:19",
+    "school_name": "天心区实验小学",
+    "boundaries": {
+      "东": "芙蓉南路",
+      "南": "湘府西路",
+      "西": "天心大道",
+      "北": "新韶西路—新韶中路"
+    },
+    "scope_transcribed": "东至：芙蓉南路；南至：湘府西路；西至：天心大道；北至：新韶西路—新韶中路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "鑫远御文台、文景领秀、湘江雅颂居（一、二期）、福晟学府、逸园、鑫宸公寓、鑫远熙山园、御文雅苑、文景领秀苑、华菱园、盛湘家园、兴泰公寓、湘水熙园、湖光山色、湘园小区、青山小区、及第府、春江悦茗、昕悦府、湘江花苑小区、云颂苑、兴铁湘府和园、润屋紫悦华庭",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 20,
+    "source_image": "tianxin_official26_2.png",
+    "source_y_range": [
+      160,
+      256
+    ],
+    "ocr_scope_cell": "东至：韶山南路；南至：友谊路一林大路一木莲西路；西至：芙蓉南路；北至：林大路-肖家冲路主要小区、楼盘或单位宿舍包括：彩虹都家园、福氏苑、香溢豪庭、湘翰御舍、湘林家园、万芙锦园、南苑花园、友谊嘉园、青园、上林国际、兰景花园、友园山庄、青园花都公寓、雍晟时代公馆、金三角花园、富绿山庄、汇贤居、新华南苑、雅林园、恒盛佳苑、筑安雅居、友谊青苑（五矿青苑）、中煤和悦府",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85686490"
+    ],
+    "column_index": 19,
+    "school_id": "tianxin2026:20",
+    "school_name": "青园井岗小学",
+    "boundaries": {
+      "东": "韶山南路",
+      "南": "友谊路—林大路—木莲西路",
+      "西": "芙蓉南路",
+      "北": "林大路—肖家冲路"
+    },
+    "scope_transcribed": "东至：韶山南路；南至：友谊路—林大路—木莲西路；西至：芙蓉南路；北至：林大路—肖家冲路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "彩虹都家园、福氏苑、香溢豪庭、湘翰御舍、湘林家园、万芙锦园、南苑花园、友谊嘉园、青园、上林国际、兰景花园、友园山庄、青园花都公寓、雍晟时代公馆、金三角花园、富绿山庄、汇贤居、新华南苑、雅林园、恒盛佳苑、筑安雅居、友谊青苑（五矿青苑）、中煤和悦府",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 21,
+    "source_image": "tianxin_official26_2.png",
+    "source_y_range": [
+      256,
+      319
+    ],
+    "ocr_scope_cell": "东至：韶山南路以西天心区范围；南至：新韶东路；西至：林大路-万芙北路；北至：木莲西路主要小区、楼盘或单位宿舍包括：巢之恋新寓、恒盛世家城、华铁佳苑、天天向上、鑫天山水洲城、凯姆公寓、星语林、天心苑、清政园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85221661"
+    ],
+    "column_index": 20,
+    "school_id": "tianxin2026:21",
+    "school_name": "青园友谊小学",
+    "boundaries": {
+      "东": "韶山南路以西天心区范围",
+      "南": "新韶东路",
+      "西": "林大路—万芙北路",
+      "北": "木莲西路"
+    },
+    "scope_transcribed": "东至：韶山南路以西天心区范围；南至：新韶东路；西至：林大路—万芙北路；北至：木莲西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "巢之恋新寓、恒盛世家城、华铁佳苑、天天向上、鑫天山水洲城、凯姆公寓、星语林、天心苑、清政园",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 22,
+    "source_image": "tianxin_official26_2.png",
+    "source_y_range": [
+      319,
+      424
+    ],
+    "ocr_scope_cell": "东至：万芙北路-新韶东路天心区与雨花区交界线；南至：正塘坡路一刘家冲北路一迎新路；西至：芙蓉南路；北至：友谊路一万芙北路一新韶东路主要小区、楼盘或单位宿舍包括：402队宿舍、富兴嘉城、富兴汇中央、环达路桥、金蕨佳园、满庭芳家园、湖南电力科技园、湘超苑、鑫远湘府华城、湘书苑、兴康同和家园、沁园、中建信和城、富瑞星座、天一康园（湖南电力科技园）三期、弘德佳苑（时光里）、天城国际广场、友谊小区、青园安置小区",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85894211"
+    ],
+    "column_index": 21,
+    "school_id": "tianxin2026:22",
+    "school_name": "青园小学",
+    "boundaries": {
+      "东": "万芙北路—新韶东路—天心区与雨花区交界线",
+      "南": "正塘坡路—刘家冲北路—迎新路",
+      "西": "芙蓉南路",
+      "北": "友谊路—万芙北路—新韶东路"
+    },
+    "scope_transcribed": "东至：万芙北路—新韶东路—天心区与雨花区交界线；南至：正塘坡路—刘家冲北路—迎新路；西至：芙蓉南路；北至：友谊路—万芙北路—新韶东路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "402队宿舍、富兴嘉城、富兴汇中央、环达路桥、金蕨佳园、满庭芳家园、湖南电力科技园、湘超苑、鑫远湘府华城、湘书苑、兴康同和家园、沁园、中建信和城、富瑞星座、天一康园（湖南电力科技园）三期、弘德佳苑（时光里）、天城国际广场、友谊小区、青园安置小区",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 23,
+    "source_image": "tianxin_official26_2.png",
+    "source_y_range": [
+      424,
+      525
+    ],
+    "ocr_scope_cell": "东至：刘家中中路一迎新路一天心区与雨花区分界线；南至：时代阳光大道；西至：芙蓉南路；北至：正塘坡路一刘家冲北路一迎新路主要小区、楼盘或单位宿舍包括：天城泰祥苑、湘府东苑、白沙世纪佳园、欧洲城、生活艺术城、星城荣域、君尚嘉筑苑、景荣华苑、润屋春天里、尚品家园、富景园、安泰嘉园、翡丽雅苑、五江书香苑、金恒世家商住项目、旭时代花园（南辰府）、鑫远翡玉公寓、鑫远香缇雅苑、天瑞华府",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "89793739"
+    ],
+    "column_index": 22,
+    "school_id": "tianxin2026:23",
+    "school_name": "青园梓枫小学",
+    "boundaries": {
+      "东": "刘家冲中路—迎新路—天心区与雨花区分界线",
+      "南": "时代阳光大道",
+      "西": "芙蓉南路",
+      "北": "正塘坡路—刘家冲北路—迎新路"
+    },
+    "scope_transcribed": "东至：刘家冲中路—迎新路—天心区与雨花区分界线；南至：时代阳光大道；西至：芙蓉南路；北至：正塘坡路—刘家冲北路—迎新路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "天城泰祥苑、湘府东苑、白沙世纪佳园、欧洲城、生活艺术城、星城荣域、君尚嘉筑苑、景荣华苑、润屋春天里、尚品家园、富景园、安泰嘉园、翡丽雅苑、五江书香苑、金恒世家商住项目、旭辉时代花园（南辰府）、鑫远翡玉公寓、鑫远香缇雅苑、天瑞华府",
+    "named_ocr_corrections": [
+      [
+        "旭时代花园",
+        "旭辉时代花园"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "source_number": 24,
+    "source_image": "tianxin_official26_2.png",
+    "source_y_range": [
+      525,
+      595
+    ],
+    "ocr_scope_cell": "东至：天心区与雨花区交界线；南至：雀园路；西至：芙蓉南路；北至：时代阳光大道主要小区、楼盘或单位宿舍包括：天和家园、长城水郡、金桂园、碧桂园城市花园、鑫远玲珑雅苑、金城和苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "80198998"
+    ],
+    "column_index": 23,
+    "school_id": "tianxin2026:24",
+    "school_name": "仰天湖桂花坪小学",
+    "boundaries": {
+      "东": "天心区与雨花区交界线",
+      "南": "雀园路",
+      "西": "芙蓉南路",
+      "北": "时代阳光大道"
+    },
+    "scope_transcribed": "东至：天心区与雨花区交界线；南至：雀园路；西至：芙蓉南路；北至：时代阳光大道",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "天和家园、长城水郡、金桂园、碧桂园城市花园、鑫远玲珑雅苑、金城和苑",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 25,
+    "source_image": "tianxin_official26_2.png",
+    "source_y_range": [
+      595,
+      639
+    ],
+    "ocr_scope_cell": "东至：芙蓉南路；南至：蓝天路-大唐印象和怡和山庄北围墙及其延长线；西至：天心大道；北至：绕城高速",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "[咨询手机号已省略]"
+    ],
+    "column_index": 24,
+    "school_id": "tianxin2026:25",
+    "school_name": "中雅培粹未央学校（小学部）",
+    "boundaries": {
+      "东": "芙蓉南路",
+      "南": "蓝天路—大唐印象和怡和山庄北围墙及其延长线",
+      "西": "天心大道",
+      "北": "绕城高速"
+    },
+    "scope_transcribed": "东至：芙蓉南路；南至：蓝天路—大唐印象和怡和山庄北围墙及其延长线；西至：天心大道；北至：绕城高速",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 26,
+    "source_image": "tianxin_official26_2.png",
+    "source_y_range": [
+      639,
+      699
+    ],
+    "ocr_scope_cell": "东至：书香路-东能华府及仰天湖实验学校西围墙-黑石铺路及西向延长线-京广铁路；南至：绕城高速；西至：湘江；北至：湘府西路主要小区、楼盘或单位宿舍包括：保利花园、香芙嘉园、天悦嘉园、梦想江悦府、和悦宸光苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "86931365"
+    ],
+    "column_index": 25,
+    "school_id": "tianxin2026:26",
+    "school_name": "长郡外国语实验中学第一附属小学",
+    "boundaries": {
+      "东": "书香路—东能华府及仰天湖实验学校西围墙—黑石铺路及西向延长线—京广铁路",
+      "南": "绕城高速",
+      "西": "湘江",
+      "北": "湘府西路"
+    },
+    "scope_transcribed": "东至：书香路—东能华府及仰天湖实验学校西围墙—黑石铺路及西向延长线—京广铁路；南至：绕城高速；西至：湘江；北至：湘府西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "保利花园、香芙嘉园、天悦嘉园、梦想江悦府、和悦宸光苑",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 27,
+    "source_image": "tianxin_official26_2.png",
+    "source_y_range": [
+      699,
+      749
+    ],
+    "ocr_scope_cell": "东至：书香路及南向延长线；南至：绕城高速；西至：京广铁路；北至：黑石铺路及西向延长线主要小区、楼盘或单位宿舍包括：花语江南园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85862025"
+    ],
+    "column_index": 26,
+    "school_id": "tianxin2026:27",
+    "school_name": "青园实验小学",
+    "boundaries": {
+      "东": "书香路及南向延长线",
+      "南": "绕城高速",
+      "西": "京广铁路",
+      "北": "黑石铺路及西向延长线"
+    },
+    "scope_transcribed": "东至：书香路及南向延长线；南至：绕城高速；西至：京广铁路；北至：黑石铺路及西向延长线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "花语江南园",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 28,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      80,
+      112
+    ],
+    "ocr_scope_cell": "[咨询手机号已省略]东至：京广铁路；南至：上汤家坪；西至：湘江；北至：绕城高速",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "[咨询手机号已省略]"
+    ],
+    "column_index": 27,
+    "school_id": "tianxin2026:28",
+    "school_name": "黄鹤小学",
+    "boundaries": {
+      "东": "京广铁路",
+      "南": "上汤家坪",
+      "西": "湘江",
+      "北": "绕城高速"
+    },
+    "scope_transcribed": "东至：京广铁路；南至：上汤家坪；西至：湘江；北至：绕城高速",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 29,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      112,
+      185
+    ],
+    "ocr_scope_cell": "东至：天心区与雨花区交界线-环保西路-松涛路-云章路-云翔路及南向延长线；南至：万家丽南路；西至：中意一路-环保西路-托子冲南路-新电路-橘郡礼顿山小区围墙北向延长线；北至：天心区与雨花区交界线主要小区、楼盘或单位宿舍包括：山水嘉园、潇湘艺墅家园、奥莱名苑、先锋新宇",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "82567156"
+    ],
+    "column_index": 28,
+    "school_id": "tianxin2026:29",
+    "school_name": "先锋小学",
+    "boundaries": {
+      "东": "天心区与雨花区交界线—环保西路—松涛路—云章路—云翔路及南向延长线",
+      "南": "万家丽南路",
+      "西": "中意一路—环保西路—托子冲南路—新电路—橘郡礼顿山小区围墙北向延长线",
+      "北": "天心区与雨花区交界线"
+    },
+    "scope_transcribed": "东至：天心区与雨花区交界线—环保西路—松涛路—云章路—云翔路及南向延长线；南至：万家丽南路；西至：中意一路—环保西路—托子冲南路—新电路—橘郡礼顿山小区围墙北向延长线；北至：天心区与雨花区交界线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "山水嘉园、潇湘艺墅家园、奥莱名苑、先锋新宇",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 30,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      185,
+      247
+    ],
+    "ocr_scope_cell": "东至：托子冲南路；南至：新电路东向延长线至长沙理工大学云塘校区西向围墙；西至：芙蓉南路；北至：环保西路主要小区、楼盘或单位宿舍包括：中海寰宇天下、中信凯旋蓝岸",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "81887286"
+    ],
+    "column_index": 29,
+    "school_id": "tianxin2026:30",
+    "school_name": "湖南师大附中双语树人学校（小学部）",
+    "boundaries": {
+      "东": "托子冲南路",
+      "南": "新电路东向延长线至长沙理工大学云塘校区西向围墙",
+      "西": "芙蓉南路",
+      "北": "环保西路"
+    },
+    "scope_transcribed": "东至：托子冲南路；南至：新电路东向延长线至长沙理工大学云塘校区西向围墙；西至：芙蓉南路；北至：环保西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "中海寰宇天下、中信凯旋蓝岸",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 31,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      247,
+      314
+    ],
+    "ocr_scope_cell": "东至：芙蓉南路-新电路-橘郡礼顿山小区围墙北向延长线；南至：高云路-芙蓉南路-万家丽南路；西至：天心大道；北至：环保西路主要小区、楼盘或单位宿舍包括：橘郡礼顿山、御邦小区、黑金时代广场、韶峰尚南UP公寓、万鑫阳光嘉园、和泓融成府",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85133699"
+    ],
+    "column_index": 30,
+    "school_id": "tianxin2026:31",
+    "school_name": "仰天湖新路小学",
+    "boundaries": {
+      "东": "芙蓉南路—新电路—橘郡礼顿山小区围墙北向延长线",
+      "南": "高云路—芙蓉南路—万家丽南路",
+      "西": "天心大道",
+      "北": "环保西路"
+    },
+    "scope_transcribed": "东至：芙蓉南路—新电路—橘郡礼顿山小区围墙北向延长线；南至：高云路—芙蓉南路—万家丽南路；西至：天心大道；北至：环保西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "橘郡礼顿山、御邦小区、黑金时代广场、韶峰尚南UP公寓、万鑫阳光嘉园、和泓融成府",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 32,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      314,
+      346
+    ],
+    "ocr_scope_cell": "东至：X055；南至：兴港子；西至：湘江；北至：排棚子路",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "[咨询手机号已省略]"
+    ],
+    "column_index": 31,
+    "school_id": "tianxin2026:32",
+    "school_name": "新港小学",
+    "boundaries": {
+      "东": "X055",
+      "南": "兴港子",
+      "西": "湘江",
+      "北": "排棚子路"
+    },
+    "scope_transcribed": "东至：X055；南至：兴港子；西至：湘江；北至：排棚子路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 33,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      346,
+      378
+    ],
+    "ocr_scope_cell": "东至：桂井村界；南至：朱宝元组；西至：湘江；北至：中棚",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "[咨询手机号已省略]"
+    ],
+    "column_index": 32,
+    "school_id": "tianxin2026:33",
+    "school_name": "兴隆小学",
+    "boundaries": {
+      "东": "桂井村界",
+      "南": "朱宝元组",
+      "西": "湘江",
+      "北": "中棚"
+    },
+    "scope_transcribed": "东至：桂井村界；南至：朱宝元组；西至：湘江；北至：中棚",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 34,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      378,
+      409
+    ],
+    "ocr_scope_cell": "东至：大托机场边界；南至：视坑子组；西至：桂井村界；北至：上汤家坪",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "[咨询手机号已省略]"
+    ],
+    "column_index": 33,
+    "school_id": "tianxin2026:34",
+    "school_name": "桂井小学",
+    "boundaries": {
+      "东": "大托机场边界",
+      "南": "祝坑子组",
+      "西": "桂井村界",
+      "北": "上汤家坪"
+    },
+    "scope_transcribed": "东至：大托机场边界；南至：祝坑子组；西至：桂井村界；北至：上汤家坪",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 35,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      409,
+      470
+    ],
+    "ocr_scope_cell": "东至：天心大道；南至：南二环；西至：湘江；北至：富绿新村小区北向围墙-华新小区南向围墙及西向延长线主要小区、楼盘或单位宿舍包括：富绿新村、丽发南国新城、楠竹家园、湘江锦绣家园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "[咨询手机号已省略]"
+    ],
+    "column_index": 34,
+    "school_id": "tianxin2026:35",
+    "school_name": "南大桥小学",
+    "boundaries": {
+      "东": "天心大道",
+      "南": "南二环",
+      "西": "湘江",
+      "北": "富绿新村小区北向围墙—华新小区南向围墙及西向延长线"
+    },
+    "scope_transcribed": "东至：天心大道；南至：南二环；西至：湘江；北至：富绿新村小区北向围墙—华新小区南向围墙及西向延长线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "富绿新村、丽发南国新城、楠竹家园、湘江锦绣家园",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 36,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      470,
+      557
+    ],
+    "ocr_scope_cell": "东至：慧辰园及智辰园东围墙-黑石铺路-石碑路；南至：仰天湖实验学校南围墙书香路一雀园路：西至：东能华府及仰天湖实验学校西围墙-黑石铺路-书香路；北至：东能华府北围墙-书香路-杉木冲路主要小区、楼盘或单位宿舍包括：朗辰园、智辰园、慧辰园、华银石昊苑、九峰安置小区、东能华府、石竹苑、华杰书香苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "81867719"
+    ],
+    "column_index": 35,
+    "school_id": "tianxin2026:36",
+    "school_name": "仰天湖实验学校",
+    "boundaries": {
+      "东": "慧辰园及智辰园东围墙—黑石铺路—石碑路",
+      "南": "仰天湖实验学校南围墙—书香路—雀园路",
+      "西": "东能华府及仰天湖实验学校西围墙—黑石铺路—书香路",
+      "北": "东能华府北围墙—书香路—杉木冲路"
+    },
+    "scope_transcribed": "东至：慧辰园及智辰园东围墙—黑石铺路—石碑路；南至：仰天湖实验学校南围墙—书香路—雀园路；西至：东能华府及仰天湖实验学校西围墙—黑石铺路—书香路；北至：东能华府北围墙—书香路—杉木冲路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "朗辰园、智辰园、慧辰园、华银石昊苑、九峰安置小区、东能华府、石竹苑、华杰书香苑",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 37,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      557,
+      648
+    ],
+    "ocr_scope_cell": "东至：芙蓉南路；南至：绕城高速；西至：书香路-杉木冲西路-慧辰园及智辰园东围墙-黑石铺路石碑路一雀园路-书香路南向延长线；北至：湘府西路主要小区、楼盘或单位宿舍包括：花漾年华、华电湘苑、华天苑、绿地公馆、九峰小区、银桂苑、尚玺苑、润江榕园、现代雅境园、天心嘉园、和桂园、九峰小区五区、天城榕园、鑫远紫樾香苑、鑫远风雅和苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "89909696"
+    ],
+    "column_index": 36,
+    "school_id": "tianxin2026:37",
+    "school_name": "湘府英才小学",
+    "boundaries": {
+      "东": "芙蓉南路",
+      "南": "绕城高速",
+      "西": "书香路—杉木冲西路—慧辰园及智辰园东围墙—黑石铺路—石碑路—雀园路—书香路南向延长线",
+      "北": "湘府西路"
+    },
+    "scope_transcribed": "东至：芙蓉南路；南至：绕城高速；西至：书香路—杉木冲西路—慧辰园及智辰园东围墙—黑石铺路—石碑路—雀园路—书香路南向延长线；北至：湘府西路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "花漾年华、华电湘苑、华天苑、绿地公馆、九峰小区、银桂苑、尚玺苑、润江榕园、现代雅境园、天心嘉园、和桂园、九峰小区五区、天城榕园、鑫远紫樾香苑、鑫远风雅和苑",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 38,
+    "source_image": "tianxin_official26_3.png",
+    "source_y_range": [
+      648,
+      735
+    ],
+    "ocr_scope_cell": "东至：天心大道-蓝天路-大唐印象及怡和山庄北围墙及其延长线-芙蓉南路；南至：刘家铺路天心大道-中意路；西至：京广线-刘家铺路-天心大道；北至：绕城高速-天心大道-蓝天路-大唐印象及怡和山庄北围墙及其延长线主要小区、楼盘或单位宿舍包括：鑫远和城、鑫远悦城、金房奥斯卡、怡和山庄、大唐印象、长乐书香苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "86931501"
+    ],
+    "column_index": 37,
+    "school_id": "tianxin2026:38",
+    "school_name": "湘府英才益清小学",
+    "boundaries": {
+      "东": "天心大道—蓝天路—大唐印象及怡和山庄北围墙及其延长线—芙蓉南路",
+      "南": "刘家铺路—天心大道—中意路",
+      "西": "京广线—刘家铺路—天心大道",
+      "北": "绕城高速—天心大道—蓝天路—大唐印象及怡和山庄北围墙及其延长线"
+    },
+    "scope_transcribed": "东至：天心大道—蓝天路—大唐印象及怡和山庄北围墙及其延长线—芙蓉南路；南至：刘家铺路—天心大道—中意路；西至：京广线—刘家铺路—天心大道；北至：绕城高速—天心大道—蓝天路—大唐印象及怡和山庄北围墙及其延长线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "鑫远和城、鑫远悦城、金房奥斯卡、怡和山庄、大唐印象、长乐书香苑",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 39,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      80,
+      144
+    ],
+    "ocr_scope_cell": "东至：韶山南路；南至：林大路一肖家冲路；西至：芙蓉南路；北至：南二环线主要小区、楼盘或单位宿舍包括：华银南苑、他城寸代公寓、天鸿天福、天鸿天府、南园小区、剑桥名门、加加大街、珈鼎城、华景苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85181428"
+    ],
+    "column_index": 38,
+    "school_id": "tianxin2026:39",
+    "school_name": "天鸿小学",
+    "boundaries": {
+      "东": "韶山南路",
+      "南": "林大路—肖家冲路",
+      "西": "芙蓉南路",
+      "北": "南二环线"
+    },
+    "scope_transcribed": "东至：韶山南路；南至：林大路—肖家冲路；西至：芙蓉南路；北至：南二环线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "华银南苑、他城时代公寓、天鸿天福、天鸿天府、南园小区、剑桥名门、加加大街、珈鼎城、华景苑",
+    "named_ocr_corrections": [
+      [
+        "他城寸代公寓",
+        "他城时代公寓"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "source_number": 40,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      144,
+      200
+    ],
+    "ocr_scope_cell": "东至：天心大道；南至：新电路西向延长线；西至：大托机场边界；北至：刘家铺主要小区、楼盘或单位宿舍包括：中信城市广场、中信文化广场、中信凯旋城、中海新城熙岸、阳光苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "89706186"
+    ],
+    "column_index": 39,
+    "school_id": "tianxin2026:40",
+    "school_name": "青园中信小学",
+    "boundaries": {
+      "东": "天心大道",
+      "南": "新电路西向延长线",
+      "西": "大托机场边界",
+      "北": "刘家铺"
+    },
+    "scope_transcribed": "东至：天心大道；南至：新电路西向延长线；西至：大托机场边界；北至：刘家铺",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "中信城市广场、中信文化广场、中信凯旋城、中海新城熙岸、阳光苑",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 41,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      200,
+      255
+    ],
+    "ocr_scope_cell": "东至：天心大道；南至：万家丽南路及西向延长线；西至：X055-大托机场边界；北至：新电西路西向延长线主要小区、楼盘或单位宿舍包括：天悦和苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85362022"
+    ],
+    "column_index": 40,
+    "school_id": "tianxin2026:41",
+    "school_name": "青园柒祥小学",
+    "boundaries": {
+      "东": "天心大道",
+      "南": "万家丽南路及西向延长线",
+      "西": "X055—大托机场边界",
+      "北": "新电西路西向延长线"
+    },
+    "scope_transcribed": "东至：天心大道；南至：万家丽南路及西向延长线；西至：X055—大托机场边界；北至：新电西路西向延长线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "天悦和苑",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 42,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      255,
+      311
+    ],
+    "ocr_scope_cell": "东至：中意一路；南至：中意一路；西至：芙蓉南路；北至：雀园路主要小区、楼盘或单位宿舍包括：中建芙蓉和苑、中建芙蓉嘉苑、中建芙蓉工社、美的·梧桐庄园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "89872661"
+    ],
+    "column_index": 41,
+    "school_id": "tianxin2026:42",
+    "school_name": "仰天湖中建小学",
+    "boundaries": {
+      "东": "中意一路",
+      "南": "中意一路",
+      "西": "芙蓉南路",
+      "北": "雀园路"
+    },
+    "scope_transcribed": "东至：中意一路；南至：中意一路；西至：芙蓉南路；北至：雀园路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "中建芙蓉和苑、中建芙蓉嘉苑、中建芙蓉工社、美的·梧桐庄园",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 43,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      311,
+      370
+    ],
+    "ocr_scope_cell": "东至：月塘路；南至：高云路；西至：五矿格澜郡小区与橘郡顿山小区分界围墙及南北延长线；北至：万家丽南路主要小区、楼盘或单位宿舍包括：龙湾国际、格澜郡、哈佛小镇、格兰小镇、紫湖香醍",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "81860687"
+    ],
+    "column_index": 42,
+    "school_id": "tianxin2026:43",
+    "school_name": "龙湾小学",
+    "boundaries": {
+      "东": "月塘路",
+      "南": "高云路",
+      "西": "五矿格澜郡小区与橘郡礼顿山小区分界围墙及南北延长线",
+      "北": "万家丽南路"
+    },
+    "scope_transcribed": "东至：月塘路；南至：高云路；西至：五矿格澜郡小区与橘郡礼顿山小区分界围墙及南北延长线；北至：万家丽南路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "龙湾国际、格澜郡、哈佛小镇、格兰小镇、紫湖香醍",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 44,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      370,
+      445
+    ],
+    "ocr_scope_cell": "东至：汇金路-新韶山南路；南至：高云路东向延长线；西至：松涛路-云章路-云翔路及南向延长线-月塘路；北至：环保西路-天心区与雨花区交界线与汇金路交接处另包含精科创世纪一、二、三期主要小区、楼盘或单位宿舍包括：高云小区、磊鑫嘉苑、精科创世纪一、二、三期",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "85208696"
+    ],
+    "column_index": 43,
+    "school_id": "tianxin2026:44",
+    "school_name": "湘府英才小学高云校区",
+    "boundaries": {
+      "东": "汇金路—新韶山南路",
+      "南": "高云路东向延长线",
+      "西": "松涛路—云章路—云翔路及南向延长线—月塘路",
+      "北": "环保西路—天心区与雨花区交界线与汇金路交接处"
+    },
+    "scope_transcribed": "东至：汇金路—新韶山南路；南至：高云路东向延长线；西至：松涛路—云章路—云翔路及南向延长线—月塘路；北至：环保西路—天心区与雨花区交界线与汇金路交接处",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "高云小区、磊鑫嘉苑、精科创世纪一、二、三期",
+    "named_ocr_corrections": [],
+    "notes": "",
+    "scope_exception": "另包含精科创世纪一、二、三期"
+  },
+  {
+    "source_number": 45,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      445,
+      526
+    ],
+    "ocr_scope_cell": "东至：天心区与雨花区交界线；南至：南湖大道东向延长线；西至：芙蓉南路；北至：德惠路一福天藏郡及和美星城东向围墙-高云路及东向延长线主要小区、楼盘或单位宿舍包括：怡海星城、保利阆峰云墅、西湖安置小区",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "86912218"
+    ],
+    "column_index": 44,
+    "school_id": "tianxin2026:45",
+    "school_name": "西湖小学",
+    "boundaries": {
+      "东": "天心区与雨花区交界线",
+      "南": "南湖大道东向延长线",
+      "西": "芙蓉南路",
+      "北": "德惠路—福天藏郡及和美星城东向围墙—高云路及东向延长线"
+    },
+    "scope_transcribed": "东至：天心区与雨花区交界线；南至：南湖大道东向延长线；西至：芙蓉南路；北至：德惠路—福天藏郡及和美星城东向围墙—高云路及东向延长线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "怡海星城、保利阆峰云墅、西湖安置小区",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 46,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      526,
+      589
+    ],
+    "ocr_scope_cell": "东至：芙蓉南路；南至：暮南路；西至：天心大道；北至：万家丽南路西向延长线主要小区、楼盘或单位宿舍包括：南湖雅苑、佛奥康桥水岸、南郡阳月珠、德泽苑、山水南雅、气象佳园、凯富漫城、三城华府、金谷豪庭、融城小区、三城花苑、福晟华庭",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "81862628"
+    ],
+    "column_index": 45,
+    "school_id": "tianxin2026:46",
+    "school_name": "梨塘小学",
+    "boundaries": {
+      "东": "芙蓉南路",
+      "南": "暮南路",
+      "西": "天心大道",
+      "北": "万家丽南路西向延长线"
+    },
+    "scope_transcribed": "东至：芙蓉南路；南至：暮南路；西至：天心大道；北至：万家丽南路西向延长线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "南湖雅苑、佛奥康桥水岸、南郡明珠、德泽苑、山水南雅、气象佳园、凯富漫城、三城华府、金谷豪庭、融城小区、三城花苑、福晟华庭",
+    "named_ocr_corrections": [
+      [
+        "南郡阳月珠",
+        "南郡明珠"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "source_number": 47,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      589,
+      610
+    ],
+    "ocr_scope_cell": "东至：天心大道-寿塘湾路京广铁路；南至：沿江村；西至：湘江；北至：兴港子",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "86909480"
+    ],
+    "column_index": 46,
+    "school_id": "tianxin2026:47",
+    "school_name": "三兴小学",
+    "boundaries": {
+      "东": "天心大道—寿塘湾路—京广铁路",
+      "南": "沿江村",
+      "西": "湘江",
+      "北": "兴港子"
+    },
+    "scope_transcribed": "东至：天心大道—寿塘湾路—京广铁路；南至：沿江村；西至：湘江；北至：兴港子",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 48,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      610,
+      667
+    ],
+    "ocr_scope_cell": "东至：天心大道-暮南路-团结路-融城路-天心大道；南至：沪昆高铁；西至：京广铁路-沿江村-湘江；北至：寿塘湾路（含兴马洲）主要小区、楼盘或单位宿舍包括：中悦·领秀金都、昆仑和府、南郡园",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "86900084"
+    ],
+    "column_index": 47,
+    "school_id": "tianxin2026:48",
+    "school_name": "北塘小学",
+    "boundaries": {
+      "东": "天心大道—暮南路—团结路—融城路—天心大道",
+      "南": "沪昆高铁",
+      "西": "京广铁路—沿江村—湘江",
+      "北": "寿塘湾路（含兴马洲）"
+    },
+    "scope_transcribed": "东至：天心大道—暮南路—团结路—融城路—天心大道；南至：沪昆高铁；西至：京广铁路—沿江村—湘江；北至：寿塘湾路（含兴马洲）",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "中悦·领秀金都、昆仑和府、南郡园",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 49,
+    "source_image": "tianxin_official26_4.png",
+    "source_y_range": [
+      667,
+      730
+    ],
+    "ocr_scope_cell": "东至：芙蓉南路；南至：沪昆高铁；西至：天心大道；北至：融城路-团结路-暮南路主要小区、楼盘或单位宿舍包括：鑫天格林香山、南方鑫城、南塘安置小区、莲华安置小区、远见嘉华公寓、山城月珠、融合园、丰和苑、南城雅苑",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "83975395"
+    ],
+    "column_index": 48,
+    "school_id": "tianxin2026:49",
+    "school_name": "南塘小学",
+    "boundaries": {
+      "东": "芙蓉南路",
+      "南": "沪昆高铁",
+      "西": "天心大道",
+      "北": "融城路—团结路—暮南路"
+    },
+    "scope_transcribed": "东至：芙蓉南路；南至：沪昆高铁；西至：天心大道；北至：融城路—团结路—暮南路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "鑫天格林香山、南方鑫城、南塘安置小区、莲华安置小区、远见嘉华公寓、山城明珠、融合园、丰和苑、南城雅苑",
+    "named_ocr_corrections": [
+      [
+        "山城月珠",
+        "山城明珠"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "source_number": 50,
+    "source_image": "tianxin_official26_5.png",
+    "source_y_range": [
+      86,
+      148
+    ],
+    "ocr_scope_cell": "东至：天心区与雨花区交界线；南至：沪昆高铁；西至：芙蓉南路；北至：南湖大道东向延长线主要小区、楼盘或单位宿舍包括：幸福庄园、山水印象、凯怡茗苑（暂定）、中悦领秀豪庭（暂定）、领航学府",
+    "ocr_note_cell": "凯怡茗苑、中悦领秀豪庭待凯怡茗苑配建学校建成后，重新划分学区",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "81887280"
+    ],
+    "column_index": 49,
+    "school_id": "tianxin2026:50",
+    "school_name": "湖南师大附中双语幸福小学",
+    "boundaries": {
+      "东": "天心区与雨花区交界线",
+      "南": "沪昆高铁",
+      "西": "芙蓉南路",
+      "北": "南湖大道东向延长线"
+    },
+    "scope_transcribed": "东至：天心区与雨花区交界线；南至：沪昆高铁；西至：芙蓉南路；北至：南湖大道东向延长线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "幸福庄园、山水印象、凯怡茗苑（暂定）、中悦领秀豪庭（暂定）、领航学府",
+    "named_ocr_corrections": [],
+    "notes": "凯怡茗苑、中悦领秀豪庭待凯怡茗苑配建学校建成后，重新划分学区",
+    "temporary_names": [
+      "凯怡茗苑",
+      "中悦领秀豪庭"
+    ]
+  },
+  {
+    "source_number": 51,
+    "source_image": "tianxin_official26_5.png",
+    "source_y_range": [
+      148,
+      203
+    ],
+    "ocr_scope_cell": "[咨询手机号已省略]东至：天心区与雨花区交界线；南至：天心区与湘潭市交界线；西至：湘江；北至：沪昆高铁",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "[咨询手机号已省略]"
+    ],
+    "column_index": 50,
+    "school_id": "tianxin2026:51",
+    "school_name": "暮云小学",
+    "boundaries": {
+      "东": "天心区与雨花区交界线",
+      "南": "天心区与湘潭市交界线",
+      "西": "湘江",
+      "北": "沪昆高铁"
+    },
+    "scope_transcribed": "东至：天心区与雨花区交界线；南至：天心区与湘潭市交界线；西至：湘江；北至：沪昆高铁",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 52,
+    "source_image": "tianxin_official26_5.png",
+    "source_y_range": [
+      203,
+      257
+    ],
+    "ocr_scope_cell": "东至：天心区与雨花区交界线；南至：高云路东向延长线；西至：汇金路-新韶山南路；北至：天心区与雨花区交界线主要小区、楼盘或单位宿舍包括：丽发新城",
+    "ocr_note_cell": "学区范围内的其他楼盘，由区教育局统筹安排",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "86203723"
+    ],
+    "column_index": 51,
+    "school_id": "tianxin2026:52",
+    "school_name": "青雅丽发学校（小学部）",
+    "boundaries": {
+      "东": "天心区与雨花区交界线",
+      "南": "高云路东向延长线",
+      "西": "汇金路—新韶山南路",
+      "北": "天心区与雨花区交界线"
+    },
+    "scope_transcribed": "东至：天心区与雨花区交界线；南至：高云路东向延长线；西至：汇金路—新韶山南路；北至：天心区与雨花区交界线",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "丽发新城",
+    "named_ocr_corrections": [],
+    "notes": "学区范围内的其他楼盘，由区教育局统筹安排",
+    "explicit_only_due_to_allocation": true
+  },
+  {
+    "source_number": 53,
+    "source_image": "tianxin_official26_5.png",
+    "source_y_range": [
+      257,
+      291
+    ],
+    "ocr_scope_cell": "东至：和美星城东向围墙；南至：德惠路：西至：芙蓉南路；北至：高云路主要小区、楼盘或单位宿舍包括：和美星城、福天藏郡",
+    "ocr_note_cell": "",
+    "eligible_geographic": true,
+    "phone_ocr": [
+      "86395980"
+    ],
+    "column_index": 52,
+    "school_id": "tianxin2026:53",
+    "school_name": "长郡天心实验学校（小学部）",
+    "boundaries": {
+      "东": "和美星城东向围墙",
+      "南": "德惠路",
+      "西": "芙蓉南路",
+      "北": "高云路"
+    },
+    "scope_transcribed": "东至：和美星城东向围墙；南至：德惠路；西至：芙蓉南路；北至：高云路",
+    "transcription_basis": "six education-bureau source images, visual check; separator dash normalized",
+    "named_list_text": "和美星城、福天藏郡",
+    "named_ocr_corrections": [],
+    "notes": ""
+  },
+  {
+    "source_number": 54,
+    "source_image": "tianxin_official26_5.png",
+    "source_y_range": [
+      291,
+      328
+    ],
+    "ocr_scope_cell": "主要招收中南大学天心校区教职工子女",
+    "ocr_note_cell": "",
+    "eligible_geographic": false,
+    "phone_ocr": [],
+    "school_name": "中南大学第二附属小学",
+    "exclusion_reason": "主要招收对应高校教职工子女；不以普通居住地址确定资格"
+  },
+  {
+    "source_number": 55,
+    "source_image": "tianxin_official26_5.png",
+    "source_y_range": [
+      328,
+      370
+    ],
+    "ocr_scope_cell": "主要招收长沙理工大学教职工子女",
+    "ocr_note_cell": "",
+    "eligible_geographic": false,
+    "phone_ocr": [],
+    "school_name": "长沙理工大学子弟学校",
+    "exclusion_reason": "主要招收对应高校教职工子女；不以普通居住地址确定资格"
+  },
+  {
+    "source_number": 56,
+    "source_image": "tianxin_official26_5.png",
+    "source_y_range": [
+      370,
+      410
+    ],
+    "ocr_scope_cell": "主要招收湖南第一师范学院教职工子女",
+    "ocr_note_cell": "",
+    "eligible_geographic": false,
+    "phone_ocr": [],
+    "school_name": "湖南第一师范学院第一附属小学",
+    "exclusion_reason": "主要招收对应高校教职工子女；不以普通居住地址确定资格"
+  }
+]

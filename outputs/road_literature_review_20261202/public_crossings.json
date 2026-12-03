@@ -1,0 +1,341 @@
+{
+  "scope": "public Shenzhen crossing geometry, three-city public policy wording, and Hangzhou public road-chain parser records; no predictions, outcomes, target supervision or new OSM downloads",
+  "definition": "Exact shared WGS84 coordinate (no OSM node IDs in this file), on a permitted footway/path tagged footway=crossing and archived primary/secondary road; both with no known bridge, tunnel or nonzero layer. Distance measured along the intersected OSM way from the straight site-pair crossing. A near-contact does not prove an end-to-end walking path. Missing contacts are unknown.",
+  "counts_are": "features, distinct coordinates, graph pairs and sites respectively; never counts of confirmed crossing facilities or scored cases",
+  "slim_archives": {
+    "shenzhen": {
+      "ways": 42404,
+      "fields": [
+        "cls",
+        "name",
+        "wid",
+        "xy"
+      ]
+    },
+    "changsha": {
+      "ways": 26111,
+      "fields": [
+        "bridge",
+        "cls",
+        "name",
+        "tunnel",
+        "wid",
+        "xy"
+      ]
+    },
+    "hangzhou": {
+      "ways": 39452,
+      "fields": [
+        "cls",
+        "name",
+        "wid",
+        "xy"
+      ]
+    }
+  },
+  "raw_shenzhen": {
+    "line_features": 51100,
+    "with_crossing_key": 2378,
+    "unique_way_ids": 51100,
+    "with_alt_name_key": 1469,
+    "with_old_name_key": 410,
+    "footway_crossing": 2431,
+    "footway_sidewalk": 2836,
+    "line_features_with_entrance_tag": 0,
+    "filtered_crossing_ways": 2423,
+    "filtered_arterial_ways": 4151,
+    "arterial_ways_with_shared_coordinate": 737,
+    "unique_shared_coordinates": 1032
+  },
+  "totals": {
+    "public_sites": 2076,
+    "original_rule_unknown_public_sites": 1092,
+    "different_group_12nn_pairs_max_650m": 10079,
+    "pairs_crossing_an_archived_surface_primary_or_secondary_way": 4050,
+    "thresholds_m": {
+      "50": {
+        "pairs_near_at_least_one_contact": 365,
+        "pairs_near_contact_on_every_intersected_arterial_piece": 154,
+        "public_sites_touched": 290,
+        "original_rule_unknown_public_sites_touched": 172
+      },
+      "100": {
+        "pairs_near_at_least_one_contact": 602,
+        "pairs_near_contact_on_every_intersected_arterial_piece": 323,
+        "public_sites_touched": 362,
+        "original_rule_unknown_public_sites_touched": 214
+      },
+      "150": {
+        "pairs_near_at_least_one_contact": 763,
+        "pairs_near_contact_on_every_intersected_arterial_piece": 442,
+        "public_sites_touched": 397,
+        "original_rule_unknown_public_sites_touched": 236
+      }
+    }
+  },
+  "districts": {
+    "光明区": {
+      "public_sites": 167,
+      "original_rule_unknown_public_sites": 63,
+      "different_group_12nn_pairs_max_650m": 444,
+      "pairs_crossing_an_archived_surface_primary_or_secondary_way": 0,
+      "thresholds_m": {
+        "50": {
+          "pairs_near_at_least_one_contact": 0,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 0,
+          "public_sites_touched": 0,
+          "original_rule_unknown_public_sites_touched": 0
+        },
+        "100": {
+          "pairs_near_at_least_one_contact": 0,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 0,
+          "public_sites_touched": 0,
+          "original_rule_unknown_public_sites_touched": 0
+        },
+        "150": {
+          "pairs_near_at_least_one_contact": 0,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 0,
+          "public_sites_touched": 0,
+          "original_rule_unknown_public_sites_touched": 0
+        }
+      },
+      "illustrations": []
+    },
+    "坪山区": {
+      "public_sites": 107,
+      "original_rule_unknown_public_sites": 61,
+      "different_group_12nn_pairs_max_650m": 266,
+      "pairs_crossing_an_archived_surface_primary_or_secondary_way": 99,
+      "thresholds_m": {
+        "50": {
+          "pairs_near_at_least_one_contact": 1,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 1,
+          "public_sites_touched": 2,
+          "original_rule_unknown_public_sites_touched": 2
+        },
+        "100": {
+          "pairs_near_at_least_one_contact": 1,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 1,
+          "public_sites_touched": 2,
+          "original_rule_unknown_public_sites_touched": 2
+        },
+        "150": {
+          "pairs_near_at_least_one_contact": 1,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 1,
+          "public_sites_touched": 2,
+          "original_rule_unknown_public_sites_touched": 2
+        }
+      },
+      "illustrations": []
+    },
+    "龙华区": {
+      "public_sites": 628,
+      "original_rule_unknown_public_sites": 403,
+      "different_group_12nn_pairs_max_650m": 3125,
+      "pairs_crossing_an_archived_surface_primary_or_secondary_way": 1869,
+      "thresholds_m": {
+        "50": {
+          "pairs_near_at_least_one_contact": 329,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 137,
+          "public_sites_touched": 241,
+          "original_rule_unknown_public_sites_touched": 144
+        },
+        "100": {
+          "pairs_near_at_least_one_contact": 529,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 282,
+          "public_sites_touched": 281,
+          "original_rule_unknown_public_sites_touched": 168
+        },
+        "150": {
+          "pairs_near_at_least_one_contact": 674,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 389,
+          "public_sites_touched": 303,
+          "original_rule_unknown_public_sites_touched": 184
+        }
+      },
+      "illustrations": [
+        {
+          "road": "腾龙路",
+          "osm_way_id": "846910861",
+          "sites": [
+            "潜龙曼海宁花园北区",
+            "淘金地电子商务孵化基地"
+          ],
+          "site_ids": [
+            "bd09:406074e9683fb889f626d2fa",
+            "bd09:559082f9a092b16c06b35e3d"
+          ],
+          "old_rule_known": [
+            true,
+            false
+          ],
+          "pair_straight_m": 268.9,
+          "distance_along_same_way_to_contact_m": 24.6
+        },
+        {
+          "road": "景龙建设路",
+          "osm_way_id": "989904841",
+          "sites": [
+            "金侨花园",
+            "华松花园"
+          ],
+          "site_ids": [
+            "bd09:e90aee075db2a541a7eb1a42",
+            "bd09:b0072ee9d442c3a8cf004d3b"
+          ],
+          "old_rule_known": [
+            false,
+            true
+          ],
+          "pair_straight_m": 350.0,
+          "distance_along_same_way_to_contact_m": 24.4
+        }
+      ]
+    },
+    "龙岗区": {
+      "public_sites": 1174,
+      "original_rule_unknown_public_sites": 565,
+      "different_group_12nn_pairs_max_650m": 6244,
+      "pairs_crossing_an_archived_surface_primary_or_secondary_way": 2082,
+      "thresholds_m": {
+        "50": {
+          "pairs_near_at_least_one_contact": 35,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 16,
+          "public_sites_touched": 47,
+          "original_rule_unknown_public_sites_touched": 26
+        },
+        "100": {
+          "pairs_near_at_least_one_contact": 72,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 40,
+          "public_sites_touched": 79,
+          "original_rule_unknown_public_sites_touched": 44
+        },
+        "150": {
+          "pairs_near_at_least_one_contact": 88,
+          "pairs_near_contact_on_every_intersected_arterial_piece": 52,
+          "public_sites_touched": 92,
+          "original_rule_unknown_public_sites_touched": 50
+        }
+      },
+      "illustrations": [
+        {
+          "road": "湖南路",
+          "osm_way_id": "759768384",
+          "sites": [
+            "百合银都",
+            "坂田商业大楼"
+          ],
+          "site_ids": [
+            "bd09:22c40338cbeba86a1aaf58b5",
+            "bd09:3c3f962e4bfbea0ac384b052"
+          ],
+          "old_rule_known": [
+            false,
+            false
+          ],
+          "pair_straight_m": 274.3,
+          "distance_along_same_way_to_contact_m": 24.9
+        },
+        {
+          "road": "龙平西路",
+          "osm_way_id": "548236902",
+          "sites": [
+            "依山郡花园一期",
+            "天安活力广场"
+          ],
+          "site_ids": [
+            "bd09:330b6a16019061860933651e",
+            "bd09:c99cff421977c2bdd32822f1"
+          ],
+          "old_rule_known": [
+            true,
+            false
+          ],
+          "pair_straight_m": 328.6,
+          "distance_along_same_way_to_contact_m": 18.9
+        }
+      ]
+    }
+  },
+  "policy_text_screen": {
+    "policy_rows": 1122,
+    "road_or_water_characters": "路街巷道桥河江",
+    "rows_with_road_or_water_character": 633,
+    "expressions": {
+      "both_sides": [
+        "两侧",
+        "两边"
+      ],
+      "shared": [
+        "共享",
+        "共招"
+      ],
+      "odd_even": [
+        "单号",
+        "双号"
+      ],
+      "exceptions": [
+        "除外",
+        "不含",
+        "不包括"
+      ]
+    },
+    "cooccurring_record_counts": {
+      "both_sides": 4,
+      "shared": 2,
+      "odd_even": 18,
+      "exceptions": 77
+    },
+    "unit": "policy record, with overlapping categories and no clause-level interpretation"
+  },
+  "hangzhou_public_road_names": {
+    "accepted_branches": 6,
+    "unresolved_branches": 22,
+    "unresolved_reason_counts": {
+      "missing road": 8,
+      "named road has disconnected fragments along required section": 1,
+      "road-chain gap": 10,
+      "degenerate boundary section": 1,
+      "self-intersecting boundary without polygon interior": 2
+    },
+    "conjoined_missing_road_names": [
+      {
+        "school": "杭州市新华实验小学",
+        "district": "拱墅区",
+        "clause": "沈塘桥路和叶青兜路以南，环城北路以北，莫干山路以东，运河以西-杭州大厦C座、D座间通道以西区域内的适龄儿童",
+        "query_name": "沈塘桥路和叶青兜路",
+        "exact_query_name_ways": 0,
+        "exact_component_ways": {
+          "沈塘桥路": 5,
+          "叶青兜路": 3
+        },
+        "min_distance_between_named_geometries_m": 30.0
+      },
+      {
+        "school": "杭州市大关中学附属小学",
+        "district": "拱墅区",
+        "clause": "湖墅北路以西，教工路以东，大关路以南，余杭塘路与草营巷以北区域内适龄儿童。",
+        "query_name": "余杭塘路与草营巷",
+        "exact_query_name_ways": 0,
+        "exact_component_ways": {
+          "余杭塘路": 84,
+          "草营巷": 1
+        },
+        "min_distance_between_named_geometries_m": 204.1
+      }
+    ]
+  },
+  "input_sha256": {
+    "outputs/road_chain_20261201/public_geometry/boundary_routes.json": "39ec31759cfd022adc9925efeab8a517efa610241c7ce8002bfb4ba5c0834798",
+    "data/shenzhen/raw/map/osm_lines.pkl": "193d121ef84aba577c2dd86896ef0bcc6905ee8c1583362b8a677e8e39a08553",
+    "data/changsha/raw/map/osm_lines.pkl": "65e988e32e9a287d2a7206bebcbde8c399f9555042df5f2be62890479a01c5fd",
+    "data/hangzhou/raw/map/osm_lines.pkl": "9b04a2c19c90dd728ee7c8b0c01beb21e66afd78313ae8cb6439aff46356c319",
+    "data/shenzhen/raw/map/roads_osm.json": "fcc85b10211ead14b537487085988254bb8f2050b858dae0a9e14fe76b200ca3",
+    "data/tabular_catalog/sites.csv": "88baf66903884dba792a44830a28969f8301aaed67e43e2f07f06e8a63037ef6",
+    "data/tabular_catalog/policy.csv": "4a678b5d998977560bf79fec594e1b234e159031e1dfcb3827c09f4e31ca5c69",
+    "data/shenzhen/compiled_v13/光明区_pack.pkl.gz": "a477f68cb746e3321360a7a3001efb939b42846763f6e5c60d96f4af3749abad",
+    "data/shenzhen/compiled_v13/坪山区_pack.pkl.gz": "aff6a57c31169bc4ea8f99d6a3921b5e9c10d09f89a2e18c53e855c49b6522e4",
+    "data/shenzhen/compiled_v13/龙华区_pack.pkl.gz": "e83ddefa5eff6cedaa9568809b6a5d0cf4a7d3de2c0544cc6497ba8c1393b87c",
+    "data/shenzhen/compiled_v13/龙岗区_pack.pkl.gz": "1810242fede879e1275e25d79c82a569a9f301da639784bffa1d118a6eb413c9"
+  }
+}
