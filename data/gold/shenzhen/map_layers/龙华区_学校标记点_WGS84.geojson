@@ -576,9 +576,15 @@
       "properties": {
         "school_id": "sz:longhua:school:496FFFE16B935558E053BC09A8C0A5ED:gaoxin",
         "school_name": "龙华区外国语学校教育集团高新校区（小学部）",
-        "point_role": "官方合并条目标记点不等于高新校址"
+        "point_role": "按官方学校目录地址补齐，非官方合并地图原打点"
       },
-      "geometry": null
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.05885266959092,
+          22.68264834203487
+        ]
+      }
     },
     {
       "type": "Feature",

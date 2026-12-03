@@ -94,7 +94,7 @@
     "url": "https://huggingface.co/google-bert/bert-base-chinese/resolve/main/model.safetensors",
     "sha256": "220f7f1ccdb89487b629347c8df7e8caf875813a1baf84be77b229e8181d9caf"
   },
-  "public_manifest_sha256": "1e955f76f7e6c5dd64c7f5bad827b22f813dec899bec53bb5a9c0506521a7032",
+  "public_manifest_sha256": "f8b0e13b3ca2f4a2cac00f28a7916f96e551da016b4bd3bc4065a8d165df1827",
   "software": {
     "torch": "2.6.0+cu118",
     "device": "NVIDIA GeForce RTX 3070 Laptop GPU"

@@ -1114,12 +1114,15 @@
     "district": "龙华区",
     "stage": "小学",
     "school_address": "深圳市龙华区观湖街道观盛四路19号（官方学校目录；未单独地理编码）",
-    "school_point_bd09": null,
+    "school_point_bd09": [
+      114.070543,
+      22.68562
+    ],
     "source_map_marker_bd09": [
       114.076459,
       22.696306
     ],
-    "point_role": "官方合并条目标记点不等于高新校址",
+    "point_role": "按官方学校目录地址补齐，非官方合并地图原打点",
     "source_url": "https://zsjz.szlhq.gov.cn:8090/visitlhuagbxyxqdt",
     "source_archive": "原始资料/龙华区/public_map_data.json",
     "campus_derivation": {
@@ -1128,7 +1131,10 @@
       "method": "从官方合并地图条目拆出年度表校区；原始顶点不变",
       "official_map_record_is_combined": true
     },
-    "school_point_wgs84": null,
+    "school_point_wgs84": [
+      114.05885266959092,
+      22.68264834203487
+    ],
     "column_index": 38,
     "x": 197792.82713678724,
     "y": 2511382.661139773,
