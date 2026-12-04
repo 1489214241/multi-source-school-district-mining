@@ -14,6 +14,7 @@ from .decoder_constraints import (
     _get_obs_tuple_cached,
     extract_topk_reference_neighborhood,
     get_complete_single_ref_counts,
+    resolve_pack_cozoning_matrices,
     solve_shift_for_target_sum,
     solve_shift_free,
 )
@@ -93,9 +94,10 @@ def _compute_drop_deltas_by_tau(
     p_net: np.ndarray,
     unb_pos: np.ndarray,
     blk_neg: np.ndarray,
+    tau_values: tuple[float, ...] = (0.35,),
 ) -> dict[float, np.ndarray]:
     drop_deltas_by_tau = {}
-    for tau_d in (0.30, 0.32, 0.33, 0.35, 0.36):
+    for tau_d in tau_values:
         dd_map: dict[tuple[int, ...], float] = collections.defaultdict(float)
         for h_tup, w_h in hyp_weights.items():
             if len(h_tup) <= 1 or w_h <= 1e-6:
@@ -252,8 +254,13 @@ def prepare_partner_comm_item(
     g_scale = float(np.clip(lambda_prior_scale, 0.0, 2.0))
     eff_comm_w = float(np.clip(comm_prior_weight * g_scale, 0.0, 0.92))
     obs_q = _get_obs_tuple_cached(u_pack, q)
-    adj_exp = u_pack["adj_explicit"]
-    adj_compat = u_pack["adj_compat"]
+    adj_exp, adj_compat, extra_pairs = resolve_pack_cozoning_matrices(u_pack)
+    no_close_ref = len(elig) == 0 and float(np.asarray(u_pack["unit_weights_all"][q]).sum()) <= 1e-6
+    has_sc_ref = (
+        float(u_pack["has_same_comm_ref"][q])
+        if (pol_mode == "full_pub" and not no_close_ref)
+        else 0.0
+    )
 
     compat_sids = set(rr.get("comm_scope_compatible_school_ids", ())) if (pol_mode == "full_pub" and eff_comm_w > 0.0) else set()
     free_compat = [
@@ -289,10 +296,10 @@ def prepare_partner_comm_item(
         for ci in np.flatnonzero(w_nca > 1e-4):
             raw_c = set(np.flatnonzero(comp_mat[ci] > 0.5).tolist())
             add_ref_hyp(raw_c, 0.45 * float(w_nca[ci]))
-    if pol_mode == "full_pub" and u_pack["has_same_comm_ref"][q] > 0.05:
+    if has_sc_ref > 0.05:
         raw_sc = set(np.flatnonzero(u_pack["same_comm_vote"][q] >= 0.5).tolist())
         if raw_sc:
-            add_ref_hyp(raw_sc, 0.35 * float(u_pack["has_same_comm_ref"][q]))
+            add_ref_hyp(raw_sc, 0.35 * has_sc_ref)
     if compat_clusters:
         for cl_sids, cw in compat_clusters:
             cl_c = close_set_indices(set(inc) | set(cl_sids), inc, exc, edges)
@@ -427,6 +434,15 @@ def prepare_partner_comm_item(
                         cl_p = close_set_indices(set(sub), inc, exc, edges)
                         if cl_p:
                             pool.add(cl_p)
+        if extra_pairs:
+            t8_set = set(t8)
+            avail_set = set(avail)
+            for sa, sb in sorted(extra_pairs):
+                if sa in t8_set and sb in avail_set and soft_neg[sa] < 0.5 and soft_neg[sb] < 0.5:
+                    if float(p_vec[sb]) >= 0.10 or float(p_net[sb]) >= 0.16:
+                        cl_ep = close_set_indices({sa, sb}, inc, exc, edges)
+                        if cl_ep:
+                            pool.add(cl_ep)
         th4 = [h for h, _ in sorted(hyp_weights.items(), key=lambda kv: -kv[1])[:4]]
         for i_h in range(len(th4)):
             for j_h in range(i_h + 1, len(th4)):
@@ -508,7 +524,7 @@ def prepare_partner_comm_item(
     max_all_p = max((float(p_net[s]) for s in avail), default=1e-4)
     max_uncov_p = max((float(p_net[s]) for s in avail if not cov_mask[s]), default=0.0)
     uncov_comp = min(1.5, max_uncov_p / max(max_all_p, 0.12))
-    sc_conf = float(u_pack["has_same_comm_ref"][q]) if pol_mode == "full_pub" else 0.0
+    sc_conf = has_sc_ref
     z_q = np.array([
         1.0,
         nb_k["agr_jac"] * nb_k["near_prox"] + 0.5 * sc_conf,
@@ -664,12 +680,18 @@ def _prepare_item_core(
             if cl:
                 hyp_weights[cl] += 0.45 * float(w_nca[ci])
 
-    if pol_mode == "full_pub" and u_pack["has_same_comm_ref"][q] > 0.05:
+    no_close_ref = len(elig) == 0 and float(np.asarray(u_pack["unit_weights_all"][q]).sum()) <= 1e-6
+    has_sc_ref = (
+        float(u_pack["has_same_comm_ref"][q])
+        if (pol_mode == "full_pub" and not no_close_ref)
+        else 0.0
+    )
+    if has_sc_ref > 0.05:
         raw_sc = set(np.flatnonzero(u_pack["same_comm_vote"][q] >= 0.5).tolist())
         if raw_sc:
             cl_sc = close_set_indices(raw_sc, inc, exc, edges)
             if cl_sc:
-                hyp_weights[cl_sc] += 0.35 * float(u_pack["has_same_comm_ref"][q])
+                hyp_weights[cl_sc] += 0.35 * has_sc_ref
 
     tot_hw = sum(hyp_weights.values())
     if tot_hw > 1e-8:
@@ -682,8 +704,7 @@ def _prepare_item_core(
     unb_pos = u_pack["unb_pos"][q].astype(np.float64)
     blk_neg = u_pack["blk_neg"][q].astype(np.float64).copy()
 
-    adj_exp = u_pack["adj_explicit"]
-    adj_compat = u_pack["adj_compat"]
+    adj_exp, adj_compat, extra_pairs = resolve_pack_cozoning_matrices(u_pack)
 
     g_scale = float(np.clip(lambda_prior_scale, 0.0, 2.0))
     p_net = p_net_raw.copy()
@@ -743,7 +764,14 @@ def _prepare_item_core(
         mp_p = max((float(raw_p[s]) for s in ptn), default=0.0)
         sec_pn = max((float(p_net[s]) for s in avail if s != top_s), default=0.0)
         has_mh = any(len(h) >= 2 and top_s in h and w >= 0.28 for h, w in hyp_weights.items())
-        if len(inc) <= 1 and (not ptn or (mp_p < 0.14 and not has_mh)):
+        ep_sec_pn = (
+            max((float(p_net[s]) for s in avail if s != top_s and (top_s, s) in extra_pairs and soft_neg[s] < 0.5), default=0.0)
+            if extra_pairs
+            else 0.0
+        )
+        if ep_sec_pn >= 0.35:
+            lk_eff = max(lk_anchored, min(2.0, float(len(inc)) + float(raw_p[top_s]) + ep_sec_pn))
+        elif len(inc) <= 1 and (not ptn or (mp_p < 0.14 and not has_mh)):
             allow_sec = allow_net_second and sec_pn >= 0.32 and (pi_free_q >= 0.12)
             lk_eff = max(1.35, lk_anchored) if allow_sec else 1.0
         else:
@@ -791,6 +819,15 @@ def _prepare_item_core(
                         cl_p = close_set_indices(set(sub), inc, exc, edges)
                         if cl_p:
                             pool.add(cl_p)
+        if extra_pairs:
+            t8_set = set(t8)
+            avail_set = set(avail)
+            for sa, sb in sorted(extra_pairs):
+                if sa in t8_set and sb in avail_set and soft_neg[sa] < 0.5 and soft_neg[sb] < 0.5:
+                    if float(p_vec[sb]) >= 0.10 or float(p_net[sb]) >= 0.16:
+                        cl_ep = close_set_indices({sa, sb}, inc, exc, edges)
+                        if cl_ep:
+                            pool.add(cl_ep)
         th4 = [h for h, _ in sorted(hyp_weights.items(), key=lambda kv: -kv[1])[:4]]
         for i_h in range(len(th4)):
             for j_h in range(i_h + 1, len(th4)):
@@ -852,7 +889,17 @@ def _prepare_item_core(
         pure_uncov[ci] = 1.0 if (not cov_c.any()) else 0.0
         hwe = hyp_weights.get(c, 0.0)
         hw_exact[ci] = hwe
-        free_extra_vec[ci] = float(discretionary_extra_schools(c, inc, exc, edges))
+        df_raw = float(discretionary_extra_schools(c, inc, exc, edges))
+        if (
+            extra_pairs
+            and df_raw > 0.0
+            and len(c_idx) >= 2
+            and min(float(p_net[s]) for s in c_idx) >= 0.35
+            and all((c_idx[i_a], c_idx[i_b]) in extra_pairs for i_a in range(len(c_idx)) for i_b in range(i_a + 1, len(c_idx)))
+        ):
+            free_extra_vec[ci] = 0.15 * df_raw
+        else:
+            free_extra_vec[ci] = df_raw
 
         if has_u and cov_c.any():
             cl_cov = close_set_indices({s for s in c_idx if cov_mask[s]}, inc, exc, edges)
@@ -874,7 +921,7 @@ def _prepare_item_core(
     max_all_p = max((float(p_net[s]) for s in avail), default=1e-4)
     max_uncov_p = max((float(p_net[s]) for s in avail if not cov_mask[s]), default=0.0)
     uncov_comp = min(1.5, max_uncov_p / max(max_all_p, 0.12))
-    sc_conf = float(u_pack["has_same_comm_ref"][q]) if pol_mode == "full_pub" else 0.0
+    sc_conf = has_sc_ref
     z_q = np.array([
         1.0,
         nb_k["agr_jac"] * nb_k["near_prox"] + 0.5 * sc_conf,

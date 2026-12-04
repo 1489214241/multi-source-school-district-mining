@@ -43,7 +43,7 @@ EXPRESS_PAT = re.compile(r"(高速|快速|绕城|二环|三环|高架|过境|干
 VALID_DIVIDER_SUFFIX = (
     "大道", "高速", "快速", "公路", "大路", "东路", "西路", "南路", "北路", "中路",
     "支路", "辅路", "环路", "路", "街", "道", "巷", "弄",
-    "河", "江", "涌", "港", "渠", "溪", "水", "运河", "铁路", "高铁", "线",
+    "河", "江", "涌", "港", "渠", "溪", "水", "铁路", "高铁", "线",
 )
 
 CORRIDOR_MERGE_M: float = 45.0
@@ -55,6 +55,34 @@ MONO_PSB_REF6: list[int] = [1, 1, 1, 1, 1, 0]
 MONO_PSB12: list[int] = MONO_PSB_CAMPUS6 + MONO_PSB_REF6
 
 
+_DIVIDER_VALID_LEFT_RE = (
+    r"(?:(?<![\u4e00-\u9fa5])"
+    r"|(?<=[至起抵临达止沿由自从往到及与和])"
+    r"|(?<=以[东西南北内])"
+    r"|(?<=[东西南北][侧面边岸])"
+    r"|(?<=不含)|(?<=不包含)|(?<=不包括)"
+    r"|(?<=街道)|(?<=社区)|(?<=社区内)|(?<=小学)|(?<=学校)|(?<=中学))"
+)
+_DIVIDER_NOT_ENTITY_SFX_RE = (
+    r"(?!(?:小学|学校|中学|幼儿园|附小|附中|实验|校区|分校"
+    r"|社区|行政村|自然村|村|居委会|村委会|街道"
+    r"|花园|小区|新村|大厦|公寓|广场|山庄|别墅|公馆|家园|雅苑|名苑|华庭|豪庭|锦园|佳园"
+    r"|宿舍|大院|家属|医院|派出所|公园|博物馆|水库"
+    r"|苑|园|府|庭|城|里|居|阁|畔"
+    r"|\d+号|\d+栋|\d+幢|\d+弄|\d+巷|单号|双号|[一二三四五六七八九十]+号))"
+)
+_DIVIDER_OPT_EXT_RE = r"(?:延伸段|延长段|延长线|[东西南北中]段|[一二三四1234]段)?(?:\([^）\)]*\)|（[^）\)]*）)?[）\)]?"
+_DIVIDER_BND_SFX_RE = (
+    r"\s*(?:以[东西南北内]|之[东西南北内]|[东西南北两][侧面边岸]|为界|一线|沿线"
+    r"|及[东西南北]向延长线|(?:围成|围合|合围)(?:的)?(?:区域|范围|片区)?|以内(?:区域|范围)?)"
+)
+_NON_ROAD_BRIDGE_RE = re.compile(
+    r"(?:社区|行政村|自然村|居委会|村委会|花园|小区|新村|大厦|公寓|广场|山庄|别墅|公馆"
+    r"|家园|雅苑|名苑|华庭|豪庭|锦园|佳园|宿舍|大院|小学|学校|中学|幼儿园|\d+号|\d+栋)"
+)
+_GENERIC_NON_DIVIDER_NAMES = frozenset({"街道", "道路", "路线"})
+
+
 def extract_policy_salient_dividers(
     policy_texts: list[str],
     osm_names: set[str],
@@ -62,24 +90,61 @@ def extract_policy_salient_dividers(
     """Count how many public policy entries cite each OSM road/waterway name as a spatial boundary."""
     clean_candidates = [
         nm for nm in sorted(osm_names)
-        if len(nm) >= 2 and (nm.endswith(VALID_DIVIDER_SUFFIX) or nm in {"湘江", "浏阳河", "钱塘江", "富春江", "浦阳江"})
+        if len(nm) >= 2 and nm.endswith(VALID_DIVIDER_SUFFIX) and nm not in _GENERIC_NON_DIVIDER_NAMES
     ]
     if not clean_candidates or not policy_texts:
         return {}
 
+    joined_blob = "\n".join(policy_texts)
+    active_candidates = [nm for nm in clean_candidates if nm in joined_blob]
+    if not active_candidates:
+        return {}
+
+    longer_map = {
+        nm: [big for big in active_candidates if len(big) > len(nm) and big.endswith(nm)]
+        for nm in active_candidates
+    }
     counts: dict[str, int] = {}
-    for nm in clean_candidates:
+    for nm in active_candidates:
+        sub_texts = [txt for txt in policy_texts if nm in txt]
+        if not sub_texts:
+            continue
         esc = re.escape(nm)
-        not_prev_zh = r"(?<![\u4e00-\u9fa5])"
-        # Pattern 1: <road> followed directly by directional/boundary marker (e.g. 延安路以东, 湘江为界)
+        # Pattern 1: <road> (or road chain A路、B路 / Road1→Road2) followed by boundary/enclosure marker
         pat_after = re.compile(
-            not_prev_zh + esc + r"(?:以[东西南北]|[东西南北]侧|[东西南北]面|为界|一线|及[东西南北]向延长线)"
+            _DIVIDER_VALID_LEFT_RE + r"(" + esc + r")" + _DIVIDER_NOT_ENTITY_SFX_RE + _DIVIDER_OPT_EXT_RE
+            + r"(?:(?P<bridge>\s*(?:[、→—－\-~～]|以及|[和与及])[^；;。，,：\n]{1,64}?))?"
+            + _DIVIDER_BND_SFX_RE
         )
-        # Pattern 2: directional prefix followed by standalone <road> (not XX路社区 / XX路小学)
+        # Pattern 2: directional/prepositional prefix (with or without colon) followed by standalone <road>
         pat_before = re.compile(
-            r"(?:[东西南北][至起抵临达止]|以|沿)[:：\s]*(?:[^；;。\n]{0,36}?)" + not_prev_zh + esc + r"(?![\u4e00-\u9fa5])"
+            r"(?:(?<!以)[东西南北][至起抵临达止]|以|沿|由|自|[→—－~～])[:：\s]*"
+            r"(?:(?:（[^（）]*）|\([^()]*\)|[^；;。，,\n（）()]){0,36}?)"
+            + _DIVIDER_VALID_LEFT_RE + r"(" + esc + r")" + _DIVIDER_NOT_ENTITY_SFX_RE
+            + r"(?:(?![\u4e00-\u9fa5])|(?=[的以之与和及至起抵临达止延伸段东西南北中一二三四两合围为界]))"
         )
-        c = sum(1 for txt in policy_texts if pat_after.search(txt) or pat_before.search(txt))
+        longers = longer_map[nm]
+        c = 0
+        for txt in sub_texts:
+            matched = False
+            for m in pat_after.finditer(txt):
+                end_pos = m.end(1)
+                if longers and any(end_pos >= len(bg) and txt[end_pos - len(bg) : end_pos] == bg for bg in longers):
+                    continue
+                br = m.group("bridge")
+                if br and _NON_ROAD_BRIDGE_RE.search(br):
+                    continue
+                matched = True
+                break
+            if not matched:
+                for m in pat_before.finditer(txt):
+                    end_pos = m.end(1)
+                    if longers and any(end_pos >= len(bg) and txt[end_pos - len(bg) : end_pos] == bg for bg in longers):
+                        continue
+                    matched = True
+                    break
+            if matched:
+                c += 1
         if c > 0:
             counts[nm] = int(c)
     return counts
@@ -117,6 +182,41 @@ def _assign_enclosure_ids(points_xy: np.ndarray, line_geoms: list[shapely.Geomet
     return cell_ids
 
 
+def _extract_atomic_crossing_xy(geoms: np.ndarray | list[shapely.Geometry]) -> tuple[np.ndarray, np.ndarray]:
+    """Unpack Point/MultiPoint/LineString/GeometryCollection intersections into atomic crossing coordinates & parent indices."""
+    arr = np.asarray(geoms, dtype=object)
+    if len(arr) == 0:
+        return np.zeros((0, 2), dtype=np.float64), np.zeros(0, dtype=np.intp)
+    cur_geoms = arr
+    cur_parent = np.arange(len(arr), dtype=np.intp)
+    for _ in range(3):
+        non_empty = ~shapely.is_empty(cur_geoms)
+        cur_geoms = cur_geoms[non_empty]
+        cur_parent = cur_parent[non_empty]
+        if len(cur_geoms) == 0:
+            return np.zeros((0, 2), dtype=np.float64), np.zeros(0, dtype=np.intp)
+        type_ids = shapely.get_type_id(cur_geoms)
+        if np.all(np.isin(type_ids, (0, 1, 3))):
+            break
+        parts, sub_idx = shapely.get_parts(cur_geoms, return_index=True)
+        cur_geoms = parts
+        cur_parent = cur_parent[sub_idx]
+
+    type_ids = shapely.get_type_id(cur_geoms)
+    pts = np.empty(len(cur_geoms), dtype=object)
+    is_pt = type_ids == 0
+    is_ln = type_ids == 1
+    other = ~(is_pt | is_ln)
+    if np.any(is_pt):
+        pts[is_pt] = cur_geoms[is_pt]
+    if np.any(is_ln):
+        pts[is_ln] = shapely.line_interpolate_point(cur_geoms[is_ln], 0.5, normalized=True)
+    if np.any(other):
+        pts[other] = shapely.point_on_surface(cur_geoms[other])
+    xy = np.column_stack([shapely.get_x(pts), shapely.get_y(pts)]).astype(np.float64)
+    return xy, cur_parent
+
+
 def build_purified_barrier_network(
     ways: list[dict[str, Any]],
     policy_divider_counts: dict[str, int] | None = None,
@@ -140,8 +240,9 @@ def build_purified_barrier_network(
     for w in ways:
         cls = str(w.get("cls", ""))
         nm = str(w.get("name") or "").strip()
-        is_tunnel = bool(w.get("tunnel", False))
         g = shapely.linestrings(w["xy"])
+        # Apply 3D tunnel filtering to underground road/rail tunnels while preserving continuous river barriers.
+        is_tunnel = bool(w.get("tunnel", False)) and cls != "river"
 
         cite_cnt = int(div_counts.get(nm, 0)) if not is_tunnel else 0
         s_pol = min(1.0, float(np.log1p(cite_cnt) / np.log(6.0))) if cite_cnt > 0 else 0.0
@@ -213,8 +314,8 @@ def build_purified_barrier_network(
         if cite_cnt > 0:
             stats["policy_divider_segments"] += 1
 
-    # Detect surface road-over-river bridge crossing points
-    bridge_xy_list: list[list[float]] = []
+    # Detect surface road-over-river bridge crossing points (exact atomic intersections, no MultiPoint land centroid)
+    bridge_arr = np.zeros((0, 2), dtype=np.float64)
     if river_geoms and surface_road_geoms:
         rd_tree = shapely.STRtree(surface_road_geoms)
         rv_i, rd_i = rd_tree.query(river_geoms, predicate="intersects")
@@ -222,14 +323,8 @@ def build_purified_barrier_network(
             rv_arr = np.asarray(river_geoms, dtype=object)[rv_i]
             rd_arr = np.asarray(surface_road_geoms, dtype=object)[rd_i]
             inter = shapely.intersection(rv_arr, rd_arr)
-            valid_inter = inter[~shapely.is_empty(inter)]
-            if len(valid_inter) > 0:
-                cents = shapely.centroid(valid_inter)
-                bx = shapely.get_x(cents)
-                by = shapely.get_y(cents)
-                bridge_xy_list = np.column_stack([bx, by]).tolist()
+            bridge_arr, _ = _extract_atomic_crossing_xy(inter)
 
-    bridge_arr = np.asarray(bridge_xy_list, dtype=np.float64) if bridge_xy_list else np.zeros((0, 2), dtype=np.float64)
     bridge_kdtree = cKDTree(bridge_arr) if len(bridge_arr) > 0 else None
     stats["detected_bridges"] = int(len(bridge_arr))
 
@@ -302,9 +397,14 @@ def compute_pairwise_corridor_impedance(
             if len(s_hit) == 0:
                 continue
 
-            inter_pts = shapely.centroid(shapely.intersection(segs[s_hit], geoms_arr[w_hit]))
-            ix = shapely.get_x(inter_pts)
-            iy = shapely.get_y(inter_pts)
+            raw_inter = shapely.intersection(segs[s_hit], geoms_arr[w_hit])
+            ixy, p_idx_sub = _extract_atomic_crossing_xy(raw_inter)
+            if len(ixy) == 0:
+                continue
+            s_hit = s_hit[p_idx_sub]
+            w_hit = w_hit[p_idx_sub]
+            ix = ixy[:, 0]
+            iy = ixy[:, 1]
 
             # 1D projection t in [0, seg_len] meters from pa along segment (pa -> pb)
             dx = pb[s_hit, 0] - pa[s_hit, 0]
@@ -400,17 +500,20 @@ def recover_exact_campus_xy_from_pack(base_pack: dict[str, Any]) -> np.ndarray:
 
 
 def load_district_policy_texts(root: Path, city_key: str, city_name_zh: str, district: str) -> list[str]:
-    """Load public policy clause texts for `(city, district)` from `policy.csv` + `raw/<district>/policy_text.txt`."""
+    """Load public policy clause texts for `(city, district)` from `policy.csv` (falling back to `policy_text.txt` only when absent)."""
     texts: list[str] = []
-    with (root / "data" / "tabular_catalog" / "policy.csv").open(encoding="utf-8-sig", newline="") as f:
-        for r in csv.DictReader(f):
-            if r["city"] == city_name_zh and r["district"] == district and r["text"]:
-                texts.append(r["text"])
-    raw_txt = root / "data" / city_key / "raw" / district / "policy_text.txt"
-    if raw_txt.is_file():
-        for block in raw_txt.read_text(encoding="utf-8").split("\n## "):
-            if block.strip():
-                texts.append(block)
+    pol_csv = root / "data" / "tabular_catalog" / "policy.csv"
+    if pol_csv.is_file():
+        with pol_csv.open(encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["city"] == city_name_zh and r["district"] == district and r["text"]:
+                    texts.append(r["text"])
+    if not texts:
+        raw_txt = root / "data" / city_key / "raw" / district / "policy_text.txt"
+        if raw_txt.is_file():
+            for block in raw_txt.read_text(encoding="utf-8").split("\n## "):
+                if block.strip():
+                    texts.append(block)
     return texts
 
 

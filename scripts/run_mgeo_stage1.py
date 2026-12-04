@@ -1,4 +1,4 @@
-"""Twelve within-city folds with a source-corrected ranker, two decoders and public B0."""
+"""Within-city folds with a source-corrected ranker, two decoders and public B0."""
 import gc
 import json
 import pickle
@@ -30,8 +30,6 @@ SEED = 2026112201
 EPOCHS = 4
 LR, HEAD_LR = 2e-5, 1e-3
 ARMS = ["MGeo_End2End", "MGeo_RuleFiltered"]
-ORDER = {"changsha": ["天心区", "芙蓉区", "开福区", "雨花区"], "shenzhen": ["坪山区", "光明区", "龙华区", "龙岗区"],
-         "hangzhou": ["临安区", "富阳区", "拱墅区", "萧山区"]}
 DTYPE = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
 CODE = ["scripts/run_mgeo_stage1.py", "scripts/prepare_mgeo_inputs.py", "src/multisource_zoning/mgeo_inputs.py",
         "src/multisource_zoning/mgeo_model.py", "src/multisource_zoning/mgeo_sampling.py", "src/multisource_zoning/baselines.py",
@@ -55,13 +53,13 @@ def save_arrays(path, **arrays):
     tmp.replace(path)
 
 
-def fixed_contract():
+def fixed_contract(order):
     manifest_file = STAGE / "public_inputs/manifest.json"
     inputs = json.loads(manifest_file.read_bytes())
     for name, digest in inputs["input_hashes"].items():
         if sha256_file(ROOT / name) != digest:
             raise ValueError(f"Public input changed since preparation: {name}")
-    for name in ORDER:
+    for name in order:
         if sha256_file(STAGE / "public_inputs" / f"{name}.pkl") != inputs[name]["cache_sha256"]:
             raise ValueError(f"Public tensor checksum mismatch: {name}")
     release = json.loads((ASSETS / "artifacts.json").read_bytes())
@@ -71,7 +69,7 @@ def fixed_contract():
     pooler = json.loads((ASSETS / "pooler_source.json").read_bytes())
     if pooler["sha256"] != sha256_file(ASSETS / "bert_pooler.npz"):
         raise ValueError("Base pooler checksum mismatch")
-    return {"schema": "mgeo_cross_encoder_lodo_corrected_v2", "order": ORDER, "seed": SEED, "arms": ARMS,
+    return {"schema": "mgeo_cross_encoder_lodo_corrected_v2", "order": order, "seed": SEED, "arms": ARMS,
             "baselines": ["B0_PolicyOnly", "PACEZone_XGB"],
             "model": "SIGIR paper pretrained MGeo, frozen native GIS, joint text/query-map/school-map encoder",
             "maximum_epochs": EPOCHS, "source_selection": "best group Jaccard of source-calibrated independent decoder",
@@ -289,7 +287,8 @@ def main():
     install_blind_audit_hook(write_root=STAGE)
     registry = load_registry()
     set_guard_stage("setup", None, None, active_view="setup")
-    contract = fixed_contract()
+    order_by_city = {v["city_key"]: v["districts"] for v in registry["views"]}
+    contract = fixed_contract(order_by_city)
     cpath = STAGE / "contract.json"
     if cpath.exists() and json.loads(cpath.read_bytes()) != json.loads(json.dumps(contract)):
         raise ValueError("Run contract changed since the previous invocation")
@@ -302,7 +301,7 @@ def main():
     pred_dir = STAGE / "predictions"
     pred_dir.mkdir(exist_ok=True)
     views = []
-    for city, order in ORDER.items():
+    for city, order in order_by_city.items():
         set_guard_stage("public_inputs", None, None, active_view=city+"/public")
         with (STAGE / "public_inputs" / f"{city}.pkl").open("rb") as f:
             public = pickle.load(f)

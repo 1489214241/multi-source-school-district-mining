@@ -1,0 +1,155 @@
+{
+  "schema": "mgeo_cross_encoder_lodo_corrected_v2",
+  "order": {
+    "changsha": [
+      "天心区",
+      "芙蓉区",
+      "开福区",
+      "雨花区"
+    ],
+    "shenzhen": [
+      "坪山区",
+      "光明区",
+      "龙华区",
+      "龙岗区"
+    ],
+    "hangzhou": [
+      "临安区",
+      "富阳区",
+      "拱墅区",
+      "萧山区"
+    ]
+  },
+  "seed": 2026112201,
+  "arms": [
+    "MGeo_End2End",
+    "MGeo_RuleFiltered"
+  ],
+  "baselines": [
+    "B0_PolicyOnly",
+    "PACEZone_XGB"
+  ],
+  "model": "SIGIR paper pretrained MGeo, frozen native GIS, joint text/query-map/school-map encoder",
+  "maximum_epochs": 4,
+  "source_selection": "best group Jaccard of source-calibrated independent decoder",
+  "lr_backbone": 2e-05,
+  "lr_task_head": 0.001,
+  "precision": "torch.bfloat16",
+  "loss": "per-pair BCEWithLogitsLoss",
+  "negatives": {
+    "nearest": 8,
+    "random": 8,
+    "random_pool": "other eligible same-district negatives first, then remaining eligible negatives without replacement"
+  },
+  "threshold_grid": [
+    0.01,
+    0.02,
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.19,
+    0.22,
+    0.28,
+    0.34,
+    0.4,
+    0.46,
+    0.52,
+    0.58,
+    0.65,
+    0.72,
+    0.78,
+    0.84,
+    0.88,
+    0.92
+  ],
+  "prior_correction": "raw - log(max(1, catalog size - mean positives per source training site) / mean sampled negatives per source training site)",
+  "features": [
+    "same_district",
+    "log_distance_km",
+    "proximity_km",
+    "inverse_rank",
+    "east",
+    "north",
+    "cross_major",
+    "cross_rail_or_river",
+    "crossing_measured"
+  ],
+  "full_candidates": true,
+  "target_labels": false,
+  "map_identity": "unseen OSM identities use ID 2 with an active attention slot",
+  "map_layers": "OSM roads in both cities, public administrative areas where available",
+  "barriers": "observed line intersections up to 4500 m; missingness flag beyond this distance",
+  "release": {
+    "vocab.txt": {
+      "url": "https://huggingface.co/google-bert/bert-base-chinese/resolve/main/vocab.txt",
+      "bytes": 109540,
+      "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+    },
+    "bert_config.json": {
+      "url": "https://huggingface.co/google-bert/bert-base-chinese/resolve/main/config.json",
+      "bytes": 624,
+      "sha256": "88af762cfb15fa9ce183c84dcbfdc9d635196ba635dfe81f265fdd21d67f4c4c"
+    },
+    "gis_config.json": {
+      "url": "https://raw.githubusercontent.com/PhantomGrapes/MGeo/main/resources/gis_config.json",
+      "bytes": 757,
+      "sha256": "abe4aaf42b53db2eedacf605df62173993c5918fd35245d6ca2f701be02d7b7a"
+    },
+    "Rerank.yaml": {
+      "url": "https://raw.githubusercontent.com/PhantomGrapes/MGeo/main/configs/Rerank.yaml",
+      "bytes": 475,
+      "sha256": "51ed11fbdf2f2c56a75d4c2ef591ceafb9c71c4b19a4fbcaf81fe14d4f915881"
+    },
+    "paper_rerank.py.txt": {
+      "url": "https://raw.githubusercontent.com/PhantomGrapes/MGeo/main/models/model_rerank.py",
+      "bytes": 4843,
+      "sha256": "cc8456cf0577d47502b130d7f8f93b1fdaaa1a529fd3d824bc15404d0da37ee3"
+    },
+    "paper_xbert.py.txt": {
+      "url": "https://raw.githubusercontent.com/PhantomGrapes/MGeo/main/models/xbert.py",
+      "bytes": 91994,
+      "sha256": "6064e9d0f9b68247b8243c6e28d5279a65a440136e5e9246a016e456016ed0ae"
+    },
+    "paper_geo.py.txt": {
+      "url": "https://raw.githubusercontent.com/PhantomGrapes/MGeo/main/prepare_data/calculate_geographic_context.py",
+      "bytes": 5413,
+      "sha256": "4073a9d986b7608a87d0edb876733794682e93f9a5d674576f61bb836309abb4"
+    },
+    "paper_training.py.txt": {
+      "url": "https://raw.githubusercontent.com/PhantomGrapes/MGeo/main/Rerank.py",
+      "bytes": 26388,
+      "sha256": "183d159c0e69900cf5e1ed2c3852f1ebef9216fd81607b38cfd165111522c343"
+    },
+    "mgeo_pretrain_mm.pth": {
+      "bytes": 2343777628,
+      "url": "https://drive.usercontent.google.com/download?id=1j6S52jkxks4UBsCU8ZgLroqksUYSz5x7&export=download&confirm=t",
+      "sha256": "768783be3e5cf94e5bc1e431087dea7660ca8fdb030b81dd022ec8a39dbce786"
+    }
+  },
+  "pooler": {
+    "url": "https://huggingface.co/google-bert/bert-base-chinese/resolve/main/model.safetensors",
+    "sha256": "220f7f1ccdb89487b629347c8df7e8caf875813a1baf84be77b229e8181d9caf"
+  },
+  "public_manifest_sha256": "c941ad54f22be9839f6dc1dd80c2c3922ab2f29c78dd544d0c14d1a1e9350979",
+  "software": {
+    "torch": "2.6.0+cu118",
+    "device": "NVIDIA GeForce RTX 3070 Laptop GPU"
+  },
+  "code_hashes": {
+    "scripts/run_mgeo_stage1.py": "77596b582a2d0092cab2f282e1f0e1fbf240112ba096d514a7431a5cdaea322e",
+    "scripts/prepare_mgeo_inputs.py": "a8e971c77dfe44797afab8434003aa53253aa62d74011d98b477e3f9e8bbea0b",
+    "src/multisource_zoning/mgeo_inputs.py": "9ae0456a5507ca64eb3e18a380f566bcf173161713877de614c9027eb58abebc",
+    "src/multisource_zoning/mgeo_model.py": "a76fa6a86a809576b9d8743677516da55bb8aec356a10cb567c1a0bb7ec04647",
+    "src/multisource_zoning/mgeo_sampling.py": "4ca9b1cb6067dd6ded45d3510582ec234228735cc7b95132145705f0dd28182c",
+    "src/multisource_zoning/baselines.py": "d433c85c4eab1796fa384fcbe9ffa789c53bfabec2745ab7394b5489f09fcb90",
+    "src/multisource_zoning/v13_data.py": "a7cf5da4cc486af30370a1e8c1b31fc59920695a082278624dbb99fb20124461",
+    "src/multisource_zoning/audit_guard.py": "6e0a90e56339d02d3d75e61ae2f8ad7f25151cbb1d5e02789a787dce2bedaea5",
+    "src/multisource_zoning/decoder_constraints.py": "67f8cb4f702a785df02c20c55b189e541522a159a383fa512d8ba7bd46ea653a",
+    "src/multisource_zoning/decoder_core.py": "77d7996f0cea89d33707f968d413bc7f611f7778ff25983cbdb46d85358205c5",
+    "src/multisource_zoning/schemas.py": "40f22779c012ef5a651414da0aaf966f7fe14877c780211ac0ae4b649f1780d7",
+    "src/multisource_zoning/policy_cnf.py": "368aec991d691a8c434b5338accea91c1242af57f39c54a5644f6ba18dd2616b",
+    "src/multisource_zoning/registry.json": "10ff192abc606045a2870c04f6cd82fde1f3fbd8d2eff790d35ee1e1b245ec69",
+    "data/shenzhen/compiled_v13/policy_cnf_schools.json": "4973ac4a07477a7106d742e33933d9d32573228359f64503b722e37c84a95701"
+  }
+}

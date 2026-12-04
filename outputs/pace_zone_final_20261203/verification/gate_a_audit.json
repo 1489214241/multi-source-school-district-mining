@@ -1,16 +1,14 @@
 {
-  "schema": "pace_zone_gate_a_audit_v2",
-  "audited_utc": "2026-12-03T03:51:19Z",
+  "schema": "pace_zone_gate_a_audit_v4_sz_cs",
+  "audited_utc": "2026-12-04T01:20:27Z",
   "passed": true,
   "issues": [],
-  "stage1_seal_sha256": "14a91af45d152fcb41d69491903951e18e1dccbd6c5fd834b5f9588cf90061e8",
-  "opened_files_checked": 107,
-  "total_rows_verified": 9637,
+  "stage1_mode": "retrain",
+  "stage1_seal_sha256": "411ea8c354118e0d801070fbdd5886424f79e404974b053037d52f0219f88c02",
+  "opened_files_checked": 157,
+  "opened_supervision_folds_checked": 8,
+  "ubj_boosters_verified": 72,
+  "total_rows_verified": 5978,
   "zero_policy_violations": true,
-  "parity_diff_rows_vs_abl4c": {
-    "shenzhen_pure_policy": 107,
-    "changsha_pure_policy": 36,
-    "hangzhou_pure_policy": 52
-  },
-  "stage1_elapsed_sec": 2918.84
+  "stage1_elapsed_sec": 2077.83
 }

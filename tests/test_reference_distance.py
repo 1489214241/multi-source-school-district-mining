@@ -50,7 +50,7 @@ def test_partial_repair_in_a_two_record_estate_is_not_a_full_repair():
 
     rows = []
     for group, before, after in (("a", "B", "A"), ("a", "C", "C"), ("b", "B", "A"), ("c", "A", "B")):
-        rows.append({"city_tag": "Hangzhou", "district": "d", "group": group, "xy": [0., 0.], "gold": ["A"],
+        rows.append({"city_tag": "Changsha", "district": "d", "group": group, "xy": [0., 0.], "gold": ["A"],
                      "predictions": {STRAIGHT: [before], BARRIER: [after]},
                      "retrieval": {"top16_changed": False, "vote_changed": True, "nearest": []}})
     m = summarize(rows)

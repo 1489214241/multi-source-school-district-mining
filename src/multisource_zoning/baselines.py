@@ -1,16 +1,18 @@
 """Self-Contained Same-Protocol External Baselines & Module Ablations (`baselines.py`).
 
 Implements strictly Gold-blind, cross-group-isolated (`u_grp != q_grp`) baselines & ablations
-for the Pure-Policy Full-Cohort (`7,559g`) Leave-One-District-Out benchmark:
+for the Pure-Policy Two-City (`5,807g`, 8-district) Leave-One-District-Out benchmark:
   - `B0_PolicyOnly`       : Hard policy rules + nearest unexcluded campus fallback
   - `B1_SpatialKNN`       : Barrier-aware spatial reference k-NN voting + campus tie-break
-  - `B2_BarrierLabelProp` : Barrier-weighted estate graph harmonic diffusion (C&S, ICLR 2021)
+  - `B2_BarrierLabelProp` : True spatial-barrier-penalized estate graph harmonic diffusion (C&S, ICLR 2021)
   - `B3_HistGBDT`         : 3-seed `HistGradientBoostingClassifier` with 7D barrier-ref aggregations
   - `Abl_MarginalDecoder` : Source-calibrated marginal threshold feasible readout (w/o Expected-Jaccard Set Decoder)
 """
 from __future__ import annotations
 
 import collections
+from functools import lru_cache
+import pickle
 from typing import Any
 
 import numpy as np
@@ -18,14 +20,70 @@ from scipy.spatial.distance import cdist
 from sklearn.ensemble import HistGradientBoostingClassifier
 import torch
 
-from .audit_guard import _GUARD_STATE
+from .audit_guard import REPO_ROOT, _DISTRICT_TOPOLOGY, _GUARD_STATE
 from .decoder_core import (
     MARGINAL_THRESH_GRID,
     _decode_marginal_single_site,
     close_set_indices,
     verify_manifest_zero_violations,
 )
+from .reference_distance import build_line_indexes, reference_distances
 from .set_tabm import build_gpu_task, extract_agg7_and_attn_torch, quick_val_jaccard, slice_task_fast
+
+
+@lru_cache(maxsize=4)
+def _load_city_barrier_line_indexes(city_key: str) -> list[Any]:
+    """Load public OSM barrier line `STRtree` indexes (filtering `tunnel=True` underground segments)."""
+    osm_path = REPO_ROOT / "data" / city_key / "raw" / "map" / "osm_lines.pkl"
+    with open(osm_path, "rb") as f:
+        raw_lines = pickle.load(f)
+    surface_lines = [ln for ln in raw_lines if not bool(ln.get("tunnel", False))]
+    return build_line_indexes(surface_lines)
+
+
+def _compute_estate_barrier_distances(
+    u_pack: dict[str, Any],
+    line_indexes: list[Any] | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute both Euclidean (`d_euc`) and true barrier-penalized (`d_bar`) cross-group estate distances."""
+    coords = np.asarray(u_pack["coords"], dtype=np.float64)
+    groups = np.asarray(u_pack["groups"])
+    n_sites = len(coords)
+
+    cached = u_pack.get("_b2_estate_barrier_cache")
+    if (
+        isinstance(cached, tuple)
+        and len(cached) == 2
+        and cached[0].shape == (n_sites, n_sites)
+        and line_indexes is None
+    ):
+        return cached
+
+    if line_indexes is None:
+        dist_name = str(u_pack.get("district", ""))
+        if dist_name in _DISTRICT_TOPOLOGY:
+            city_key = _DISTRICT_TOPOLOGY[dist_name][0]
+            osm_p = REPO_ROOT / "data" / city_key / "raw" / "map" / "osm_lines.pkl"
+            if osm_p.is_file():
+                line_indexes = _load_city_barrier_line_indexes(city_key)
+
+    if line_indexes is not None:
+        estate_pack = {
+            "coords": coords,
+            "unit_xy": coords,
+            "groups": groups,
+            "unit_grp": groups,
+            "unit_mat": np.ones((n_sites, 1), dtype=np.float32),
+        }
+        d_euc, d_bar, _ = reference_distances(estate_pack, line_indexes)
+    else:
+        raw_euc = cdist(coords, coords)
+        elig = groups[:, None] != groups[None, :]
+        d_euc = np.where(elig, raw_euc, np.inf)
+        d_bar = d_euc.copy()
+
+    u_pack["_b2_estate_barrier_cache"] = (d_euc, d_bar)
+    return d_euc, d_bar
 
 
 def predict_b0_policy_only(
@@ -96,8 +154,11 @@ def calibrate_marginal_on_sources(
                     if not ys:
                         continue
                     gk = f"{sd}::{pk['groups'][q]}"
-                    selected = (_decode_marginal_single_site(pk, q, pr_mat[ri], tau_m, allow_m) if policy_rules
-                                else decode_pure_threshold_site(pr_mat[ri], tau_m, allow_m))
+                    selected = (
+                        _decode_marginal_single_site(pk, q, pr_mat[ri], tau_m, allow_m)
+                        if policy_rules
+                        else decode_pure_threshold_site(pr_mat[ri], tau_m, allow_m)
+                    )
                     raw_set = set(selected)
                     pr = (raw_set & scope_set) if scope_set is not None else raw_set
                     if not pr:
@@ -188,23 +249,28 @@ def infer_spatial_knn_target(
     )
 
 
-def _barrier_label_prop_probs(u_pack: dict[str, Any], alpha_lp: float = 0.65, k_nn: int = 12) -> np.ndarray:
-    coords = u_pack["coords"].astype(np.float64)
-    groups = u_pack["groups"]
-    n_sites = len(coords)
+def _barrier_label_prop_probs(
+    u_pack: dict[str, Any],
+    alpha_lp: float = 0.65,
+    k_nn: int = 12,
+    *,
+    line_indexes: list[Any] | None = None,
+) -> np.ndarray:
+    """Harmonic estate-graph label diffusion weighted by true OSM spatial-barrier distance (`reference_distance`)."""
+    n_sites = len(u_pack["coords"])
 
     y0 = 0.92 * u_pack["ok_votes"].astype(np.float64) + 0.08 * np.exp(-u_pack["dist_qs"].astype(np.float64) / 600.0)
     exc_m = u_pack["pol_mat"][:, :, 1] > 0.5
     y0 = np.where(exc_m, 0.0, y0)
 
-    dmat = cdist(coords, coords)
+    d_euc, d_bar = _compute_estate_barrier_distances(u_pack, line_indexes=line_indexes)
     w_mat = np.zeros((n_sites, n_sites), dtype=np.float64)
     for i in range(n_sites):
-        elig = np.flatnonzero((groups != groups[i]) & (dmat[i] <= 1500.0))
+        elig = np.flatnonzero(np.isfinite(d_bar[i]) & (d_euc[i] <= 1500.0))
         if len(elig) == 0:
             continue
-        ord_k = elig[np.argsort(dmat[i, elig], kind="stable")[:k_nn]]
-        w_mat[i, ord_k] = np.exp(-dmat[i, ord_k] / 350.0)
+        ord_k = elig[np.argsort(d_bar[i, elig], kind="stable")[:k_nn]]
+        w_mat[i, ord_k] = np.exp(-d_bar[i, ord_k] / 350.0)
     w_sym = 0.5 * (w_mat + w_mat.T)
     deg = w_sym.sum(axis=1)
     inv_sqrt = np.divide(1.0, np.sqrt(np.maximum(deg, 1e-12)), out=np.zeros_like(deg), where=(deg > 1e-12))
@@ -225,6 +291,8 @@ def fit_barrier_label_prop_on_sources(
     packs_by_d: dict[str, dict[str, Any]],
     src_sup: dict[str, dict[str, Any]],
     sources: list[str],
+    *,
+    line_indexes: list[Any] | None = None,
 ) -> dict[str, Any]:
     alphas = (0.45, 0.65, 0.80)
     best_a = alphas[0]
@@ -233,7 +301,7 @@ def fit_barrier_label_prop_on_sources(
     for al in alphas:
         va_lgs = {}
         for sd in sources:
-            pr_full = _barrier_label_prop_probs(packs_by_d[sd], alpha_lp=al)
+            pr_full = _barrier_label_prop_probs(packs_by_d[sd], alpha_lp=al, line_indexes=line_indexes)
             cached_src[(sd, al)] = pr_full
             pr = pr_full[src_sup[sd]["va_idx"]]
             va_lgs[sd] = np.log(pr / (1.0 - pr)).astype(np.float32)
@@ -252,8 +320,9 @@ def infer_barrier_label_prop_target(
     fit_cfg: dict[str, Any],
     *,
     orig_manifest: dict[str, Any] | None = None,
+    line_indexes: list[Any] | None = None,
 ) -> tuple[list[list[str]], dict[str, Any]]:
-    tgt_probs = _barrier_label_prop_probs(pk_t, alpha_lp=float(fit_cfg["alpha_lp"]))[tgt_queries]
+    tgt_probs = _barrier_label_prop_probs(pk_t, alpha_lp=float(fit_cfg["alpha_lp"]), line_indexes=line_indexes)[tgt_queries]
     return decode_marginal_target(
         pk_t, tgt_queries, tgt_probs, bool(fit_cfg["allow_multi"]), float(fit_cfg["tau_marg"]),
         arm_label="B2_BarrierLabelProp", orig_manifest=orig_manifest,

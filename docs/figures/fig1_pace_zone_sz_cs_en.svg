@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="936pt" height="381.6pt" viewBox="0 0 936 381.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T09:27:03.750423</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.8.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 381.6 
+L 936 381.6 
+L 936 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 28.08 228.96 
+L 295.92 228.96 
+Q 300.96 228.96 300.96 223.92 
+L 300.96 63.36 
+Q 300.96 58.32 295.92 58.32 
+L 28.08 58.32 
+Q 23.04 58.32 23.04 63.36 
+L 23.04 223.92 
+Q 23.04 228.96 28.08 228.96 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #ffffff; stroke: #c7d6dc; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 23.76 66.24 
+L 300.24 66.24 
+L 300.24 60.48 
+L 23.76 60.48 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #245c86"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 334.08 228.96 
+L 601.92 228.96 
+Q 606.96 228.96 606.96 223.92 
+L 606.96 63.36 
+Q 606.96 58.32 601.92 58.32 
+L 334.08 58.32 
+Q 329.04 58.32 329.04 63.36 
+L 329.04 223.92 
+Q 329.04 228.96 334.08 228.96 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #ffffff; stroke: #c7d6dc; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 329.76 66.24 
+L 606.24 66.24 
+L 606.24 60.48 
+L 329.76 60.48 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #146859"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 640.08 228.96 
+L 907.92 228.96 
+Q 912.96 228.96 912.96 223.92 
+L 912.96 63.36 
+Q 912.96 58.32 907.92 58.32 
+L 640.08 58.32 
+Q 635.04 58.32 635.04 63.36 
+L 635.04 223.92 
+Q 635.04 228.96 640.08 228.96 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #ffffff; stroke: #c7d6dc; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 635.76 66.24 
+L 912.24 66.24 
+L 912.24 60.48 
+L 635.76 60.48 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #614d79"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 306.56127 148.32 
+Q 315.362994 148.32 322.823078 148.32 
+" clip-path="url(#pb3eb2e7624)" style="fill: none; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 318.023078 145.92 
+L 322.823078 148.32 
+L 318.023078 150.72 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #435c6e; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 612.56127 148.32 
+Q 621.362994 148.32 628.823078 148.32 
+" clip-path="url(#pb3eb2e7624)" style="fill: none; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 624.023078 145.92 
+L 628.823078 148.32 
+L 624.023078 150.72 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #435c6e; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 28.08 332.64 
+L 907.92 332.64 
+Q 912.96 332.64 912.96 327.6 
+L 912.96 248.4 
+Q 912.96 243.36 907.92 243.36 
+L 28.08 243.36 
+Q 23.04 243.36 23.04 248.4 
+L 23.04 327.6 
+Q 23.04 332.64 28.08 332.64 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #f4f7f9; stroke: #d5e0e4; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 229.51916 304.56 
+Q 239.759303 304.56 248.657806 304.56 
+" clip-path="url(#pb3eb2e7624)" style="fill: none; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 243.857806 302.16 
+L 248.657806 304.56 
+L 243.857806 306.96 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #435c6e; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 457.75916 304.56 
+Q 467.999303 304.56 476.897806 304.56 
+" clip-path="url(#pb3eb2e7624)" style="fill: none; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 472.097806 302.16 
+L 476.897806 304.56 
+L 472.097806 306.96 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #435c6e; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 734.95916 304.56 
+Q 745.199303 304.56 754.097806 304.56 
+" clip-path="url(#pb3eb2e7624)" style="fill: none; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 749.297806 302.16 
+L 754.097806 304.56 
+L 749.297806 306.96 
+z
+" clip-path="url(#pb3eb2e7624)" style="fill: #435c6e; stroke: #435c6e; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 23.04 42.48 
+L 912.96 42.48 
+" clip-path="url(#pb3eb2e7624)" style="fill: none; stroke: #c7d6dc; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 34.56 172.8 
+L 288.72 172.8 
+" clip-path="url(#pb3eb2e7624)" style="fill: none; stroke: #c7d6dc; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 340.56 172.8 
+L 594.72 172.8 
+" clip-path="url(#pb3eb2e7624)" style="fill: none; stroke: #c7d6dc; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 646.56 172.8 
+L 900.72 172.8 
+" clip-path="url(#pb3eb2e7624)" style="fill: none; stroke: #c7d6dc; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #142d42; font: 700 19px 'DejaVu Sans'; text-anchor: start" x="23.04" y="29.002813" transform="rotate(-0 23.04 29.002813)">PACE-Zone</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #142d42; font: 15px 'DejaVu Sans'; text-anchor: start" x="161.28" y="29.339063" transform="rotate(-0 161.28 29.339063)">School-set inference from enrollment policies and geographic evidence</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #245c86; font: 700 14px 'DejaVu Sans'; text-anchor: start" x="33.84" y="88.768438" transform="rotate(-0 33.84 88.768438)">1   Compile public policy</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #146859; font: 700 14px 'DejaVu Sans'; text-anchor: start" x="339.84" y="88.823125" transform="rotate(-0 339.84 88.823125)">2   Score candidate schools</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #614d79; font: 700 14px 'DejaVu Sans'; text-anchor: start" x="645.84" y="88.823125" transform="rotate(-0 645.84 88.823125)">3   Decode a school set</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #142d42; font: 700 11px 'DejaVu Sans'; text-anchor: start" x="34.56" y="118.912344" transform="rotate(-0 34.56 118.912344)">Clauses, housing and school locations</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #142d42; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="34.56" y="137.537344" transform="rotate(-0 34.56 137.537344)">Match names, exclusions and road boundaries.</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #142d42; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="34.56" y="157.697344" transform="rotate(-0 34.56 157.697344)">Identify public anchors and co-zoned schools.</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #245c86; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="34.56" y="194.279375" transform="rotate(-0 34.56 194.279375)">Outputs</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #142d42; font: 10.1px 'DejaVu Sans'; text-anchor: start" x="34.56" y="214.466969" transform="rotate(-0 34.56 214.466969)">Hard constraints, spatial features, anchor support</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #142d42; font: 700 11px 'DejaVu Sans'; text-anchor: start" x="340.56" y="118.235312" transform="rotate(-0 340.56 118.235312)">Three XGBoost branches</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #146859; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="340.56" y="138.839375" transform="rotate(-0 340.56 138.839375)">With anchors</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #142d42; font: 10px 'DejaVu Sans'; text-anchor: start" x="423.36" y="138.839375" transform="rotate(-0 423.36 138.839375)">SyncRef   ·   SyncRef + Geo</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #146859; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="340.56" y="158.999375" transform="rotate(-0 340.56 158.999375)">Anchor-free</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #142d42; font: 10px 'DejaVu Sans'; text-anchor: start" x="423.36" y="158.999375" transform="rotate(-0 423.36 158.999375)">AnchorFree + Geo</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #146859; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="340.56" y="194.240312" transform="rotate(-0 340.56 194.240312)">Compete within each query</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #142d42; font: 10.1px 'DejaVu Sans'; text-anchor: start" x="340.56" y="214.466969" transform="rotate(-0 340.56 214.466969)">Fuse scores using local reachable-anchor support.</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #142d42; font: 700 11px 'DejaVu Sans'; text-anchor: start" x="646.56" y="118.955312" transform="rotate(-0 646.56 118.955312)">Feasible school combinations</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #142d42; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="646.56" y="137.537344" transform="rotate(-0 646.56 137.537344)">Combine school scores and neighbor set votes.</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #142d42; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="646.56" y="157.697344" transform="rotate(-0 646.56 157.697344)">Estimate probabilities for candidate sets.</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #614d79; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="646.56" y="192.119375" transform="rotate(-0 646.56 192.119375)">Decision and confidence</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #142d42; font: 10.1px 'DejaVu Sans'; text-anchor: start" x="646.56" y="207.986969" transform="rotate(-0 646.56 207.986969)">Unresolved sites maximize expected Jaccard.</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #142d42; font: 10.1px 'DejaVu Sans'; text-anchor: start" x="646.56" y="223.106969" transform="rotate(-0 646.56 223.106969)">Open rules use posterior confidence.</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #142d42; font: 700 12px 'DejaVu Sans'; text-anchor: start" x="34.56" y="263.184375" transform="rotate(-0 34.56 263.184375)">Set-decoding example</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #435c6e; font: 10px 'DejaVu Sans'; text-anchor: start" x="210.24" y="262.679375" transform="rotate(-0 210.24 262.679375)">Illustrative probabilities for an unresolved site</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #435c6e; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="34.56" y="290.759375" transform="rotate(-0 34.56 290.759375)">Feasible sets</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #142d42; font: 13px 'DejaVu Sans'; text-anchor: start" x="34.56" y="316.067187" transform="rotate(-0 34.56 316.067187)">{A},  {B},  {A, B}</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #435c6e; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="264.24" y="290.759375" transform="rotate(-0 264.24 290.759375)">Set probabilities</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #142d42; font: 13px 'DejaVu Sans'; text-anchor: start" x="264.24" y="316.067187" transform="rotate(-0 264.24 316.067187)">0.20,  0.10,  0.70</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #435c6e; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="491.76" y="290.759375" transform="rotate(-0 491.76 290.759375)">Expected Jaccard</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #142d42; font: 13px 'DejaVu Sans'; text-anchor: start" x="491.76" y="316.067187" transform="rotate(-0 491.76 316.067187)">0.55,  0.45,  0.85</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #435c6e; font: 700 10px 'DejaVu Sans'; text-anchor: start" x="768.96" y="290.759375" transform="rotate(-0 768.96 290.759375)">Prediction</text>
+   </g>
+   <g id="text_33">
+    <text style="fill: #614d79; font: 700 13px 'DejaVu Sans'; text-anchor: start" x="768.96" y="316.067187" transform="rotate(-0 768.96 316.067187)">{A, B}</text>
+   </g>
+   <g id="text_34">
+    <text style="fill: #435c6e; font: 10px 'DejaVu Sans'; text-anchor: start" x="23.04" y="358.439375" transform="rotate(-0 23.04 358.439375)">Each fold trains and calibrates on three source districts in one city and predicts in the held-out fourth district.</text>
+   </g>
+   <g id="text_35">
+    <text style="fill: #435c6e; font: 10px 'DejaVu Sans'; text-anchor: end" x="912.96" y="358.439375" transform="rotate(-0 912.96 358.439375)">Shenzhen  2,045 groups     ·     Changsha  3,762 groups</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb3eb2e7624">
+   <rect x="0" y="0" width="936" height="381.6"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -11,11 +11,13 @@ from .schemas import close_set_indices, discretionary_extra_schools
 
 EPS0 = 0.015
 PARETO_DISC_MIN_GAIN = 0.0004
+PACE_PARETO_DISC_MIN_GAIN = 0.0015
 EMP_BAYES_POOL_PSEUDOCOUNT = 12.0
 PI_MULTI_NEUTRAL = 0.25
 LOGIT_PI_NEUTRAL = math.log(PI_MULTI_NEUTRAL / (1.0 - PI_MULTI_NEUTRAL))
 DELTA_TAU_LOGIT_SLOPE = 4.0
 DEFAULT_REF_K = 16
+PACE_TAU_RC_GRID: tuple[float, ...] = (0.75, 0.65, 0.55, 0.45)
 
 UNIFIED_DISCRETE_SCORER_GRID: tuple[tuple, ...] = (
     ("M0_PureMarginal",      0.00, 0.00, 0.35, 0.00, 0.00, 0.00, 0.00, False),
@@ -243,6 +245,59 @@ def compute_source_empirical_regime_stats(
     }
 
 
+def normalize_extra_cozone_pairs(u_pack: dict[str, Any], raw_pairs: Any = None) -> set[tuple[int, int]]:
+    """Normalize optional public policy co-zoning pairs into symmetric `(i, j)` school index pairs."""
+    if raw_pairs is None:
+        raw_pairs = u_pack.get("_public_cozone_pairs")
+        if raw_pairs is None:
+            raw_pairs = u_pack.get("public_cozone_pairs")
+    if raw_pairs is None:
+        return set()
+    if isinstance(raw_pairs, tuple) and len(raw_pairs) == 2 and isinstance(raw_pairs[1], np.ndarray):
+        raw_pairs = raw_pairs[0]
+
+    sch_ids = u_pack["school_ids"]
+    s_len = len(sch_ids)
+    if isinstance(raw_pairs, np.ndarray):
+        if raw_pairs.ndim == 2 and raw_pairs.shape == (s_len, s_len):
+            ii, jj = np.nonzero(raw_pairs > 0.5)
+            return {(int(i), int(j)) for i, j in zip(ii, jj) if int(i) != int(j)}
+        return set()
+
+    by_s = {str(s): idx for idx, s in enumerate(sch_ids)}
+    out: set[tuple[int, int]] = set()
+    for item in raw_pairs:
+        if not isinstance(item, (tuple, list)) or len(item) != 2:
+            continue
+        a_raw, b_raw = item
+        if isinstance(a_raw, (int, np.integer)) and isinstance(b_raw, (int, np.integer)):
+            ia, ib = int(a_raw), int(b_raw)
+        else:
+            sa, sb = str(a_raw), str(b_raw)
+            if sa not in by_s or sb not in by_s:
+                continue
+            ia, ib = by_s[sa], by_s[sb]
+        if 0 <= ia < s_len and 0 <= ib < s_len and ia != ib:
+            out.add((ia, ib))
+            out.add((ib, ia))
+    return out
+
+
+def resolve_pack_cozoning_matrices(u_pack: dict[str, Any]) -> tuple[np.ndarray, np.ndarray, set[tuple[int, int]]]:
+    """Return `(adj_explicit, adj_compat, extra_pairs)` augmented with optional public co-zoning pairs."""
+    adj_exp = u_pack["adj_explicit"]
+    adj_compat = u_pack["adj_compat"]
+    extra_pairs = normalize_extra_cozone_pairs(u_pack)
+    if not extra_pairs:
+        return adj_exp, adj_compat, extra_pairs
+    adj_exp_aug = adj_exp.copy()
+    adj_compat_aug = adj_compat.copy()
+    for ia, ib in extra_pairs:
+        adj_exp_aug[ia, ib] = adj_exp_aug[ib, ia] = True
+        adj_compat_aug[ia, ib] = adj_compat_aug[ib, ia] = True
+    return adj_exp_aug, adj_compat_aug, extra_pairs
+
+
 def compute_district_pool_regime_prior(
     u_pack: dict[str, Any], src_regime: dict[str, Any]
 ) -> dict[str, float]:
@@ -273,7 +328,7 @@ def compute_district_pool_regime_prior(
     pi_dist_free = (free_multi_units + m0 * pi_src) / max(1.0, n_units + m0)
 
     s_len = len(u_pack["school_ids"])
-    adj_exp = u_pack["adj_explicit"]
+    adj_exp, _, _ = resolve_pack_cozoning_matrices(u_pack)
     n_exp_pairs = int(max(0, (int(adj_exp.sum()) - s_len) // 2))
     pol_share_ratio = min(1.0, n_exp_pairs / max(1, s_len))
 
@@ -438,7 +493,7 @@ def complete_rule_known_superset_canonical(
             w_nca /= w_nca.sum()
             nca_cv = w_nca @ u_pack["comp_mat"]
 
-    adj_compat = u_pack["adj_compat"]
+    _, adj_compat, _ = resolve_pack_cozoning_matrices(u_pack)
     obs_q = _get_obs_tuple_cached(u_pack, q)
     soft_neg = u_pack["pol_mat"][q, :, 3] if u_pack["policy_mode"] == "full_pub" else np.zeros(s_len)
 

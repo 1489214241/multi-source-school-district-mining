@@ -1,0 +1,20 @@
+{
+  "changsha/芙蓉区": [
+    "checkpoints/mgeo_paper/bert_config.json",
+    "checkpoints/mgeo_paper/gis_config.json",
+    "data/changsha/source_supervision/天心区.npz",
+    "data/changsha/source_supervision/开福区.npz",
+    "data/changsha/source_supervision/雨花区.npz",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/changsha/芙蓉区/best.pt",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/changsha/芙蓉区/best.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/changsha/芙蓉区/fit_inputs.json.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/changsha/芙蓉区/source_smoke.json.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/changsha/芙蓉区/source_validation.npz",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/changsha/芙蓉区/source_validation.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/changsha/芙蓉区/training.json.tmp"
+  ],
+  "changsha/芙蓉区/infer": [
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/changsha/芙蓉区/predictions.json.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/changsha/芙蓉区/scores.tmp"
+  ]
+}

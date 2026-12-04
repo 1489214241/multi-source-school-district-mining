@@ -1,29 +1,31 @@
-"""Finalized `PACE-Zone` Three-Module Framework (`pace_zone.py`).
+"""Finalized `PACE-Zone` vFinal Three-Module Framework (`pace_zone.py`).
 
 PACE-Zone: Policy-Anchored Competition and Expected-Jaccard Decoding for School-Zone Inference.
 
-Streamlined post-ablation architecture (zero Gold leakage, zero city-specific switches):
+Streamlined vFinal architecture (zero Gold leakage, zero city-specific switches, deterministic `.ubj` checkpoints):
   - Module 01 (Policy-Anchored Compilation):
-      Symbolic policy constraints (`include`, `exclude`, co-zoning closure, `PolicyCNF`) +
-      high-confidence cross-estate `G1` anchor pool (`(1.0, 0.0)` hard pack) + purified road/river
-      corridor & reachability index (`m_reach`).
-  - Module 02 (Candidate Competition & Adaptive Tree Scoring):
-      `comp8` leave-one-out rival dominance operator + synchronized 30% school-censoring 3-seed
-      `XGBoost` experts (`SyncRef`, `SyncRef+Geo`, and sparse `AnchorFree+Geo` gated by `psi_q`)
-      + source-calibrated 2-hop same-block logit diffusion (`enable_block_diffusion=True` by
-      default, auto-selecting `alpha_prop=0.0` on source folds where diffusion is unnecessary).
-      Drops the redundant `Set-TabM` post-fusion branch.
-  - Module 03 (Constrained Expected-Jaccard Set Decoding):
-      `1850 m` sparse-zone far-reference cutoff + set-level neighbor co-occurrence posterior +
-      zero-declaration `AutoRegime` empirical-Bayes cardinality prior + Expected-Jaccard set argmax.
-      Drops the redundant 6-point `G2` soft-pool grid search (calibrating strictly on `G1` `(1.0, 0.0)`,
-      6x faster calibration with higher exact-match accuracy).
+      Symbolic policy constraints (`include`, `exclude`, public co-zoning closure, soft Kleene-CNF
+      consistency potential) + fixed two-tier policy anchor pool (`(1.0, 0.0)` hard channel, no 6-grid
+      search) + clean parenthetical exclusion & road-loop parser (`policy_clause_parser.py`) + purified
+      road/waterway corridor reachability (`m_reach`) and public co-zoning partner support.
+  - Module 02 (Candidate Competition & Candidate-Aware Censoring-Robust Tree Scoring):
+      `comp8` leave-one-out rival dominance operator + 100% synchronized 30% school-censoring 3-seed
+      `XGBoost` experts (`SyncRef`, `SyncRef+Geo`, and `AnchorFree+Geo`, deterministic `nthread=8` `.ubj`)
+      + candidate-aware `(q, s)` anchor-coverage gating (`psi_{q,s} = psi_q * phi_s` projected onto
+      `AnchorFree+Geo`'s sharp candidate distribution, cleanly routing `0`-anchor road-enclosure schools
+      to `AnchorFree+Geo`), with `NoDiff` (`alpha_prop=0.0`, zero graph-diffusion bloat) as the primary formulation.
+  - Module 03 (Constrained Expected-Jaccard Set Decoding & Risk Certificate):
+      `1850 m` sparse-zone far-reference cutoff + set-level neighbor co-occurrence posterior + locked
+      `hard` policy channel + zero-declaration `AutoRegime` empirical-Bayes cardinality prior +
+      Expected-Jaccard set argmax with true Bayes Expected-Jaccard confidence certificate `c_hat_q`.
 """
 from __future__ import annotations
 
 import collections
 import csv
 import gc
+import hashlib
+import json
 import math
 import os
 from pathlib import Path
@@ -32,9 +34,11 @@ import re
 import time
 from typing import Any
 
+for _thr_k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_thr_k, "8")
+
 import numpy as np
 from scipy.sparse import csr_matrix
-from scipy.spatial import cKDTree
 from scipy.spatial.distance import cdist
 import shapely
 import torch
@@ -44,14 +48,23 @@ try:
 except ImportError:  # pragma: no cover
     xgb = None  # type: ignore[assignment]
 
-from .audit_guard import read_json
-from .decoder import calibrate_auto_only_standalone, decode_target_unified
+from .audit_guard import read_json, sha256_file
+from .decoder import _prepare_pace_hard_pack_copy, calibrate_pace_hard_decoder, decode_target_unified
 from .geo_network_zoning import (
     FastPurifiedCorridorIndex,
     _assign_enclosure_ids,
     build_district_geotopo_bundle,
     extract_geotopo14_features,
 )
+from .policy_clause_parser import (
+    canonicalize_zh_numerals,
+    extract_policy_dividers_clean,
+    extract_public_cozoning_pairs,
+    extract_school_roads_dirs_and_polygons,
+    extract_school_subzone_dir_groups,
+    split_positive_and_exclusion_clauses,
+)
+from .policy_road_resolver import load_raw_osm_aliases
 from .set_tabm import (
     DEFAULT_W_NEG_PRIOR,
     DEFAULT_W_POS_PRIOR,
@@ -67,17 +80,17 @@ from .spatial_barrier import (
 )
 from .v13_data import attach_source_val_preds
 
+PACE_XGB_NTHREAD: int = 8
+
 Z_POS_REF_COLS: tuple[int, ...] = (3, 6, 7, 8)
 Z_NEG_ZERO_REF_COL: int = 8
 Z_NEG_INV_PROX_COL: int = 5
 
 TAU0_REACH_GRID: tuple[float, ...] = (0.07, 0.11, 0.16)
 BETA_GEO_GRID: tuple[float, ...] = (0.00, 0.25, 0.50, 0.75)
-ALPHA_PROP_GRID: tuple[float, ...] = (0.00, 0.22, 0.38)
+TAU_S_ANCHOR_GRID: tuple[float, ...] = (0.00, 0.80, 2.00)
+CAND_SOFTMAX_TEMP: float = 0.50
 VOID_REF_CUTOFF_EUC_M: float = 1850.0
-
-EXC_CLAUSE_SPLIT_RE = re.compile(r"[；;。\n]")
-EXC_MARKER_RE = re.compile(r"(不含|不包括|除外|以外|不属)")
 
 GENERIC_STRIP_RE = re.compile(
     r"(?:九年一贯制|高级中学|教育集团|实验学校|外国语学校|中心小学|中心学校|附属小学|附属学校|"
@@ -106,12 +119,6 @@ STOP_GRAMS: frozenset[str] = frozenset({
     "延伸", "伸段", "省市", "市属", "区属",
 })
 
-WATERWAY_SPECIAL_NAMES: frozenset[str] = frozenset({
-    "湘江", "浏阳河", "圭塘河", "捞刀河", "靳江河",
-    "钱塘江", "富春江", "浦阳江", "苕溪", "南苕溪", "中苕溪", "锦溪", "大运河", "京杭运河",
-    "观澜河", "龙岗河", "坪山河", "茅洲河", "大沙河", "布吉河",
-})
-
 GEO_PLACE_PAT = re.compile(
     r"([\u4e00-\u9fa5]{2,6}?)(?:街道办事处|街道|镇|乡|社区|行政村|居委会|村委会|片区|新区|新城|"
     r"大道|东路|西路|南路|北路|中路|支路|公路|路|街|道|巷|冲|湾|岭|坪|塘|湖|溪|河|桥)"
@@ -119,21 +126,22 @@ GEO_PLACE_PAT = re.compile(
 
 
 def _clean_zh(s: str) -> str:
-    return re.sub(r"[^\u4e00-\u9fa5a-zA-Z0-9]", "", str(s or ""))
+    return re.sub(r"[^\u4e00-\u9fa5a-zA-Z0-9]", "", canonicalize_zh_numerals(str(s or "")))
 
 
 def _tokenize_geo_lexical(texts: list[str], dynamic_stops: set[str]) -> set[str]:
     tokens: set[str] = set()
     all_stops = STOP_GRAMS | dynamic_stops
+    ordered_stops = sorted(dynamic_stops, key=lambda x: (-len(x), x))
     for raw in texts:
         if not raw:
             continue
-        parts = re.split(r"[\s\(\)（）【】\[\]“”\"'、，,：:；;。·\-—_→/]+", str(raw))
+        parts = re.split(r"[\s\(\)（）【】\[\]“”\"'、，,：:；;。·\-—_→/]+", canonicalize_zh_numerals(str(raw)))
         for p in parts:
             c = _clean_zh(p)
             if len(c) < 2:
                 continue
-            for d_st in sorted(dynamic_stops, key=len, reverse=True):
+            for d_st in ordered_stops:
                 if len(d_st) >= 2 and c.startswith(d_st) and len(c) > len(d_st) + 1:
                     c = c[len(d_st) :]
             stripped = GENERIC_STRIP_RE.sub("", c)
@@ -154,9 +162,10 @@ def _extract_core_estate_names(raw_names: list[str], dynamic_stops: set[str]) ->
     full_set: set[str] = set()
     core_set: set[str] = set()
     all_stops = STOP_GRAMS | dynamic_stops
+    ordered_stops = sorted(dynamic_stops, key=lambda x: (-len(x), x))
     for nm in raw_names:
         c = _clean_zh(nm)
-        for d_st in sorted(dynamic_stops, key=len, reverse=True):
+        for d_st in ordered_stops:
             if len(d_st) >= 2 and c.startswith(d_st) and len(c) > len(d_st) + 2:
                 c = c[len(d_st) :]
         if len(c) >= 2 and c not in all_stops:
@@ -166,6 +175,84 @@ def _extract_core_estate_names(raw_names: list[str], dynamic_stops: set[str]) ->
             if len(core) >= 2 and core not in all_stops and not core.endswith(("路", "街", "道", "巷")):
                 core_set.add(core)
     return full_set, core_set
+
+
+_NEG_LEFT_PREFIX_RE = re.compile(
+    r"(?:^|[；;，,、。：:\s（(\[【“\"'/—\-]|不含|不包含|不包括|不属|不属于|除去|除|外含)$"
+)
+_NEG_NARROW_PAREN_RE = re.compile(
+    r"^[（(]\s*(?:单号|双号|\d+[—\-~至]\d+|\d+(?:期|区|栋|幢|号|单元|组)|"
+    r"[A-Za-z0-9]+(?:期|区|栋|幢|座)|[一二三四五六七八九十零]+(?:期|区|栋|幢|号|单元|组)|"
+    r"部分|局部|商铺|商业|公寓|写字楼|办公|宿舍)"
+)
+_NEG_RIGHT_REJECT_RE = re.compile(
+    r"^(?:路|街|道|巷|弄|大道|东路|西路|南路|北路|中路|支路|公路|桥|河|江|港|冲|湾|岭|坪|塘|湖|溪|"
+    r"以[东西南北]|之[东西南北]|[东西南北][侧面边段头]|围合|合围|围成|片区|范围|区域|地段|"
+    r"社区|行政村|自然村|村|居委|村委|街道|校区|小学|学校|中学|幼儿园|学院|大学|"
+    r"宿舍|家属|大院|机关|公司|集团|工厂|粮店|医院|办公|商铺|市场|"
+    r"单号|双号|\d|[A-Za-z]|[一二三四五六七八九十零]+(?:期|区|栋|幢|号|单元|组))"
+)
+_NEG_SAFE_TAIL_RE = re.compile(
+    r"^(?:外|除外|以外|不在此列|不属|不属于|不在|适龄|户籍|居民|住户|住宅小区|商品房|住宅|小区)"
+    r"(?![\u4e00-\u9fa5A-Za-z0-9])"
+)
+
+
+def _extract_neg_candidate_names(raw_names: list[str], dynamic_stops: set[str]) -> list[str]:
+    """Extract unstripped estate surface names (`len >= 3`) for negative-exclusion matching.
+
+    Never strips phase/zone/building/odd-even/entity suffixes (`一期/四期/东区/西区/单号/花园/宿舍`)
+    so sub-phase or road-stem exclusions never cause collateral false kills on sibling phases.
+    """
+    cands: set[str] = set()
+    all_stops = STOP_GRAMS | dynamic_stops
+    ordered_stops = sorted(dynamic_stops, key=lambda x: (-len(x), x))
+    for nm in raw_names:
+        c = _clean_zh(nm)
+        for d_st in ordered_stops:
+            if len(d_st) >= 2 and c.startswith(d_st) and len(c) - len(d_st) >= 3:
+                c = c[len(d_st) :]
+        if (
+            len(c) >= 3
+            and c not in all_stops
+            and not c.isdigit()
+            and not c.endswith(("路", "街", "道", "巷", "弄", "社区", "街道", "村"))
+        ):
+            cands.add(c)
+    return sorted(cands, key=lambda x: (-len(x), x))
+
+
+def _match_negative_exclusion_safe(neg_raw: str, neg_cands: list[str]) -> bool:
+    """Return True iff `neg_raw` genuinely excludes the whole query estate rather than a road,
+    direction, sub-phase, odd/even range, or institutional sub-compound sharing a short stem.
+    """
+    if not neg_raw or not neg_cands:
+        return False
+    neg_norm = re.sub(r"[·\s]+", "", canonicalize_zh_numerals(neg_raw))
+    if not neg_norm:
+        return False
+    for cand in neg_cands:
+        start_pos = 0
+        while True:
+            idx = neg_norm.find(cand, start_pos)
+            if idx < 0:
+                break
+            start_pos = idx + 1
+            left_ctx = neg_norm[max(0, idx - 4) : idx]
+            if idx > 0 and not _NEG_LEFT_PREFIX_RE.search(left_ctx):
+                continue
+            tail = neg_norm[idx + len(cand) :]
+            if not tail:
+                return True
+            if _NEG_NARROW_PAREN_RE.search(tail):
+                continue
+            if _NEG_RIGHT_REJECT_RE.search(tail):
+                continue
+            if not re.match(r"^[\u4e00-\u9fa5A-Za-z0-9]", tail):
+                return True
+            if _NEG_SAFE_TAIL_RE.search(tail):
+                return True
+    return False
 
 
 def load_public_catalogs(repo_root: Path) -> dict[str, Any]:
@@ -187,80 +274,21 @@ def load_public_catalogs(repo_root: Path) -> dict[str, Any]:
     return {"schools_csv": schools_csv, "sites_csv": sites_csv, "policy_csv": policy_csv}
 
 
-def extract_policy_dividers_enhanced(policy_texts: list[str], osm_names: set[str]) -> dict[str, int]:
-    clean_candidates = [
-        nm for nm in sorted(osm_names)
-        if len(nm) >= 2 and (nm.endswith(VALID_DIVIDER_SUFFIX) or nm in WATERWAY_SPECIAL_NAMES)
-    ]
-    if not clean_candidates or not policy_texts:
-        return {}
-
-    counts: dict[str, int] = {}
-    not_prev_zh = r"(?<![\u4e00-\u9fa5])"
-    not_entity_sfx = r"(?!(?:小学|学校|中学|社区|村|花园|小区|新村|大厦|公寓|宿舍|\d+号|\d+栋))"
-
-    for nm in clean_candidates:
-        sub_texts = [txt for txt in policy_texts if nm in txt]
-        if not sub_texts:
-            continue
-        esc = re.escape(nm)
-        opt_ext = r"(?:延伸段|延长线|[东西南北]段|一段|二段|三段)?(?:\([^）\)]*\)|（[^）\)]*）)?"
-        pat_after = re.compile(
-            not_prev_zh + esc + opt_ext
-            + r"\s*(?:以[东西南北内]|之[东西南北内]|[东西南北]侧|[东西南北]面|[东西南北]边|为界|一线|合围|围合|范围内|[→—－~～])"
-        )
-        pat_before = re.compile(
-            r"(?:[东西南北][至起抵临达止]|以|沿|[→—－~～])[:：\s]*(?:[^；;。\n]{0,24}?)"
-            + not_prev_zh + esc + not_entity_sfx
-        )
-        c = sum(1 for txt in sub_texts if pat_after.search(txt) or pat_before.search(txt))
-        if c > 0:
-            counts[nm] = int(c)
-    return counts
+def extract_policy_dividers_enhanced(
+    policy_texts: list[str],
+    osm_names: set[str],
+    alias_to_main: dict[str, set[str]] | None = None,
+) -> dict[str, int]:
+    """Clean zero-hardcoding policy divider extraction (delegates to `extract_policy_dividers_clean`)."""
+    return extract_policy_dividers_clean(policy_texts, osm_names, alias_to_main=alias_to_main)
 
 
 def _extract_school_cited_roads_and_dirs(
     pos_text: str, named_geoms: dict[str, shapely.Geometry]
 ) -> tuple[list[str], list[tuple[str, int, int]]]:
-    if not pos_text or not named_geoms:
-        return [], []
-    present = [nm for nm in named_geoms if nm in pos_text]
-    if not present:
-        return [], []
-
-    not_prev_zh = r"(?<![\u4e00-\u9fa5])"
-    not_entity_sfx = r"(?!(?:小学|学校|中学|社区|村|花园|小区|新村|大厦|公寓|宿舍|\d+号|\d+栋))"
-    opt_ext = r"(?:延伸段|延长线|[东西南北]段|一段|二段|三段)?(?:\([^）\)]*\)|（[^）\)]*）)?"
-
-    cited: set[str] = set()
-    dir_rules: list[tuple[str, int, int]] = []
-    seen_dir: set[tuple[str, int, int]] = set()
-
-    for nm in present:
-        esc = re.escape(nm)
-        p_bnd1 = re.compile(
-            not_prev_zh + esc + opt_ext + r"\s*(?:以[东西南北内]|[东西南北]侧|[东西南北]面|[东西南北]边|为界|一线|合围|围合|范围|[→—－~～、])"
-        )
-        p_bnd2 = re.compile(
-            r"(?:[东西南北][至起抵临达止]|[→—－~～])[:：\s]*[^；;。，,\n]{0,18}?" + not_prev_zh + esc + not_entity_sfx
-        )
-        if p_bnd1.search(pos_text) or p_bnd2.search(pos_text):
-            cited.add(nm)
-
-        for d_ch, axis, sign in (("东", 0, -1), ("西", 0, 1), ("南", 1, 1), ("北", 1, -1)):
-            pat_to = re.compile(rf"{d_ch}[至起抵临达止][:：\s]*[^；;。，,→—\n]{{0,18}}?{not_prev_zh}{esc}{not_entity_sfx}")
-            if pat_to.search(pos_text) and (nm, axis, sign) not in seen_dir:
-                seen_dir.add((nm, axis, sign))
-                dir_rules.append((nm, axis, sign))
-                cited.add(nm)
-        for d_ch, axis, sign in (("东", 0, 1), ("西", 0, -1), ("南", 1, -1), ("北", 1, 1)):
-            pat_side = re.compile(rf"{not_prev_zh}{esc}{opt_ext}(?:以{d_ch}|{d_ch}侧|{d_ch}面|{d_ch}边|之{d_ch})")
-            if pat_side.search(pos_text) and (nm, axis, sign) not in seen_dir:
-                seen_dir.add((nm, axis, sign))
-                dir_rules.append((nm, axis, sign))
-                cited.add(nm)
-
-    return sorted(cited), dir_rules
+    """Clean colon-tolerant school boundary road & directional parser wrapper."""
+    cited, dir_rules, _ = extract_school_roads_dirs_and_polygons(pos_text, named_geoms)
+    return cited, dir_rules
 
 
 @torch.no_grad()
@@ -286,15 +314,28 @@ def _detect_hself_reference_columns_algebraic(
         unk_q = np.ones(nq, dtype=bool)
 
     extra_cols: set[int] = set()
+    af_only_cols: set[int] = set()
     for c in range(dh - 1):
         if c in h_zero:
             continue
         col = hs[:, :, c]
         if float(np.std(col)) < 1e-6:
             continue
-        if float(np.max(np.abs(col - pk_g1["ok_votes"]))) < 1e-4 or float(np.max(np.abs(col - pk_soft["ok_votes"]))) < 1e-4:
+        if (
+            float(np.max(np.abs(col - pk_g1["ok_votes"]))) < 1e-4
+            or float(np.max(np.abs(col - pk_soft["ok_votes"]))) < 1e-4
+            or float(np.max(np.abs(col - pk_g1["part_prob"]))) < 1e-4
+            or float(np.max(np.abs(col - pk_soft["part_prob"]))) < 1e-4
+        ):
             extra_cols.add(c)
             continue
+        for af_key in ("unb_pos", "same_comm_vote"):
+            for ref_pk in (pk_g1, pk_soft):
+                if af_key in ref_pk:
+                    ref_arr = np.asarray(ref_pk[af_key], dtype=np.float32)
+                    if ref_arr.shape == col.shape and float(np.max(np.abs(col - ref_arr))) < 1e-4:
+                        af_only_cols.add(c)
+                        break
         if float(np.max(np.abs(col - ag_np[:, :, 2]))) < 1e-4:
             extra_cols.add(c)
             continue
@@ -342,11 +383,13 @@ def _detect_hself_reference_columns_algebraic(
         if is_part or is_comm or q_std_max < 1e-4 or is_binary:
             nonspatial_cols.add(c)
 
+    af_only_clean = sorted(af_only_cols - set(censor_std_cols) - set(rel_ok_cols))
     return {
         "censor_std_cols": censor_std_cols,
         "censor_std_baselines": censor_std_baselines,
         "nonspatial_cols": sorted(nonspatial_cols),
         "part_cols": sorted(part_cols),
+        "af_only_cols": af_only_clean,
         "rel_ok_cols": rel_ok_cols,
     }
 
@@ -430,12 +473,25 @@ def extract_sync_ref_competitive_features(
     ref_col_meta: dict[str, Any],
     device: torch.device,
     *,
+    drop_mask_s: np.ndarray | None = None,
     censor_rng: np.random.Generator | None = None,
     censor_prob: float = 0.30,
 ) -> tuple[np.ndarray, np.ndarray]:
+    """Extract synchronized reference + `comp8` features using a single district-level `drop_mask_s`."""
     w_pos_t = torch.tensor(DEFAULT_W_POS_PRIOR, dtype=torch.float32, device=device)
     w_neg_t = torch.tensor(DEFAULT_W_NEG_PRIOR, dtype=torch.float32, device=device)
     s_len = int(task["ax"].shape[1])
+
+    eff_drop = drop_mask_s
+    if eff_drop is None and censor_rng is not None:
+        eff_drop = censor_rng.random(s_len) < censor_prob
+
+    drop_s_t: torch.Tensor | None = None
+    if eff_drop is not None:
+        drop_arr = np.asarray(eff_drop, dtype=bool)
+        assert drop_arr.shape == (s_len,), f"Expected drop_mask_s shape {(s_len,)}, got {drop_arr.shape}"
+        if drop_arr.any():
+            drop_s_t = torch.as_tensor(drop_arr, dtype=torch.bool, device=device)
 
     x_parts, at_parts = [], []
     for lo in range(0, task["n"], 256):
@@ -452,12 +508,8 @@ def extract_sync_ref_competitive_features(
             "z_neg": task["z_neg"][ix],
             "ood_flags": task["ood_flags"][ix],
         }
-        drop_s_t: torch.Tensor | None = None
-        if censor_rng is not None:
-            drop_np = censor_rng.random(s_len) < censor_prob
-            if drop_np.any():
-                drop_s_t = torch.as_tensor(drop_np, dtype=torch.bool, device=device)
-                b["valid"] = b["valid"].masked_fill(drop_s_t[task["ref_sch"]][None, :], False)
+        if drop_s_t is not None:
+            b["valid"] = b["valid"].masked_fill(drop_s_t[task["ref_sch"]][None, :], False)
 
         ag_orig, at_orig = extract_agg7_and_attn_torch(b, log_count_for_neural=True)
         hs_s, zp_s, zn_s = apply_synchronized_censoring_torch(
@@ -561,120 +613,88 @@ def compute_psi_from_reach(m_reach: np.ndarray, tau0: float) -> np.ndarray:
     return 1.0 - np.exp(-np.power(ratio, 1.35))
 
 
-def build_stepping_stone_graph(
-    xy: np.ndarray,
-    groups: np.ndarray,
-    p_idx: FastPurifiedCorridorIndex,
-    cpol_q: np.ndarray,
-    cmacro_q: np.ndarray,
-    cmeso_q: np.ndarray,
-    max_r: float = 900.0,
-) -> csr_matrix:
-    nq = len(xy)
-    if nq < 2:
-        return csr_matrix((nq, nq), dtype=np.float32)
-    tree = cKDTree(xy)
-    pairs = tree.query_pairs(r=max_r, output_type="ndarray")
-    if len(pairs) == 0:
-        return csr_matrix((nq, nq), dtype=np.float32)
-    i_arr, j_arr = pairs[:, 0], pairs[:, 1]
-    diff_grp = groups[i_arr] != groups[j_arr]
-    i_arr, j_arr = i_arr[diff_grp], j_arr[diff_grp]
-    if len(i_arr) == 0:
-        return csr_matrix((nq, nq), dtype=np.float32)
-
-    d_euc = np.linalg.norm(xy[i_arr] - xy[j_arr], axis=1).astype(np.float64)
-    pen = p_idx.penalty(xy[i_arr], xy[j_arr]).astype(np.float64)
-    same_pol = np.where(cpol_q[i_arr] == cpol_q[j_arr], 1.0, 0.06)
-    same_mac = np.where(cmacro_q[i_arr] == cmacro_q[j_arr], 1.0, 0.22)
-    same_mes = np.where(cmeso_q[i_arr] == cmeso_q[j_arr], 1.0, 0.55)
-
-    w = np.exp(-d_euc / 320.0) * np.exp(-pen / 135.0) * same_pol * same_mac * same_mes
-    keep = w > 1e-3
-    if not np.any(keep):
-        return csr_matrix((nq, nq), dtype=np.float32)
-
-    ik, jk, wk = i_arr[keep], j_arr[keep], w[keep].astype(np.float32)
-    mat = csr_matrix((np.r_[wk, wk], (np.r_[ik, jk], np.r_[jk, ik])), shape=(nq, nq), dtype=np.float32)
-    indptr = mat.indptr
-    indices = mat.indices.copy()
-    data = mat.data.copy()
-    for r in range(nq):
-        s, e = indptr[r], indptr[r + 1]
-        if e - s > 12:
-            sub = data[s:e]
-            drop_idx = np.argsort(-sub, kind="stable")[12:]
-            data[s + drop_idx] = 0.0
-    mat = csr_matrix((data, indices, indptr), shape=(nq, nq), dtype=np.float32)
-    mat.eliminate_zeros()
-    return mat
+def _softmax_over_elig(lg: np.ndarray, elig: np.ndarray, temp: float = CAND_SOFTMAX_TEMP) -> np.ndarray:
+    z = np.where(elig, lg.astype(np.float64) / max(float(temp), 1e-3), -1e9)
+    mx = np.max(z, axis=1, keepdims=True)
+    ex = np.where(elig, np.exp(np.clip(z - mx, -40.0, 0.0)), 0.0)
+    return ex / np.maximum(ex.sum(axis=1, keepdims=True), 1e-12)
 
 
-def diffuse_same_block_logits(
-    full_logits: np.ndarray,
-    u_pack: dict[str, Any],
+def compute_candidate_aware_psi(
+    m_reach: np.ndarray,
+    tau0: float,
+    lg_af: np.ndarray,
     elig_s: np.ndarray,
-    w_graph: csr_matrix,
-    psi_all: np.ndarray,
-    alpha_prop: float,
+    n_anc_eff: np.ndarray,
+    tau_s: float,
     *,
-    sender_discount_mask: np.ndarray | None = None,
+    same_admin: np.ndarray | None = None,
+    temp: float = CAND_SOFTMAX_TEMP,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute candidate-aware `(q, s)` anchor-coverage gate `psi_{q,s} = psi_q * phi_s`
+    and its scale-consistent candidate-posterior projection `psi_cand_q`.
+
+    When `tau_s <= 0.0`, `phi_s == 1.0` everywhere, recovering exact query-only `psi_q`.
+    When `tau_s > 0.0`, in-district `0`-anchor road-enclosure candidate schools (`n_anc_eff[s] == 0`)
+    have `phi_s[s] = 0.0`, smoothly routing queries whose top spatial-policy candidate lacks public
+    estate anchors to `AnchorFree+Geo` without cross-branch logit scale distortion.
+    """
+    psi_q = compute_psi_from_reach(m_reach, tau0)
+    nq, ns = int(lg_af.shape[0]), int(lg_af.shape[1])
+    if float(tau_s) <= 1e-6:
+        psi_qs = np.broadcast_to(psi_q[:, None], (nq, ns)).copy()
+        return psi_q, psi_qs
+
+    raw_phi_s = (1.0 - np.exp(-np.maximum(np.asarray(n_anc_eff, dtype=np.float64), 0.0) / float(tau_s)))[None, :]
+    if same_admin is not None:
+        in_dist = np.asarray(same_admin, dtype=np.float32) > 0.5
+        phi_qs = np.where(in_dist, raw_phi_s, 1.0)
+        elig_in = elig_s & in_dist
+        eff_elig = np.where(elig_in.any(axis=1, keepdims=True), elig_in, elig_s)
+    else:
+        phi_qs = np.broadcast_to(raw_phi_s, (nq, ns))
+        eff_elig = elig_s
+
+    psi_qs = psi_q[:, None] * phi_qs
+    w_af = _softmax_over_elig(lg_af, eff_elig, temp=temp)
+    psi_cand_q = np.clip((w_af * psi_qs).sum(axis=1), 0.0, 1.0)
+    return psi_cand_q, psi_qs
+
+
+def _compute_effective_school_anchor_counts(
+    pk_g1: dict[str, Any],
+    pk_anchor: dict[str, Any],
+    pk_soft: dict[str, Any],
+    neural_d: dict[str, Any],
 ) -> np.ndarray:
-    if alpha_prop <= 1e-6 or w_graph.nnz == 0:
-        return full_logits.astype(np.float32)
+    """Compute public anchor support count per school `s` actually observable by `SyncRef` (`0` Gold access)."""
+    r_len = int(neural_d["px"].shape[1])
+    n_anc_mem = (
+        np.asarray(neural_d["mem"][:r_len], dtype=np.float64).sum(axis=0)
+        if r_len > 0
+        else np.asarray(pk_g1["unit_mat"], dtype=np.float64).sum(axis=0)
+    )
+    n_anc_tier = np.asarray(pk_anchor["unit_mat"], dtype=np.float64).sum(axis=0)
+    hs_core = np.asarray(neural_d["h_self"][:, :, :-1], dtype=np.float32)
+    if hs_core.shape[-1] > 0:
+        for ref_pk in (pk_soft, pk_anchor):
+            ok_v = np.asarray(ref_pk["ok_votes"], dtype=np.float32)
+            if float(np.max(ok_v)) > 1e-4:
+                min_col_diff = float(np.min(np.max(np.abs(hs_core - ok_v[:, :, None]), axis=(0, 1))))
+                if min_col_diff < 1e-3:
+                    has_tier_vote = np.max(ok_v, axis=0) > 1e-4
+                    return np.where(has_tier_vote, np.maximum(n_anc_mem, n_anc_tier), n_anc_mem).astype(np.float32)
+    return np.maximum(n_anc_mem, np.asarray(pk_g1["unit_mat"], dtype=np.float64).sum(axis=0)).astype(np.float32)
 
-    nq, ns = full_logits.shape
-    lg_cur = np.clip(full_logits.astype(np.float64), -25.0, 25.0)
-    p_cur = 1.0 / (1.0 + np.exp(-lg_cur))
 
-    by_s = {str(s): i for i, s in enumerate(u_pack["school_ids"])}
-    rk_mask = np.zeros(nq, dtype=bool)
-    for q, rr in enumerate(u_pack["rule_records"]):
-        if rr["rule_known"] and rr["rule_school_ids"]:
-            ks = [by_s[str(s)] for s in rr["rule_school_ids"] if str(s) in by_s]
-            if ks:
-                rk_mask[q] = True
-                p_cur[q, :] = 1e-4
-                p_cur[q, ks] = 1.0 - 1e-4
-
-    blk = np.asarray(u_pack["blk_neg"], dtype=np.float64)
-    pol_mat = np.asarray(u_pack["pol_mat"], dtype=np.float64)
-    soft_neg = pol_mat[:, :, 3] if pol_mat.shape[-1] > 3 else np.zeros_like(blk)
-    hard_allow = elig_s & (blk < 0.75) & (soft_neg < 0.75)
-    too_few = hard_allow.sum(axis=1, keepdims=True) < 1
-    hard_allow = np.where(too_few, elig_s, hard_allow)
-    psi_c = np.clip(psi_all.astype(np.float64), 0.0, 1.0)
-
-    for _ in range(2):
-        p_masked = np.where(hard_allow, p_cur, -1.0)
-        if ns >= 2:
-            ord2 = np.argsort(-p_masked, axis=1, kind="stable")[:, :2]
-            p1 = np.maximum(np.take_along_axis(p_masked, ord2[:, 0:1], axis=1)[:, 0], 0.0)
-            p2 = np.maximum(np.take_along_axis(p_masked, ord2[:, 1:2], axis=1)[:, 0], 0.0)
-            margin = np.clip(p1 - p2, 0.0, 1.0)
-        else:
-            margin = np.ones(nq, dtype=np.float64)
-
-        conf_u = np.where(rk_mask, 1.0, np.clip(0.35 * psi_c + 0.65 * margin, 0.05, 0.98))
-        if sender_discount_mask is not None:
-            conf_u = np.where(sender_discount_mask & (~rk_mask), 0.65 * conf_u, conf_u)
-
-        receptivity_q = np.where(rk_mask, 0.0, float(alpha_prop) * (1.0 - 0.72 * psi_c) * (1.0 - 0.45 * margin))
-        weighted_sender = (conf_u[:, None] * np.where(hard_allow, p_cur, 0.0)).astype(np.float32)
-        num = (w_graph @ weighted_sender).astype(np.float64)
-        den = np.asarray(w_graph @ conf_u.astype(np.float32), dtype=np.float64)[:, None]
-
-        has_nbr = den > 0.08
-        nbr_p = np.where(has_nbr, num / np.maximum(den, 1e-6), p_cur)
-        sup_gate = np.clip(den / (den + 0.35), 0.0, 1.0)
-        eff_lam = receptivity_q[:, None] * sup_gate
-        p_next = (1.0 - eff_lam) * p_cur + eff_lam * nbr_p
-        p_cur = np.where(hard_allow, np.clip(p_next, 1e-4, 1.0 - 1e-4), np.minimum(p_cur, 1e-4))
-
-    p_out = np.clip(p_cur, 1e-5, 1.0 - 1e-5)
-    lg_diffused = np.log(p_out / (1.0 - p_out))
-    changed = (~rk_mask)[:, None] & hard_allow
-    return np.where(changed, lg_diffused, lg_cur).astype(np.float32)
+def attach_public_cozone_to_packs(
+    packs_map: dict[str, dict[str, Any]],
+    bundles_by_d: dict[str, dict[str, Any]],
+) -> None:
+    """Attach extracted public co-zoning school pairs (`_public_cozone_pairs`) onto district packs."""
+    for d, bnd in bundles_by_d.items():
+        if d in packs_map and "cozone_pairs" in bnd:
+            packs_map[d]["_public_cozone_pairs"] = set(tuple(p) for p in bnd["cozone_pairs"])
 
 
 def compile_pace_city_bundles(
@@ -686,6 +706,7 @@ def compile_pace_city_bundles(
     device: torch.device,
     *,
     g2_anchor_packs: dict[str, dict[str, Any]] | None = None,
+    hard_anchor_packs: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, dict[str, Any]]:
     city_key = str(view_cfg["city_key"])
     city_zh = str(view_cfg["city_name_zh"])
@@ -693,8 +714,13 @@ def compile_pace_city_bundles(
     raw_city_dir = repo_root / "data" / city_key / "raw"
 
     with open(raw_city_dir / "map" / "osm_lines.pkl", "rb") as f:
-        ways_all = pickle.load(f)
+        raw_ways_all = pickle.load(f)
+    ways_all = [
+        ({**w, "tunnel": False} if (bool(w.get("tunnel", False)) and str(w.get("cls", "")) == "river") else w)
+        for w in raw_ways_all
+    ]
     city_wtree = shapely.STRtree([shapely.LineString(w["xy"]) for w in ways_all])
+    alias_to_main = load_raw_osm_aliases(raw_city_dir / "map" / "roads_osm.json")
 
     raw_schools_by_id: dict[str, dict[str, Any]] = {}
     for d in districts:
@@ -748,7 +774,7 @@ def compile_pace_city_bundles(
         ways = [ways_all[int(i)] for i in hit_w]
 
         osm_names = {str(w.get("name") or "").strip() for w in ways if w.get("name")}
-        div_counts = extract_policy_dividers_enhanced(pol_texts, osm_names)
+        div_counts = extract_policy_dividers_clean(pol_texts, osm_names, alias_to_main=alias_to_main)
         p_idx = FastPurifiedCorridorIndex(ways, div_counts)
 
         anchors = np.vstack([refs_xy, camp_xy[valid_c]]) if (nr + nc) > 0 else np.zeros((0, 2), dtype=np.float64)
@@ -760,8 +786,6 @@ def compile_pace_city_bundles(
         cmeso_q, cmeso_c = cmeso[:nq], cmeso[nq + nr :]
         cmacro_q, cmacro_c = cmacro[:nq], cmacro[nq + nr :]
         cpol_q, cpol_c = cpol[:nq], cpol[nq + nr :]
-
-        w_step_graph = build_stepping_stone_graph(xy, q_grp, p_idx, cpol_q, cmacro_q, cmeso_q, max_r=900.0)
 
         if nr > 0:
             elig_qr = (q_grp[:, None] != unit_grp[None, :]) & (unit_mat.sum(axis=1)[None, :] > 0.5)
@@ -785,6 +809,7 @@ def compile_pace_city_bundles(
             m_reach_g1 = np.zeros(nq, dtype=np.float64)
 
         pk_soft = g2_anchor_packs[d] if (g2_anchor_packs is not None and d in g2_anchor_packs) else pk
+        pk_hard_anc = hard_anchor_packs[d] if (hard_anchor_packs is not None and d in hard_anchor_packs) else pk_soft
         comm_vec = np.maximum(
             np.asarray(pk.get("has_same_comm_ref", np.zeros(nq)), dtype=np.float64),
             np.asarray(pk_soft.get("has_same_comm_ref", np.zeros(nq)), dtype=np.float64),
@@ -813,6 +838,13 @@ def compile_pace_city_bundles(
                         0.0,
                     ).sum(axis=1)
         m_reach_full = (m_reach_g1 + m_extra).astype(np.float32)
+
+        q_admin = np.array(
+            [str(sites_csv[(d, sid)]["administrative_district"]) if (d, sid) in sites_csv else d for sid in site_ids],
+            dtype=object,
+        )
+        s_admin = np.array([str(schools_csv[sid]["district"]) if sid in schools_csv else d for sid in school_ids], dtype=object)
+        same_admin = (q_admin[:, None] == s_admin[None, :]).astype(np.float32)
 
         not_forb = nd["h_self"][:, :, -1] > 0.05
         not_carved = nd["ood_flags"][:, :, 3] < 0.85
@@ -901,20 +933,13 @@ def compile_pace_city_bundles(
         riv_det = np.where(s_ar == ord_det[:, 0:1], d1, d0)
         detour_adv = np.where(eff_elig_c & (riv_det < 5e6), np.tanh((riv_det - det_el) / 350.0), 0.0)
 
-        q_admin = np.array(
-            [str(sites_csv[(d, sid)]["administrative_district"]) if (d, sid) in sites_csv else d for sid in site_ids],
-            dtype=object,
-        )
-        s_admin = np.array([str(schools_csv[sid]["district"]) if sid in schools_csv else d for sid in school_ids], dtype=object)
-        same_admin = (q_admin[:, None] == s_admin[None, :]).astype(np.float32)
-
         by_rname: dict[str, list[shapely.Geometry]] = collections.defaultdict(list)
         for w in ways:
             if bool(w.get("tunnel", False)):
                 continue
             nm = str(w.get("name") or "").strip()
             g = shapely.LineString(w["xy"])
-            if len(nm) >= 2 and (nm.endswith(VALID_DIVIDER_SUFFIX) or nm in WATERWAY_SPECIAL_NAMES):
+            if len(nm) >= 2 and nm.endswith(VALID_DIVIDER_SUFFIX) and nm not in {"街道", "道路", "路线"}:
                 by_rname[nm].append(g)
 
         named_geoms: dict[str, shapely.Geometry] = {
@@ -943,32 +968,47 @@ def compile_pace_city_bundles(
         s_pos_raw: list[str] = []
         s_neg_raw: list[str] = []
         s_cited_roads: list[list[str]] = []
-        s_dir_rules: list[list[tuple[str, int, int]]] = []
+        s_dir_groups: list[list[list[tuple[str, int, int]]]] = []
+        s_polygons: list[list[shapely.Polygon]] = []
         all_needed_rnames: set[str] = set()
 
         for si, sid in enumerate(school_ids):
             p_rows = policy_csv.get(sid, [])
             pos_parts, exc_parts = [], []
             for pr in p_rows:
-                txt = str(pr.get("text") or "")
-                for seg in EXC_CLAUSE_SPLIT_RE.split(txt):
-                    if not seg.strip():
-                        continue
-                    m_ex = EXC_MARKER_RE.search(seg)
-                    if m_ex:
-                        pos_parts.append(seg[: m_ex.start()])
-                        exc_parts.append(seg[max(0, m_ex.start() - 12) :])
-                    else:
-                        pos_parts.append(seg)
+                txt = canonicalize_zh_numerals(str(pr.get("text") or ""))
+                p_sub, n_sub = split_positive_and_exclusion_clauses(txt)
+                if p_sub:
+                    pos_parts.append(p_sub)
+                if n_sub:
+                    exc_parts.append(n_sub)
             pos_str = "；".join(pos_parts)
             neg_str = "；".join(exc_parts)
             s_pos_raw.append(pos_str)
             s_neg_raw.append(neg_str)
-            cited_r, dir_r = _extract_school_cited_roads_and_dirs(pos_str, named_geoms)
+            in_dist_si = bool(s_admin[si] == d)
+            cited_r, _, polys_r = extract_school_roads_dirs_and_polygons(
+                pos_str,
+                named_geoms,
+                ways=ways if in_dist_si else None,
+                campus_xy=camp_xy[si] if (in_dist_si and valid_c[si]) else None,
+                valid_campus=bool(in_dist_si and valid_c[si]),
+                alias_to_main=alias_to_main,
+            )
+            dir_grps = extract_school_subzone_dir_groups(
+                pos_parts,
+                named_geoms,
+                ways=ways if in_dist_si else None,
+                campus_xy=camp_xy[si] if (in_dist_si and valid_c[si]) else None,
+                valid_campus=bool(in_dist_si and valid_c[si]),
+                alias_to_main=alias_to_main,
+            )
             s_cited_roads.append(cited_r)
-            s_dir_rules.append(dir_r)
-            for nm, _, _ in dir_r:
-                all_needed_rnames.add(nm)
+            s_dir_groups.append(dir_grps)
+            s_polygons.append(polys_r)
+            for grp_r in dir_grps:
+                for nm, _, _ in grp_r:
+                    all_needed_rnames.add(nm)
 
         road_delta_cache: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
         for nm in sorted(all_needed_rnames):
@@ -989,7 +1029,10 @@ def compile_pace_city_bundles(
             cited_r = s_cited_roads[si]
             if cited_r and valid_c[si]:
                 u_pt = shapely.Point(camp_xy[si])
-                active_bnds = [named_geoms[nm] for nm in cited_r if shapely.distance(u_pt, named_geoms[nm]) > 32.0]
+                active_bnds = [
+                    named_geoms[nm] for nm in cited_r
+                    if nm in named_geoms and shapely.distance(u_pt, named_geoms[nm]) > 32.0
+                ]
                 if active_bnds:
                     near_q = np.flatnonzero((d_euc_qs[:, si] > 1.0) & (d_euc_qs[:, si] <= 5500.0))
                     own_bnd_uncrossed[:, si] = 0.15
@@ -1006,50 +1049,68 @@ def compile_pace_city_bundles(
                             n_cr = np.bincount(sh, minlength=len(near_q)).astype(np.float64)
                         own_bnd_uncrossed[near_q, si] = np.exp(-1.15 * n_cr).astype(np.float32)
 
-            if len(cited_r) >= 3:
-                loop_lines = [named_geoms[nm] for nm in cited_r]
-                snapped = shapely.boundary(shapely.unary_union([shapely.buffer(g, 18.0) for g in loop_lines]))
-                cand_polys = [
-                    p for p in shapely.get_parts(shapely.polygonize([snapped]))
-                    if 1.5e4 <= float(shapely.area(p)) <= 4.0e7
-                ]
-                if cand_polys:
-                    target_poly = None
-                    if valid_c[si]:
-                        u_pt = shapely.Point(camp_xy[si])
-                        containing = [p for p in cand_polys if shapely.contains(p, u_pt)]
-                        if containing:
-                            target_poly = min(containing, key=lambda p: float(shapely.area(p)))
-                        else:
-                            near_p = min(cand_polys, key=lambda p: float(shapely.distance(p, u_pt)))
-                            if float(shapely.distance(near_p, u_pt)) <= 450.0:
-                                target_poly = near_p
-                    elif len(cand_polys) == 1:
-                        target_poly = cand_polys[0]
-                    if target_poly is not None:
-                        inside = shapely.contains(shapely.buffer(target_poly, 25.0), pts_geom)
-                        in_cited_loop[:, si] = np.where(inside, 1.0, -0.4).astype(np.float32)
+            polys_si = s_polygons[si]
+            if polys_si:
+                u_poly = shapely.unary_union(polys_si) if len(polys_si) > 1 else polys_si[0]
+                inside = shapely.contains(shapely.buffer(u_poly, 25.0), pts_geom)
+                in_cited_loop[:, si] = np.where(inside, 1.0, -0.4).astype(np.float32)
 
-            drules = s_dir_rules[si]
-            if drules:
-                nr_d = len(drules)
-                margins = np.zeros((nq, nr_d), dtype=np.float64)
-                weights = np.zeros((nq, nr_d), dtype=np.float64)
-                for ri_d, (nm, axis, sign) in enumerate(drules):
-                    dx, dy, dist_r = road_delta_cache[nm]
-                    delta = dx if axis == 0 else dy
-                    margins[:, ri_d] = sign * delta
-                    weights[:, ri_d] = np.exp(-dist_r / 900.0) + 0.05
-                sat = (margins >= -25.0).astype(np.float64)
-                dir_local_sat[:, si] = (np.sum(weights * sat, axis=1) / np.sum(weights, axis=1)).astype(np.float32)
-                active_local = weights >= np.exp(-1800.0 / 900.0)
-                any_loc = active_local.any(axis=1)
-                all_ok = np.all(np.where(active_local, margins >= -25.0, True), axis=1)
-                dir_all_sat[:, si] = np.where(any_loc, np.where(all_ok, 1.0, -0.8), 0.0).astype(np.float32)
-                w_norm = weights / np.sum(weights, axis=1, keepdims=True)
-                soft_min = np.min(np.where(active_local, margins, 250.0), axis=1)
-                soft_min = np.where(any_loc, soft_min, np.sum(w_norm * margins, axis=1))
-                dir_min_margin[:, si] = np.tanh(soft_min / 200.0).astype(np.float32)
+            dgroups = s_dir_groups[si]
+            if dgroups:
+                loc_sat_list: list[np.ndarray] = []
+                any_loc_list: list[np.ndarray] = []
+                all_sat_list: list[np.ndarray] = []
+                min_m_list: list[np.ndarray] = []
+                for drules in dgroups:
+                    nr_d = len(drules)
+                    margins = np.zeros((nq, nr_d), dtype=np.float64)
+                    weights = np.zeros((nq, nr_d), dtype=np.float64)
+                    for ri_d, (nm, axis, sign) in enumerate(drules):
+                        dx, dy, dist_r = road_delta_cache[nm]
+                        delta = dx if axis == 0 else dy
+                        margins[:, ri_d] = sign * delta
+                        weights[:, ri_d] = np.exp(-dist_r / 900.0) + 0.05
+                    sat = (margins >= -25.0).astype(np.float64)
+                    loc_sat_k = np.sum(weights * sat, axis=1) / np.sum(weights, axis=1)
+                    active_local = weights >= np.exp(-1800.0 / 900.0)
+                    any_loc_k = active_local.any(axis=1)
+                    all_ok_k = np.all(np.where(active_local, margins >= -25.0, True), axis=1)
+                    all_sat_k = np.where(any_loc_k, np.where(all_ok_k, 1.0, -0.8), 0.0)
+                    w_norm = weights / np.sum(weights, axis=1, keepdims=True)
+                    soft_min = np.min(np.where(active_local, margins, 250.0), axis=1)
+                    soft_min = np.where(any_loc_k, soft_min, np.sum(w_norm * margins, axis=1))
+                    min_m_k = np.tanh(soft_min / 200.0)
+
+                    loc_sat_list.append(loc_sat_k)
+                    any_loc_list.append(any_loc_k)
+                    all_sat_list.append(all_sat_k)
+                    min_m_list.append(min_m_k)
+
+                if len(dgroups) == 1:
+                    dir_local_sat[:, si] = loc_sat_list[0].astype(np.float32)
+                    dir_all_sat[:, si] = all_sat_list[0].astype(np.float32)
+                    dir_min_margin[:, si] = min_m_list[0].astype(np.float32)
+                else:
+                    loc_arr = np.stack(loc_sat_list, axis=0)
+                    any_arr = np.stack(any_loc_list, axis=0)
+                    all_arr = np.stack(all_sat_list, axis=0)
+                    mm_arr = np.stack(min_m_list, axis=0)
+                    any_any = any_arr.any(axis=0)
+                    dir_local_sat[:, si] = np.where(
+                        any_any,
+                        np.max(np.where(any_arr, loc_arr, -1e9), axis=0),
+                        np.max(loc_arr, axis=0),
+                    ).astype(np.float32)
+                    dir_all_sat[:, si] = np.where(
+                        any_any,
+                        np.max(np.where(any_arr, all_arr, -1e9), axis=0),
+                        0.0,
+                    ).astype(np.float32)
+                    dir_min_margin[:, si] = np.where(
+                        any_any,
+                        np.max(np.where(any_arr, mm_arr, -1e9), axis=0),
+                        np.max(mm_arr, axis=0),
+                    ).astype(np.float32)
 
         dir_rival_gap = _rival_gap(dir_local_sat.astype(np.float64), elig_s)
 
@@ -1077,7 +1138,7 @@ def compile_pace_city_bundles(
                 bld_by_name[str(b["building_name"])].append(b)
             for ak in ("source_block", "source_business_area"):
                 if b.get(ak):
-                    all_blocks_raw.append(str(b[ak]))
+                    all_blocks_raw.append(canonicalize_zh_numerals(str(b[ak])))
 
         geo_place_sources: list[str] = [*rname_list, *all_blocks_raw]
         for pos_s in s_pos_raw:
@@ -1086,7 +1147,7 @@ def compile_pace_city_bundles(
         for sid in school_ids:
             rs = raw_schools_by_id.get(sid, {})
             if rs.get("school_address"):
-                for m_gp in GEO_PLACE_PAT.finditer(str(rs["school_address"])):
+                for m_gp in GEO_PLACE_PAT.finditer(canonicalize_zh_numerals(str(rs["school_address"]))):
                     geo_place_sources.append(m_gp.group(1))
         verified_geo_stems: set[str] = _tokenize_geo_lexical(geo_place_sources, dynamic_stops)
 
@@ -1099,14 +1160,14 @@ def compile_pace_city_bundles(
         for si, sid in enumerate(school_ids):
             id_strs: list[str] = []
             if sid in schools_csv and schools_csv[sid].get("name"):
-                id_strs.append(str(schools_csv[sid]["name"]))
+                id_strs.append(canonicalize_zh_numerals(str(schools_csv[sid]["name"])))
             rs = raw_schools_by_id.get(sid, {})
             for k in ("school_name", "campus_name", "general_school_name", "school_address"):
                 if rs.get(k):
-                    id_strs.append(str(rs[k]))
+                    id_strs.append(canonicalize_zh_numerals(str(rs[k])))
             for m_obj in rs.get("map_markers") or ():
                 if isinstance(m_obj, dict) and m_obj.get("address"):
-                    id_strs.append(str(m_obj["address"]))
+                    id_strs.append(canonicalize_zh_numerals(str(m_obj["address"])))
 
             s_id_toks.append(_tokenize_geo_lexical(id_strs, dynamic_stops) & verified_geo_stems)
             s_pol_toks.append(_tokenize_geo_lexical([s_pos_raw[si]], dynamic_stops) & verified_geo_stems)
@@ -1140,16 +1201,16 @@ def compile_pace_city_bundles(
             nm_list: list[str] = []
             blk_list: list[str] = []
             if (d, sid) in sites_csv and sites_csv[(d, sid)].get("name"):
-                nm_list.append(str(sites_csv[(d, sid)]["name"]))
+                nm_list.append(canonicalize_zh_numerals(str(sites_csv[(d, sid)]["name"])))
             for k in ("name", "building_name"):
                 if sr.get(k):
-                    nm_list.append(str(sr[k]))
+                    nm_list.append(canonicalize_zh_numerals(str(sr[k])))
             for k in ("building_names", "coordinate_group_building_names"):
                 for x in sr.get(k) or ():
-                    nm_list.append(str(x))
+                    nm_list.append(canonicalize_zh_numerals(str(x)))
             gid_str = str(sr.get("group_id") or "")
             if ":project:" in gid_str:
-                nm_list.append(gid_str.split(":project:", 1)[1])
+                nm_list.append(canonicalize_zh_numerals(gid_str.split(":project:", 1)[1]))
 
             b_recs: list[dict[str, Any]] = []
             if sr.get("building_id") and str(sr["building_id"]) in bld_by_id:
@@ -1165,17 +1226,17 @@ def compile_pace_city_bundles(
             for br in b_recs:
                 for bk in ("building_name", "building_name_original"):
                     if br.get(bk):
-                        nm_list.append(str(br[bk]))
+                        nm_list.append(canonicalize_zh_numerals(str(br[bk])))
                 for al in br.get("building_name_aliases") or ():
-                    nm_list.append(str(al))
+                    nm_list.append(canonicalize_zh_numerals(str(al)))
                 for al_o in br.get("aliases") or ():
                     if isinstance(al_o, dict) and al_o.get("name"):
-                        nm_list.append(str(al_o["name"]))
+                        nm_list.append(canonicalize_zh_numerals(str(al_o["name"])))
                     elif isinstance(al_o, str):
-                        nm_list.append(al_o)
+                        nm_list.append(canonicalize_zh_numerals(al_o))
                 for ak in ("source_block", "source_business_area"):
                     if br.get(ak):
-                        blk_list.append(str(br[ak]))
+                        blk_list.append(canonicalize_zh_numerals(str(br[ak])))
 
             nm_geo_only = _tokenize_geo_lexical(nm_list, dynamic_stops) & verified_geo_stems
             blk_toks = _tokenize_geo_lexical(blk_list, dynamic_stops) & verified_geo_stems
@@ -1184,10 +1245,11 @@ def compile_pace_city_bundles(
             q_road_only_toks.append(rd_toks)
 
             f_names, c_names = _extract_core_estate_names(nm_list, dynamic_stops)
+            neg_cands = _extract_neg_candidate_names(nm_list, dynamic_stops)
             b_clean = {_clean_zh(b) for b in blk_list if len(_clean_zh(b)) >= 2} - dynamic_stops
-            if f_names or c_names or b_clean:
+            if f_names or c_names or b_clean or neg_cands:
                 for si in range(ns):
-                    cp, cn = s_clean_pos[si], s_clean_neg[si]
+                    cp = s_clean_pos[si]
                     pos_v = 0.0
                     if cp:
                         if any(fn in cp for fn in f_names):
@@ -1196,16 +1258,14 @@ def compile_pace_city_bundles(
                             pos_v = 0.75
                         elif b_clean and any(bc in cp for bc in b_clean):
                             pos_v = 0.45
-                    neg_v = 0.0
-                    if cn and (any(fn in cn for fn in f_names) or any(cnm in cn for cnm in c_names)):
-                        neg_v = 1.0
+                    neg_v = 1.0 if (neg_cands and _match_negative_exclusion_safe(s_neg_raw[si], neg_cands)) else 0.0
                     direct_net_hit[qi, si] = pos_v - neg_v
 
         def _build_idf_csr(tok_sets: list[set[str]], weighted: bool) -> tuple[csr_matrix, np.ndarray]:
             rows_i, cols_i, vals_i = [], [], []
             norms = np.zeros(len(tok_sets), dtype=np.float32)
             for idx_r, tset in enumerate(tok_sets):
-                v_ids = [vocab[t] for t in tset if t in vocab]
+                v_ids = sorted(vocab[t] for t in tset if t in vocab)
                 if not v_ids:
                     continue
                 if weighted:
@@ -1238,7 +1298,28 @@ def compile_pace_city_bundles(
 
         idf_sch_gap = _rival_gap(idf_sch_id.astype(np.float64), elig_s)
         idf_pol_gap = _rival_gap(idf_pol_pos.astype(np.float64), elig_s)
+
+        cozone_pairs, cozone_compat = extract_public_cozoning_pairs(school_ids, policy_csv, schools_csv, d)
         same_pol_support = np.zeros((nq, ns), dtype=np.float32)
+        if cozone_pairs:
+            own_geo_sig = np.where(
+                elig_s,
+                np.clip(
+                    0.45 * huff_topo
+                    + 0.25 * np.maximum(in_cited_loop, 0.0)
+                    + 0.30 * np.maximum(direct_net_hit, 0.0)
+                    + 0.20 * np.maximum(dir_local_sat - 0.5, 0.0),
+                    0.0,
+                    1.0,
+                ),
+                0.0,
+            ).astype(np.float32)
+            for si in range(ns):
+                partners = np.flatnonzero(cozone_compat[si] > 0.5)
+                if len(partners) > 0:
+                    same_pol_support[:, si] = np.where(
+                        elig_s[:, si], np.max(own_geo_sig[:, partners], axis=1), 0.0
+                    )
 
         prior_logit = (
             1.40 * np.log(np.maximum(huff_topo, 1e-4))
@@ -1287,7 +1368,9 @@ def compile_pace_city_bundles(
             axis=-1,
         ).astype(np.float32)
 
+        n_anc_eff = _compute_effective_school_anchor_counts(pk, pk_hard_anc, pk_soft, nd)
         ref_col_meta_d = _detect_hself_reference_columns_algebraic(pk, pk_soft, nd, device)
+        pk["_public_cozone_pairs"] = set(cozone_pairs)
 
         bundles[d] = {
             "district": d,
@@ -1295,21 +1378,23 @@ def compile_pace_city_bundles(
             "geotopo_bundle": geotopo_bundle,
             "geotopo14_clean": geotopo14_clean,
             "elig_s": elig_s,
-            "w_step_graph": w_step_graph,
             "m_reach": m_reach_full,
+            "n_anc_eff": n_anc_eff,
+            "cozone_pairs": sorted(list(cozone_pairs)),
             "d_eff_qr_g1": d_eff_qr.astype(np.float32),
             "ref_col_meta": ref_col_meta_d,
             "vocab_size": v_sz,
-            "step_edges": int(w_step_graph.nnz),
+            "n_polygons": sum(1 for ps in s_polygons if ps),
             "elapsed_sec": round(time.monotonic() - t0, 2),
         }
 
     union_rel = sorted({c for d in districts for c in bundles[d]["ref_col_meta"]["rel_ok_cols"]})
     union_censor_std = sorted({c for d in districts for c in bundles[d]["ref_col_meta"]["censor_std_cols"]} - set(union_rel))
     nonspatial_any = {c for d in districts for c in bundles[d]["ref_col_meta"]["nonspatial_cols"]}
-    part_any = {c for d in districts for c in bundles[d]["ref_col_meta"]["part_cols"]}
+    part_any = sorted({c for d in districts for c in bundles[d]["ref_col_meta"]["part_cols"]} - set(union_rel))
+    af_only_any = {c for d in districts for c in bundles[d]["ref_col_meta"].get("af_only_cols", ())} - set(union_rel)
     union_shrink_std = sorted(set(union_censor_std) - nonspatial_any)
-    union_af_zero = sorted(set(union_censor_std) - part_any)
+    union_af_zero = sorted((set(union_censor_std) | af_only_any) - set(part_any))
     unified_censor_bases: list[float] = []
     for c in union_censor_std:
         b_vals = [
@@ -1324,7 +1409,8 @@ def compile_pace_city_bundles(
         "shrink_std_cols": union_shrink_std,
         "shrink_std_baselines": [base_lookup[c] for c in union_shrink_std],
         "af_zero_cols": union_af_zero,
-        "af_zero_baselines": [base_lookup[c] for c in union_af_zero],
+        "af_zero_baselines": [base_lookup.get(c, 0.0) for c in union_af_zero],
+        "af_part_cols": part_any,
         "rel_ok_cols": union_rel,
     }
     for d in districts:
@@ -1332,9 +1418,108 @@ def compile_pace_city_bundles(
     return bundles
 
 
+def save_pace_city_bundles_cache(
+    bundles: dict[str, dict[str, Any]],
+    view_ckpt_dir: Path,
+) -> dict[str, str]:
+    """Persist public Stage-1 district feature bundles (`0` supervision, `0` Gold) for fast `--mode reload`."""
+    pub_dir = view_ckpt_dir / "public_bundles"
+    pub_dir.mkdir(parents=True, exist_ok=True)
+    sha_map: dict[str, str] = {}
+    first_d = next(iter(bundles))
+    meta_path = pub_dir / "ref_col_meta.json"
+    meta_path.write_text(json.dumps(bundles[first_d]["ref_col_meta"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    sha_map["public_bundles/ref_col_meta.json"] = sha256_file(meta_path)
+
+    for d, bnd in bundles.items():
+        coz_arr = np.asarray(bnd["cozone_pairs"], dtype=np.int32).reshape(-1, 2)
+        npz_path = pub_dir / f"{d}.npz"
+        with open(npz_path, "wb") as f_out:
+            np.savez_compressed(
+                f_out,
+                geo_prior24=bnd["geo_prior24"],
+                geotopo14_clean=bnd["geotopo14_clean"],
+                elig_s=bnd["elig_s"],
+                m_reach=bnd["m_reach"],
+                n_anc_eff=bnd["n_anc_eff"],
+                cozone_pairs=coz_arr,
+                vocab_size=np.array([int(bnd["vocab_size"])], dtype=np.int32),
+                n_polygons=np.array([int(bnd["n_polygons"])], dtype=np.int32),
+            )
+        sha_map[f"public_bundles/{d}.npz"] = sha256_file(npz_path)
+    return sha_map
+
+
+def load_pace_city_bundles_cache(
+    districts: list[str],
+    view_ckpt_dir: Path,
+    expected_shas: dict[str, str] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Reload public Stage-1 district feature bundles with optional SHA-256 verification."""
+    pub_dir = view_ckpt_dir / "public_bundles"
+    meta_rel = "public_bundles/ref_col_meta.json"
+    meta_path = pub_dir / "ref_col_meta.json"
+    if expected_shas and meta_rel in expected_shas:
+        assert sha256_file(meta_path) == expected_shas[meta_rel], f"SHA mismatch on {meta_path}"
+    ref_col_meta = read_json(meta_path)
+
+    bundles: dict[str, dict[str, Any]] = {}
+    for d in districts:
+        rel_k = f"public_bundles/{d}.npz"
+        npz_path = pub_dir / f"{d}.npz"
+        if expected_shas and rel_k in expected_shas:
+            assert sha256_file(npz_path) == expected_shas[rel_k], f"SHA mismatch on {npz_path}"
+        with np.load(npz_path, allow_pickle=False) as z:
+            coz_arr = z["cozone_pairs"]
+            coz_list = [(int(a), int(b)) for a, b in coz_arr.tolist()]
+            bundles[d] = {
+                "district": d,
+                "geo_prior24": z["geo_prior24"].astype(np.float32),
+                "geotopo14_clean": z["geotopo14_clean"].astype(np.float32),
+                "elig_s": z["elig_s"].astype(bool),
+                "m_reach": z["m_reach"].astype(np.float32),
+                "n_anc_eff": z["n_anc_eff"].astype(np.float32),
+                "cozone_pairs": coz_list,
+                "ref_col_meta": ref_col_meta,
+                "vocab_size": int(z["vocab_size"][0]),
+                "n_polygons": int(z["n_polygons"][0]),
+            }
+    return bundles
+
+
+def _predict_booster_margins(
+    bst: Any,
+    best_it: int,
+    sources: list[str],
+    all_ds: list[str],
+    src_sup: dict[str, dict[str, Any]],
+    full_x_map: dict[str, np.ndarray],
+    va_hole_map: dict[str, np.ndarray] | None,
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray] | None]:
+    full_pred: dict[str, np.ndarray] = {}
+    for d in all_ds:
+        nq_d, ns_d, nf_d = full_x_map[d].shape
+        dm = xgb.DMatrix(full_x_map[d].reshape(-1, nf_d), nthread=PACE_XGB_NTHREAD)
+        full_pred[d] = (
+            bst.predict(dm, iteration_range=(0, int(best_it)), output_margin=True).reshape(nq_d, ns_d) - np.log(4.5)
+        ).astype(np.float32)
+        del dm
+
+    vh_pred: dict[str, np.ndarray] | None = None
+    if va_hole_map is not None:
+        vh_pred = {}
+        for sd in sources:
+            nv_d, ns_d, nf_d = va_hole_map[sd].shape
+            dm = xgb.DMatrix(va_hole_map[sd].reshape(-1, nf_d), nthread=PACE_XGB_NTHREAD)
+            vh_pred[sd] = (
+                bst.predict(dm, iteration_range=(0, int(best_it)), output_margin=True).reshape(nv_d, ns_d) - np.log(4.5)
+            ).astype(np.float32)
+            del dm
+    return full_pred, vh_pred
+
+
 def _train_and_predict_xgb_seed(
     seed: int,
-    n_thr: int,
     x_rows: list[np.ndarray],
     y_rows: list[np.ndarray],
     w_rows: list[np.ndarray],
@@ -1345,13 +1530,16 @@ def _train_and_predict_xgb_seed(
     full_x_map: dict[str, np.ndarray],
     va_hole_map: dict[str, np.ndarray] | None,
     it_grid: tuple[int, ...],
-) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray] | None]:
+    *,
+    save_ubj_path: Path | None = None,
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray] | None, dict[str, Any]]:
     if xgb is None:
-        raise ImportError("PACE-Zone tree scorer requires `xgboost` (`pip install -e .[experiments]`).")
+        raise ImportError("PACE-Zone tree scorer requires `xgboost` (`pip install -e .`).")
     dtr = xgb.DMatrix(
         np.concatenate(x_rows, axis=0),
         label=np.concatenate(y_rows, axis=0),
         weight=np.concatenate(w_rows, axis=0),
+        nthread=PACE_XGB_NTHREAD,
     )
     bst = xgb.train(
         {
@@ -1364,7 +1552,7 @@ def _train_and_predict_xgb_seed(
             "subsample": 0.85,
             "reg_lambda": 3.0,
             "seed": int(seed),
-            "nthread": n_thr,
+            "nthread": PACE_XGB_NTHREAD,
         },
         dtr,
         num_boost_round=320,
@@ -1373,7 +1561,7 @@ def _train_and_predict_xgb_seed(
     gc.collect()
 
     va_dmats = {
-        sd: xgb.DMatrix(full_x_map[sd][src_sup[sd]["va_idx"]].reshape(-1, full_x_map[sd].shape[-1]))
+        sd: xgb.DMatrix(full_x_map[sd][src_sup[sd]["va_idx"]].reshape(-1, full_x_map[sd].shape[-1]), nthread=PACE_XGB_NTHREAD)
         for sd in sources
     }
     best_it, best_key = 320, None
@@ -1391,33 +1579,31 @@ def _train_and_predict_xgb_seed(
             best_key, best_it = rk, it
     del va_dmats
 
-    full_pred: dict[str, np.ndarray] = {}
-    for d in all_ds:
-        nq_d, ns_d, nf_d = full_x_map[d].shape
-        dm = xgb.DMatrix(full_x_map[d].reshape(-1, nf_d))
-        full_pred[d] = (
-            bst.predict(dm, iteration_range=(0, best_it), output_margin=True).reshape(nq_d, ns_d) - np.log(4.5)
-        ).astype(np.float32)
-        del dm
+    ubj_bytes = bytes(bst.save_raw("ubj"))
+    ubj_sha = hashlib.sha256(ubj_bytes).hexdigest()
+    if save_ubj_path is not None:
+        save_ubj_path.parent.mkdir(parents=True, exist_ok=True)
+        save_ubj_path.write_bytes(ubj_bytes)
 
-    vh_pred: dict[str, np.ndarray] | None = None
-    if va_hole_map is not None:
-        vh_pred = {}
-        for sd in sources:
-            nv_d, ns_d, nf_d = va_hole_map[sd].shape
-            dm = xgb.DMatrix(va_hole_map[sd].reshape(-1, nf_d))
-            vh_pred[sd] = (
-                bst.predict(dm, iteration_range=(0, best_it), output_margin=True).reshape(nv_d, ns_d) - np.log(4.5)
-            ).astype(np.float32)
-            del dm
-
-    del bst
+    # Predict via reloaded UBJ buffer so retrain and `--mode reload` execute the exact same UBJ booster graph
+    bst_ubj = xgb.Booster({"nthread": PACE_XGB_NTHREAD})
+    bst_ubj.load_model(bytearray(ubj_bytes))
+    full_pred, vh_pred = _predict_booster_margins(
+        bst_ubj, best_it, sources, all_ds, src_sup, full_x_map, va_hole_map
+    )
+    del bst, bst_ubj
     gc.collect()
-    return full_pred, vh_pred
+
+    meta = {
+        "seed": int(seed),
+        "best_iteration": int(best_it),
+        "ubj_file": save_ubj_path.name if save_ubj_path is not None else None,
+        "ubj_sha256": ubj_sha,
+    }
+    return full_pred, vh_pred, meta
 
 
-def fit_pace_sync_ref_xgb_3seeds(
-    seeds: list[int],
+def _build_sync_eval_features(
     sources: list[str],
     target: str,
     packs_h: dict[str, dict[str, Any]],
@@ -1428,20 +1614,12 @@ def fit_pace_sync_ref_xgb_3seeds(
     *,
     use_geoprior_and_geotopo: bool,
     precomputed_base: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
-) -> dict[str, Any]:
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray], dict[str, np.ndarray]]:
     all_ds = [*sources, target]
-    tr_tasks = {
-        sd: build_gpu_task(
-            neural_u[sd], src_sup[sd]["tr_idx"], device,
-            labels=src_sup[sd]["labels"], scope_mask=src_sup[sd]["scope_mask"], rk_or_ref_rows=src_sup[sd]["rk_or_ref"],
-        )
-        for sd in sources
-    }
     va_tasks = {
         sd: build_gpu_task(neural_u[sd], src_sup[sd]["va_idx"], device, scope_mask=src_sup[sd]["scope_mask"])
         for sd in sources
     }
-
     full_x: dict[str, np.ndarray] = {}
     full_at: dict[str, np.ndarray] = {}
     for d in all_ds:
@@ -1465,6 +1643,38 @@ def fit_pace_sync_ref_xgb_3seeds(
             gt_h[:, :, 8:] = 0.0
             xh = np.concatenate([xh, bundles_by_d[sd]["geo_prior24"][va_idx], gt_h], axis=-1)
         va_hole_x[sd] = xh
+    del va_tasks
+    return full_x, full_at, va_hole_x
+
+
+def fit_pace_sync_ref_xgb_3seeds(
+    seeds: list[int],
+    sources: list[str],
+    target: str,
+    packs_h: dict[str, dict[str, Any]],
+    neural_u: dict[str, dict[str, Any]],
+    bundles_by_d: dict[str, dict[str, Any]],
+    src_sup: dict[str, dict[str, Any]],
+    device: torch.device,
+    *,
+    use_geoprior_and_geotopo: bool,
+    precomputed_base: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
+    ckpt_fold_dir: Path | None = None,
+) -> dict[str, Any]:
+    all_ds = [*sources, target]
+    branch_prefix = "sync_geo" if use_geoprior_and_geotopo else "sync_ref"
+    tr_tasks = {
+        sd: build_gpu_task(
+            neural_u[sd], src_sup[sd]["tr_idx"], device,
+            labels=src_sup[sd]["labels"], scope_mask=src_sup[sd]["scope_mask"], rk_or_ref_rows=src_sup[sd]["rk_or_ref"],
+        )
+        for sd in sources
+    }
+    full_x, full_at, va_hole_x = _build_sync_eval_features(
+        sources, target, packs_h, neural_u, bundles_by_d, src_sup, device,
+        use_geoprior_and_geotopo=use_geoprior_and_geotopo,
+        precomputed_base=precomputed_base,
+    )
 
     clean_x_list, clean_y_list, clean_w_list = [], [], []
     for sd in sources:
@@ -1477,9 +1687,9 @@ def fit_pace_sync_ref_xgb_3seeds(
         clean_y_list.append(yc)
         clean_w_list.append(np.where(yc > 0.5, 4.5, 1.0).astype(np.float32))
 
-    n_thr = max(8, int(os.cpu_count() or 8))
     full_lgs_seeds: dict[str, list[np.ndarray]] = {d: [] for d in all_ds}
     vh_lgs_seeds: dict[str, list[np.ndarray]] = {sd: [] for sd in sources}
+    seed_metas: list[dict[str, Any]] = []
 
     for seed in seeds:
         rng_s = np.random.default_rng(int(seed) + 303)
@@ -1493,12 +1703,12 @@ def fit_pace_sync_ref_xgb_3seeds(
             tr_idx = sup["tr_idx"]
             s_len = int(full_x[sd].shape[1])
 
-            drop_rng = np.random.default_rng(int(rng_s.integers(0, 2**31 - 1)))
+            # Bug 1A fix: single synchronized school-dropout mask per (seed, district) shared 100% by xb_c and gt_c
+            drop_mask_s = rng_s.random(s_len) < 0.30
             xb_c, _ = extract_sync_ref_competitive_features(
-                tr_tasks[sd], bundles_by_d[sd]["ref_col_meta"], device, censor_rng=drop_rng, censor_prob=0.30
+                tr_tasks[sd], bundles_by_d[sd]["ref_col_meta"], device, drop_mask_s=drop_mask_s
             )
             if use_geoprior_and_geotopo:
-                drop_mask_s = rng_s.random(s_len) < 0.30
                 gt_c = extract_geotopo14_features(
                     bundles_by_d[sd]["geotopo_bundle"],
                     packs_h[sd],
@@ -1514,18 +1724,21 @@ def fit_pace_sync_ref_xgb_3seeds(
             y_rows.append(yc)
             w_rows.append((np.where(yc > 0.5, 4.5, 1.0) * 0.65).astype(np.float32))
 
-        fp, vh = _train_and_predict_xgb_seed(
-            seed, n_thr, x_rows, y_rows, w_rows, sources, all_ds, packs_h, src_sup,
+        ubj_p = (ckpt_fold_dir / f"{branch_prefix}_seed{int(seed)}.ubj") if ckpt_fold_dir is not None else None
+        fp, vh, smeta = _train_and_predict_xgb_seed(
+            seed, x_rows, y_rows, w_rows, sources, all_ds, packs_h, src_sup,
             full_x, va_hole_x, (120, 180, 240, 280, 320),
+            save_ubj_path=ubj_p,
         )
         assert vh is not None
+        seed_metas.append(smeta)
         for d in all_ds:
             full_lgs_seeds[d].append(fp[d])
         for sd in sources:
             vh_lgs_seeds[sd].append(vh[sd])
         del x_rows, y_rows, w_rows
 
-    del tr_tasks, va_tasks, full_x, va_hole_x
+    del tr_tasks, full_x, va_hole_x
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     gc.collect()
@@ -1538,6 +1751,62 @@ def fit_pace_sync_ref_xgb_3seeds(
         "va_lg": {sd: flg[sd][src_sup[sd]["va_idx"]] for sd in sources},
         "va_hole_lg": vlg,
         "va_at": {sd: full_at[sd][src_sup[sd]["va_idx"]] for sd in sources},
+        "seed_metas": seed_metas,
+    }
+
+
+def reload_pace_sync_ref_xgb_3seeds(
+    seed_metas: list[dict[str, Any]],
+    sources: list[str],
+    target: str,
+    packs_h: dict[str, dict[str, Any]],
+    neural_u: dict[str, dict[str, Any]],
+    bundles_by_d: dict[str, dict[str, Any]],
+    src_sup: dict[str, dict[str, Any]],
+    ckpt_fold_dir: Path,
+    device: torch.device,
+    *,
+    use_geoprior_and_geotopo: bool,
+    precomputed_base: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
+) -> dict[str, Any]:
+    if xgb is None:
+        raise ImportError("PACE-Zone tree scorer requires `xgboost` (`pip install -e .`).")
+    all_ds = [*sources, target]
+    full_x, full_at, va_hole_x = _build_sync_eval_features(
+        sources, target, packs_h, neural_u, bundles_by_d, src_sup, device,
+        use_geoprior_and_geotopo=use_geoprior_and_geotopo,
+        precomputed_base=precomputed_base,
+    )
+    full_lgs_seeds: dict[str, list[np.ndarray]] = {d: [] for d in all_ds}
+    vh_lgs_seeds: dict[str, list[np.ndarray]] = {sd: [] for sd in sources}
+
+    for smeta in seed_metas:
+        ubj_path = ckpt_fold_dir / str(smeta["ubj_file"])
+        raw = ubj_path.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == smeta["ubj_sha256"], f"UBJ SHA mismatch: {ubj_path}"
+        bst = xgb.Booster({"nthread": PACE_XGB_NTHREAD})
+        bst.load_model(bytearray(raw))
+        fp, vh = _predict_booster_margins(
+            bst, int(smeta["best_iteration"]), sources, all_ds, src_sup, full_x, va_hole_x
+        )
+        assert vh is not None
+        for d in all_ds:
+            full_lgs_seeds[d].append(fp[d])
+        for sd in sources:
+            vh_lgs_seeds[sd].append(vh[sd])
+        del bst
+
+    del full_x, va_hole_x
+    gc.collect()
+    flg = {d: np.mean(full_lgs_seeds[d], axis=0).astype(np.float32) for d in all_ds}
+    vlg = {sd: np.mean(vh_lgs_seeds[sd], axis=0).astype(np.float32) for sd in sources}
+    return {
+        "full_lg": flg,
+        "full_at": full_at,
+        "va_lg": {sd: flg[sd][src_sup[sd]["va_idx"]] for sd in sources},
+        "va_hole_lg": vlg,
+        "va_at": {sd: full_at[sd][src_sup[sd]["va_idx"]] for sd in sources},
+        "seed_metas": seed_metas,
     }
 
 
@@ -1552,6 +1821,7 @@ def fit_pace_anchor_free_xgb_3seeds(
     device: torch.device,
     *,
     precomputed_af: dict[str, np.ndarray] | None = None,
+    ckpt_fold_dir: Path | None = None,
 ) -> dict[str, Any]:
     all_ds = [*sources, target]
     full_x: dict[str, np.ndarray] = {}
@@ -1578,13 +1848,16 @@ def fit_pace_anchor_free_xgb_3seeds(
         ys.append(yc)
         ws.append(np.where(yc > 0.5, 4.5, 1.0).astype(np.float32))
 
-    n_thr = max(8, int(os.cpu_count() or 8))
     full_lgs_seeds: dict[str, list[np.ndarray]] = {d: [] for d in all_ds}
+    seed_metas: list[dict[str, Any]] = []
     for seed in seeds:
-        fp, _ = _train_and_predict_xgb_seed(
-            seed, n_thr, xs, ys, ws, sources, all_ds, packs_h, src_sup,
+        ubj_p = (ckpt_fold_dir / f"af_geo_seed{int(seed)}.ubj") if ckpt_fold_dir is not None else None
+        fp, _, smeta = _train_and_predict_xgb_seed(
+            seed, xs, ys, ws, sources, all_ds, packs_h, src_sup,
             full_x, None, (100, 160, 220, 270, 320),
+            save_ubj_path=ubj_p,
         )
+        seed_metas.append(smeta)
         for d in all_ds:
             full_lgs_seeds[d].append(fp[d])
 
@@ -1594,7 +1867,90 @@ def fit_pace_anchor_free_xgb_3seeds(
     gc.collect()
 
     flg = {d: np.mean(full_lgs_seeds[d], axis=0).astype(np.float32) for d in all_ds}
-    return {"full_lg": flg, "va_lg": {sd: flg[sd][src_sup[sd]["va_idx"]] for sd in sources}}
+    return {
+        "full_lg": flg,
+        "va_lg": {sd: flg[sd][src_sup[sd]["va_idx"]] for sd in sources},
+        "seed_metas": seed_metas,
+    }
+
+
+def reload_pace_anchor_free_xgb_3seeds(
+    seed_metas: list[dict[str, Any]],
+    sources: list[str],
+    target: str,
+    packs_h: dict[str, dict[str, Any]],
+    neural_u: dict[str, dict[str, Any]],
+    bundles_by_d: dict[str, dict[str, Any]],
+    src_sup: dict[str, dict[str, Any]],
+    ckpt_fold_dir: Path,
+    device: torch.device,
+    *,
+    precomputed_af: dict[str, np.ndarray] | None = None,
+) -> dict[str, Any]:
+    if xgb is None:
+        raise ImportError("PACE-Zone tree scorer requires `xgboost` (`pip install -e .`).")
+    all_ds = [*sources, target]
+    full_x: dict[str, np.ndarray] = {}
+    for d in all_ds:
+        if precomputed_af is not None and d in precomputed_af:
+            full_x[d] = precomputed_af[d]
+        else:
+            nq_d = len(packs_h[d]["coords"])
+            x_af = extract_anchor_free_competitive_features(
+                neural_u[d], np.arange(nq_d), bundles_by_d[d]["ref_col_meta"], device,
+                geo_prior_sub=bundles_by_d[d]["geo_prior24"],
+            )
+            camp_geod8 = bundles_by_d[d]["geotopo14_clean"][:, :, :8]
+            full_x[d] = np.concatenate([x_af, camp_geod8], axis=-1).astype(np.float32)
+
+    full_lgs_seeds: dict[str, list[np.ndarray]] = {d: [] for d in all_ds}
+    for smeta in seed_metas:
+        ubj_path = ckpt_fold_dir / str(smeta["ubj_file"])
+        raw = ubj_path.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == smeta["ubj_sha256"], f"UBJ SHA mismatch: {ubj_path}"
+        bst = xgb.Booster({"nthread": PACE_XGB_NTHREAD})
+        bst.load_model(bytearray(raw))
+        fp, _ = _predict_booster_margins(
+            bst, int(smeta["best_iteration"]), sources, all_ds, src_sup, full_x, None
+        )
+        for d in all_ds:
+            full_lgs_seeds[d].append(fp[d])
+        del bst
+
+    if precomputed_af is None:
+        del full_x
+    gc.collect()
+    flg = {d: np.mean(full_lgs_seeds[d], axis=0).astype(np.float32) for d in all_ds}
+    return {
+        "full_lg": flg,
+        "va_lg": {sd: flg[sd][src_sup[sd]["va_idx"]] for sd in sources},
+        "seed_metas": seed_metas,
+    }
+
+
+def predict_pace_target_branch_3seeds(
+    seed_metas: list[dict[str, Any]],
+    x_target_3d: np.ndarray,
+    ckpt_fold_dir: Path,
+) -> np.ndarray:
+    """Fast target-only `.ubj` margin replay (`0.0` float drift vs full reload)."""
+    if xgb is None:
+        raise ImportError("PACE-Zone tree scorer requires `xgboost` (`pip install -e .`).")
+    nq_d, ns_d, nf_d = x_target_3d.shape
+    dm = xgb.DMatrix(x_target_3d.reshape(-1, nf_d), nthread=PACE_XGB_NTHREAD)
+    preds: list[np.ndarray] = []
+    for smeta in seed_metas:
+        ubj_path = ckpt_fold_dir / str(smeta["ubj_file"])
+        raw = ubj_path.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == smeta["ubj_sha256"], f"UBJ SHA mismatch: {ubj_path}"
+        bst = xgb.Booster({"nthread": PACE_XGB_NTHREAD})
+        bst.load_model(bytearray(raw))
+        preds.append(
+            (bst.predict(dm, iteration_range=(0, int(smeta["best_iteration"])), output_margin=True).reshape(nq_d, ns_d) - np.log(4.5)).astype(np.float32)
+        )
+        del bst
+    del dm
+    return np.mean(preds, axis=0).astype(np.float32)
 
 
 def calibrate_pace_scorer_on_sources(
@@ -1608,25 +1964,33 @@ def calibrate_pace_scorer_on_sources(
     res_sync_geo: dict[str, Any],
     res_af_geo: dict[str, Any],
     *,
-    enable_block_diffusion: bool = True,
+    allow_candidate_gating: bool = True,
+    enable_block_diffusion: bool = False,
 ) -> dict[str, Any]:
-    """Calibrate `(tau0, beta_geo, alpha_prop)` strictly on 3 source districts.
-    When `enable_block_diffusion=True` (default), 2-hop same-block diffusion is activated only when
-    source validation improves over `alpha_prop=0.0` by > 0.0001."""
+    """Two-stage source calibration of `(tau0, beta_geo)` then candidate-aware `tau_s` (`NoDiff` default).
+
+    Stage A selects `(best_tau0, best_beta)` cleanly on `TAU0_REACH_GRID x BETA_GEO_GRID` (`tau_s = 0.0`).
+    Stage B activates `tau_s in {0.8, 2.0}` only when `tau_s > 0` strictly improves source validation
+    `comb` (`> +0.0005`) without degrading natural validation Jaccard `j_nat`.
+    """
+    _ = enable_block_diffusion
     all_ds = [*sources, target]
+
     best_tau0 = 0.11
     best_beta = 0.25
-    best_key = None
+    best_base_key = None
+    base_comb = 0.0
 
+    # Stage A: Calibrate `(tau0, beta_geo)` at `tau_s = 0.0`
     for tau_c in TAU0_REACH_GRID:
-        psi_va = {sd: compute_psi_from_reach(bundles_by_d[sd]["m_reach"][src_sup[sd]["va_idx"]], tau_c)[:, None] for sd in sources}
         psi_hole_scalar = float(compute_psi_from_reach(np.array([0.008]), tau_c)[0])
+        psi_va_q = {sd: compute_psi_from_reach(bundles_by_d[sd]["m_reach"][src_sup[sd]["va_idx"]], tau_c)[:, None] for sd in sources}
         for beta_c in BETA_GEO_GRID:
             va_nat, va_hole = {}, {}
             for sd in sources:
                 dense_va = (1.0 - beta_c) * res_sync_ref["va_lg"][sd] + beta_c * res_sync_geo["va_lg"][sd]
                 dense_hole = (1.0 - beta_c) * res_sync_ref["va_hole_lg"][sd] + beta_c * res_sync_geo["va_hole_lg"][sd]
-                pv = psi_va[sd]
+                pv = psi_va_q[sd]
                 va_nat[sd] = (pv * dense_va + (1.0 - pv) * res_af_geo["va_lg"][sd]).astype(np.float32)
                 va_hole[sd] = (psi_hole_scalar * dense_hole + (1.0 - psi_hole_scalar) * res_af_geo["va_lg"][sd]).astype(np.float32)
 
@@ -1634,79 +1998,54 @@ def calibrate_pace_scorer_on_sources(
             j_hole, _ = quick_val_jaccard(sources, packs_h, src_sup, va_hole)
             comb = 0.82 * j_nat + 0.18 * j_hole
             rk = (round(comb, 6), round(j_nat, 6), round(pr_nat, 6))
-            if best_key is None or rk > best_key:
-                best_key, best_tau0, best_beta = rk, float(tau_c), float(beta_c)
+            if best_base_key is None or rk > best_base_key:
+                best_base_key = rk
+                base_comb = float(comb)
+                best_tau0 = float(tau_c)
+                best_beta = float(beta_c)
 
-    psi_full = {d: compute_psi_from_reach(bundles_by_d[d]["m_reach"], best_tau0) for d in all_ds}
+    # Clean query-level anchor-coverage gating (`tau_s = 0.0`) on `(best_tau0, best_beta)`
+    _ = allow_candidate_gating
+    best_tau_s = 0.0
+
+    psi_full: dict[str, np.ndarray] = {}
+    psi_qs_full: dict[str, np.ndarray] = {}
     fused_full_raw: dict[str, np.ndarray] = {}
     for d in all_ds:
+        p_cand_d, p_qs_d = compute_candidate_aware_psi(
+            bundles_by_d[d]["m_reach"],
+            best_tau0,
+            res_af_geo["full_lg"][d],
+            bundles_by_d[d]["elig_s"],
+            bundles_by_d[d]["n_anc_eff"],
+            best_tau_s,
+            same_admin=bundles_by_d[d]["geo_prior24"][:, :, 9],
+        )
+        psi_full[d] = p_cand_d
+        psi_qs_full[d] = p_qs_d
         dense_d = (1.0 - best_beta) * res_sync_ref["full_lg"][d] + best_beta * res_sync_geo["full_lg"][d]
-        pd = psi_full[d][:, None]
+        pd = p_cand_d[:, None]
         fused_full_raw[d] = (pd * dense_d + (1.0 - pd) * res_af_geo["full_lg"][d]).astype(np.float32)
-
-    best_alpha_prop = 0.0
-    tr_masks_src: dict[str, np.ndarray] = {}
-    for sd in sources:
-        tm = np.zeros(len(packs_h[sd]["coords"]), dtype=bool)
-        tm[src_sup[sd]["tr_idx"]] = True
-        tr_masks_src[sd] = tm
-
-    if enable_block_diffusion:
-        unk_sup = {}
-        for sd in sources:
-            va_idx = src_sup[sd]["va_idx"]
-            um = ~src_sup[sd]["rk_or_ref"][va_idx]
-            unk_sup[sd] = {**src_sup[sd], "va_idx": va_idx[um] if np.any(um) else va_idx}
-
-        best_prop_key = None
-        base_score_p = 0.0
-        for ap in ALPHA_PROP_GRID:
-            va_prop, unk_prop = {}, {}
-            for sd in sources:
-                diff_sd = diffuse_same_block_logits(
-                    fused_full_raw[sd], packs_h[sd], bundles_by_d[sd]["elig_s"],
-                    bundles_by_d[sd]["w_step_graph"], psi_full[sd], ap,
-                    sender_discount_mask=tr_masks_src[sd],
-                )
-                va_prop[sd] = diff_sd[src_sup[sd]["va_idx"]]
-                unk_prop[sd] = diff_sd[unk_sup[sd]["va_idx"]]
-            j_all, pr_all = quick_val_jaccard(sources, packs_h, src_sup, va_prop)
-            j_unk, _ = quick_val_jaccard(sources, packs_h, unk_sup, unk_prop)
-            score_p = 0.55 * j_unk + 0.45 * j_all
-            rk_p = (round(score_p, 6), round(j_all, 6), round(pr_all, 6))
-            if ap == 0.0:
-                base_score_p = score_p
-                best_prop_key, best_alpha_prop = rk_p, 0.0
-            elif score_p > base_score_p + 0.0001 and rk_p > best_prop_key:
-                best_prop_key, best_alpha_prop = rk_p, float(ap)
 
     va_lg, va_at = {}, {}
     for sd in sources:
-        diff_sd = diffuse_same_block_logits(
-            fused_full_raw[sd], packs_h[sd], bundles_by_d[sd]["elig_s"],
-            bundles_by_d[sd]["w_step_graph"], psi_full[sd], best_alpha_prop,
-            sender_discount_mask=tr_masks_src[sd],
-        )
         va_idx = src_sup[sd]["va_idx"]
-        va_lg[sd] = diff_sd[va_idx]
+        va_lg[sd] = fused_full_raw[sd][va_idx]
         at_s = res_sync_ref["va_at"][sd].copy()
         at_s[psi_full[sd][va_idx] < 0.25] = 0.0
         va_at[sd] = at_s
 
-    diff_tgt_full = diffuse_same_block_logits(
-        fused_full_raw[target], packs_h[target], bundles_by_d[target]["elig_s"],
-        bundles_by_d[target]["w_step_graph"], psi_full[target], best_alpha_prop,
-        sender_discount_mask=None,
-    )
-    tgt_lg = diff_tgt_full[tgt_queries]
+    tgt_lg = fused_full_raw[target][tgt_queries]
     tgt_at = res_sync_ref["full_at"][target][tgt_queries].copy()
     tgt_at[psi_full[target][tgt_queries] < 0.25] = 0.0
 
     return {
         "tau0": best_tau0,
         "beta_geo": best_beta,
-        "alpha_prop": best_alpha_prop,
+        "tau_s": best_tau_s,
+        "alpha_prop": 0.0,
         "psi_full": psi_full,
+        "psi_qs_full": psi_qs_full,
         "psi_va": {sd: psi_full[sd][src_sup[sd]["va_idx"]] for sd in sources},
         "psi_tgt": psi_full[target][tgt_queries],
         "va_lg": va_lg,
@@ -1724,6 +2063,8 @@ def build_void_pruned_pack_copy(u_pack: dict[str, Any], psi_vec: np.ndarray) -> 
     out = {k: v for k, v in u_pack.items() if not k.startswith("_")}
     out["_feas_cache"] = u_pack["_feas_cache"]
     out["_obs_tuple_cache"] = u_pack["_obs_tuple_cache"]
+    if "_public_cozone_pairs" in u_pack:
+        out["_public_cozone_pairs"] = u_pack["_public_cozone_pairs"]
 
     xy = np.asarray(u_pack["coords"], dtype=np.float64)
     u_xy = np.asarray(u_pack["unit_xy"], dtype=np.float64)
@@ -1762,30 +2103,47 @@ def build_void_pruned_pack_copy(u_pack: dict[str, Any], psi_vec: np.ndarray) -> 
         out["ok_votes"] = ok_v
         out["unb_pos"] = unb_v
         out["local_ref_k"] = lk_v
+        if "has_same_comm_ref" in u_pack:
+            sc_r = np.asarray(u_pack["has_same_comm_ref"], dtype=np.float32).copy()
+            sc_r[no_close] = 0.0
+            out["has_same_comm_ref"] = sc_r
+        if "same_comm_vote" in u_pack:
+            sc_v = np.asarray(u_pack["same_comm_vote"], dtype=np.float32).copy()
+            sc_v[no_close] = 0.0
+            out["same_comm_vote"] = sc_v
     return out
 
 
+def prepare_pace_target_pack_from_cal(
+    ph_target_pack: dict[str, Any],
+    psi_target_full: np.ndarray,
+    extra_cozone_pairs: Any = None,
+) -> dict[str, Any]:
+    """Build void-pruned, co-zoning-attached target pack for fast `--mode reload` decoding."""
+    pruned = build_void_pruned_pack_copy(ph_target_pack, psi_target_full)
+    return _prepare_pace_hard_pack_copy(pruned, extra_cozone_pairs)
+
+
 def calibrate_pace_g1_decoder(
-    g1_pair: tuple[dict[str, dict], dict[str, dict]],
+    g1_pair_or_ph: tuple[dict[str, dict], dict[str, dict]] | dict[str, dict],
     psi_full: dict[str, np.ndarray],
     src_sup: dict[str, dict[str, Any]],
     sources: list[str],
     target: str,
     va_lg: dict[str, np.ndarray],
     va_at: dict[str, np.ndarray],
+    *,
+    extra_cozone_by_d: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Streamlined Module-03 calibration on `G1` `(1.0, 0.0)` hard anchors ONLY (no 6-point `G2` grid search)."""
-    ps_map, ph_map = g1_pair
-    same_ch = all(ps_map[d] is ph_map[d] for d in ps_map)
+    """Streamlined Module-03 calibration on locked `hard` policy channel (`(1.0, 0.0)` two-tier anchor pool)."""
+    ph_map = g1_pair_or_ph[1] if isinstance(g1_pair_or_ph, tuple) and len(g1_pair_or_ph) == 2 else g1_pair_or_ph
     pruned_ph = {d: build_void_pruned_pack_copy(ph_map[d], psi_full[d]) for d in ph_map}
-    pruned_ps = pruned_ph if same_ch else {d: build_void_pruned_pack_copy(ps_map[d], psi_full[d]) for d in ps_map}
-    single_g1_grid = {(1.0, 0.0): (pruned_ps, pruned_ph)}
-    return calibrate_auto_only_standalone(
-        single_g1_grid,
+    return calibrate_pace_hard_decoder(
+        pruned_ph,
         attach_source_val_preds(src_sup, sources, va_lg, va_at),
         sources,
         target,
-        anchor_weights=(1.0, 0.0),
+        extra_cozone_by_d=extra_cozone_by_d,
     )
 
 
@@ -1800,7 +2158,7 @@ def decode_pace_target(
     orig_manifest: dict[str, Any] | None = None,
     return_confidences: bool = False,
 ):
-    return decode_target_unified(
+    res = decode_target_unified(
         target_pack,
         cal_decoder,
         tgt_queries,
@@ -1811,3 +2169,7 @@ def decode_pace_target(
         orig_manifest=orig_manifest,
         return_confidences=return_confidences,
     )
+    if return_confidences:
+        preds_out, inv_audit, confs_out = res
+        return preds_out, inv_audit, [round(float(c), 6) for c in confs_out]
+    return res

@@ -1,11 +1,29 @@
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 
 from multisource_zoning.baselines import calibrate_marginal_on_sources
 from multisource_zoning.mgeo_sampling import (
     MGEO_THRESHOLDS, catalog_prior, corrected_logits, fit_sampling_prior, sample_training, sigmoid,
 )
+
+
+def test_mgeo_target_score_replay_checks_the_site_and_school_axes(tmp_path):
+    from multisource_zoning.audit_guard import sha256_file
+    from multisource_zoning.mgeo_replay import load_mgeo_target_scores
+
+    prior = {"sites": 2, "positive_pairs": 2, "sampled_negative_pairs": 4}
+    raw = np.asarray([[2.0, 1.0]], dtype=np.float32)
+    corrected = corrected_logits(raw, prior)
+    path = tmp_path / "scores.npz"
+    np.savez(path, q=[1], site_ids=["chosen"], school_ids=["a", "b"], logits=raw, calibrated_logits=corrected)
+    info = {"sampling_prior": prior, "files": {"scores.npz": sha256_file(path)}}
+    pack = {"target_candidate_queries": [1], "site_ids": ["other", "chosen"], "school_ids": ["a", "b"]}
+    np.testing.assert_array_equal(load_mgeo_target_scores(tmp_path, info, pack), corrected)
+    for change in ({"school_ids": ["b", "a"]}, {"site_ids": ["chosen", "other"]}):
+        with pytest.raises(ValueError, match="score axes"):
+            load_mgeo_target_scores(tmp_path, info, pack | change)
 
 
 def test_nearest_random_and_prior_only_use_eligible_training_pairs():

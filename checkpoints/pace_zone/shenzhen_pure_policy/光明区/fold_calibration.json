@@ -1,0 +1,201 @@
+{
+  "schema": "pace_zone_fold_calibration_v3",
+  "view_id": "shenzhen_pure_policy",
+  "target": "光明区",
+  "sources": [
+    "龙华区",
+    "龙岗区",
+    "坪山区"
+  ],
+  "source_supervision_sha256": {
+    "龙华区": "ecd1290987a340bd66c67f3a958110865eed95dc31f2f197d3a0038c091997db",
+    "龙岗区": "cd39eaf052ee0265acbff43bd7d4cee6e1d8c07a5b71b3f53a4599343502022a",
+    "坪山区": "893526b496ee57b35eabeb52954ee3a3e6024d71b7875db2c0f8fb97f9fe9643"
+  },
+  "seeds": [
+    2026112201,
+    2026112202,
+    2026112203
+  ],
+  "nthread": 8,
+  "branches": {
+    "sync_ref": [
+      {
+        "seed": 2026112201,
+        "best_iteration": 320,
+        "ubj_file": "sync_ref_seed2026112201.ubj",
+        "ubj_sha256": "d80aea94b020670d8d6fdf9a5ce849a2d701980fc61382f27f17983f46283679"
+      },
+      {
+        "seed": 2026112202,
+        "best_iteration": 320,
+        "ubj_file": "sync_ref_seed2026112202.ubj",
+        "ubj_sha256": "ae47b8f2d6fbfc0f2059b4a93c11b748c8256876f1c7bbd76d69fb2743017134"
+      },
+      {
+        "seed": 2026112203,
+        "best_iteration": 320,
+        "ubj_file": "sync_ref_seed2026112203.ubj",
+        "ubj_sha256": "ae149f263d2b0f3c76b44d3117ba57e48ee9891d3c10dbdbfb9069ddec213532"
+      }
+    ],
+    "sync_geo": [
+      {
+        "seed": 2026112201,
+        "best_iteration": 320,
+        "ubj_file": "sync_geo_seed2026112201.ubj",
+        "ubj_sha256": "08144035844f03c3ffc4009b43350463cb56431eed7fe9d0d5d9b32d85d82160"
+      },
+      {
+        "seed": 2026112202,
+        "best_iteration": 320,
+        "ubj_file": "sync_geo_seed2026112202.ubj",
+        "ubj_sha256": "6e9b6d3f65c6c0de0e2f220dd097500c40a139e12300224f4a8d05bced0c6e58"
+      },
+      {
+        "seed": 2026112203,
+        "best_iteration": 320,
+        "ubj_file": "sync_geo_seed2026112203.ubj",
+        "ubj_sha256": "940147cb7a320ec2d2700999ca5f1fa5e92965ee0810b499055f380b1f89873f"
+      }
+    ],
+    "af_geo": [
+      {
+        "seed": 2026112201,
+        "best_iteration": 270,
+        "ubj_file": "af_geo_seed2026112201.ubj",
+        "ubj_sha256": "e9ee6a84fcc9cddbb4f902a58003bc846372ac1976a972417dbdfa1f0a2e5d5b"
+      },
+      {
+        "seed": 2026112202,
+        "best_iteration": 320,
+        "ubj_file": "af_geo_seed2026112202.ubj",
+        "ubj_sha256": "c8aaf9c35d029303e65db0e7ded1f8ee1c341372de3026b4c1bb89be4b0bba69"
+      },
+      {
+        "seed": 2026112203,
+        "best_iteration": 100,
+        "ubj_file": "af_geo_seed2026112203.ubj",
+        "ubj_sha256": "f52ad51b0794c75d0668da44d7c9d8904b5a4696a4e276b1bf2b67277d52197d"
+      }
+    ]
+  },
+  "scorer_calibration": {
+    "tau0": 0.07,
+    "beta_geo": 0.5,
+    "tau_s": 0.0,
+    "alpha_prop": 0.0
+  },
+  "qpsi_scorer_calibration": {
+    "tau0": 0.07,
+    "beta_geo": 0.5,
+    "tau_s": 0.0,
+    "alpha_prop": 0.0
+  },
+  "decoder_calibration": {
+    "declared_city_regime": "auto_zero_decl",
+    "ablation_regime": null,
+    "chosen_policy_channel": "hard",
+    "selected_pubref_weights": [
+      1.0,
+      0.0
+    ],
+    "ref_k": 16,
+    "alpha_sp": 0.0,
+    "base_cfg": {
+      "tau_lik": 0.85,
+      "eta_thresh": -0.3,
+      "rho_excl": 2.0,
+      "kappa_card": 1.35
+    },
+    "disc_cfg": [
+      "S0_BasePool_AdapOnly",
+      1.0,
+      0.0,
+      0.35,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "tau_rc": null,
+    "comm_prior_weight": 0.35,
+    "source_val_metrics": {
+      "groups": 276.0,
+      "single_groups": 111.0,
+      "multi_groups": 165.0,
+      "jaccard": 0.805857,
+      "precision": 0.930254,
+      "recall": 0.829046,
+      "exact": 0.663043,
+      "pr_sum": 1.7593,
+      "single_jaccard": 0.935435,
+      "single_exact": 0.90991,
+      "multi_jaccard": 0.718687
+    },
+    "theta": null,
+    "cozoning_prop_cfg": null,
+    "target_pool_regime": {
+      "pool_units": 104.0,
+      "pool_free_multi_units": 0.0,
+      "pool_raw_free_multi_rate": 0.0,
+      "pi_dist_free_multi": 0.03935534482758621,
+      "explicit_cozoned_school_pairs": 333.0,
+      "policy_explicit_share_ratio": 1.0
+    }
+  },
+  "qpsi_decoder_calibration": {
+    "declared_city_regime": "auto_zero_decl",
+    "ablation_regime": null,
+    "chosen_policy_channel": "hard",
+    "selected_pubref_weights": [
+      1.0,
+      0.0
+    ],
+    "ref_k": 16,
+    "alpha_sp": 0.0,
+    "base_cfg": {
+      "tau_lik": 0.85,
+      "eta_thresh": -0.3,
+      "rho_excl": 2.0,
+      "kappa_card": 1.35
+    },
+    "disc_cfg": [
+      "S0_BasePool_AdapOnly",
+      1.0,
+      0.0,
+      0.35,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "tau_rc": null,
+    "comm_prior_weight": 0.35,
+    "source_val_metrics": {
+      "groups": 276.0,
+      "single_groups": 111.0,
+      "multi_groups": 165.0,
+      "jaccard": 0.805857,
+      "precision": 0.930254,
+      "recall": 0.829046,
+      "exact": 0.663043,
+      "pr_sum": 1.7593,
+      "single_jaccard": 0.935435,
+      "single_exact": 0.90991,
+      "multi_jaccard": 0.718687
+    },
+    "theta": null,
+    "cozoning_prop_cfg": null,
+    "target_pool_regime": {
+      "pool_units": 104.0,
+      "pool_free_multi_units": 0.0,
+      "pool_raw_free_multi_rate": 0.0,
+      "pi_dist_free_multi": 0.03935534482758621,
+      "explicit_cozoned_school_pairs": 333.0,
+      "policy_explicit_share_ratio": 1.0
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "contract_sha256": "13c17133db02a90315e35de85b45b447fff105c547f9b99fc73906ad41178bf9",
+  "sources": [
+    "龙华区",
+    "龙岗区",
+    "光明区"
+  ],
+  "target": "坪山区",
+  "rows": 107,
+  "source_supervision_sha256": {
+    "龙华区": "ecd1290987a340bd66c67f3a958110865eed95dc31f2f197d3a0038c091997db",
+    "龙岗区": "c00a7e816e403673f72efb34aa1e14e48f27f0324787f3e890aec5f37054d1b1",
+    "光明区": "a1dbdbe0d0771370e6380fbc80855b83670bb867cd1d1da5c9bb1e8cf4ef0bcb"
+  },
+  "sampling_prior": {
+    "sites": 1670,
+    "positive_pairs": 4092,
+    "sampled_negative_pairs": 26720,
+    "by_source": {
+      "龙华区": {
+        "sites": 542,
+        "positive_pairs": 1041,
+        "sampled_negative_pairs": 8672
+      },
+      "龙岗区": {
+        "sites": 969,
+        "positive_pairs": 1698,
+        "sampled_negative_pairs": 15504
+      },
+      "光明区": {
+        "sites": 159,
+        "positive_pairs": 1353,
+        "sampled_negative_pairs": 2544
+      }
+    }
+  },
+  "directory_priors": {
+    "光明区": {
+      "catalog_size": 48,
+      "source_positive_mean": 2.4502994011976047,
+      "n_neg_eval": 45.549700598802396,
+      "n_neg_train_sampled": 16.0,
+      "log_ratio": 1.0462153284215847
+    },
+    "坪山区": {
+      "catalog_size": 31,
+      "source_positive_mean": 2.4502994011976047,
+      "n_neg_eval": 28.549700598802396,
+      "n_neg_train_sampled": 16.0,
+      "log_ratio": 0.5790577269001536
+    },
+    "龙华区": {
+      "catalog_size": 71,
+      "source_positive_mean": 2.4502994011976047,
+      "n_neg_eval": 68.54970059880239,
+      "n_neg_train_sampled": 16.0,
+      "log_ratio": 1.4549703161266538
+    },
+    "龙岗区": {
+      "catalog_size": 131,
+      "source_positive_mean": 2.4502994011976047,
+      "n_neg_eval": 128.5497005988024,
+      "n_neg_train_sampled": 16.0,
+      "log_ratio": 2.083726882405246
+    }
+  },
+  "target_scoring": {
+    "pairs": 3317,
+    "seconds": 3.67,
+    "pairs_per_second": 903.32
+  },
+  "rules_audit": {
+    "queries": 107,
+    "empty_predictions": 0,
+    "policy_violations": 0,
+    "multischool_predictions": 96,
+    "multischool_rate": 0.897196,
+    "rule_known_queries": 46,
+    "selected_allow_multi": true,
+    "selected_tau_marg": 0.16
+  },
+  "calibration": {
+    "MGeo_End2End": [
+      true,
+      0.12,
+      0.622217
+    ],
+    "MGeo_RuleFiltered": [
+      true,
+      0.16,
+      0.725537
+    ]
+  },
+  "files": {
+    "source_smoke.json": "93a14c535cb57e9b49207fc6537f3c5ed5bd207402e764b74194b153991ab87d",
+    "fit_inputs.json": "222fcd99b887fbd8c558f55e08ca4783f1985ac8d2a66906d9c71cc6e6a8dde3",
+    "training.json": "a00c45c8dd382cb0bbc9dc68d6e7da059a188cd03a3aa434debc80146f529c58",
+    "best.pt": "3de2b123ae3dd73e85cb2a38c8d70a99965c5fd23608f2b7a16876f4fd21ca8d",
+    "source_validation.npz": "0fd75d12c79ee022216358bdb33d76c4ca686feeba6068695508e76c10574b0c",
+    "scores.npz": "aaf7194b7d78952b8cdbf9a508c68c9437e86711383d5709c492505e7f9acd0b",
+    "predictions.json": "836b9f3c9b95b90337b2a99c40dcd5ea6b2b7f5be488ddadcebe0adff9b6db6e",
+    "access.json": "2b0dda749d742a7844d820b2dc3797f7458d221aad3e62e7e4082d46ee10c218"
+  }
+}

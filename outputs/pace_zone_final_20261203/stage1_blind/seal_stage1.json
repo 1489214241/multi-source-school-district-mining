@@ -1,34 +1,29 @@
 {
-  "schema": "pace_zone_stage1_seal_v2",
-  "created_utc": "2026-12-03T03:50:41Z",
-  "script_sha256": "f5ed19291bb03fe6605a7d4edb31e0baf42553a8b1201c77bc2ae8517ed0097a",
-  "opened_files_audit_sha256": "b6461de34f376885e64bffb86343abfe3457aa83b449d0a5c1dcabcf96c87eac",
+  "schema": "pace_zone_stage1_seal_v3",
+  "created_utc": "2026-12-03T23:34:44Z",
+  "mode": "retrain",
+  "script_sha256": "84a45bc6b06b00972e7d1559a85dff7f50b6950598aae57e01f87b98d3f80d40",
+  "checkpoints_manifest_sha256": "72b8785a32adca8e1674568dfae3c75ab2948b88c5e359864342c7f465bd0af9",
+  "opened_files_audit_sha256": "094b3ce418315de264669cc40581869a7dd9bfda6854335233a33d7897ae1ef8",
   "arms": [
     "PACEZone_XGB",
-    "PACEZone_XGB_NoDiff"
+    "PACEZone_XGB_QueryPsi"
   ],
-  "elapsed_sec": 2918.84,
+  "elapsed_sec": 2077.83,
   "views": [
     {
       "view_id": "shenzhen_pure_policy",
       "pred_file": "predictions/predictions_shenzhen_pure_policy.json",
-      "pred_sha256": "ea2108183c37c61207419f94dc9491c1f8e4f238133aa99ad6e13222b8c2de7a",
+      "pred_sha256": "a0009d12bede3634daf95ca7f9b26843b273e98a0908fb0f59eba2f6298d8ebf",
       "n_rows": 2047,
-      "elapsed_sec": 632.2
+      "elapsed_sec": 501.09
     },
     {
       "view_id": "changsha_pure_policy",
       "pred_file": "predictions/predictions_changsha_pure_policy.json",
-      "pred_sha256": "a258aa6da73d9d12826304afc2e80bc57e8b2fe2738aa41d5721a29445cef23b",
+      "pred_sha256": "aeb74622eb225b6d854efbb8c84cd7000a0f8b9f1710e43c1712345057d0ef34",
       "n_rows": 3931,
-      "elapsed_sec": 1996.78
-    },
-    {
-      "view_id": "hangzhou_pure_policy",
-      "pred_file": "predictions/predictions_hangzhou_pure_policy.json",
-      "pred_sha256": "eb39a10e17eb56f515f514d252f9b8b49a1dd40f19f7b1735f367700966d18d4",
-      "n_rows": 3659,
-      "elapsed_sec": 289.53
+      "elapsed_sec": 1576.5
     }
   ]
 }

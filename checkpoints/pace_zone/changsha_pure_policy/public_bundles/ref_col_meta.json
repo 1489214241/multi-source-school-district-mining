@@ -1,0 +1,38 @@
+{
+  "censor_std_cols": [
+    26,
+    27,
+    29,
+    31
+  ],
+  "censor_std_baselines": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "shrink_std_cols": [
+    27,
+    31
+  ],
+  "shrink_std_baselines": [
+    0.0,
+    0.0
+  ],
+  "af_zero_cols": [
+    26,
+    27,
+    29,
+    31
+  ],
+  "af_zero_baselines": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "af_part_cols": [],
+  "rel_ok_cols": [
+    36
+  ]
+}

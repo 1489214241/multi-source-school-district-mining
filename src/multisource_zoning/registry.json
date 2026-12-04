@@ -1,6 +1,8 @@
 {
-  "schema": "multisource_zoning_final_registry_v2_pure_policy",
-  "method_name": "SetTabM_PurePolicy_ZeroVerification_V2",
+  "schema": "multisource_zoning_final_registry_v3_sz_cs_pure_policy",
+  "primary_method": "PACEZone_XGB",
+  "pace_checkpoints_dir": "checkpoints/pace_zone",
+  "method_name": "PACEZone_PurePolicy_ZeroVerification_V3",
   "protocol": "pure_policy_full_cohort_lodo",
   "seeds": [
     2026112201,
@@ -59,8 +61,8 @@
         900
       ],
       "expected_stage1_rows": 2047,
-      "expected_scored_rows": 2035,
-      "expected_scored_groups": 2035
+      "expected_scored_rows": 2045,
+      "expected_scored_groups": 2045
     },
     {
       "view_id": "changsha_pure_policy",
@@ -89,34 +91,6 @@
       "expected_stage1_rows": 3931,
       "expected_scored_rows": 3864,
       "expected_scored_groups": 3762
-    },
-    {
-      "view_id": "hangzhou_pure_policy",
-      "city_key": "hangzhou",
-      "city_name_zh": "杭州",
-      "split_id": "hangzhou_pure_policy_full",
-      "pack_family": "pack_type_h",
-      "city_regime": "single",
-      "districts": [
-        "拱墅区",
-        "萧山区",
-        "富阳区",
-        "临安区"
-      ],
-      "compiled_dir": "data/hangzhou/compiled_v13",
-      "source_supervision_dir": "data/hangzhou/source_supervision",
-      "policy_cnf_path": null,
-      "checkpoints_dir": "checkpoints/hangzhou",
-      "train_steps": 480,
-      "eval_steps": [
-        160,
-        280,
-        380,
-        480
-      ],
-      "expected_stage1_rows": 3659,
-      "expected_scored_rows": 1776,
-      "expected_scored_groups": 1762
     }
   ]
 }

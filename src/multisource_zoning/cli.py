@@ -1,7 +1,8 @@
 """Cross-Platform Console Entry Points (`cli.py`).
 
 Exposes standard `pip install .` console scripts (`msz-inspect`, `msz-demo`, `msz-stage1`, `msz-stage2`)
-operating identically on Linux, macOS, and Windows.
+defaulting to the finalized two-city (`5,807g`, Shenzhen + Changsha) `PACE-Zone` (`PACEZone_XGB`) pipeline
+across Linux, macOS, and Windows, with `--legacy-set-tabm` available for the `Set-TabM` runner/evaluator.
 """
 from __future__ import annotations
 
@@ -18,18 +19,23 @@ import sys
 
 import numpy as np
 
-from .audit_guard import REPO_ROOT, resolve_repo_root
+from .audit_guard import load_registry, resolve_repo_root
 from .compiler import PolicySpatialCompiler
 from .evaluator import run_full_stage2_evaluation
-from .pipeline import PolicySpatialPipeline
+from .pipeline import PACEZoneScorer, PolicySpatialPipeline
 from .schemas import FeasibleSpace
 from .set_tabm import SetTabMScorer
 
 _CATALOG = Path("data/tabular_catalog")
 _GOLD = Path("data/gold/tabular_labels")
-_CITIES = {"深圳": "shenzhen", "长沙": "changsha", "杭州": "hangzhou"}
-_INSPECT_ARMS = ("B0_PolicyOnly", "SetTabM_AutoRegime")
+_PACE_STAGE1_REL = Path("outputs/pace_zone_final_20261203/stage1_blind/predictions")
+_LEGACY_STAGE1_REL = Path("outputs/stage1_blind/predictions")
+_LEGACY_INSPECT_ARMS = ("B0_PolicyOnly", "SetTabM_AutoRegime")
 _DEFAULT_SITE_IDS = ("bd09:a8fef3a62a03af6fae773137", "bd09:c1486861cd17467ee9af8392")
+
+
+def _city_zh_to_key() -> dict[str, str]:
+    return {str(v["city_name_zh"]): str(v["city_key"]) for v in load_registry()["views"]}
 
 
 @cache
@@ -49,7 +55,7 @@ def _read_pack(root: Path, rel_path: Path) -> dict:
         return pickle.load(f)["u_hard_g1"]
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=4)
 def _read_predictions(root: Path, rel_path: Path) -> dict[tuple[str, str], dict]:
     doc = _read_json(root, rel_path)
     assert isinstance(doc, dict)
@@ -72,9 +78,12 @@ def _select_site(sites: list[dict[str, str]], *, district: str | None, site_id: 
     return matches[0]
 
 
-def _inspect_one_site(root: Path, site: dict[str, str]) -> None:
+def _inspect_one_site(root: Path, site: dict[str, str], *, legacy_set_tabm: bool = False) -> None:
     city, district, site_id = site["city"], site["district"], site["site_id"]
-    city_key = _CITIES[city]
+    cities_map = _city_zh_to_key()
+    if city not in cities_map:
+        raise ValueError(f"当前定稿仓库仅包含 {sorted(cities_map.keys())}，不支持城市：{city}")
+    city_key = cities_map[city]
     q = int(site["row_index"])
     names = {
         r["school_id"]: r["name"] if r["district"] == district else f"{r['name']}（{r['district']}）"
@@ -130,15 +139,43 @@ def _inspect_one_site(root: Path, site: dict[str, str]) -> None:
     for i in nearest:
         print(f"   dist_qs={distances[i]:8.1f} m  ok_votes={votes[i]:.4f}  {names[ids[i]]}")
 
-    pred_path = Path("outputs/stage1_blind/predictions") / f"predictions_{city_key}_pure_policy.json"
-    row = _read_predictions(root, pred_path)[district, site_id]
-    if (row["q"], row["group"]) != (q, site["group_id"]):
-        raise ValueError(f"{district}/{site_id} 的封存预测与 sites.csv 不一致")
-    predictions = {arm: row["predictions"][arm] for arm in _INSPECT_ARMS}
-    print(f"3. 模块②③ 封存盲态预测  {pred_path.as_posix()}")
-    for arm, picked in predictions.items():
-        print(f"   {arm}（{len(picked)} 所）{'、'.join(names[s] for s in picked) or '空集'}")
-    print(f"   SetTabM_AutoRegime 期望 Jaccard 置信度 ej_conf_auto={row['ej_conf_auto']:.6f}")
+    pred_fn = f"predictions_{city_key}_pure_policy.json"
+    pace_pred_path = _PACE_STAGE1_REL / pred_fn
+    legacy_pred_path = _LEGACY_STAGE1_REL / pred_fn
+    use_pace = (not legacy_set_tabm) and (root / pace_pred_path).is_file()
+
+    if use_pace:
+        pred_path = pace_pred_path
+        row = _read_predictions(root, pred_path)[district, site_id]
+        if (row["q"], row["group"]) != (q, site["group_id"]):
+            raise ValueError(f"{district}/{site_id} 的封存预测与 sites.csv 不一致")
+        predictions: dict[str, list[str]] = {}
+        if (root / legacy_pred_path).is_file():
+            leg_map = _read_predictions(root, legacy_pred_path)
+            if (district, site_id) in leg_map and "B0_PolicyOnly" in leg_map[district, site_id].get("predictions", {}):
+                predictions["B0_PolicyOnly"] = leg_map[district, site_id]["predictions"]["B0_PolicyOnly"]
+        if "PACEZone_XGB" in row["predictions"]:
+            predictions["PACEZone_XGB"] = row["predictions"]["PACEZone_XGB"]
+        for arm_k, arm_v in row["predictions"].items():
+            if arm_k not in predictions:
+                predictions[arm_k] = arm_v
+        print(f"3. 模块②③ 封存盲态预测 (PACE-Zone)  {pred_path.as_posix()}")
+        for arm, picked in predictions.items():
+            print(f"   {arm}（{len(picked)} 所）{'、'.join(names.get(s, s) for s in picked) or '空集'}")
+        conf_pace = row.get("confidences", {}).get("PACEZone_XGB")
+        if conf_pace is not None:
+            psi_str = f"  psi_pace={float(row['psi_pace']):.4f}" if "psi_pace" in row else ""
+            print(f"   PACEZone_XGB 置信度 conf={float(conf_pace):.6f}{psi_str}")
+    else:
+        pred_path = legacy_pred_path
+        row = _read_predictions(root, pred_path)[district, site_id]
+        if (row["q"], row["group"]) != (q, site["group_id"]):
+            raise ValueError(f"{district}/{site_id} 的封存预测与 sites.csv 不一致")
+        predictions = {arm: row["predictions"][arm] for arm in _LEGACY_INSPECT_ARMS}
+        print(f"3. 模块②③ 封存盲态预测  {pred_path.as_posix()}")
+        for arm, picked in predictions.items():
+            print(f"   {arm}（{len(picked)} 所）{'、'.join(names[s] for s in picked) or '空集'}")
+        print(f"   SetTabM_AutoRegime 期望 Jaccard 置信度 ej_conf_auto={row['ej_conf_auto']:.6f}")
 
     print(f"4. Stage-2 官方真值与单点得分  {_GOLD.as_posix()}/{{label_status.csv,labels.csv}}")
     status = next(r["status"] for r in _read_csv(root, _GOLD / "label_status.csv") if (r["district"], r["site_id"]) == (district, site_id))
@@ -149,31 +186,7 @@ def _inspect_one_site(root: Path, site: dict[str, str]) -> None:
         return
     if not truth:
         raise ValueError(f"{district}/{site_id} 标为 mapped，但 labels.csv 没有学校")
-    if city == "杭州":
-        raw_sites = _read_json(root, Path("data/hangzhou/raw") / district / "sites.json")
-        assert isinstance(raw_sites, list)
-        raw = raw_sites[q]
-        if raw["site_id"] != site_id:
-            raise ValueError(f"{district}/{site_id} 与原始 sites.json 行号不符")
-        if raw["cross_district"]:
-            print("   Jaccard / Exact 不计分（杭州跨区代表点）。")
-            return
-        polygon_path = Path("data/gold/hangzhou") / district / "官方学区范围.json"
-        gold_json_path = Path("data/gold/hangzhou") / district / "小区_学校Gold.json"
-        poly_doc = _read_json(root, polygon_path)
-        gold_doc = _read_json(root, gold_json_path)
-        assert isinstance(poly_doc, dict) and isinstance(gold_doc, list)
-        scope = {f["properties"]["school_id"] for f in poly_doc["features"]} | {
-            sid for r in gold_doc for sid in r["point_school_ids"]
-        }
-        print(f"   杭州主评测先将预测与本区 {len(scope)} 个已知真值学校编号取交集。范围见 {gold_json_path.as_posix()}")
-        for arm, s_ids in predictions.items():
-            outside = set(s_ids) - scope
-            if outside:
-                print(f"   {arm} 范围外学校：{'、'.join(names[s] for s in sorted(outside))}")
-        eval_preds = {arm: set(s_ids) & scope for arm, s_ids in predictions.items()}
-    else:
-        eval_preds = {arm: set(s_ids) for arm, s_ids in predictions.items()}
+    eval_preds = {arm: set(s_ids) for arm, s_ids in predictions.items()}
     for arm, pred in eval_preds.items():
         inter, union = len(pred & truth), len(pred | truth)
         print(f"   {arm}  Jaccard={inter}/{union} ({inter / union:.2%})  Exact={int(pred == truth)}")
@@ -183,6 +196,11 @@ def inspect_main(argv: list[str] | None = None, *, root: Path | None = None) -> 
     """Read-only walkthrough of real estate policy clauses, compiled IR, blind predictions, and Stage-2 Gold."""
     parser = argparse.ArgumentParser(description="只读回看一个代表点的公开条款、编译证据、封存预测与赛后真值。")
     parser.add_argument("--district", help="模型输入分区，如 龙华区")
+    parser.add_argument(
+        "--legacy-set-tabm",
+        action="store_true",
+        help="回看早期 Set-TabM (outputs/stage1_blind) 预测而非默认 PACE-Zone (outputs/pace_zone_final_20261203/stage1_blind)",
+    )
     query = parser.add_mutually_exclusive_group()
     query.add_argument("--site-id", help="sites.csv 中的完整 site_id")
     query.add_argument("--name", help="小区名，优先精确匹配，其次按子串查找")
@@ -199,7 +217,7 @@ def inspect_main(argv: list[str] | None = None, *, root: Path | None = None) -> 
     except ValueError as exc:
         parser.error(str(exc))
     for site in cases:
-        _inspect_one_site(ws_root, site)
+        _inspect_one_site(ws_root, site, legacy_set_tabm=bool(args.legacy_set_tabm))
 
 
 def make_synthetic_district(compiler: PolicySpatialCompiler, district_id: str, seed: int, with_labels: bool):
@@ -242,62 +260,89 @@ def make_synthetic_district(compiler: PolicySpatialCompiler, district_id: str, s
     )
 
 
-def demo_main() -> None:
+def demo_main(argv: list[str] | None = None) -> None:
     """Run minimal self-contained synthetic 3-source -> 1-target pipeline contract check."""
+    parser = argparse.ArgumentParser(description="Run synthetic 3-source -> 1-target PACE-Zone pipeline contract check.")
+    parser.add_argument(
+        "--legacy-set-tabm",
+        action="store_true",
+        help="Use SetTabMScorer instead of default PACEZoneScorer.",
+    )
+    args = parser.parse_args(argv)
+
     comp = PolicySpatialCompiler()
     sources = [make_synthetic_district(comp, f"SRC_{i}", 100 + i, with_labels=True) for i in range(3)]
     target = make_synthetic_district(comp, "TGT_HELD_OUT", 999, with_labels=False)
 
-    pipe = PolicySpatialPipeline(compiler=comp, scorer=SetTabMScorer(steps=60))
+    scorer = SetTabMScorer(steps=60) if args.legacy_set_tabm else PACEZoneScorer(num_boost_round=60)
+    pipe = PolicySpatialPipeline(compiler=comp, scorer=scorer)
     pipe.fit(sources)
     res = pipe.predict(target)
 
     assert res.policy_violations == 0 and res.empty_predictions == 0
     print(
-        f"[Demo PASS] district={res.district_id}, sites={len(res.site_ids)}, "
+        f"[Demo PASS] model={scorer.name}, district={res.district_id}, sites={len(res.site_ids)}, "
         f"violations={res.policy_violations}, empties={res.empty_predictions}, "
         f"mean_ej_conf={float(res.expected_jaccard_conf.mean()):.4f}"
     )
 
 
-def stage2_main() -> None:
-    """Run Stage-2 Gate-A blind seal audit and Gate-B 7,559-group exact evaluation."""
-    ws_root = resolve_repo_root()
-    stage1_dir = ws_root / "outputs" / "stage1_blind"
-    verif_dir = ws_root / "outputs" / "verification"
-    ledger = run_full_stage2_evaluation(stage1_dir, verif_dir)
+def _split_legacy_flag(argv: list[str] | None) -> tuple[bool, list[str]]:
+    raw = list(sys.argv[1:] if argv is None else argv)
+    legacy = "--legacy-set-tabm" in raw
+    forwarded = [a for a in raw if a != "--legacy-set-tabm"]
+    return legacy, forwarded
 
-    print("=== [Stage-2 GATE-A & PURE-POLICY 7,559g EVALUATION PASS] ===")
-    for arm in ledger["metrics_by_scope"]["Pooled_7559g"]:
-        pl = ledger["metrics_by_scope"]["Pooled_7559g"][arm]
-        mc = ledger["macro_3city"][arm]
-        sz = ledger["metrics_by_scope"]["Shenzhen"][arm]
-        cs = ledger["metrics_by_scope"]["Changsha"][arm]
-        hz = ledger["metrics_by_scope"]["Hangzhou"][arm]
-        unk = ledger["rule_unknown_subset"]["Pooled_7559g"][arm]
+
+def _run_script_subprocess(script_path: Path, forwarded_args: list[str], ws_root: Path) -> None:
+    if not script_path.is_file():
+        raise FileNotFoundError(
+            f"Runner requires workspace checkout with `{script_path.relative_to(ws_root).as_posix()}` (resolved root: {ws_root}). "
+            "Set MULTISOURCE_ZONING_ROOT or cd into the repository root."
+        )
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    rc = subprocess.call([sys.executable, "-B", "-X", "utf8", "-u", str(script_path), *forwarded_args], env=env)
+    if rc != 0:
+        raise SystemExit(rc)
+
+
+def stage2_main(argv: list[str] | None = None) -> None:
+    """Run Stage-2 Gate-A blind seal audit and Gate-B 5,807-group PACE-Zone exact evaluation (or `--legacy-set-tabm`)."""
+    ws_root = resolve_repo_root()
+    legacy, forwarded = _split_legacy_flag(argv)
+    if not legacy:
+        _run_script_subprocess(ws_root / "scripts" / "run_pace_zone_stage2.py", forwarded, ws_root)
+        return
+
+    parser = argparse.ArgumentParser(description="Evaluate the sealed Set-TabM and classical baselines.")
+    parser.add_argument("--stage1-dir", type=Path, default=ws_root / "outputs" / "stage1_blind")
+    parser.add_argument("--output-dir", type=Path, default=ws_root / "outputs" / "verification")
+    args = parser.parse_args(forwarded)
+    ledger = run_full_stage2_evaluation(args.stage1_dir.resolve(), args.output_dir.resolve())
+
+    print("=== [Stage-2 GATE-A & PURE-POLICY SZ+CS 5,807g EVALUATION PASS] ===")
+    aurc_pool = ledger.get("selective_aurc_5807g", {}).get("Pooled_SZ_CS_5807g", {})
+    for arm in ledger["metrics_by_scope"]["Pooled_SZ_CS_5807g"]:
+        pl = ledger["metrics_by_scope"]["Pooled_SZ_CS_5807g"][arm]
+        mc = ledger["macro_2city"][arm]
+        sz = ledger["metrics_by_scope"]["Shenzhen_2045g"][arm]
+        cs = ledger["metrics_by_scope"]["Changsha_3762g"][arm]
+        unk = ledger["metrics_by_scope"]["Unknown_3252g"][arm]
         aurc_s = ""
-        if arm in ledger["selective_aurc_7559g"]:
-            aurc = ledger["selective_aurc_7559g"][arm]["ExpectedJaccard_Conf"]["aurc_jaccard_risk_pct"]
-            aurc_s = f" | AURC={aurc:.2f}%"
+        if arm in aurc_pool:
+            aurc = aurc_pool[arm]["ExpectedJaccard_Conf"]["aurc_jaccard_risk_pct"]
+            aurc_s = f" | J-AURC={aurc:.2f}%"
         print(
             f"  {arm:22s}: SZ={sz['jaccard_pct']:.2f}%/{sz['exact_pct']:.2f}% | "
             f"CS={cs['jaccard_pct']:.2f}%/{cs['exact_pct']:.2f}% | "
-            f"HZ={hz['jaccard_pct']:.2f}%/{hz['exact_pct']:.2f}% | "
-            f"Macro={mc['macro_jaccard_pct']:.2f}% | Pooled={pl['jaccard_pct']:.2f}%/{pl['exact_pct']:.2f}% | "
+            f"2C-Macro={mc['macro_jaccard_pct']:.2f}% | Pooled={pl['jaccard_pct']:.2f}%/{pl['exact_pct']:.2f}% | "
             f"Unk={unk['jaccard_pct']:.2f}%{aurc_s}"
         )
 
 
-def stage1_main() -> None:
-    """Launch Stage-1 Gold-blind runner in a clean `-B -X utf8` process so `sys.addaudithook` installs first."""
+def stage1_main(argv: list[str] | None = None) -> None:
+    """Launch Stage-1 Gold-blind `PACE-Zone` runner in a clean `-B -X utf8` process (or `--legacy-set-tabm`)."""
     ws_root = resolve_repo_root()
-    script_path = ws_root / "scripts" / "run_stage1_blind.py"
-    if not script_path.is_file():
-        raise FileNotFoundError(
-            f"Stage-1 runner requires workspace checkout with `scripts/run_stage1_blind.py` (resolved root: {ws_root}). "
-            "Set MULTISOURCE_ZONING_ROOT or cd into the repository root."
-        )
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
-    rc = subprocess.call([sys.executable, "-B", "-X", "utf8", "-u", str(script_path), *sys.argv[1:]], env=env)
-    if rc != 0:
-        raise SystemExit(rc)
+    legacy, forwarded = _split_legacy_flag(argv)
+    script_name = "run_stage1_blind.py" if legacy else "run_pace_zone_stage1.py"
+    _run_script_subprocess(ws_root / "scripts" / script_name, forwarded, ws_root)

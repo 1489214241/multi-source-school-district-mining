@@ -1,21 +1,21 @@
-"""Unified Three-City Policy Road-Name Resolver & Boundary Compiler (`policy_road_resolver.py`).
+"""Unified Zero-Hardcoding Policy Road-Name Resolver & Boundary Compiler (`policy_road_resolver.py`).
 
-Fixes systematic policy road-name recognition and boundary compilation misses across Shenzhen,
-Changsha, and Hangzhou strictly from archived public OSM geometries (`osm_lines.pkl`, `roads_osm.json`)
-and public policy text (`0` Gold access):
+Resolves policy road/rail/waterway names and compiles closed enrollment boundaries across cities
+strictly from archived public OSM geometries (`osm_lines.pkl`, `roads_osm.json`) and public policy text
+(`0` Gold access, `0` hardcoded city/river/province names):
 
 1. Dual-Syntax Directional Parsing:
    - Suffix clauses (`<Road>以[东西南北]`, including conjoined `A和B以南`, `A与B以北`, `A、B以北` and stepped `A-B-C以南`);
-   - Inverted-polarity prefix clauses (`[东西南北][至起抵临达止]：<Road>`, e.g. Changsha `"东至：黄兴中路；南至：人民西路；西至：湘江；北至：五一大道"`, where `"东至 R"` means inward = `"西"`).
-2. Unified Three-City Road/Rail/River Name Resolution:
+   - Inverted-polarity prefix clauses (`[东西南北][至起抵临达止]：<Road>`, where `"东至 R"` means inward = `"西"`).
+2. Generic Road/Rail/Waterway Name Resolution:
    - Local subdistrict-prefixed road disambiguation (`龙华人民路` 200m from campus preferred over distant homonymous `人民路` 6.3km away) + connected-cluster filtering;
-   - Bidirectional road-type equivalence (`福龙大道 <-> 福龙路`, `五一路 <-> 五一大道`, `秋石高架 <-> 秋石高架路`, `南坪快速路 <-> 南坪快速`, `东二环线 <-> 东二环`, `通菜街 <-> 通菜路`);
-   - Cardinal & numbered trunk unions (`湖墅路 -> 湖墅北路+湖墅南路`, `远大路 -> 远大一路+远大二路`, `二环线 -> 东/南/西/北二环`);
-   - Official railway line conventions (`宣杭铁路 -> 宣杭线+宣杭老线`, `京广铁路 -> 京广线`, `厦深铁路 -> 杭深线` via archived `roads_osm.json` `old_name`/`alt_name`);
-   - Section-modifier stripping (`恩波大道南段 -> 恩波大道`, `芙蓉中路一段 -> 芙蓉中路`, `天目路延伸段 -> 天目路`).
-3. Minimum-Gap Adjacency Cycle Search (`3 <= k <= 10` sides) & Wide-River Embankment Bridging:
+   - Bidirectional road-type equivalence (`福龙大道 <-> 福龙路`, `五一路 <-> 五一大道`, `南坪快速路 <-> 南坪快速`, `东二环线 <-> 东二环`, `通菜街 <-> 通菜路`);
+   - Cardinal & numbered trunk unions (`远大路 -> 远大一路+远大二路`, `二环线 -> 东/南/西/北二环`);
+   - Official railway line conventions (`京广铁路 -> 京广线`, `厦深铁路 -> 杭深线` via archived `roads_osm.json` `old_name`/`alt_name`);
+   - Section-modifier stripping (`芙蓉中路一段 -> 芙蓉中路`, `人民路延伸段 -> 人民路`).
+3. Minimum-Gap Adjacency Cycle Search (`3 <= k <= 10` sides) & Generic Waterway Embankment Bridging:
    - Solves non-cyclic `4..10`-sided orthogonal/staircase boundaries and `围成区域 / 围合区域 / 合围区域 / 以内区域` loops;
-   - Allows embankment-to-mid-river-centerline joints (`<= 1,200 m`) on major wide rivers (`湘江`, `浏阳河`, `钱塘江`, `富春江`, `京杭大运河`) with conservative boundary uncertainty buffering.
+   - Allows embankment-to-mid-river-centerline joints (`<= 1,200 m`) on major waterways detected purely by generic waterway class/suffix and geometric span (`>= 800 m`), with conservative boundary uncertainty buffering.
 4. Conservative Scope & Feasibility Guards:
    - Blocks village-only / unit-dormitory-only / community-subset / exclusion-only clauses from over-claiming general urban sites, and clamps strictly to `elig_mask`.
 """
@@ -44,7 +44,8 @@ INWARD: dict[str, np.ndarray] = {
 }
 OPPOSITE_DIR: dict[str, str] = {"东": "西", "西": "东", "南": "北", "北": "南"}
 CLOCKWISE_DIRS: tuple[str, str, str, str] = ("南", "西", "北", "东")
-WIDE_RIVER_TOKENS: tuple[str, ...] = ("湘江", "浏阳河", "捞刀河", "钱塘江", "富春江", "浦阳江", "运河")
+WATERWAY_SUFFIXES: tuple[str, ...] = ("江", "河", "涌", "港", "渠", "溪", "水")
+WIDE_WATERWAY_MIN_SPAN_M: float = 800.0
 
 ROAD_END_CHARS = "路街巷道弄河江涌港渠溪桥线铁速架湾水"
 SPLIT_CONJ_RE = re.compile(
@@ -287,7 +288,7 @@ def resolve_named_line(
                 match_rule = "raw_osm_alias"
                 break
 
-        # 3. Section modifier stripping (`恩波大道北段 -> 恩波大道`, `芙蓉中路一段 -> 芙蓉中路`)
+        # 3. Section modifier stripping (`芙蓉中路一段 -> 芙蓉中路`, `人民路北段 -> 人民路`)
         m_sec = re.match(r"^(.+?)(?:东段|西段|南段|北段|中段|一段|二段|三段)$", opt)
         if m_sec:
             base = m_sec.group(1)
@@ -296,7 +297,7 @@ def resolve_named_line(
                 selected_gs, resolved_label, match_rule = m2[base], base, "section_strip"
                 break
 
-        # 4. Bidirectional road-type equivalence (`福龙大道 <-> 福龙路`, `五一路 <-> 五一大道`, `秋石高架 -> 秋石高架路`, `南坪快速路 <-> 南坪快速`, `东二环线 -> 东二环`)
+        # 4. Bidirectional road-type equivalence (`福龙大道 <-> 福龙路`, `五一路 <-> 五一大道`, `南坪快速路 <-> 南坪快速`, `东二环线 -> 东二环`)
         equiv_targets: list[str] = []
         if opt.endswith("大道") and len(opt) >= 4:
             stem = opt[:-2]
@@ -322,7 +323,7 @@ def resolve_named_line(
                 match_rule = "road_type_equiv"
                 break
 
-        # 5. Ring-road & cardinal/numbered trunk road unions (`湖墅路 -> 湖墅南路+湖墅北路`, `远大路 -> 远大一路+远大二路`, `二环线 -> 东/南/西/北二环`)
+        # 5. Ring-road & cardinal/numbered trunk road unions (`远大路 -> 远大一路+远大二路`, `二环线 -> 东/南/西/北二环`)
         if opt in ("二环线", "二环", "二环路"):
             m_ring = _collect(lambda nm, w: nm in {"东二环", "西二环", "南二环", "北二环", "东二环路", "南二环路", "北二环路", "西二环路"})
             if m_ring:
@@ -345,7 +346,7 @@ def resolve_named_line(
         if selected_gs:
             break
 
-        # 6. Official railway line (`宣杭铁路 -> 宣杭线`, `京广铁路 -> 京广线`)
+        # 6. Official railway line (`京广铁路 -> 京广线`, `广深铁路 -> 广深线`)
         m_rail = re.match(r"^(.+?)(铁路|高铁)$", opt)
         if m_rail and len(m_rail.group(1)) >= 2:
             rs = m_rail.group(1)
@@ -356,16 +357,16 @@ def resolve_named_line(
                 match_rule = "rail_line"
                 break
 
-        # 7. River stem (`苕溪 -> 南苕溪+中苕溪`)
-        if opt == "苕溪":
-            m6 = _collect(lambda nm, w: w.get("cls") == "river" and nm.endswith("苕溪"))
-            if m6:
+        # 7. Generic multi-branch waterway stem union (`X河 -> 南X河+北X河`, `X溪 -> 东X溪+西X溪`)
+        if len(opt) >= 2 and opt.endswith(WATERWAY_SUFFIXES):
+            m6 = _collect(lambda nm, w, o=opt: w.get("cls") == "river" and nm.endswith(o))
+            if len(m6) >= 2:
                 selected_gs = [g for gs in m6.values() for g in gs]
                 resolved_label = "+".join(sorted(m6.keys()))
                 match_rule = "river_stem"
                 break
 
-        # 8. Nearest suffix match (`运河 -> 京杭大运河`, `绕城高速 -> 长沙绕城高速`, `建设路 -> 景龙建设路`)
+        # 8. Nearest suffix match (`绕城高速 -> 长沙绕城高速`, `建设路 -> 景龙建设路`)
         m7 = _collect(lambda nm, w, o=opt: nm.endswith(o))
         if m7:
             sel = min(m7, key=lambda k: min(g.distance(campus) for g in m7[k]))
@@ -393,21 +394,40 @@ def resolve_named_line(
         right /= max(float(np.linalg.norm(right)), 1e-9)
         union = shapely.unary_union([union, LineString(np.vstack([xy[0] + 3000.0 * left, xy, xy[-1] + 3000.0 * right]))])
 
+    resolved_parts = [p for p in resolved_label.split("+") if p]
+    has_river_cls = any(
+        w.get("cls") == "river" and str(w.get("name") or "").strip() in set(resolved_parts)
+        for w in ways
+        if not bool(w.get("tunnel", False))
+    )
+    b_minx, b_miny, b_maxx, b_maxy = union.bounds
+    span_m = float(np.hypot(b_maxx - b_minx, b_maxy - b_miny))
+
     return union, {
         "requested": requested_label,
         "resolved": resolved_label,
         "match_rule": match_rule,
         "extension_m": 3000 if extended else 0,
         "length_m": float(union.length),
+        "span_m": span_m,
+        "is_waterway": bool(has_river_cls or any(p.endswith(WATERWAY_SUFFIXES) for p in (*resolved_parts, *cands))),
         "campus_distance_m": float(union.distance(campus)),
     }
 
 
 def _is_wide_river_side(side: tuple[shapely.Geometry, list[dict[str, Any]], str | None]) -> bool:
+    """Detect major wide waterways generically via waterway class/suffix and geometric span (`>= 800 m`)."""
+    geom = side[0]
+    b0, b1, b2, b3 = geom.bounds
+    geom_span = max(float(geom.length), float(np.hypot(b2 - b0, b3 - b1)))
+    if geom_span < WIDE_WATERWAY_MIN_SPAN_M:
+        return False
     for m in side[1]:
-        rn = str(m.get("resolved", "")) + "|" + str(m.get("requested", ""))
-        if any(w in rn for w in WIDE_RIVER_TOKENS):
+        if bool(m.get("is_waterway", False)):
             return True
+        for tok in (*str(m.get("resolved", "")).split("+"), *str(m.get("requested", "")).split("|")):
+            if tok and tok.endswith(WATERWAY_SUFFIXES):
+                return True
     return False
 
 
@@ -733,12 +753,11 @@ def extract_policy_dividers_repaired(
     osm_names: set[str],
     alias_to_main: dict[str, set[str]] | None = None,
 ) -> dict[str, int]:
-    """Count public policy boundary citations per OSM road/water/rail name across all 3 cities."""
+    """Count public policy boundary citations per OSM road/water/rail name with zero city hardcoding."""
     alias_to_main = alias_to_main or {}
-    special_water = {"湘江", "浏阳河", "捞刀河", "钱塘江", "富春江", "浦阳江", "京杭运河", "京杭大运河", "中苕溪", "南苕溪"}
     clean_osm = {
         nm for nm in osm_names
-        if len(nm) >= 2 and (nm.endswith(VALID_DIVIDER_SUFFIX) or nm in special_water)
+        if len(nm) >= 2 and nm.endswith(VALID_DIVIDER_SUFFIX) and nm not in {"街道", "道路", "路线"}
     }
     if not clean_osm or not policy_texts:
         return {}
@@ -757,7 +776,8 @@ def extract_policy_dividers_repaired(
         r"|(?<=街道)|(?<=社区)|(?<=小学)|(?<=学校)|(?<=中学))"
     )
     not_estate_after = r"(?!(?:社区|村|小学|中学|学校|幼儿园|实验|校区|花园|小区|新村|公寓|大厦|广场|苑|园|里|馆|局|院))"
-    for nm in sorted(clean_osm):
+    sorted_clean = sorted(clean_osm)
+    for nm in sorted_clean:
         esc = re.escape(nm)
         pat_after = re.compile(
             valid_left
@@ -778,13 +798,13 @@ def extract_policy_dividers_repaired(
             counts[nm] = int(c)
 
     for txt in policy_texts:
-        for alias_nm, main_set in alias_to_main.items():
+        for alias_nm, main_set in sorted(alias_to_main.items()):
             if alias_nm in txt:
-                for m_nm in main_set:
+                for m_nm in sorted(main_set):
                     _credit(m_nm, 1)
         for m_r in re.finditer(r"([\u4e00-\u9fa5]{2,6})(?:铁路|高铁)", txt):
             stem = m_r.group(1)
-            for nm in clean_osm:
+            for nm in sorted_clean:
                 if nm.startswith(stem) and nm.endswith("线"):
                     _credit(nm, 1)
         for m_t in re.finditer(r"(?<![\u4e00-\u9fa5])([\u4e00-\u9fa5]{2,5})(大道|路|街)(?:以[东西南北]|[-—、和与及；;])", txt):

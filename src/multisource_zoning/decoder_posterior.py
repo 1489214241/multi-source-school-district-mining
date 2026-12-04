@@ -36,7 +36,9 @@ def score_canonical_item(
     _, lam_base, gamma_drop, tau_drop, w_sp, w_sn, relax_e, w_min_pen, use_v2 = disc_cfg
     g_scale = float(np.clip(lambda_prior_scale, 0.0, 2.0))
     eps_c = EPS0 * (1.0 + 1.5 * it["any_uncov"])
-    hw_eff = np.maximum(0.0, it["hw_exact"] + gamma_drop * it["drop_deltas_by_tau"][tau_drop]) if use_v2 else it["hw_exact"]
+    dd_map = it["drop_deltas_by_tau"]
+    dd_vec = dd_map[tau_drop] if tau_drop in dd_map else next(iter(dd_map.values()))
+    hw_eff = np.maximum(0.0, it["hw_exact"] + gamma_drop * dd_vec) if use_v2 else it["hw_exact"]
     min_pen = (
         np.where(
             (hw_eff < 0.05) & (it["sz_vec"] >= 1.5) & (it["min_free_pn"] < 0.25),
@@ -106,6 +108,134 @@ def decode_canonical_item(
     return chosen
 
 
+def _exact_bernoulli_expected_jaccard(pred_idxs: list[int], probs: np.ndarray) -> float:
+    """Exact `E[|S & Y| / |S | Y| | Y != empty]` under calibrated marginal `Bernoulli(probs)`."""
+    if not pred_idxs:
+        return 0.0
+    s_set = set(pred_idxs)
+    p = np.clip(np.asarray(probs, dtype=np.float64), 1e-6, 1.0 - 1e-6)
+    in_p = [float(p[i]) for i in range(len(p)) if i in s_set]
+    out_p = [float(p[i]) for i in range(len(p)) if i not in s_set]
+
+    dist_in = np.array([1.0], dtype=np.float64)
+    for pi in in_p:
+        nxt = np.zeros(len(dist_in) + 1, dtype=np.float64)
+        nxt[:-1] += dist_in * (1.0 - pi)
+        nxt[1:] += dist_in * pi
+        dist_in = nxt
+
+    dist_out = np.array([1.0], dtype=np.float64)
+    for po in out_p:
+        nxt = np.zeros(len(dist_out) + 1, dtype=np.float64)
+        nxt[:-1] += dist_out * (1.0 - po)
+        nxt[1:] += dist_out * po
+        dist_out = nxt
+
+    k_sz = len(in_p)
+    nz_b = np.flatnonzero(dist_out > 1e-12)
+    ej = 0.0
+    p_empty = float(dist_in[0] * dist_out[0])
+    for a in range(1, k_sz + 1):
+        pa = float(dist_in[a])
+        if pa <= 1e-15:
+            continue
+        ej += pa * float(np.sum(dist_out[nz_b] * (a / (k_sz + nz_b))))
+    return float(np.clip(ej / max(1.0 - p_empty, 1e-12), 0.0, 1.0))
+
+
+def _is_rule_complete_proved(pk: dict[str, Any], q: int, rr: dict[str, Any]) -> bool:
+    """Check whether a `rule_known` assignment is a closed proved rule (`complete_proved == True`)."""
+    if "complete_proved" in rr:
+        return bool(rr["complete_proved"])
+    if bool(rr.get("superset_open", False)):
+        return False
+    dm = pk.get("decision_manifest")
+    if dm is not None and isinstance(dm, dict) and "known" in dm:
+        return str(q) in dm["known"]
+    return True
+
+
+def _compute_open_rule_expected_jaccard_conf(
+    pk: dict[str, Any],
+    lg_q: np.ndarray,
+    at_q: np.ndarray | None,
+    p_ovr_q: np.ndarray | None,
+    q: int,
+    dp: dict[str, float],
+    idxs: list[int],
+    *,
+    alpha_sp: float,
+    base_cfg: dict[str, float],
+    disc_cfg: tuple,
+    theta: np.ndarray | None,
+    cozoning_prop_cfg: tuple[float, float] | None,
+    lambda_prior_scale: float,
+    delta_tau: float,
+    ref_k: int,
+    ablation_regime: str | None,
+) -> float:
+    """Compute posterior Expected-Jaccard confidence for open (`not complete_proved`) rule-known sets."""
+    if not idxs:
+        return 0.0
+    s_pred = set(idxs)
+    p_marg = (
+        np.clip(np.asarray(p_ovr_q, dtype=np.float64).copy(), 1e-6, 1.0 - 1e-6)
+        if p_ovr_q is not None
+        else 1.0 / (1.0 + np.exp(-np.clip(np.asarray(lg_q, dtype=np.float64), -30.0, 30.0)))
+    )
+    for s_ex in pk["exc_sets"][q]:
+        if 0 <= int(s_ex) < len(p_marg) and int(s_ex) not in s_pred:
+            p_marg[int(s_ex)] = 1e-6
+    ej_marg = _exact_bernoulli_expected_jaccard(idxs, p_marg)
+
+    unlocked_pk = pk.get("_unlocked_conf_view")
+    if unlocked_pk is None:
+        unlocked_pk = {k: v for k, v in pk.items() if k != "_unlocked_conf_view"}
+        unlocked_pk["rule_records"] = [{**r_item, "rule_known": False} for r_item in pk["rule_records"]]
+        pk["_unlocked_conf_view"] = unlocked_pk
+
+    it_open = _prepare_item_core(
+        unlocked_pk,
+        lg_q,
+        at_q,
+        q,
+        dp,
+        alpha_sp=alpha_sp,
+        lambda_prior_scale=lambda_prior_scale,
+        ref_k=ref_k,
+        cozoning_prop_cfg=cozoning_prop_cfg,
+        precomputed_p_net=p_ovr_q,
+        ablation_regime=ablation_regime,
+    )
+    if it_open.get("known", False):
+        return ej_marg
+
+    use_new_sub = bool(disc_cfg[8])
+    sub = np.flatnonzero(it_open["in_new"] if use_new_sub else it_open["in_base"])
+    if len(sub) == 0:
+        return ej_marg
+    lp = score_canonical_item(
+        it_open,
+        base_cfg,
+        disc_cfg,
+        theta,
+        lambda_prior_scale=lambda_prior_scale,
+        delta_tau=delta_tau,
+    )[sub]
+    lp = lp - np.max(lp)
+    post_p = np.exp(lp)
+    post_p /= post_p.sum()
+    j_vec = np.array(
+        [
+            len(s_pred & set(it_open["cand_list"][int(ci)])) / max(1, len(s_pred | set(it_open["cand_list"][int(ci)])))
+            for ci in sub
+        ],
+        dtype=np.float64,
+    )
+    ej_menu = float(j_vec @ post_p)
+    return float(np.clip(0.5 * ej_menu + 0.5 * ej_marg, 0.0, 1.0))
+
+
 def _decode_site_indices_internal(
     pk: dict[str, Any],
     lg_q: np.ndarray,
@@ -126,6 +256,7 @@ def _decode_site_indices_internal(
     ref_k: int = DEFAULT_REF_K,
     ablation_regime: str | None = None,
     frozen_menu: dict[str, Any] | None = None,
+    need_confidence: bool = True,
 ) -> tuple[list[int], float | None, float]:
     rr = pk["rule_records"][q]
     routed = check_zerosingle_comm_route(pk, q, dp, comm_prior_weight, ablation_regime=ablation_regime)
@@ -152,7 +283,16 @@ def _decode_site_indices_internal(
             tau_rc=(None if ablation_regime == "forced_single" else tau_rc),
             delta_tau=delta_tau, ref_k=ref_k, precomputed_p_net=p_ovr_q,
         )
-        return idxs, None, 1.0
+        if not need_confidence or _is_rule_complete_proved(pk, q, rr):
+            return idxs, None, 1.0
+        conf_open = _compute_open_rule_expected_jaccard_conf(
+            pk, lg_q, at_q, p_ovr_q, q, dp, idxs,
+            alpha_sp=alpha_sp, base_cfg=base_cfg, disc_cfg=disc_cfg, theta=theta,
+            cozoning_prop_cfg=(None if ablation_regime == "forced_single" else cozoning_prop_cfg),
+            lambda_prior_scale=lambda_prior_scale, delta_tau=delta_tau,
+            ref_k=ref_k, ablation_regime=ablation_regime,
+        )
+        return idxs, None, conf_open
 
     it = _prepare_item_core(
         pk, lg_q, at_q, q, dp,
@@ -272,6 +412,7 @@ def evaluate_on_source_districts(
                 comm_prior_weight=comm_prior_weight, lambda_prior_scale=lambda_prior_scale,
                 delta_tau=delta_tau, ref_k=ref_k, ablation_regime=ablation_regime,
                 frozen_menu=(frozen_menus_by_sd.get(sd, {}).get(q) if frozen_menus_by_sd is not None else None),
+                need_confidence=False,
             )
             pred_map[(sd, ri)] = set(pr_list)
     return _score_pred_map_on_sources(packs_by_sd, src_sup_by_sd, sources, pred_map)
@@ -386,6 +527,7 @@ def _select_comm_prior_weight_on_3_sources(
                     alpha_sp=alpha_sp, base_cfg=base_cfg, disc_cfg=disc_cfg, theta=theta,
                     tau_rc=tau_rc, cozoning_prop_cfg=cozoning_prop_cfg, comm_prior_weight=w_cand,
                     ref_k=ref_k, ablation_regime=ablation_regime,
+                    need_confidence=False,
                 )
                 pm[(sd, ri)] = set(pr_l)
             ev_nat = _score_pred_map_on_sources(packs_by_sd, src_sup_by_sd, sources, pm)
@@ -486,6 +628,7 @@ def decode_target_unified(
             tau_rc=tau_rc, cozoning_prop_cfg=coz_cfg, comm_prior_weight=comm_w,
             ref_k=k_use, ablation_regime=ablation_regime,
             frozen_menu=(frozen_menu_by_query.get(q) if frozen_menu_by_query is not None else None),
+            need_confidence=return_confidences,
         )
         if pif is not None:
             pi_free_vals.append(float(pif))

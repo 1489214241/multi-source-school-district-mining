@@ -22,7 +22,7 @@ def test_corridor_index_3d_filter_bridge_and_dual_carriageway_dedup() -> None:
         {"cls": "major", "name": "110001", "tunnel": False, "xy": [[200.0, -200.0], [200.0, 200.0]]},
         {"cls": "major", "name": "110002", "tunnel": False, "xy": [[220.0, -200.0], [220.0, 200.0]]},
         # 3. Long river from y=-1000 to y=1000, with a road bridge only at y=800
-        {"cls": "river", "name": "富春江支流", "tunnel": False, "xy": [[500.0, -1000.0], [500.0, 1000.0]]},
+        {"cls": "river", "name": "无名支流", "tunnel": False, "xy": [[500.0, -1000.0], [500.0, 1000.0]]},
         {"cls": "secondary", "name": "跨江大桥路", "tunnel": False, "xy": [[400.0, 800.0], [600.0, 800.0]]},
         # 4. Unmentioned local alley -> must have ZERO penalty
         {"cls": "local", "name": "幸福里38弄", "tunnel": False, "xy": [[300.0, -200.0], [300.0, 200.0]]},

@@ -65,7 +65,8 @@ def test_raw_policy_span_must_match():
 
 @pytest.fixture(scope="module")
 def real_pack():
-    with gzip.open(REPO_ROOT/"data/hangzhou/compiled_v13/拱墅区_pack.pkl.gz","rb") as f:
+    # Final two-city scope: a public Shenzhen compiled pack (multi-school regime, 403 rule-unknown queries)
+    with gzip.open(REPO_ROOT/"data/shenzhen/compiled_v13/龙华区_pack.pkl.gz","rb") as f:
         return pickle.load(f)["u_hard_g1"]
 
 

@@ -1,7 +1,7 @@
 {
   "profile": "tabular-data-package",
   "name": "multisource-school-zoning-gold-labels",
-  "title": "三城十二区（深圳、长沙、杭州）官方学区归属真值标准表",
+  "title": "两城八区（深圳、长沙）官方学区归属真值标准表",
   "version": "3.0.0",
   "resources": [
     {
@@ -34,9 +34,9 @@
           "site_id"
         ]
       },
-      "rows": 9637,
-      "bytes": 461339,
-      "hash": "sha256:3f485a9194a977f653bd9412284e4b619ee4bbbcd559b06db0f7a29dd6655175"
+      "rows": 5978,
+      "bytes": 267755,
+      "hash": "sha256:8938904ab526d5099d038165456e82c7bed5b1b55a96a4d57a742ecb2f4801a1"
     },
     {
       "name": "labels",
@@ -73,9 +73,9 @@
           "school_id"
         ]
       },
-      "rows": 11779,
-      "bytes": 994133,
-      "hash": "sha256:6d175c532a7705d6f51b11d288f4859b4a07e487b583a869c74f8c50518f99e4"
+      "rows": 8881,
+      "bytes": 759201,
+      "hash": "sha256:234c4064cde059a7dcd36a7ef2957b50777e5b1de81fed3a88c67a689849ae20"
     }
   ]
 }

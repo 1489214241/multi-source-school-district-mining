@@ -1,7 +1,7 @@
 {
   "profile": "tabular-data-package",
   "name": "multisource-school-zoning-public-catalog",
-  "title": "三城十二区（深圳、长沙、杭州）公开小区、学校与招生政策统一标准表",
+  "title": "两城八区（深圳、长沙）公开小区、学校与招生政策统一标准表",
   "version": "3.0.0",
   "resources": [
     {
@@ -58,9 +58,9 @@
           "site_id"
         ]
       },
-      "rows": 9637,
-      "bytes": 1340286,
-      "hash": "sha256:e7946d6cc418eeda76c99f932984acb258326de959ae2f1668027a92c3d44d12"
+      "rows": 5978,
+      "bytes": 794030,
+      "hash": "sha256:dee9c0bee6a2289653fc21c6cfd4e585867543d926cb3b0183b9eda97a59335a"
     },
     {
       "name": "schools",
@@ -108,9 +108,9 @@
           "school_id"
         ]
       },
-      "rows": 772,
-      "bytes": 96492,
-      "hash": "sha256:4ec06a3d71c209639d702ce9689b67eaa1faa91e66c82ead2fcad758353aa919"
+      "rows": 532,
+      "bytes": 67466,
+      "hash": "sha256:563bd47f249618818158e93f8d8404dea734e381b2cebcec3076665d6c90706a"
     },
     {
       "name": "policy",
@@ -174,9 +174,9 @@
           }
         ]
       },
-      "rows": 1122,
-      "bytes": 295852,
-      "hash": "sha256:4a678b5d998977560bf79fec594e1b234e159031e1dfcb3827c09f4e31ca5c69"
+      "rows": 882,
+      "bytes": 219774,
+      "hash": "sha256:4921d37f4e07f18dd4e7dc867b5dbabdaea617eef6733508cb06cc66d6d5e913"
     }
   ]
 }

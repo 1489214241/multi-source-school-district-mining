@@ -1,4 +1,4 @@
-"""Stage-2 Independent Auditor & Full-Cohort (`7,559g`) Pure-Policy Evaluator CLI (`run_stage2_evaluate.py`)."""
+"""Evaluate the sealed two-city PACE-Zone release (or the Set-TabM baseline with --legacy-set-tabm)."""
 from __future__ import annotations
 
 import os

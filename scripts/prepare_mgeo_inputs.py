@@ -1,6 +1,7 @@
-"""Materialize the three public city inputs and their file-level audit."""
+"""Materialize public MGeo inputs for each city in the active registry."""
 import gzip
 import json
+import os
 from pathlib import Path
 import pickle
 import sys
@@ -8,14 +9,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.dont_write_bytecode = True
-from multisource_zoning.audit_guard import _GUARD_STATE, install_blind_audit_hook, set_guard_stage, sha256_file
+from multisource_zoning.audit_guard import _GUARD_STATE, install_blind_audit_hook, load_registry, set_guard_stage, sha256_file
 from multisource_zoning.mgeo_inputs import load_city_inputs
 from transformers import BertTokenizerFast
 
-STUDY = ROOT / "outputs/mgeo_calibrated_20261203"
+STUDY = Path(os.environ.get("MGEO_STUDY_DIR", ROOT / "outputs/mgeo_sz_cs_training")).resolve()
 STAGE = STUDY / "stage1_blind"
 ASSETS = ROOT / "checkpoints/mgeo_paper"
-CITIES = ("changsha", "shenzhen", "hangzhou")
 
 
 def save_json(path, obj):
@@ -44,7 +44,8 @@ def main():
     set_guard_stage("public_inputs", None, None)
     tokenizer = BertTokenizerFast(vocab_file=str(ASSETS / "vocab.txt"))
     manifest = {}
-    for city in CITIES:
+    for view in load_registry()["views"]:
+        city = str(view["city_key"])
         set_guard_stage("public_inputs", None, None, active_view=city)
         public = load_city_inputs(city, packs_for(city), tokenizer)
         dest = out / f"{city}.pkl"

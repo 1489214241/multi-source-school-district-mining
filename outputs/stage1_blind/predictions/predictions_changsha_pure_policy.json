@@ -1,5 +1,5 @@
 {
-  "schema": "multisource_zoning_stage1_predictions_v2_pure_policy",
+  "schema": "multisource_zoning_stage1_predictions_v3_sz_cs_pure_policy",
   "view_id": "changsha_pure_policy",
   "mode": "reload",
   "rows_count": 3931,
@@ -12,7 +12,7 @@
         "开福区"
       ],
       "target_queries": 832,
-      "elapsed_sec": 188.7,
+      "elapsed_sec": 356.45,
       "max_reload_err": 0.0,
       "ckpt_sha256": {
         "set_tabm_seed2026112201.pt": "1a8ac5bd1fec86ca857c46d07306ca84f10dde34f1046414cd77da07c5dc5042",
@@ -243,7 +243,7 @@
         "开福区"
       ],
       "target_queries": 880,
-      "elapsed_sec": 166.78,
+      "elapsed_sec": 272.17,
       "max_reload_err": 0.0,
       "ckpt_sha256": {
         "set_tabm_seed2026112201.pt": "8f7a9bdc9b8909a2cb31765788c1838072fd315762589c75f93fe5ec46c336ce",
@@ -441,11 +441,11 @@
           "queries": 880,
           "empty_predictions": 0,
           "policy_violations": 0,
-          "multischool_predictions": 43,
-          "multischool_rate": 0.048864,
+          "multischool_predictions": 0,
+          "multischool_rate": 0.0,
           "rule_known_queries": 494,
-          "selected_allow_multi": true,
-          "selected_tau_marg": 0.58
+          "selected_allow_multi": false,
+          "selected_tau_marg": 0.5
         },
         "B1_SpatialKNN": {
           "queries": 880,
@@ -474,7 +474,7 @@
         "开福区"
       ],
       "target_queries": 1297,
-      "elapsed_sec": 154.94,
+      "elapsed_sec": 236.02,
       "max_reload_err": 0.0,
       "ckpt_sha256": {
         "set_tabm_seed2026112201.pt": "fb25a27267d5847f8c7cd090287d18dab68188c3d3bcb9a20d4a56281618dc2e",
@@ -672,11 +672,11 @@
           "queries": 1297,
           "empty_predictions": 0,
           "policy_violations": 0,
-          "multischool_predictions": 114,
-          "multischool_rate": 0.087895,
+          "multischool_predictions": 180,
+          "multischool_rate": 0.138782,
           "rule_known_queries": 404,
           "selected_allow_multi": true,
-          "selected_tau_marg": 0.65
+          "selected_tau_marg": 0.58
         },
         "B1_SpatialKNN": {
           "queries": 1297,
@@ -705,7 +705,7 @@
         "雨花区"
       ],
       "target_queries": 922,
-      "elapsed_sec": 221.09,
+      "elapsed_sec": 262.75,
       "max_reload_err": 0.0,
       "ckpt_sha256": {
         "set_tabm_seed2026112201.pt": "6c0fe246f85775730751f31b4ea1401114c748b2ff21b8c5ab65f0efa0f871a4",
@@ -1111,7 +1111,7 @@
           "天心区:s:38"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:13"
+          "天心区:s:38"
         ],
         "B1_SpatialKNN": [
           "天心区:s:38"
@@ -2894,7 +2894,7 @@
           "雨花区:s:9"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:40"
+          "雨花区:s:9"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:9"
@@ -4075,7 +4075,7 @@
           "天心区:s:21"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:21"
+          "天心区:s:19"
         ],
         "B1_SpatialKNN": [
           "天心区:s:21"
@@ -6051,7 +6051,7 @@
           "天心区:s:30"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:42"
+          "天心区:s:30"
         ],
         "B1_SpatialKNN": [
           "天心区:s:30"
@@ -6849,7 +6849,7 @@
           "天心区:s:36"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:18"
+          "天心区:s:36"
         ],
         "B1_SpatialKNN": [
           "天心区:s:36"
@@ -9851,7 +9851,7 @@
           "天心区:s:12"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:12"
+          "天心区:s:9"
         ],
         "B1_SpatialKNN": [
           "天心区:s:12"
@@ -10038,7 +10038,7 @@
           "天心区:s:17"
         ],
         "B3_HistGBDT": [
-          "天心区:s:18"
+          "天心区:s:17"
         ],
         "B2_BarrierLabelProp": [
           "天心区:s:18"
@@ -10421,7 +10421,7 @@
           "天心区:s:12"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:10"
+          "天心区:s:9"
         ],
         "B1_SpatialKNN": [
           "天心区:s:9"
@@ -11254,7 +11254,7 @@
           "天心区:s:36"
         ],
         "B3_HistGBDT": [
-          "天心区:s:35"
+          "天心区:s:36"
         ],
         "B2_BarrierLabelProp": [
           "天心区:s:36"
@@ -11333,7 +11333,7 @@
           "天心区:s:25"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:25"
+          "天心区:s:18"
         ],
         "B1_SpatialKNN": [
           "天心区:s:25"
@@ -13575,7 +13575,7 @@
           "天心区:s:12"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:10"
+          "天心区:s:9"
         ],
         "B1_SpatialKNN": [
           "天心区:s:9"
@@ -13800,7 +13800,7 @@
           "雨花区:s:53"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:53"
+          "雨花区:s:9"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:53"
@@ -17033,7 +17033,7 @@
           "天心区:s:8"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:5"
+          "天心区:s:8"
         ],
         "B1_SpatialKNN": [
           "天心区:s:8"
@@ -18018,7 +18018,7 @@
           "天心区:s:8"
         ],
         "B3_HistGBDT": [
-          "天心区:s:7"
+          "天心区:s:8"
         ],
         "B2_BarrierLabelProp": [
           "天心区:s:7"
@@ -18968,7 +18968,7 @@
           "天心区:s:8"
         ],
         "B3_HistGBDT": [
-          "天心区:s:7"
+          "天心区:s:8"
         ],
         "B2_BarrierLabelProp": [
           "天心区:s:8"
@@ -19310,7 +19310,7 @@
           "天心区:s:8"
         ],
         "B3_HistGBDT": [
-          "天心区:s:7"
+          "天心区:s:8"
         ],
         "B2_BarrierLabelProp": [
           "天心区:s:8"
@@ -21935,7 +21935,7 @@
           "天心区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:16"
+          "天心区:s:13"
         ],
         "B1_SpatialKNN": [
           "天心区:s:16"
@@ -22996,10 +22996,10 @@
           "天心区:s:1"
         ],
         "B3_HistGBDT": [
-          "天心区:s:2"
+          "天心区:s:1"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:2"
+          "芙蓉区:s:1"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:1"
@@ -23680,7 +23680,7 @@
           "天心区:s:8"
         ],
         "B3_HistGBDT": [
-          "天心区:s:7"
+          "天心区:s:8"
         ],
         "B2_BarrierLabelProp": [
           "天心区:s:8"
@@ -26115,7 +26115,7 @@
           "天心区:s:26"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:26"
+          "天心区:s:35"
         ],
         "B1_SpatialKNN": [
           "天心区:s:26"
@@ -26150,7 +26150,7 @@
           "天心区:s:5"
         ],
         "B3_HistGBDT": [
-          "天心区:s:5"
+          "天心区:s:10"
         ],
         "B2_BarrierLabelProp": [
           "天心区:s:10"
@@ -27635,7 +27635,7 @@
           "天心区:s:12"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:10"
+          "天心区:s:12"
         ],
         "B1_SpatialKNN": [
           "天心区:s:12"
@@ -31891,7 +31891,7 @@
           "天心区:s:3"
         ],
         "B2_BarrierLabelProp": [
-          "天心区:s:1"
+          "天心区:s:3"
         ],
         "B1_SpatialKNN": [
           "天心区:s:1"
@@ -35349,8 +35349,7 @@
           "芙蓉区:s:3"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:3",
-          "芙蓉区:s:4"
+          "芙蓉区:s:3"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:3"
@@ -35464,8 +35463,7 @@
           "芙蓉区:s:3"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:3",
-          "芙蓉区:s:4"
+          "芙蓉区:s:3"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:3"
@@ -35503,8 +35501,7 @@
           "芙蓉区:s:3"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:3",
-          "芙蓉区:s:4"
+          "芙蓉区:s:3"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:3"
@@ -36378,8 +36375,7 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
-          "芙蓉区:s:16"
+          "芙蓉区:s:11"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:11"
@@ -36452,7 +36448,7 @@
           "芙蓉区:s:30"
         ],
         "B3_HistGBDT": [
-          "芙蓉区:s:30"
+          "芙蓉区:s:10"
         ],
         "B2_BarrierLabelProp": [
           "芙蓉区:s:30"
@@ -36797,8 +36793,7 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:16",
-          "芙蓉区:s:31"
+          "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:16"
@@ -37064,7 +37059,6 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
           "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
@@ -37749,7 +37743,6 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
           "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
@@ -37864,8 +37857,7 @@
           "芙蓉区:s:11"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
-          "芙蓉区:s:13"
+          "芙蓉区:s:11"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:11"
@@ -38701,7 +38693,6 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
           "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
@@ -39082,8 +39073,7 @@
           "芙蓉区:s:11"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
-          "芙蓉区:s:13"
+          "芙蓉区:s:11"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:11"
@@ -39691,7 +39681,6 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
           "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
@@ -39920,7 +39909,6 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
           "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
@@ -40073,7 +40061,6 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
           "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
@@ -40378,7 +40365,6 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
           "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
@@ -40570,8 +40556,7 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:16",
-          "芙蓉区:s:31"
+          "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:16"
@@ -41103,7 +41088,6 @@
           "芙蓉区:s:4"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:4",
           "芙蓉区:s:6"
         ],
         "B1_SpatialKNN": [
@@ -44944,8 +44928,7 @@
           "芙蓉区:s:11"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
-          "芙蓉区:s:13"
+          "芙蓉区:s:11"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:11"
@@ -45857,8 +45840,7 @@
           "芙蓉区:s:11"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
-          "芙蓉区:s:13"
+          "芙蓉区:s:11"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:11"
@@ -46615,7 +46597,7 @@
           "芙蓉区:s:30"
         ],
         "B3_HistGBDT": [
-          "芙蓉区:s:30"
+          "芙蓉区:s:10"
         ],
         "B2_BarrierLabelProp": [
           "芙蓉区:s:30"
@@ -46771,8 +46753,7 @@
           "芙蓉区:s:11"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
-          "芙蓉区:s:13"
+          "芙蓉区:s:11"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:11"
@@ -47115,8 +47096,7 @@
           "芙蓉区:s:11"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
-          "芙蓉区:s:13"
+          "芙蓉区:s:11"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:11"
@@ -47838,7 +47818,6 @@
           "芙蓉区:s:24"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:13",
           "芙蓉区:s:24"
         ],
         "B1_SpatialKNN": [
@@ -48292,10 +48271,9 @@
           "芙蓉区:s:21"
         ],
         "B3_HistGBDT": [
-          "芙蓉区:s:21"
+          "芙蓉区:s:28"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:21",
           "芙蓉区:s:28"
         ],
         "B1_SpatialKNN": [
@@ -48410,8 +48388,7 @@
           "芙蓉区:s:34"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:20",
-          "芙蓉区:s:22"
+          "芙蓉区:s:20"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:20"
@@ -49324,8 +49301,7 @@
           "芙蓉区:s:24"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:24",
-          "芙蓉区:s:25"
+          "芙蓉区:s:24"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:24"
@@ -49363,8 +49339,7 @@
           "芙蓉区:s:37"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:19",
-          "芙蓉区:s:32"
+          "芙蓉区:s:19"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:19"
@@ -49589,7 +49564,7 @@
           "芙蓉区:s:21"
         ],
         "B3_HistGBDT": [
-          "芙蓉区:s:21"
+          "芙蓉区:s:28"
         ],
         "B2_BarrierLabelProp": [
           "芙蓉区:s:28"
@@ -51797,7 +51772,6 @@
           "芙蓉区:s:13"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:13",
           "芙蓉区:s:31"
         ],
         "B1_SpatialKNN": [
@@ -52178,8 +52152,7 @@
           "芙蓉区:s:13"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:13",
-          "芙蓉区:s:25"
+          "芙蓉区:s:13"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:13"
@@ -52483,8 +52456,7 @@
           "芙蓉区:s:21"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:21",
-          "芙蓉区:s:28"
+          "芙蓉区:s:21"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:21"
@@ -52636,7 +52608,6 @@
           "芙蓉区:s:22"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:22",
           "芙蓉区:s:28"
         ],
         "B1_SpatialKNN": [
@@ -53055,7 +53026,6 @@
           "芙蓉区:s:31"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:25",
           "芙蓉区:s:31"
         ],
         "B1_SpatialKNN": [
@@ -53512,8 +53482,7 @@
           "芙蓉区:s:24"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:13",
-          "芙蓉区:s:24"
+          "芙蓉区:s:13"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:13"
@@ -53665,8 +53634,7 @@
           "芙蓉区:s:13"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:13",
-          "芙蓉区:s:25"
+          "芙蓉区:s:13"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:25"
@@ -54540,8 +54508,7 @@
           "芙蓉区:s:21"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:21",
-          "芙蓉区:s:28"
+          "芙蓉区:s:21"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:21"
@@ -55795,8 +55762,7 @@
           "芙蓉区:s:15"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:15",
-          "芙蓉区:s:24"
+          "芙蓉区:s:15"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:15"
@@ -56100,8 +56066,7 @@
           "芙蓉区:s:24"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:24",
-          "芙蓉区:s:25"
+          "芙蓉区:s:24"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:24"
@@ -56174,7 +56139,7 @@
           "芙蓉区:s:35"
         ],
         "B3_HistGBDT": [
-          "芙蓉区:s:36"
+          "芙蓉区:s:35"
         ],
         "B2_BarrierLabelProp": [
           "芙蓉区:s:20"
@@ -56250,7 +56215,7 @@
           "芙蓉区:s:35"
         ],
         "B3_HistGBDT": [
-          "芙蓉区:s:35"
+          "芙蓉区:s:21"
         ],
         "B2_BarrierLabelProp": [
           "芙蓉区:s:21"
@@ -56478,7 +56443,7 @@
           "芙蓉区:s:22"
         ],
         "B3_HistGBDT": [
-          "芙蓉区:s:22"
+          "芙蓉区:s:33"
         ],
         "B2_BarrierLabelProp": [
           "芙蓉区:s:22"
@@ -56633,8 +56598,7 @@
           "芙蓉区:s:15"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:15",
-          "芙蓉区:s:24"
+          "芙蓉区:s:15"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:15"
@@ -57052,7 +57016,6 @@
           "芙蓉区:s:21"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:21",
           "芙蓉区:s:28"
         ],
         "B1_SpatialKNN": [
@@ -57129,8 +57092,7 @@
           "芙蓉区:s:37"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:19",
-          "芙蓉区:s:33"
+          "芙蓉区:s:19"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:19"
@@ -57434,8 +57396,7 @@
           "芙蓉区:s:15"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:15",
-          "芙蓉区:s:24"
+          "芙蓉区:s:15"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:15"
@@ -57967,8 +57928,7 @@
           "芙蓉区:s:15"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:15",
-          "芙蓉区:s:24"
+          "芙蓉区:s:15"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:15"
@@ -60777,7 +60737,7 @@
           "芙蓉区:s:12"
         ],
         "B3_HistGBDT": [
-          "芙蓉区:s:13"
+          "芙蓉区:s:12"
         ],
         "B2_BarrierLabelProp": [
           "芙蓉区:s:13"
@@ -63518,8 +63478,7 @@
           "芙蓉区:s:13"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:13",
-          "芙蓉区:s:25"
+          "芙蓉区:s:13"
         ],
         "B1_SpatialKNN": [
           "芙蓉区:s:13"
@@ -64736,7 +64695,6 @@
           "芙蓉区:s:19"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:19",
           "芙蓉区:s:32"
         ],
         "B1_SpatialKNN": [
@@ -65763,7 +65721,6 @@
           "芙蓉区:s:16"
         ],
         "B2_BarrierLabelProp": [
-          "芙蓉区:s:11",
           "芙蓉区:s:16"
         ],
         "B1_SpatialKNN": [
@@ -65913,7 +65870,7 @@
           "芙蓉区:s:22"
         ],
         "B3_HistGBDT": [
-          "芙蓉区:s:22"
+          "芙蓉区:s:33"
         ],
         "B2_BarrierLabelProp": [
           "芙蓉区:s:22"
@@ -66639,6 +66596,7 @@
           "雨花区:s:59"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:59",
           "雨花区:s:81"
         ],
         "B1_SpatialKNN": [
@@ -66712,7 +66670,7 @@
           "雨花区:s:58"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:58"
+          "雨花区:s:83"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:58"
@@ -67131,7 +67089,7 @@
           "雨花区:s:38"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:38"
+          "雨花区:s:48"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:38",
@@ -67170,7 +67128,7 @@
           "雨花区:s:51"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:62"
+          "雨花区:s:51"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:38",
@@ -68045,7 +68003,7 @@
           "雨花区:s:49"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:49"
+          "雨花区:s:47"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:80"
@@ -68770,7 +68728,8 @@
           "雨花区:s:0"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:5"
+          "雨花区:s:5",
+          "雨花区:s:10"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:5"
@@ -68884,7 +68843,9 @@
           "雨花区:s:87"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:67"
+          "雨花区:s:38",
+          "雨花区:s:67",
+          "雨花区:s:87"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:87"
@@ -69150,6 +69111,7 @@
           "雨花区:s:73"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:58",
           "雨花区:s:73"
         ],
         "B1_SpatialKNN": [
@@ -69185,7 +69147,7 @@
           "雨花区:s:73"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:58"
+          "雨花区:s:73"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:58"
@@ -69576,7 +69538,8 @@
           "雨花区:s:62"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:38"
+          "雨花区:s:38",
+          "雨花区:s:74"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:38"
@@ -70994,7 +70957,8 @@
           "雨花区:s:27"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:27"
+          "雨花区:s:27",
+          "雨花区:s:41"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:27"
@@ -71451,7 +71415,8 @@
           "雨花区:s:25"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:25"
+          "雨花区:s:25",
+          "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:25"
@@ -71643,7 +71608,8 @@
         "B2_BarrierLabelProp": [
           "雨花区:s:18",
           "雨花区:s:23",
-          "雨花区:s:57"
+          "雨花区:s:57",
+          "雨花区:s:75"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:23"
@@ -71757,6 +71723,7 @@
           "雨花区:s:25"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:25",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -72861,7 +72828,8 @@
           "雨花区:s:59"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:58"
+          "雨花区:s:58",
+          "雨花区:s:59"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:58"
@@ -73013,7 +72981,8 @@
           "雨花区:s:58"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:58"
+          "雨花区:s:58",
+          "雨花区:s:59"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:59"
@@ -73470,7 +73439,8 @@
           "雨花区:s:59"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:58"
+          "雨花区:s:58",
+          "雨花区:s:59"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:58"
@@ -73622,7 +73592,8 @@
           "雨花区:s:17"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:17"
+          "雨花区:s:17",
+          "雨花区:s:83"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:17"
@@ -74267,7 +74238,7 @@
           "雨花区:s:58"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:58"
+          "雨花区:s:83"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:58"
@@ -74766,6 +74737,8 @@
           "雨花区:s:5"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:5",
+          "雨花区:s:31",
           "雨花区:s:71"
         ],
         "B1_SpatialKNN": [
@@ -74881,8 +74854,7 @@
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:23",
-          "雨花区:s:57",
-          "雨花区:s:83"
+          "雨花区:s:57"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:57"
@@ -75031,7 +75003,7 @@
           "雨花区:s:81"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:81"
+          "雨花区:s:59"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:81"
@@ -76268,8 +76240,7 @@
           "雨花区:s:0"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:5",
-          "雨花区:s:36"
+          "雨花区:s:5"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:5"
@@ -76613,7 +76584,9 @@
           "雨花区:s:32"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:5"
+          "雨花区:s:5",
+          "雨花区:s:31",
+          "雨花区:s:37"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:5"
@@ -76651,6 +76624,7 @@
           "雨花区:s:25"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:25",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -76803,8 +76777,7 @@
           "雨花区:s:7"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:8",
-          "雨花区:s:24"
+          "雨花区:s:8"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:8"
@@ -77146,6 +77119,7 @@
           "雨花区:s:25"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:25",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -79156,7 +79130,7 @@
           "雨花区:s:28"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:21"
+          "雨花区:s:28"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:21"
@@ -80117,7 +80091,8 @@
           "雨花区:s:27"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:27"
+          "雨花区:s:27",
+          "雨花区:s:41"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:27"
@@ -82183,7 +82158,6 @@
           "雨花区:s:90"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:8",
           "雨花区:s:90"
         ],
         "B1_SpatialKNN": [
@@ -82298,6 +82272,7 @@
           "雨花区:s:56"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:6",
           "雨花区:s:56"
         ],
         "B1_SpatialKNN": [
@@ -82950,7 +82925,7 @@
           "雨花区:s:65"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:65"
+          "雨花区:s:48"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:85"
@@ -83029,7 +83004,8 @@
           "雨花区:s:31"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:31"
+          "雨花区:s:31",
+          "雨花区:s:33"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:31"
@@ -83333,7 +83309,7 @@
           "雨花区:s:33"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:71"
+          "雨花区:s:33"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:33"
@@ -83371,6 +83347,7 @@
           "雨花区:s:5"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:5",
           "雨花区:s:31"
         ],
         "B1_SpatialKNN": [
@@ -83558,7 +83535,7 @@
           "雨花区:s:28"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:84"
+          "雨花区:s:28"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:28",
@@ -83722,7 +83699,8 @@
           "雨花区:s:74"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:57"
+          "雨花区:s:57",
+          "雨花区:s:74"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:74"
@@ -84369,7 +84347,8 @@
           "雨花区:s:89"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:77"
+          "雨花区:s:77",
+          "雨花区:s:89"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:77"
@@ -84480,7 +84459,7 @@
           "雨花区:s:5"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:5"
+          "雨花区:s:0"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:71"
@@ -85126,7 +85105,7 @@
           "雨花区:s:34"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:35"
+          "雨花区:s:34"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:35"
@@ -85357,7 +85336,9 @@
           "雨花区:s:32"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:36"
+          "雨花区:s:5",
+          "雨花区:s:36",
+          "雨花区:s:37"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:5"
@@ -85737,6 +85718,7 @@
           "雨花区:s:25"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:25",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -86117,6 +86099,7 @@
           "雨花区:s:54"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:54",
           "雨花区:s:81"
         ],
         "B1_SpatialKNN": [
@@ -86421,7 +86404,6 @@
           "雨花区:s:0"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:5",
           "雨花区:s:71"
         ],
         "B1_SpatialKNN": [
@@ -86536,7 +86518,8 @@
           "雨花区:s:27"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:27"
+          "雨花区:s:27",
+          "雨花区:s:41"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:27"
@@ -86723,9 +86706,10 @@
           "雨花区:s:90"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:61"
+          "雨花区:s:90"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:60",
           "雨花区:s:61",
           "雨花区:s:90"
         ],
@@ -87106,7 +87090,7 @@
           "雨花区:s:33"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:31"
+          "雨花区:s:33"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:31"
@@ -87490,7 +87474,8 @@
           "雨花区:s:5"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:71"
+          "雨花区:s:5",
+          "雨花区:s:31"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:5"
@@ -87718,7 +87703,7 @@
           "雨花区:s:33"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:71"
+          "雨花区:s:33"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:33"
@@ -87794,6 +87779,7 @@
           "雨花区:s:5"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:5",
           "雨花区:s:31"
         ],
         "B1_SpatialKNN": [
@@ -87984,6 +87970,7 @@
           "雨花区:s:33"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:31",
           "雨花区:s:33"
         ],
         "B1_SpatialKNN": [
@@ -88099,7 +88086,8 @@
           "雨花区:s:63"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:24"
+          "雨花区:s:24",
+          "雨花区:s:63"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:63"
@@ -88400,7 +88388,7 @@
           "雨花区:s:65"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:48"
+          "雨花区:s:22"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:85"
@@ -89011,6 +88999,7 @@
           "雨花区:s:30"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:40",
           "雨花区:s:53"
         ],
         "B1_SpatialKNN": [
@@ -89049,7 +89038,8 @@
           "雨花区:s:30"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:30"
+          "雨花区:s:30",
+          "雨花区:s:53"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:30"
@@ -89695,7 +89685,7 @@
           "雨花区:s:5"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:0"
+          "雨花区:s:5"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:71"
@@ -89736,6 +89726,7 @@
           "雨花区:s:30"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:30",
           "雨花区:s:53"
         ],
         "B1_SpatialKNN": [
@@ -90459,8 +90450,7 @@
           "雨花区:s:33"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:33",
-          "雨花区:s:71"
+          "雨花区:s:33"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:33"
@@ -90764,6 +90754,7 @@
           "雨花区:s:15"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:15",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -91145,7 +91136,7 @@
           "雨花区:s:33"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:71"
+          "雨花区:s:33"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:33"
@@ -91332,10 +91323,11 @@
           "雨花区:s:39"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:34"
+          "雨花区:s:35"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:15"
+          "雨花区:s:15",
+          "雨花区:s:35"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:15"
@@ -91601,6 +91593,7 @@
           "雨花区:s:15"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:15",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -91945,7 +91938,8 @@
           "雨花区:s:70"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:55"
+          "雨花区:s:55",
+          "雨花区:s:70"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:70"
@@ -92287,6 +92281,7 @@
           "雨花区:s:15"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:15",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -92363,8 +92358,7 @@
           "雨花区:s:34"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:15",
-          "雨花区:s:35"
+          "雨花区:s:15"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:15"
@@ -92479,7 +92473,8 @@
           "雨花区:s:15"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:15"
+          "雨花区:s:15",
+          "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:15"
@@ -92781,7 +92776,7 @@
           "雨花区:s:35"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:55"
+          "雨花区:s:35"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:55"
@@ -92822,6 +92817,7 @@
           "雨花区:s:34"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:15",
           "雨花区:s:35"
         ],
         "B1_SpatialKNN": [
@@ -92895,7 +92891,7 @@
           "雨花区:s:34"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:35"
+          "雨花区:s:34"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:35"
@@ -93319,7 +93315,7 @@
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:60",
-          "天心区:s:20"
+          "雨花区:s:61"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:60"
@@ -93395,7 +93391,6 @@
           "雨花区:s:61"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:33",
           "雨花区:s:61"
         ],
         "B1_SpatialKNN": [
@@ -93740,6 +93735,7 @@
           "雨花区:s:90"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:60",
           "雨花区:s:61",
           "雨花区:s:90"
         ],
@@ -93779,6 +93775,7 @@
           "雨花区:s:27"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:27",
           "雨花区:s:41"
         ],
         "B1_SpatialKNN": [
@@ -93968,7 +93965,7 @@
           "雨花区:s:33"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:61"
+          "雨花区:s:33"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:33",
@@ -94049,7 +94046,8 @@
           "雨花区:s:27"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:27"
+          "雨花区:s:27",
+          "雨花区:s:41"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:27"
@@ -94125,7 +94123,8 @@
           "雨花区:s:60"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:60"
+          "雨花区:s:60",
+          "雨花区:s:61"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:60"
@@ -94163,7 +94162,8 @@
           "雨花区:s:27"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:27"
+          "雨花区:s:27",
+          "雨花区:s:41"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:27"
@@ -94395,7 +94395,8 @@
           "雨花区:s:60"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:60"
+          "雨花区:s:60",
+          "雨花区:s:61"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:60"
@@ -94966,7 +94967,9 @@
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:35",
-          "雨花区:s:36"
+          "雨花区:s:36",
+          "雨花区:s:37",
+          "雨花区:s:39"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:35"
@@ -95080,6 +95083,8 @@
           "雨花区:s:25"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:10",
+          "雨花区:s:15",
           "雨花区:s:25"
         ],
         "B1_SpatialKNN": [
@@ -95308,6 +95313,7 @@
           "雨花区:s:10"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:10",
           "雨花区:s:15"
         ],
         "B1_SpatialKNN": [
@@ -95495,7 +95501,7 @@
           "雨花区:s:26"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:25"
+          "雨花区:s:26"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:25"
@@ -95650,7 +95656,8 @@
           "雨花区:s:39"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:35"
+          "雨花区:s:35",
+          "雨花区:s:36"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:35"
@@ -96031,7 +96038,8 @@
           "雨花区:s:39"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:35"
+          "雨花区:s:35",
+          "雨花区:s:36"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:36"
@@ -96260,6 +96268,7 @@
           "雨花区:s:36"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:15",
           "雨花区:s:36"
         ],
         "B1_SpatialKNN": [
@@ -96374,6 +96383,7 @@
           "雨花区:s:39"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:36",
           "雨花区:s:37"
         ],
         "B1_SpatialKNN": [
@@ -96412,7 +96422,8 @@
           "雨花区:s:39"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:36"
+          "雨花区:s:36",
+          "雨花区:s:37"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:36"
@@ -96450,7 +96461,8 @@
           "雨花区:s:36"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:5"
+          "雨花区:s:5",
+          "雨花区:s:36"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:5"
@@ -96868,7 +96880,9 @@
           "雨花区:s:93"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:53"
+          "雨花区:s:40",
+          "雨花区:s:53",
+          "雨花区:s:93"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:93"
@@ -97440,7 +97454,8 @@
           "雨花区:s:34"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:34"
+          "雨花区:s:34",
+          "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:34"
@@ -98429,7 +98444,6 @@
           "雨花区:s:55"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:2",
           "雨花区:s:55"
         ],
         "B1_SpatialKNN": [
@@ -98658,6 +98672,7 @@
           "雨花区:s:34"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:34",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -98922,7 +98937,7 @@
           "雨花区:s:13"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:13"
+          "雨花区:s:72"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:72"
@@ -99610,6 +99625,7 @@
           "雨花区:s:39"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:36",
           "雨花区:s:37"
         ],
         "B1_SpatialKNN": [
@@ -99916,7 +99932,8 @@
           "雨花区:s:10"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:10"
+          "雨花区:s:10",
+          "雨花区:s:15"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:10"
@@ -100144,6 +100161,7 @@
           "雨花区:s:10"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:10",
           "雨花区:s:15"
         ],
         "B1_SpatialKNN": [
@@ -100483,7 +100501,7 @@
           "雨花区:s:25"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:25"
+          "雨花区:s:15"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:25"
@@ -100942,6 +100960,7 @@
           "雨花区:s:34"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:34",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -101699,7 +101718,7 @@
           "雨花区:s:26"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:25"
+          "雨花区:s:26"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:25"
@@ -102767,7 +102786,7 @@
           "雨花区:s:36"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:36"
+          "雨花区:s:32"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:36"
@@ -103568,6 +103587,7 @@
           "雨花区:s:34"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:34",
           "雨花区:s:88"
         ],
         "B1_SpatialKNN": [
@@ -103682,7 +103702,8 @@
           "雨花区:s:34"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:34"
+          "雨花区:s:34",
+          "雨花区:s:35"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:34"
@@ -104287,7 +104308,7 @@
           "雨花区:s:34"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:34"
+          "雨花区:s:88"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:88"
@@ -104366,7 +104387,8 @@
           "雨花区:s:10"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:10"
+          "雨花区:s:10",
+          "雨花区:s:25"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:10"
@@ -104591,9 +104613,10 @@
           "雨花区:s:0"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:0"
+          "雨花区:s:10"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:10",
           "雨花区:s:25"
         ],
         "B1_SpatialKNN": [
@@ -105469,6 +105492,7 @@
           "雨花区:s:52"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:40",
           "雨花区:s:53"
         ],
         "B1_SpatialKNN": [
@@ -106382,7 +106406,9 @@
           "雨花区:s:93"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:53"
+          "雨花区:s:40",
+          "雨花区:s:53",
+          "雨花区:s:93"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:93"
@@ -106838,7 +106864,8 @@
           "雨花区:s:39"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:35"
+          "雨花区:s:35",
+          "雨花区:s:36"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:35"
@@ -106877,7 +106904,8 @@
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:35",
-          "雨花区:s:37"
+          "雨花区:s:37",
+          "雨花区:s:39"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:37"
@@ -107599,6 +107627,7 @@
           "雨花区:s:39"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:36",
           "雨花区:s:37"
         ],
         "B1_SpatialKNN": [
@@ -109007,6 +109036,8 @@
           "雨花区:s:5"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:5",
+          "雨花区:s:31",
           "雨花区:s:71"
         ],
         "B1_SpatialKNN": [
@@ -109080,7 +109111,7 @@
           "雨花区:s:86"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:87"
+          "雨花区:s:86"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:86"
@@ -109273,7 +109304,6 @@
           "雨花区:s:54"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:37",
           "雨花区:s:54"
         ],
         "B1_SpatialKNN": [
@@ -109689,7 +109719,7 @@
           "雨花区:s:57"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:23"
+          "雨花区:s:57"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:23"
@@ -109730,6 +109760,7 @@
           "雨花区:s:27"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:27",
           "雨花区:s:41"
         ],
         "B1_SpatialKNN": [
@@ -110183,7 +110214,7 @@
           "雨花区:s:0"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:71"
+          "雨花区:s:0"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:71"
@@ -110300,8 +110331,7 @@
           "雨花区:s:33"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:33",
-          "雨花区:s:71"
+          "雨花区:s:33"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:33"
@@ -110872,6 +110902,7 @@
           "雨花区:s:32"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:5",
           "雨花区:s:36"
         ],
         "B1_SpatialKNN": [
@@ -111070,6 +111101,7 @@
           "雨花区:s:30"
         ],
         "B2_BarrierLabelProp": [
+          "雨花区:s:30",
           "雨花区:s:53"
         ],
         "B1_SpatialKNN": [
@@ -111105,7 +111137,7 @@
           "雨花区:s:91"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:91"
+          "雨花区:s:56"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:6"
@@ -111450,7 +111482,7 @@
           "雨花区:s:56"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:57"
+          "雨花区:s:56"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:57"
@@ -111719,7 +111751,8 @@
           "雨花区:s:79"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:40"
+          "雨花区:s:40",
+          "雨花区:s:41"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:41"
@@ -112137,7 +112170,8 @@
           "雨花区:s:78"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:53"
+          "雨花区:s:53",
+          "雨花区:s:78"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:78"
@@ -112477,10 +112511,11 @@
           "雨花区:s:14"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:24"
+          "雨花区:s:65"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:18"
+          "雨花区:s:18",
+          "雨花区:s:24"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:24"
@@ -112515,7 +112550,7 @@
           "雨花区:s:25"
         ],
         "B3_HistGBDT": [
-          "雨花区:s:25"
+          "雨花区:s:26"
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:25"
@@ -113392,7 +113427,6 @@
           "雨花区:s:27"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:8",
           "雨花区:s:27"
         ],
         "B1_SpatialKNN": [
@@ -113584,7 +113618,8 @@
           "雨花区:s:30"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:30"
+          "雨花区:s:30",
+          "雨花区:s:53"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:30"
@@ -113851,7 +113886,6 @@
           "雨花区:s:74"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:12",
           "雨花区:s:74"
         ],
         "B1_SpatialKNN": [
@@ -114120,7 +114154,7 @@
           "雨花区:s:63"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:19",
+          "雨花区:s:40",
           "雨花区:s:63"
         ],
         "B1_SpatialKNN": [
@@ -114349,7 +114383,8 @@
           "雨花区:s:54"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:54"
+          "雨花区:s:54",
+          "雨花区:s:72"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:54"
@@ -114882,7 +114917,8 @@
           "雨花区:s:79"
         ],
         "B2_BarrierLabelProp": [
-          "雨花区:s:40"
+          "雨花区:s:40",
+          "雨花区:s:41"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:41"
@@ -115149,7 +115185,8 @@
         ],
         "B2_BarrierLabelProp": [
           "雨花区:s:19",
-          "雨花区:s:40"
+          "雨花区:s:40",
+          "雨花区:s:63"
         ],
         "B1_SpatialKNN": [
           "雨花区:s:41"
@@ -117620,7 +117657,7 @@
           "开福区:s:40"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:26"
+          "开福区:s:40"
         ],
         "B1_SpatialKNN": [
           "开福区:s:40"
@@ -120391,7 +120428,7 @@
           "开福区:s:37"
         ],
         "B3_HistGBDT": [
-          "开福区:s:39"
+          "开福区:s:37"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:37"
@@ -120505,7 +120542,7 @@
           "开福区:s:51"
         ],
         "B3_HistGBDT": [
-          "开福区:s:50"
+          "开福区:s:51"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:51"
@@ -121493,7 +121530,7 @@
           "开福区:s:22"
         ],
         "B3_HistGBDT": [
-          "开福区:s:23"
+          "开福区:s:22"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:23"
@@ -123510,7 +123547,7 @@
           "开福区:s:17"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:17"
+          "开福区:s:16"
         ],
         "B1_SpatialKNN": [
           "开福区:s:17"
@@ -125562,7 +125599,7 @@
           "开福区:s:63"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:17"
+          "开福区:s:63"
         ],
         "B1_SpatialKNN": [
           "开福区:s:63"
@@ -125828,7 +125865,7 @@
           "开福区:s:7"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:20"
+          "开福区:s:13"
         ],
         "B1_SpatialKNN": [
           "开福区:s:14"
@@ -126056,7 +126093,7 @@
           "开福区:s:11"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:10"
+          "开福区:s:11"
         ],
         "B1_SpatialKNN": [
           "开福区:s:11"
@@ -127310,7 +127347,7 @@
           "开福区:s:17"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:10"
+          "开福区:s:17"
         ],
         "B1_SpatialKNN": [
           "开福区:s:17"
@@ -128485,7 +128522,7 @@
           "开福区:s:63"
         ],
         "B3_HistGBDT": [
-          "开福区:s:17"
+          "开福区:s:63"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:17"
@@ -130461,7 +130498,7 @@
           "开福区:s:64"
         ],
         "B3_HistGBDT": [
-          "开福区:s:17"
+          "开福区:s:64"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:16"
@@ -134112,7 +134149,7 @@
           "开福区:s:4"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:4"
+          "开福区:s:12"
         ],
         "B1_SpatialKNN": [
           "开福区:s:3"
@@ -135138,7 +135175,7 @@
           "开福区:s:6"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:4"
+          "开福区:s:12"
         ],
         "B1_SpatialKNN": [
           "开福区:s:3"
@@ -135404,7 +135441,7 @@
           "开福区:s:7"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:7"
+          "开福区:s:3"
         ],
         "B1_SpatialKNN": [
           "开福区:s:7"
@@ -135895,7 +135932,7 @@
           "开福区:s:6"
         ],
         "B3_HistGBDT": [
-          "开福区:s:4"
+          "开福区:s:6"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:4"
@@ -136161,7 +136198,7 @@
           "开福区:s:6"
         ],
         "B3_HistGBDT": [
-          "开福区:s:6"
+          "开福区:s:4"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:4"
@@ -136468,7 +136505,7 @@
           "开福区:s:6"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:12"
+          "开福区:s:4"
         ],
         "B1_SpatialKNN": [
           "开福区:s:4"
@@ -137035,7 +137072,7 @@
           "开福区:s:6"
         ],
         "B3_HistGBDT": [
-          "开福区:s:4"
+          "开福区:s:5"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:5"
@@ -137988,7 +138025,7 @@
           "开福区:s:1"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:1"
+          "开福区:s:4"
         ],
         "B1_SpatialKNN": [
           "开福区:s:4"
@@ -138596,7 +138633,7 @@
           "开福区:s:7"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:14"
+          "开福区:s:3"
         ],
         "B1_SpatialKNN": [
           "开福区:s:7"
@@ -141177,7 +141214,7 @@
           "开福区:s:1"
         ],
         "B3_HistGBDT": [
-          "开福区:s:2"
+          "开福区:s:1"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:3"
@@ -141332,7 +141369,7 @@
           "开福区:s:7"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:7"
+          "开福区:s:3"
         ],
         "B1_SpatialKNN": [
           "开福区:s:7"
@@ -141481,7 +141518,7 @@
           "开福区:s:3"
         ],
         "B3_HistGBDT": [
-          "开福区:s:3"
+          "开福区:s:2"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:3"
@@ -143574,7 +143611,7 @@
           "开福区:s:26"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:24"
+          "开福区:s:26"
         ],
         "B1_SpatialKNN": [
           "开福区:s:26"
@@ -144939,7 +144976,7 @@
           "开福区:s:8"
         ],
         "B3_HistGBDT": [
-          "开福区:s:13"
+          "开福区:s:8"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:8"
@@ -146535,7 +146572,7 @@
           "开福区:s:1"
         ],
         "B3_HistGBDT": [
-          "开福区:s:1"
+          "开福区:s:4"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:1"
@@ -146801,7 +146838,7 @@
           "开福区:s:6"
         ],
         "B3_HistGBDT": [
-          "开福区:s:4"
+          "开福区:s:6"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:5"
@@ -147523,7 +147560,7 @@
           "开福区:s:6"
         ],
         "B3_HistGBDT": [
-          "开福区:s:6"
+          "开福区:s:4"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:5"
@@ -149347,7 +149384,7 @@
           "开福区:s:6"
         ],
         "B3_HistGBDT": [
-          "开福区:s:4"
+          "开福区:s:6"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:5"
@@ -149958,7 +149995,7 @@
           "开福区:s:28"
         ],
         "B2_BarrierLabelProp": [
-          "开福区:s:41"
+          "开福区:s:28"
         ],
         "B1_SpatialKNN": [
           "开福区:s:28"
@@ -150259,7 +150296,7 @@
           "开福区:s:64"
         ],
         "B3_HistGBDT": [
-          "开福区:s:17"
+          "开福区:s:64"
         ],
         "B2_BarrierLabelProp": [
           "开福区:s:16"

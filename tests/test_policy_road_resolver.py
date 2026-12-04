@@ -1,4 +1,5 @@
-"""Unit tests for unified 3-city `policy_road_resolver.py`."""
+"""Unit tests for the city-agnostic `policy_road_resolver.py` (synthetic geometry fixtures only;
+road names are arbitrary tokens and are never looked up in any city-specific table)."""
 from __future__ import annotations
 
 import numpy as np

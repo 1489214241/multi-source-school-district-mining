@@ -1,20 +1,22 @@
-"""Stage-1 Gold-Blind Runner for the Finalized Pure-Policy `Set-TabM` Framework (`run_stage1_blind.py`).
+"""Stage-1 Gold-Blind 8-Fold Runner for Pure-Policy `Set-TabM` & Classical Baselines (`run_stage1_blind.py`).
 
 Protocol:
-  - 100% Pure-Policy References (ZERO target Gold simulated verification, ZERO 1/3 candidate pool).
-  - 100% Source-District Supervision across all non-target folds (strictly blocked on `target` by `audit_guard.py`).
-  - Produces predictions for `SetTabM_AutoRegime` (primary zero-declaration default), `SetTabM_KnownRegime`,
-    module ablations (`Abl_G1_BaseRefOnly`, `Abl_MarginalDecoder`), and same-protocol external baselines
-    (`B0_PolicyOnly`, `B1_SpatialKNN`, `B2_BarrierLabelProp`, `B3_HistGBDT`).
+  - 100% Pure-Policy References across Shenzhen & Changsha (8 districts, `5,978` public rows / `5,807` scored groups).
+  - 100% Source-District Supervision across non-target folds (strictly isolated on `target` by `audit_guard.py`,
+    with per-fold supervision tracking in `opened_supervision_by_fold`).
+  - Produces predictions for `SetTabM_AutoRegime`, `SetTabM_KnownRegime`, module ablations
+    (`Abl_G1_BaseRefOnly`, `Abl_MarginalDecoder`), and same-protocol baselines
+    (`B0_PolicyOnly`, `B1_SpatialKNN`, `B2_BarrierLabelProp` with real OSM barrier penalties, `B3_HistGBDT`).
 
 Usage:
-  1. Fast deterministic checkpoint reload & source-only calibration:
+  1. Fast deterministic checkpoint reload & source-only calibration (`24` `.pt` checkpoints):
      python -B -X utf8 scripts/run_stage1_blind.py --mode reload
-  2. Full 12-fold x 3-seed GPU retraining from scratch:
+  2. Full 8-fold x 3-seed GPU retraining from scratch:
      python -B -X utf8 scripts/run_stage1_blind.py --mode retrain
 """
 from __future__ import annotations
 
+import argparse
 import os
 from pathlib import Path
 import sys
@@ -33,17 +35,46 @@ if _SRC_DIR.is_dir() and str(_SRC_DIR) not in sys.path:
 from multisource_zoning.audit_guard import (  # noqa: E402
     REPO_ROOT,
     _GUARD_STATE,
+    get_opened_supervision_by_fold,
     install_blind_audit_hook,
     load_registry,
-    set_guard_stage,
+    set_audit_stage,
     sha256_file,
 )
 
-STAGE1_OUT = REPO_ROOT / "outputs" / "stage1_blind"
-install_blind_audit_hook(write_root=STAGE1_OUT)
 
-import argparse  # noqa: E402
+def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run Gold-blind Stage-1 Set-TabM & classical baselines.")
+    parser.add_argument("--mode", choices=("reload", "retrain"), default="reload")
+    parser.add_argument(
+        "--stage1-out",
+        type=Path,
+        default=None,
+        help="Stage-1 output directory (defaults to `outputs/stage1_blind`).",
+    )
+    parser.add_argument(
+        "--only-views",
+        nargs="*",
+        default=None,
+        help="Optional subset of view_ids to run; untouched views reuse existing sealed entries in STAGE1_OUT.",
+    )
+    return parser.parse_args(argv)
+
+
+if __name__ == "__main__":
+    _INIT_ARGS = _parse_args()
+    STAGE1_OUT = (
+        _INIT_ARGS.stage1_out.expanduser().resolve()
+        if _INIT_ARGS.stage1_out is not None
+        else (REPO_ROOT / "outputs" / "stage1_blind").resolve()
+    )
+    install_blind_audit_hook(write_root=STAGE1_OUT)
+else:
+    _INIT_ARGS = None
+    STAGE1_OUT = (REPO_ROOT / "outputs" / "stage1_blind").resolve()
+
 import gc  # noqa: E402
+import json  # noqa: E402
 import time  # noqa: E402
 from typing import Any  # noqa: E402
 
@@ -79,7 +110,7 @@ from multisource_zoning.v13_data import (  # noqa: E402
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> dict[str, Any]:
+def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str, stage1_out: Path) -> dict[str, Any]:
     t0 = time.monotonic()
     view_id = str(view_cfg["view_id"])
     city_regime = str(view_cfg["city_regime"])
@@ -87,18 +118,20 @@ def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> d
     train_steps = int(view_cfg["train_steps"])
     eval_steps = [int(x) for x in view_cfg["eval_steps"]]
 
+    set_audit_stage("public_inputs", None, active_view=view_id)
     print(f"\n=== [Stage-1 `{mode}`] Loading `{view_id}` (device={DEVICE}) ===", flush=True)
     compiled = load_compiled_city_view(view_cfg, registry)
-    districts = compiled["districts"]
+    districts = [str(d) for d in compiled["districts"]]
     neural_u = compiled["neural_u"]
     g2_default_hard = compiled["g2_grid_packs"][(0.75, 0.25)][1]
 
-    ckpt_dir_rel = (
-        str(view_cfg["checkpoints_dir"])
-        if mode == "reload"
-        else f"outputs/stage1_blind/retrained_ckpts/{view_cfg['city_key']}"
-    )
-    pred_path = STAGE1_OUT / "predictions" / f"predictions_{view_id}.json"
+    if mode == "reload":
+        ckpt_dir_abs = (REPO_ROOT / str(view_cfg["checkpoints_dir"])).resolve()
+        ckpt_dir_rel = str(view_cfg["checkpoints_dir"])
+    else:
+        ckpt_dir_abs = (stage1_out / "retrained_ckpts" / str(view_cfg["city_key"])).resolve()
+        ckpt_dir_rel = ckpt_dir_abs.relative_to(REPO_ROOT).as_posix()
+    pred_path = stage1_out / "predictions" / f"predictions_{view_id}.json"
 
     all_rows_out: list[dict[str, Any]] = []
     fold_audits: dict[str, Any] = {}
@@ -107,6 +140,13 @@ def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> d
     for target in districts:
         ft0 = time.monotonic()
         sources = [d for d in districts if d != target]
+        set_audit_stage(
+            "train_source",
+            target=target,
+            allowed_sup_dir=compiled["sup_dir"],
+            allowed_sources=sources,
+            active_view=view_id,
+        )
         src_sup = load_three_source_supervision(compiled, view_cfg, sources, target)
         pk_tgt_h = compiled["u_hard_g1"][target]
         tgt_queries = pk_tgt_h["target_candidate_queries"]
@@ -122,7 +162,7 @@ def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> d
                 packs_by_sd=compiled["u_hard_g1"],
                 src_sup=src_sup,
                 fold_gpu=fold_gpu,
-                ckpt_fold_dir=REPO_ROOT / ckpt_dir_rel / target,
+                ckpt_fold_dir=ckpt_dir_abs / target,
                 device=DEVICE,
             )
         else:
@@ -134,7 +174,7 @@ def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> d
                 packs_by_sd=compiled["u_hard_g1"],
                 src_sup=src_sup,
                 fold_gpu=fold_gpu,
-                out_fold_dir=REPO_ROOT / ckpt_dir_rel / target,
+                out_fold_dir=ckpt_dir_abs / target,
                 device=DEVICE,
             )
         del fold_gpu
@@ -150,7 +190,7 @@ def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> d
             sup_b, sources, target, city_regime=city_regime, anchor_weights=(0.0, 0.0),
         )
 
-        # Calibrate MarginalDecoder ablation + external baselines strictly on 3 sources (`fit_source`)
+        # Calibrate MarginalDecoder ablation + external baselines strictly on 3 sources (`train_source`)
         va_probs_tabm = {sd: sigmoid_np(res["va_lg"][sd]) for sd in sources}
         marg_allow_m, marg_tau, marg_src_j = calibrate_marginal_on_sources(
             compiled["u_hard_g1"], src_sup, sources, va_probs_tabm
@@ -159,8 +199,8 @@ def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> d
         lp_fit = fit_barrier_label_prop_on_sources(g2_default_hard, src_sup, sources)
         gbdt_fit = fit_hist_gbdt_3seeds_on_sources(seeds, sources, neural_u, compiled["u_hard_g1"], src_sup, DEVICE)
 
-        # Exit `fit_source` BEFORE decoding held-out target
-        set_guard_stage("infer_target", target, None, allow_supervision=False, active_view=view_id)
+        # Switch to `infer_target` BEFORE decoding held-out target
+        set_audit_stage("infer_target", target=target, active_view=view_id)
 
         pr_auto, aud_auto, ej_auto = decode_target_unified(
             a_tpk, a_cal, tgt_queries, res["tgt_lg"], res["tgt_at"],
@@ -253,7 +293,7 @@ def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> d
             torch.cuda.empty_cache()
 
     out_doc = {
-        "schema": "multisource_zoning_stage1_predictions_v2_pure_policy",
+        "schema": "multisource_zoning_stage1_predictions_v3_sz_cs_pure_policy",
         "view_id": view_id,
         "mode": mode,
         "rows_count": len(all_rows_out),
@@ -261,10 +301,10 @@ def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> d
         "fold_audits": fold_audits,
         "rows": all_rows_out,
     }
-    write_stage1_json(pred_path, out_doc, STAGE1_OUT)
+    write_stage1_json(pred_path, out_doc, stage1_out)
     return {
         "view_id": view_id,
-        "pred_file": pred_path.relative_to(STAGE1_OUT).as_posix(),
+        "pred_file": pred_path.relative_to(stage1_out).as_posix(),
         "pred_sha256": sha256_file(pred_path),
         "ckpt_dir_used": ckpt_dir_rel,
         "rows_count": len(all_rows_out),
@@ -274,17 +314,17 @@ def run_view(view_cfg: dict[str, Any], registry: dict[str, Any], mode: str) -> d
 
 
 def main(argv: list[str] | None = None) -> None:
-    import json
-
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("reload", "retrain"), default="reload")
-    parser.add_argument(
-        "--only-views",
-        nargs="*",
-        default=None,
-        help="Optional subset of view_ids to run; untouched views reuse existing sealed entries in STAGE1_OUT.",
+    args = _INIT_ARGS if (argv is None and _INIT_ARGS is not None) else _parse_args(argv)
+    stage1_out = (
+        STAGE1_OUT
+        if (argv is None and _INIT_ARGS is not None)
+        else (
+            args.stage1_out.expanduser().resolve()
+            if args.stage1_out is not None
+            else (REPO_ROOT / "outputs" / "stage1_blind").resolve()
+        )
     )
-    args = parser.parse_args(argv)
+    install_blind_audit_hook(write_root=stage1_out)
 
     t_start = time.monotonic()
     registry = load_registry()
@@ -292,40 +332,47 @@ def main(argv: list[str] | None = None) -> None:
 
     prev_views_by_id: dict[str, dict[str, Any]] = {}
     prev_opened_by_view: dict[str, list[str]] = {}
-    seal_path = STAGE1_OUT / "seal_stage1.json"
-    opened_p = STAGE1_OUT / "opened_files_audit.json"
+    prev_sup_by_fold: dict[str, list[str]] = {}
+    seal_path = stage1_out / "seal_stage1.json"
+    opened_p = stage1_out / "opened_files_audit.json"
     if only_set is not None and seal_path.is_file() and opened_p.is_file():
         prev_seal = json.loads(seal_path.read_text(encoding="utf-8"))
         prev_views_by_id = {str(v["view_id"]): v for v in prev_seal.get("views", [])}
         prev_open_doc = json.loads(opened_p.read_text(encoding="utf-8"))
         prev_opened_by_view = {str(k): list(v) for k, v in prev_open_doc.get("opened_by_view", {}).items()}
+        prev_sup_by_fold = {str(k): list(v) for k, v in prev_open_doc.get("opened_supervision_by_fold", {}).items()}
 
     views: list[dict[str, Any]] = []
     for vcfg in registry["views"]:
         vid = str(vcfg["view_id"])
         if only_set is None or vid in only_set:
-            views.append(run_view(vcfg, registry, args.mode))
+            views.append(run_view(vcfg, registry, args.mode, stage1_out))
         else:
             assert vid in prev_views_by_id, f"--only-views skipped {vid}, but no prior sealed entry found!"
             views.append(prev_views_by_id[vid])
             for f_rel in prev_opened_by_view.get(vid, []):
                 _GUARD_STATE["opened_files"].add(f_rel)
                 _GUARD_STATE["opened_by_view"].setdefault(vid, set()).add(f_rel)
+            for fk, flist in prev_sup_by_fold.items():
+                if fk.startswith(f"{vid}/"):
+                    _GUARD_STATE["opened_supervision_by_fold"].setdefault(fk, set()).update(flist)
 
+    set_audit_stage("seal", None, active_view="seal")
     opened_all = sorted(_GUARD_STATE["opened_files"])
     write_stage1_json(
         opened_p,
         {
-            "schema": "multisource_zoning_opened_audit_v2_pure_policy",
+            "schema": "multisource_zoning_opened_audit_v3_sz_cs_pure_policy",
             "opened_files_count": len(opened_all),
             "opened_files": opened_all,
             "opened_by_view": {k: sorted(v) for k, v in sorted(_GUARD_STATE["opened_by_view"].items())},
+            "opened_supervision_by_fold": get_opened_supervision_by_fold(),
         },
-        STAGE1_OUT,
+        stage1_out,
     )
 
     seal_doc = {
-        "schema": "multisource_zoning_stage1_seal_v2_pure_policy",
+        "schema": "multisource_zoning_stage1_seal_v3_sz_cs_pure_policy",
         "sealed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "mode": args.mode if only_set is None else f"{args.mode}({','.join(sorted(only_set))})",
         "device": str(DEVICE),
@@ -334,7 +381,7 @@ def main(argv: list[str] | None = None) -> None:
         "opened_files_audit_sha256": sha256_file(opened_p),
         "views": views,
     }
-    write_stage1_json(STAGE1_OUT / "seal_stage1.json", seal_doc, STAGE1_OUT)
+    write_stage1_json(stage1_out / "seal_stage1.json", seal_doc, stage1_out)
     print(
         f"\n=== [Stage-1 SEALED ({args.mode})] max_reload_err={seal_doc['max_reload_err']}, "
         f"elapsed={seal_doc['elapsed_sec']:.1f}s ===",

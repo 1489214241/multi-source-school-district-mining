@@ -1,0 +1,20 @@
+{
+  "shenzhen/龙岗区": [
+    "checkpoints/mgeo_paper/bert_config.json",
+    "checkpoints/mgeo_paper/gis_config.json",
+    "data/shenzhen/source_supervision/光明区.npz",
+    "data/shenzhen/source_supervision/坪山区.npz",
+    "data/shenzhen/source_supervision/龙华区.npz",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/shenzhen/龙岗区/best.pt",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/shenzhen/龙岗区/best.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/shenzhen/龙岗区/fit_inputs.json.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/shenzhen/龙岗区/source_smoke.json.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/shenzhen/龙岗区/source_validation.npz",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/shenzhen/龙岗区/source_validation.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/shenzhen/龙岗区/training.json.tmp"
+  ],
+  "shenzhen/龙岗区/infer": [
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/shenzhen/龙岗区/predictions.json.tmp",
+    "outputs/mgeo_calibrated_20261203/stage1_blind/folds/shenzhen/龙岗区/scores.tmp"
+  ]
+}
