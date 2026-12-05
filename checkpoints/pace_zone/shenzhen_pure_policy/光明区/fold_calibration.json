@@ -44,51 +44,51 @@
         "seed": 2026112201,
         "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112201.ubj",
-        "ubj_sha256": "03515c7101dadd26154c789ffa77daf73089da8a5d3265932972367033a58e60"
+        "ubj_sha256": "4de7f781aeddc6fbd699c6ff0e17cf17eeedd236eecd5d3e4dc9530a602bcafc"
       },
       {
         "seed": 2026112202,
-        "best_iteration": 320,
+        "best_iteration": 240,
         "ubj_file": "sync_geo_seed2026112202.ubj",
-        "ubj_sha256": "44a253a09648313638c6bf3501da60368e9ec1a15bf7868512834950d5bbfcdc"
+        "ubj_sha256": "da80ea1d2249660f39dfafe07007d86b5faa454cee45feaba266e2066e738661"
       },
       {
         "seed": 2026112203,
-        "best_iteration": 320,
+        "best_iteration": 280,
         "ubj_file": "sync_geo_seed2026112203.ubj",
-        "ubj_sha256": "8200ce2538113e5229611615fc34609c9963a1472628f08d1e90b33618ee76c8"
+        "ubj_sha256": "a284af895d7774d3163853143c05cef273316d99965c0da9c7a27a79527685da"
       }
     ],
     "af_geo": [
       {
         "seed": 2026112201,
-        "best_iteration": 270,
+        "best_iteration": 320,
         "ubj_file": "af_geo_seed2026112201.ubj",
-        "ubj_sha256": "6b444d57ae2cec4a3d9f3bb25bdc6882490f2b26c493f03494ae991462daa42f"
+        "ubj_sha256": "a7ae6e23a7c698905d1fdd19bb16bc2c2c0046759e7e4b7d45afdce4f8309ea0"
       },
       {
         "seed": 2026112202,
-        "best_iteration": 270,
+        "best_iteration": 320,
         "ubj_file": "af_geo_seed2026112202.ubj",
-        "ubj_sha256": "13852d1ddd6799ac85d467a6a1f9ee9fcde385303ca2010e86cb8d44704b6640"
+        "ubj_sha256": "31fca4389c74a35741f035147244e3f05319f10ed6e4535c87171949c61879dd"
       },
       {
         "seed": 2026112203,
         "best_iteration": 320,
         "ubj_file": "af_geo_seed2026112203.ubj",
-        "ubj_sha256": "78d1305da0a1e4b4ca9d33e3cfd23e9b5b109a7421600cabc3c5ec04d617d7ae"
+        "ubj_sha256": "7d2a3c57434d49fc43425454e6351dffd0f46463037d1899b53ed87df0e12c07"
       }
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.039868,
-    "beta_geo": 0.659714,
+    "tau0": 0.03443,
+    "beta_geo": 0.515326,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
   "qpsi_scorer_calibration": {
-    "tau0": 0.039868,
-    "beta_geo": 0.659714,
+    "tau0": 0.03443,
+    "beta_geo": 0.515326,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
@@ -106,16 +106,16 @@
     "base_cfg": {
       "tau_lik": 1.0,
       "eta_thresh": -0.4,
-      "rho_excl": 0.8,
-      "w_cnf": 0.33127938077491714,
-      "kappa_card": 1.3216636466283205,
+      "rho_excl": 1.4688906733419458,
+      "w_cnf": 0.2549533001420348,
+      "kappa_card": 1.0789910374332077,
       "p_rule_src": 0.5
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.220522971671202,
-      0.5951460559547254,
-      1.2975907236014965
+      0.17611359343980584,
+      0.2940300831679238,
+      1.4257238362617726
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
@@ -123,26 +123,26 @@
       "groups": 276.0,
       "single_groups": 111.0,
       "multi_groups": 165.0,
-      "jaccard": 0.844263,
-      "precision": 0.937198,
-      "recall": 0.875423,
-      "exact": 0.717391,
-      "pr_sum": 1.812621,
-      "single_jaccard": 0.926426,
+      "jaccard": 0.864312,
+      "precision": 0.936896,
+      "recall": 0.900302,
+      "exact": 0.746377,
+      "pr_sum": 1.837198,
+      "single_jaccard": 0.930931,
       "single_exact": 0.891892,
-      "multi_jaccard": 0.78899
+      "multi_jaccard": 0.819495
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.03,
+    "selected_l2_reg": 0.1,
     "learned_weights": [
       1.0,
       0.4,
-      0.8,
-      0.33127938077491714,
-      0.5951460559547254,
-      1.2975907236014965,
-      1.3216636466283205,
-      0.220522971671202
+      1.4688906733419458,
+      0.2549533001420348,
+      0.2940300831679238,
+      1.4257238362617726,
+      1.0789910374332077,
+      0.17611359343980584
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -179,16 +179,16 @@
     "base_cfg": {
       "tau_lik": 1.0,
       "eta_thresh": -0.4,
-      "rho_excl": 0.8,
-      "w_cnf": 0.33127938077491714,
-      "kappa_card": 1.3216636466283205,
+      "rho_excl": 1.4688906733419458,
+      "w_cnf": 0.2549533001420348,
+      "kappa_card": 1.0789910374332077,
       "p_rule_src": 0.5
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.220522971671202,
-      0.5951460559547254,
-      1.2975907236014965
+      0.17611359343980584,
+      0.2940300831679238,
+      1.4257238362617726
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
@@ -196,26 +196,26 @@
       "groups": 276.0,
       "single_groups": 111.0,
       "multi_groups": 165.0,
-      "jaccard": 0.844263,
-      "precision": 0.937198,
-      "recall": 0.875423,
-      "exact": 0.717391,
-      "pr_sum": 1.812621,
-      "single_jaccard": 0.926426,
+      "jaccard": 0.864312,
+      "precision": 0.936896,
+      "recall": 0.900302,
+      "exact": 0.746377,
+      "pr_sum": 1.837198,
+      "single_jaccard": 0.930931,
       "single_exact": 0.891892,
-      "multi_jaccard": 0.78899
+      "multi_jaccard": 0.819495
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.03,
+    "selected_l2_reg": 0.1,
     "learned_weights": [
       1.0,
       0.4,
-      0.8,
-      0.33127938077491714,
-      0.5951460559547254,
-      1.2975907236014965,
-      1.3216636466283205,
-      0.220522971671202
+      1.4688906733419458,
+      0.2549533001420348,
+      0.2940300831679238,
+      1.4257238362617726,
+      1.0789910374332077,
+      0.17611359343980584
     ],
     "learned_feature_names": [
       "sum_lo",

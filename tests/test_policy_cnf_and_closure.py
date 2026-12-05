@@ -353,6 +353,16 @@ def test_stratify_public_exclusions_soft_vs_hard_and_idempotent() -> None:
     assert aud["policy_violations"] == 0
     assert aud["softened_exclusions"] == 1
 
+    # Superset-open (`complete_proved=False`) rule stratifies non-mandatory exclusions while closed proved stays locked
+    open_pack = dict(u_pack)
+    open_pack["rule_records"] = [
+        {"rule_known": False, "rule_school_ids": []},
+        {"rule_known": True, "rule_school_ids": ["D:s0"], "complete_proved": False, "superset_open": True},
+    ]
+    strat_open = stratify_public_exclusions(open_pack, gp)
+    assert 2 not in strat_open["exc_sets"][1]
+    assert strat_open["softened_exclusions_count"] == 2
+
 
 def test_reference_neighborhood_kernel_interface_and_zero_magic_superset() -> None:
     umat = np.array([[1.0, 1.0], [1.0, 0.0]], dtype=np.float32)

@@ -19,6 +19,7 @@ from .decoder_constraints import (
     EPS0,
     complete_rule_known_superset_canonical,
     get_complete_single_ref_counts,
+    is_rule_complete_proved,
     verify_manifest_zero_violations,
 )
 from .schemas import close_set_indices
@@ -144,16 +145,7 @@ def _exact_bernoulli_expected_jaccard(pred_idxs: list[int], probs: np.ndarray) -
     return float(np.clip(ej / max(1.0 - p_empty, 1e-12), 0.0, 1.0))
 
 
-def _is_rule_complete_proved(pk: dict[str, Any], q: int, rr: dict[str, Any]) -> bool:
-    """Check whether a `rule_known` assignment is a closed proved rule (`complete_proved == True`)."""
-    if "complete_proved" in rr:
-        return bool(rr["complete_proved"])
-    if bool(rr.get("superset_open", False)):
-        return False
-    dm = pk.get("decision_manifest")
-    if dm is not None and isinstance(dm, dict) and "known" in dm:
-        return str(q) in dm["known"]
-    return True
+_is_rule_complete_proved = is_rule_complete_proved
 
 
 def _compute_open_rule_expected_jaccard_conf(

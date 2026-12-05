@@ -1,29 +1,29 @@
 {
   "schema": "pace_zone_stage1_seal_v3",
-  "created_utc": "2026-12-04T22:28:14Z",
-  "mode": "refresh_calibration",
+  "created_utc": "2026-12-05T14:29:23Z",
+  "mode": "reload",
   "script_sha256": "d75d83009a4b572b872deaa571f4529552946570385b187ab2e13b9d6b83a2db",
-  "checkpoints_manifest_sha256": "5141ae99669571506f990f874f6b770d5e8c4d389f3b8833d3ae63d90d24dbcc",
-  "opened_files_audit_sha256": "4036db64bd14163a41fb5a717148338d069e0d4cbe0d5ce72e621a7d13848564",
+  "checkpoints_manifest_sha256": "68dc06e5a49eaa4f6672ff1bf6bc267d7934e95f548cdea49e6838f8e6939835",
+  "opened_files_audit_sha256": "6cc065fcbd38cfb0becfcdda77bebeff16e59eda5d019943ee634cac0a1b9dd2",
   "arms": [
     "PACEZone_XGB",
     "PACEZone_XGB_QueryPsi"
   ],
-  "elapsed_sec": 921.89,
+  "elapsed_sec": 116.86,
   "views": [
     {
       "view_id": "shenzhen_pure_policy",
       "pred_file": "predictions/predictions_shenzhen_pure_policy.json",
-      "pred_sha256": "a1bb09a7b54dbc8a8dacc68031dd506a77bb103c2ffe812a0235e9446929ce80",
+      "pred_sha256": "b83be288ae99e3c256d086384cfd2b48c6294e0a3655ecb8009cc58cd4a8cb90",
       "n_rows": 2047,
-      "elapsed_sec": 275.09
+      "elapsed_sec": 75.59
     },
     {
       "view_id": "changsha_pure_policy",
       "pred_file": "predictions/predictions_changsha_pure_policy.json",
-      "pred_sha256": "b423d2faa31b99ec3eaed83297f599b8ea726c4a9b97f1b04b8fdf85bda41a04",
+      "pred_sha256": "88ea93f678b3156f137220ca7af675d75f49f80f199322a044cecc28d8914dee",
       "n_rows": 3931,
-      "elapsed_sec": 646.59
+      "elapsed_sec": 41.08
     }
   ]
 }

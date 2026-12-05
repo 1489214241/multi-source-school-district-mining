@@ -195,27 +195,33 @@ def prepare_pace_clean_item(
     exc = set(u_pack["exc_sets"][q])
     edges = u_pack["site_edges_list"][q]
 
+    open_rule = False
     if bool(rr["rule_known"] and rr["rule_school_ids"]):
         ks_raw = {by_s[s] for s in rr["rule_school_ids"] if s in by_s}
-        ks = list(close_set_indices(ks_raw, inc | ks_raw, exc - ks_raw, edges)) or sorted(ks_raw)
-        t_ks = tuple(ks)
-        return {
-            "known": True,
-            "known_set": ks,
-            "cand_list": [t_ks],
-            "provenance": {t_ks: ("known_rule",)},
-        }
+        if _is_rule_complete_proved(u_pack, q, rr):
+            ks = list(close_set_indices(ks_raw, inc | ks_raw, exc - ks_raw, edges)) or sorted(ks_raw)
+            t_ks = tuple(ks)
+            return {
+                "known": True,
+                "open_rule": False,
+                "known_set": ks,
+                "cand_list": [t_ks],
+                "provenance": {t_ks: ("known_rule",)},
+            }
+        open_rule = True
+        inc = inc | ks_raw
+        exc = exc - inc
 
     avail = [s for s in range(s_len) if s not in exc]
     free = [s for s in avail if s not in inc]
     if not avail:
         ks = [] if pol_mode == "official_release" else [int(np.argmax(logits_q))] if s_len > 0 else []
         t_ks = tuple(ks)
-        return {"known": True, "known_set": ks, "cand_list": [t_ks], "provenance": {t_ks: ("fallback",)}}
+        return {"known": True, "open_rule": open_rule, "known_set": ks, "cand_list": [t_ks], "provenance": {t_ks: ("fallback",)}}
     if not free:
         ks = sorted(inc - exc) or [avail[0]]
         t_ks = tuple(ks)
-        return {"known": True, "known_set": ks, "cand_list": [t_ks], "provenance": {t_ks: ("mandatory_closed",)}}
+        return {"known": True, "open_rule": open_rule, "known_set": ks, "cand_list": [t_ks], "provenance": {t_ks: ("mandatory_closed",)}}
 
     adj_use, _, _ = resolve_pack_cozoning_matrices(u_pack)
     unit_mat = u_pack["unit_mat"]
@@ -337,6 +343,8 @@ def prepare_pace_clean_item(
 
     return {
         "known": False,
+        "open_rule": open_rule,
+        "exc_eff": exc,
         "cand_list": all_cands,
         "provenance": provenance,
         "phi": phi,
@@ -520,7 +528,19 @@ def decode_pace_clean_target(
         )
         idxs, conf_v = decode_pace_clean_item(it_t, w_vec, return_confidence=True)
         rr = target_pack["rule_records"][q_i]
-        if (
+        if return_confidences and it_t.get("open_rule", False) and not it_t["known"]:
+            p_marg = (
+                np.clip(np.asarray(p_ovr_q, dtype=np.float64).copy(), 1e-6, 1.0 - 1e-6)
+                if p_ovr_q is not None
+                else 1.0 / (1.0 + np.exp(-np.clip(np.asarray(tgt_logits[ri], dtype=np.float64), -30.0, 30.0)))
+            )
+            s_pred = set(idxs)
+            for s_ex in it_t.get("exc_eff", target_pack["exc_sets"][q_i]):
+                if 0 <= int(s_ex) < len(p_marg) and int(s_ex) not in s_pred:
+                    p_marg[int(s_ex)] = 1e-6
+            ej_marg = _exact_bernoulli_expected_jaccard(idxs, p_marg)
+            conf_v = float(np.clip(0.5 * float(conf_v) + 0.5 * ej_marg, 0.0, 1.0))
+        elif (
             return_confidences
             and it_t["known"]
             and rr["rule_known"]
@@ -544,7 +564,7 @@ def decode_pace_clean_target(
                     if is_cp
                     else ej_open
                 )
-        if it_t.get("pi_free_q") is not None:
+        if it_t.get("pi_free_q") is not None and not it_t.get("open_rule", False):
             pi_free_vals.append(float(it_t["pi_free_q"]))
         preds_out.append([sch_ids[i] for i in idxs])
         confs_out.append(float(conf_v))
@@ -831,6 +851,13 @@ def calibrate_pace_hard_decoder(
                     else None
                 )
                 open_cache = (ej_marg, it_op, j_vec, is_cp)
+            elif not it["known"] and it.get("open_rule", False):
+                p_marg_o = (
+                    np.clip(np.asarray(p_ovr_q, dtype=np.float64).copy(), 1e-6, 1.0 - 1e-6)
+                    if p_ovr_q is not None
+                    else 1.0 / (1.0 + np.exp(-np.clip(np.asarray(mlg[ri], dtype=np.float64), -30.0, 30.0)))
+                )
+                open_cache = (p_marg_o, it.get("exc_eff", set(pk["exc_sets"][q_i])), None, False)
             elif not it["known"]:
                 if np.any(it["sat_ok"] > 0.0):
                     for ci, c in enumerate(it["cand_list"]):
@@ -862,7 +889,7 @@ def calibrate_pace_hard_decoder(
         for it, ys, gk, scope_set, _, open_cache, iw_q in sd_tmp:
             w_q = iw_q / g_cnt[gk]
             eval_by_group[gk].append((it, ys, scope_set, open_cache, iw_q))
-            if not it["known"] and len(it["cand_list"]) > 1:
+            if not it["known"] and not it.get("open_rule", False) and len(it["cand_list"]) > 1:
                 j_gold = np.array(
                     [
                         (len((set(c) & scope_set if scope_set is not None else set(c)) & ys)
@@ -911,14 +938,23 @@ def calibrate_pace_hard_decoder(
                 pr_list, conf_ej = decode_pace_clean_item(it, w_vec, return_confidence=True)
                 if open_cache is not None:
                     ej_marg, it_op, j_vec, is_cp = open_cache
-                    if j_vec is None:
-                        ej_op = ej_marg
+                    if isinstance(ej_marg, np.ndarray):
+                        p_m = ej_marg.copy()
+                        s_pr = set(pr_list)
+                        for s_ex in it_op:
+                            if 0 <= int(s_ex) < len(p_m) and int(s_ex) not in s_pr:
+                                p_m[int(s_ex)] = 1e-6
+                        ej_m = _exact_bernoulli_expected_jaccard(pr_list, p_m)
+                        conf_ej = float(np.clip(0.5 * float(conf_ej) + 0.5 * ej_m, 0.0, 1.0))
                     else:
-                        sop = it_op["phi"] @ w_vec
-                        sop -= float(np.max(sop))
-                        pp = np.exp(sop) / float(np.sum(np.exp(sop)))
-                        ej_op = float(np.clip(0.5 * float(j_vec @ pp) + 0.5 * ej_marg, 0.0, 1.0))
-                    conf_ej = float(np.clip(p_rule_src + (1.0 - p_rule_src) * ej_op, 0.0, 1.0)) if is_cp else ej_op
+                        if j_vec is None:
+                            ej_op = ej_marg
+                        else:
+                            sop = it_op["phi"] @ w_vec
+                            sop -= float(np.max(sop))
+                            pp = np.exp(sop) / float(np.sum(np.exp(sop)))
+                            ej_op = float(np.clip(0.5 * float(j_vec @ pp) + 0.5 * ej_marg, 0.0, 1.0))
+                        conf_ej = float(np.clip(p_rule_src + (1.0 - p_rule_src) * ej_op, 0.0, 1.0)) if is_cp else ej_op
                 pr = set(pr_list)
                 pr = (pr & scope_set) if scope_set is not None else pr
                 aj = (len(pr & ys) / len(pr | ys)) if pr else 0.0

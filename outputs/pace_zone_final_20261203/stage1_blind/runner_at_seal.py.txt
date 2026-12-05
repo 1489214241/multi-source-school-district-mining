@@ -24,6 +24,8 @@ from __future__ import annotations
 import argparse
 import datetime
 import gc
+import hashlib
+import json
 import os
 from pathlib import Path
 import sys
@@ -133,6 +135,7 @@ from multisource_zoning.pace_zone import (  # noqa: E402
     calibrate_pace_scorer_on_sources,
     compile_pace_city_bundles,
     compute_candidate_aware_psi,
+    compute_source_loso_oof_margins,
     decode_pace_target,
     extract_anchor_free_competitive_features,
     extract_sync_ref_competitive_features,
@@ -178,51 +181,44 @@ def _serialize_cal_reloadable(cal: dict[str, Any]) -> dict[str, Any]:
     return slim
 
 
-def _collect_existing_fold_ckpt_shas(
-    view_id: str,
-    target: str,
-    seeds: list[int],
-    view_ckpt_dir: Path,
-    out_shas: dict[str, str],
-) -> bool:
-    fold_dir = view_ckpt_dir / target
-    fcal_p = fold_dir / "fold_calibration.json"
-    if not fcal_p.is_file():
-        return False
-    needed: list[tuple[str, Path]] = [(f"{view_id}/{target}/fold_calibration.json", fcal_p)]
-    for br in BRANCH_NAMES:
-        for sd in seeds:
-            fn = f"{br}_seed{sd}.ubj"
-            fp = fold_dir / fn
-            if not fp.is_file():
-                return False
-            needed.append((f"{view_id}/{target}/{fn}", fp))
-    for rel_k, fp in needed:
-        out_shas[rel_k] = sha256_file(fp)
-    return True
+def _json_sha(value: Any) -> str:
+    encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
-def _collect_existing_view_ckpt_shas(
-    view_id: str,
-    districts: list[str],
-    seeds: list[int],
-    view_ckpt_dir: Path,
-    out_shas: dict[str, str],
-) -> bool:
-    pub_dir = view_ckpt_dir / "public_bundles"
-    meta_p = pub_dir / "ref_col_meta.json"
-    if not meta_p.is_file():
-        return False
-    staged: dict[str, str] = {f"{view_id}/public_bundles/ref_col_meta.json": sha256_file(meta_p)}
-    for d in districts:
-        bp = pub_dir / f"{d}.npz"
-        if not bp.is_file():
-            return False
-        staged[f"{view_id}/public_bundles/{d}.npz"] = sha256_file(bp)
-        if not _collect_existing_fold_ckpt_shas(view_id, d, seeds, view_ckpt_dir, staged):
-            return False
-    out_shas.update(staged)
-    return True
+def _view_input_sha(view_cfg: dict[str, Any], view_ckpt_dir: Path) -> str:
+    compiled = REPO_ROOT / view_cfg["compiled_dir"]
+    public = view_ckpt_dir / "public_bundles"
+    paths = [Path(__file__), _SRC_DIR / "multisource_zoning" / "registry.json", public / "ref_col_meta.json"]
+    paths.extend(sorted(Path(m.__file__) for name, m in sys.modules.items()
+                        if name.startswith("multisource_zoning.") and getattr(m, "__file__", "").endswith(".py")))
+    if view_cfg.get("policy_cnf_path"):
+        paths.append(REPO_ROOT / view_cfg["policy_cnf_path"])
+    for district in view_cfg["districts"]:
+        paths.extend([compiled / f"{district}_pack.pkl.gz", compiled / f"{district}_neural.npz", public / f"{district}.npz"])
+    return _json_sha([str(DEVICE), [(p.name, sha256_file(p)) for p in paths]])
+
+
+def _fold_checkpoints(ckpt_root: Path, view_id: str, target: str, seeds: list[int]) -> dict[str, str]:
+    names = ["fold_calibration.json", *(f"{b}_seed{s}.ubj" for b in BRANCH_NAMES for s in seeds)]
+    paths = [Path(view_id) / target / name for name in names]
+    if not all((ckpt_root / p).is_file() for p in paths):
+        return {}
+    return {p.as_posix(): sha256_file(ckpt_root / p) for p in paths}
+
+
+def _read_fold_cache(path: Path, inputs: dict, checkpoints: dict) -> dict | None:
+    if not checkpoints or not path.is_file():
+        return None
+    try:
+        doc = read_json(path)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None  # An interrupted write is an unfinished fold.
+    if (not isinstance(doc, dict) or doc.get("schema") != "pace_zone_fold_v4"
+            or doc.get("inputs") != inputs or doc.get("checkpoints") != checkpoints):
+        return None
+    result = doc.get("result")
+    return result if isinstance(result, dict) and _json_sha(result) == doc.get("result_sha256") else None
 
 
 def run_view(
@@ -231,7 +227,6 @@ def run_view(
     catalogs: dict[str, Any] | None,
     *,
     mode: str,
-    refresh_calibration: bool,
     ckpt_root: Path,
     stage1_out: Path,
     resume: bool,
@@ -242,36 +237,14 @@ def run_view(
     view_id = str(view_cfg["view_id"])
     city_key = str(view_cfg["city_key"])
     seeds = [int(s) for s in registry["seeds"]]
-    districts_cfg = [str(d) for d in view_cfg["districts"]]
     view_ckpt_dir = ckpt_root / view_id
-
     pred_path = stage1_out / "predictions" / f"predictions_{view_id}.json"
-    if resume and pred_path.is_file():
-        existing = read_json(pred_path)
-        ckpts_ready = True
-        if mode == "retrain" or refresh_calibration:
-            ckpts_ready = _collect_existing_view_ckpt_shas(view_id, districts_cfg, seeds, view_ckpt_dir, ckpt_sha_out)
-        if (
-            ckpts_ready
-            and existing.get("schema") == "pace_zone_final_stage1_v3"
-            and existing.get("arms") == list(PACE_ARMS)
-            and set(existing.get("fold_audits", {}).keys()) == set(districts_cfg)
-        ):
-            print(f"\n=== [Resume] Using completed `{view_id}` ({existing['n_rows']} rows) ===", flush=True)
-            return {
-                "view_id": view_id,
-                "pred_file": pred_path.relative_to(stage1_out).as_posix(),
-                "pred_sha256": sha256_file(pred_path),
-                "n_rows": int(existing["n_rows"]),
-                "elapsed_sec": round(time.monotonic() - t0, 2),
-            }
 
     set_audit_stage("public_inputs", None, active_view=view_id)
     print(f"\n=== [PACE-Zone vFinal Stage-1 `{mode}`] Loading `{view_id}` (device={DEVICE}) ===", flush=True)
     compiled = load_compiled_city_view(view_cfg, registry)
     districts = [str(d) for d in compiled["districts"]]
     packs_h = compiled["u_hard_g1"]
-    packs_s_025 = compiled["g2_grid_packs"][(1.0, 0.25)][0]
     ph_10 = compiled["g2_grid_packs"][(1.0, 0.0)][1]
     neural_u = compiled["neural_u"]
 
@@ -283,16 +256,8 @@ def run_view(
                 k[len(pref) :]: v for k, v in manifest_expected.items() if k.startswith(pref)
             }
         bundles_by_d = load_pace_city_bundles_cache(
-            districts, view_ckpt_dir, expected_shas=(None if refresh_calibration else expected_view_shas)
+            districts, view_ckpt_dir, expected_shas=expected_view_shas
         )
-        if refresh_calibration:
-            for d in districts:
-                bundles_by_d[d]["n_anc_eff"] = _compute_effective_school_anchor_counts(
-                    packs_h[d], ph_10[d], packs_s_025[d], neural_u[d]
-                )
-            bundle_shas = save_pace_city_bundles_cache(bundles_by_d, view_ckpt_dir)
-            for rel_k, sha_v in bundle_shas.items():
-                ckpt_sha_out[f"{view_id}/{rel_k}"] = sha_v
         print(
             f"  Loaded cached PACE public bundles for {city_key}: "
             f"{[(d, bundles_by_d[d]['vocab_size'], bundles_by_d[d]['n_polygons'], len(bundles_by_d[d]['cozone_pairs']) // 2) for d in districts]}",
@@ -307,7 +272,7 @@ def run_view(
             neural_u,
             catalogs,
             DEVICE,
-            g2_anchor_packs=packs_s_025,
+            g2_anchor_packs=ph_10,
             hard_anchor_packs=ph_10,
         )
         bundle_shas = save_pace_city_bundles_cache(bundles_by_d, view_ckpt_dir)
@@ -344,36 +309,45 @@ def run_view(
     all_rows_out: list[dict[str, Any]] = []
     fold_audits: dict[str, Any] = {}
     fold_cache_dir = stage1_out / "fold_cache"
+    view_sha = _view_input_sha(view_cfg, view_ckpt_dir)
+    loso_cache: dict[Any, Any] = {}
 
     for target in districts:
         f_ckpt = fold_cache_dir / f"{view_id}_{target}.json"
-        if resume and f_ckpt.is_file():
-            fc_doc = read_json(f_ckpt)
-            fold_ckpts_ok = True
-            if mode == "retrain" or refresh_calibration:
-                fold_ckpts_ok = _collect_existing_fold_ckpt_shas(view_id, target, seeds, view_ckpt_dir, ckpt_sha_out)
-            if fold_ckpts_ok and fc_doc.get("schema") == "pace_zone_fold_v3" and fc_doc.get("arms") == list(PACE_ARMS):
-                fold_audits[target] = fc_doc["fold_audit"]
-                all_rows_out.extend(fc_doc["rows"])
-                print(f"  [Resume {view_id} -> {target}] n={len(fc_doc['rows'])} loaded from fold_cache", flush=True)
-                continue
-
         ft0 = time.monotonic()
         sources = [d for d in districts if d != target]
+        src_sup_sha_map = {}
+        if mode != "reload":
+            src_sup = load_three_source_supervision(compiled, view_cfg, sources, target, fingerprint=True)
+            src_sup_sha_map = {sd: src_sup[sd]["source_sha256"] for sd in sources}
+        cache_inputs = {"mode": mode, "view": view_id, "target": target, "arms": list(PACE_ARMS),
+                        "public_and_code_sha256": view_sha, "sources": src_sup_sha_map}
+        checkpoint_shas = {}
+        if mode == "reload" or (resume and f_ckpt.is_file()):
+            checkpoint_shas = _fold_checkpoints(ckpt_root, view_id, target, seeds)
+        if mode == "reload" and (not checkpoint_shas or manifest_expected is None or any(
+            manifest_expected.get(key) != sha for key, sha in checkpoint_shas.items()
+        )):
+            raise ValueError(f"Missing or mismatched sealed checkpoints for {view_id}/{target}")
+        cached = _read_fold_cache(f_ckpt, cache_inputs, checkpoint_shas) if resume else None
+        if cached is not None:
+            fold_audits[target] = cached["fold_audit"]
+            all_rows_out.extend(cached["rows"])
+            ckpt_sha_out.update(checkpoint_shas)
+            set_audit_stage("infer_target", target=target, active_view=view_id)
+            print(f"  [Resume {view_id} -> {target}] {len(cached['rows'])} verified rows", flush=True)
+            continue
         pk_tgt_h = packs_h[target]
         tgt_queries = pk_tgt_h["target_candidate_queries"]
         orig_man = pk_tgt_h.get("decision_manifest")
         fold_ckpt_dir = view_ckpt_dir / target
 
-        if mode == "reload" and not refresh_calibration:
+        if mode == "reload":
             # Pure checkpoint reload: ZERO `source_supervision/*.npz` opens!
             set_audit_stage("infer_target", target=target, active_view=view_id)
-            fcal_rel = f"{view_id}/{target}/fold_calibration.json"
             fcal_path = fold_ckpt_dir / "fold_calibration.json"
-            if manifest_expected is not None and fcal_rel in manifest_expected:
-                assert sha256_file(fcal_path) == manifest_expected[fcal_rel], f"SHA mismatch on {fcal_path}"
             fcal_doc = read_json(fcal_path)
-            src_sup_sha_map: dict[str, str] = dict(fcal_doc.get("source_supervision_sha256", {}))
+            src_sup_sha_map = dict(fcal_doc.get("source_supervision_sha256", {}))
 
             xb_tgt, at_tgt_full = precomputed_base[target]
             xg_tgt = np.concatenate(
@@ -398,8 +372,8 @@ def run_view(
                 )
                 dense_t = (1.0 - bg_v) * lg_ref_tgt + bg_v * lg_geo_tgt
                 fused_t = (p_cand_d[:, None] * dense_t + (1.0 - p_cand_d[:, None]) * lg_af_tgt).astype(np.float32)
-                at_t = at_tgt_full[tgt_queries].copy()
-                at_t[p_cand_d[tgt_queries] < 0.25] = 0.0
+                p_tgt_q = np.clip(p_cand_d[tgt_queries], 0.0, 1.0)[:, None]
+                at_t = (at_tgt_full[tgt_queries] * p_tgt_q).astype(np.float32)
                 return {
                     "tau0": t0_v,
                     "beta_geo": bg_v,
@@ -428,18 +402,7 @@ def run_view(
                     ph_10[target], m2_qpsi["psi_tgt_full"], extra_coz[target]
                 )
         else:
-            # Enter fold-isolated source supervision stage (`target` supervision strictly blocked)
-            set_audit_stage(
-                "train_source",
-                target=target,
-                allowed_sup_dir=compiled["sup_dir"],
-                allowed_sources=sources,
-                active_view=view_id,
-            )
-            src_sup = load_three_source_supervision(compiled, view_cfg, sources, target, fingerprint=True)
-            src_sup_sha_map = {sd: src_sup[sd]["source_sha256"] for sd in sources}
-
-            if mode == "reload":
+            if mode == "refresh_calibration":
                 fcal_path = fold_ckpt_dir / "fold_calibration.json"
                 fcal_doc = read_json(fcal_path)
                 res_sync_ref = reload_pace_sync_ref_xgb_3seeds(
@@ -478,12 +441,18 @@ def run_view(
                 for sm in (*res_sync_ref["seed_metas"], *res_sync_geo["seed_metas"], *res_af_geo["seed_metas"]):
                     ckpt_sha_out[f"{view_id}/{target}/{sm['ubj_file']}"] = str(sm["ubj_sha256"])
 
+            oof_margins = compute_source_loso_oof_margins(
+                seeds[0], sources, packs_h, neural_u, bundles_by_d, src_sup, DEVICE,
+                precomputed_base=precomputed_base, precomputed_af=precomputed_af, loso_cache=loso_cache,
+            )
+
             # Primary vFinal PACE-Zone (`NoDiff`, locked `hard` decoder)
             m2_primary = calibrate_pace_scorer_on_sources(
                 sources, target, tgt_queries, packs_h, bundles_by_d, src_sup,
                 res_sync_ref, res_sync_geo, res_af_geo,
                 allow_candidate_gating=True,
                 enable_block_diffusion=False,
+                oof_margins=oof_margins,
             )
             tpk_primary, cal_primary = calibrate_pace_g1_decoder(
                 ph_10, m2_primary["psi_full"], src_sup, sources, target,
@@ -501,12 +470,14 @@ def run_view(
                     res_sync_ref, res_sync_geo, res_af_geo,
                     allow_candidate_gating=False,
                     enable_block_diffusion=False,
+                    oof_margins=oof_margins,
                 )
                 tpk_qpsi, cal_qpsi = calibrate_pace_g1_decoder(
                     ph_10, m2_qpsi["psi_full"], src_sup, sources, target,
                     m2_qpsi["va_lg"], m2_qpsi["va_at"],
                     extra_cozone_by_d=extra_coz,
                 )
+            del oof_margins
 
             fcal_doc = {
                 "schema": "pace_zone_fold_calibration_v3",
@@ -599,9 +570,13 @@ def run_view(
                 },
             })
 
+        if mode != "reload":
+            checkpoint_shas = _fold_checkpoints(ckpt_root, view_id, target, seeds)
+        result = {"fold_audit": fold_audits[target], "rows": fold_rows}
         write_stage1_json(
             f_ckpt,
-            {"schema": "pace_zone_fold_v3", "arms": list(PACE_ARMS), "fold_audit": fold_audits[target], "rows": fold_rows},
+            {"schema": "pace_zone_fold_v4", "inputs": cache_inputs, "checkpoints": checkpoint_shas,
+             "result_sha256": _json_sha(result), "result": result},
             stage1_out,
         )
         all_rows_out.extend(fold_rows)
@@ -626,7 +601,7 @@ def run_view(
         "rows": all_rows_out,
     }
     write_stage1_json(pred_path, out_doc, stage1_out)
-    del compiled, bundles_by_d, precomputed_base, precomputed_af
+    del compiled, bundles_by_d, precomputed_base, precomputed_af, loso_cache
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     gc.collect()
@@ -648,14 +623,14 @@ def main(argv: list[str] | None = None) -> None:
         if (argv is None and _INIT_ARGS is not None)
         else _resolve_and_guard_cli(args)
     )
-    mode = str(args.mode)
+    mode = "refresh_calibration" if args.mode == "reload" and args.refresh_calibration else str(args.mode)
     reg = load_registry()
     exp_ubj = expected_ubj_booster_count(reg)
     set_audit_stage("public_inputs", None, active_view="catalog")
 
     manifest_expected: dict[str, str] | None = None
     catalogs: dict[str, Any] | None = None
-    if mode == "reload":
+    if mode != "retrain":
         man_path = ckpt_root / "manifest.json"
         if not man_path.is_file():
             raise FileNotFoundError(
@@ -666,7 +641,7 @@ def main(argv: list[str] | None = None) -> None:
             f"Expected {exp_ubj} UBJ boosters in {man_path}, got {man_doc.get('ubj_booster_count')}"
         )
         manifest_expected = dict(man_doc["files_sha256"])
-    else:
+    if mode != "reload":
         catalogs = load_public_catalogs(REPO_ROOT)
 
     ckpt_sha_out: dict[str, str] = {}
@@ -676,7 +651,6 @@ def main(argv: list[str] | None = None) -> None:
             reg,
             catalogs,
             mode=mode,
-            refresh_calibration=bool(args.refresh_calibration),
             ckpt_root=ckpt_root,
             stage1_out=stage1_out,
             resume=bool(args.resume),
@@ -689,7 +663,7 @@ def main(argv: list[str] | None = None) -> None:
     set_audit_stage("seal", None, active_view="seal")
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    if mode == "retrain" or args.refresh_calibration:
+    if mode != "reload":
         ubj_cnt = sum(1 for k in ckpt_sha_out if k.endswith(".ubj"))
         assert ubj_cnt == exp_ubj, f"Expected {exp_ubj} saved .ubj files, got {ubj_cnt}"
         ckpt_manifest = {

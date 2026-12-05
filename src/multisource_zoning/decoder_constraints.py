@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import collections
 import math
-from typing import Any
+from typing import Any, Iterable
 
 import numpy as np
 import pycosat
@@ -204,38 +204,43 @@ def verify_manifest_zero_violations(
 
 def reconcile_public_named_exclusions(
     u_pack: dict[str, Any],
-    direct_net_hit_mat: np.ndarray,
+    direct_net_hit_mat: np.ndarray | None = None,
     *,
     same_admin_mat: np.ndarray | None = None,
     min_net_hit: float = EXACT_PUBLIC_NAMED_HIT_MIN,
+    verified_pos_lift_pairs: Iterable[tuple[int, int]] | None = None,
+    verified_neg_exc_pairs: Iterable[tuple[int, int]] | None = None,
 ) -> dict[str, Any]:
-    """Lift stale static `exc_sets` entries contradicted by exact live public positive estate naming.
+    """Reconcile static `exc_sets` with verified positive inclusions (`verified_pos_lift_pairs`)
+    and verified whole-school negative exclusions (`verified_neg_exc_pairs`).
 
     Zero-leakage reconciliation policy:
     - Never reads any Gold or held-out supervision data.
-    - Lifts candidate school `s` from `u_pack["exc_sets"][q]` ONLY when:
-      1) `s` belongs to the query's own district (`in_district`),
-      2) live public policy parsing confirms `q` is explicitly named positively with zero
-         negative exclusion (`direct_net_hit[q, s] >= min_net_hit`, default `0.99` exact full-name hit),
-      3) `decision_manifest` (when present) does not mark `(q, s)` as `forbidden` or `exclude`
-         (including shared-edge exclusion closure, guaranteeing `0` violations in
-         `verify_manifest_zero_violations`).
-    - Returns a shallow runtime pack copy with updated `exc_sets`, synchronized `pol_mat` / `blk_neg`,
-      and transparent audit metadata (`reconciled_named_exclusions_count`, `reconciled_named_exclusions`).
+    - When `verified_pos_lift_pairs is not None` (including an empty list `[]`), lifts ONLY pairs
+      in `verified_pos_lift_pairs` (never falling back to `direct_net_hit >= min_net_hit`, so
+      Case 3A `(col 21 = +1)` lifts `0` schools).
+    - When `verified_neg_exc_pairs is not None`, appends whole-school Case 1 exclusions on
+      non-complete-proved queries when mandatory inclusions / shared-edge closures are respected
+      and at least `2` in-district candidate schools remain available.
     """
     sch_ids = [str(s) for s in u_pack["school_ids"]]
+    by_s = {s: i for i, s in enumerate(sch_ids)}
     n_q = len(u_pack["exc_sets"])
     n_s = len(sch_ids)
 
-    raw_arr = np.asarray(direct_net_hit_mat, dtype=np.float32)
-    if raw_arr.ndim == 3 and raw_arr.shape[:2] == (n_q, n_s) and raw_arr.shape[2] >= 22:
-        dnh = raw_arr[:, :, 21]
-        if same_admin_mat is None:
-            same_admin_mat = raw_arr[:, :, 9]
-    else:
-        if raw_arr.shape != (n_q, n_s):
-            raise ValueError(f"Expected direct_net_hit_mat shape {(n_q, n_s)}, got {raw_arr.shape}")
-        dnh = raw_arr
+    dnh: np.ndarray | None = None
+    if direct_net_hit_mat is not None:
+        raw_arr = np.asarray(direct_net_hit_mat, dtype=np.float32)
+        if raw_arr.ndim == 3 and raw_arr.shape[:2] == (n_q, n_s) and raw_arr.shape[2] >= 22:
+            dnh = raw_arr[:, :, 21]
+            if same_admin_mat is None:
+                same_admin_mat = raw_arr[:, :, 9]
+        else:
+            if raw_arr.shape != (n_q, n_s):
+                raise ValueError(f"Expected direct_net_hit_mat shape {(n_q, n_s)}, got {raw_arr.shape}")
+            dnh = raw_arr
+    elif verified_pos_lift_pairs is None:
+        raise ValueError("Either `direct_net_hit_mat` or `verified_pos_lift_pairs` must be provided")
 
     if same_admin_mat is not None:
         sa_arr = np.asarray(same_admin_mat, dtype=np.float32)
@@ -253,62 +258,150 @@ def reconcile_public_named_exclusions(
     dm = u_pack.get("decision_manifest")
     new_exc = list(u_pack["exc_sets"])
     lifted_pairs: list[tuple[int, int]] = []
+    added_neg_pairs: list[tuple[int, int]] = []
     thresh = float(min_net_hit)
+
+    explicit_pos_by_q: dict[int, set[int]] | None = None
+    if verified_pos_lift_pairs is not None:
+        explicit_pos_by_q = collections.defaultdict(set)
+        for qp, sp in verified_pos_lift_pairs:
+            explicit_pos_by_q[int(qp)].add(int(sp))
+
+    def _manifest_excl_sids(q_idx: int) -> tuple[np.ndarray | None, set[str], list[tuple[str, str]]]:
+        forb_q_loc: np.ndarray | None = None
+        m_excl_loc: set[str] = set()
+        m_edges_loc: list[tuple[str, str]] = []
+        if dm is not None and isinstance(dm, dict):
+            if "forbidden" in dm:
+                forb_q_loc = np.asarray(dm["forbidden"][q_idx], dtype=bool)
+            if "checked_policy" in dm:
+                sid_q = dm["site_ids"][q_idx]
+                packet = dm["checked_policy"]
+                facts = packet["sites"].get(sid_q, {})
+                m_edges_loc = [*packet["shared"], *facts.get("shared", ())]
+                m_excl_loc = set(facts.get("exclude", ()))
+                if forb_q_loc is not None:
+                    m_excl_loc |= {sch_ids[i] for i in np.flatnonzero(forb_q_loc)}
+                while True:
+                    add_e = {a_s for a_s, b_s in m_edges_loc if b_s in m_excl_loc} - m_excl_loc
+                    if not add_e:
+                        break
+                    m_excl_loc.update(add_e)
+        return forb_q_loc, m_excl_loc, m_edges_loc
+
+    def _set_exc_container(q_idx: int, updated_q: set[int]) -> None:
+        orig_container = new_exc[q_idx]
+        if isinstance(orig_container, frozenset):
+            new_exc[q_idx] = frozenset(updated_q)
+        elif isinstance(orig_container, tuple):
+            new_exc[q_idx] = tuple(sorted(updated_q))
+        elif isinstance(orig_container, list):
+            new_exc[q_idx] = sorted(updated_q)
+        else:
+            new_exc[q_idx] = updated_q
 
     for q in range(n_q):
         exc_q = set(new_exc[q])
         if not exc_q:
             continue
-        cand_s = [
-            int(s) for s in exc_q
-            if 0 <= int(s) < n_s and bool(in_dist[q, int(s)]) and float(dnh[q, int(s)]) >= thresh
-        ]
+        if explicit_pos_by_q is not None:
+            pos_q = explicit_pos_by_q.get(q, set())
+            cand_s = [
+                int(s) for s in exc_q
+                if 0 <= int(s) < n_s and bool(in_dist[q, int(s)]) and int(s) in pos_q
+            ]
+        else:
+            assert dnh is not None
+            cand_s = [
+                int(s) for s in exc_q
+                if 0 <= int(s) < n_s and bool(in_dist[q, int(s)]) and float(dnh[q, int(s)]) >= thresh
+            ]
         if not cand_s:
             continue
 
-        forb_q: np.ndarray | None = None
-        m_excl_sids: set[str] = set()
-        if dm is not None and isinstance(dm, dict):
-            if "forbidden" in dm:
-                forb_q = np.asarray(dm["forbidden"][q], dtype=bool)
-            if "checked_policy" in dm:
-                sid = dm["site_ids"][q]
-                packet = dm["checked_policy"]
-                facts = packet["sites"].get(sid, {})
-                m_edges = [*packet["shared"], *facts.get("shared", ())]
-                m_excl_sids = set(facts.get("exclude", ()))
-                if forb_q is not None:
-                    m_excl_sids |= {sch_ids[i] for i in np.flatnonzero(forb_q)}
-                while True:
-                    add_e = {a_s for a_s, b_s in m_edges if b_s in m_excl_sids} - m_excl_sids
-                    if not add_e:
-                        break
-                    m_excl_sids.update(add_e)
-
+        forb_q, m_excl_sids, _ = _manifest_excl_sids(q)
         to_lift = {
             s for s in cand_s
             if (forb_q is None or not bool(forb_q[s])) and (sch_ids[s] not in m_excl_sids)
         }
         if to_lift:
-            orig_container = new_exc[q]
-            updated_q = exc_q - to_lift
-            if isinstance(orig_container, frozenset):
-                new_exc[q] = frozenset(updated_q)
-            elif isinstance(orig_container, tuple):
-                new_exc[q] = tuple(sorted(updated_q))
-            elif isinstance(orig_container, list):
-                new_exc[q] = sorted(updated_q)
-            else:
-                new_exc[q] = updated_q
+            _set_exc_container(q, exc_q - to_lift)
             for s in sorted(to_lift):
                 lifted_pairs.append((q, s))
 
+    lifted_set = set(lifted_pairs)
+    if verified_neg_exc_pairs is not None:
+        neg_by_q: dict[int, set[int]] = collections.defaultdict(set)
+        for qn, sn in verified_neg_exc_pairs:
+            if 0 <= int(qn) < n_q and 0 <= int(sn) < n_s:
+                neg_by_q[int(qn)].add(int(sn))
+
+        rule_recs = u_pack.get("rule_records")
+        inc_sets = u_pack.get("inc_sets")
+        site_edges_all = u_pack.get("site_edges_list")
+
+        for q in sorted(neg_by_q):
+            if rule_recs is not None:
+                rr = rule_recs[q]
+                is_rk = bool(rr.get("rule_known") and rr.get("rule_school_ids"))
+                if is_rk and is_rule_complete_proved(u_pack, q, rr):
+                    continue
+                ks_raw = {by_s[s] for s in rr.get("rule_school_ids", ()) if s in by_s} if is_rk else set()
+            else:
+                ks_raw = set()
+
+            inc_q = (set(inc_sets[q]) if inc_sets is not None else set()) | ks_raw
+            edges_q = list(site_edges_all[q]) if site_edges_all is not None else []
+            forced_inc = set(close_set_indices(inc_q, inc_q, set(), edges_q)) if (inc_q and edges_q) else set(inc_q)
+            if dm is not None and isinstance(dm, dict) and "checked_policy" in dm:
+                sid_q = dm["site_ids"][q]
+                facts_q = dm["checked_policy"]["sites"].get(sid_q, {})
+                forced_inc |= {by_s[s] for s in facts_q.get("include", ()) if s in by_s}
+
+            _, _, m_edges_sids = _manifest_excl_sids(q)
+            idx_m_edges = [
+                (by_s[a_s], by_s[b_s])
+                for a_s, b_s in m_edges_sids
+                if a_s in by_s and b_s in by_s
+            ]
+            all_rev_edges = [*edges_q, *idx_m_edges]
+
+            exc_q = set(new_exc[q])
+            for si in sorted(neg_by_q[q]):
+                if not bool(in_dist[q, si]) or si in exc_q or (q, si) in lifted_set:
+                    continue
+                # Propagate reverse shared-edge closure so excluding `si` never strands a co-zoned partner `a`
+                closure_excl = {si}
+                while True:
+                    add_rev = {int(a) for a, b in all_rev_edges if int(b) in closure_excl and 0 <= int(a) < n_s} - closure_excl
+                    if not add_rev:
+                        break
+                    closure_excl.update(add_rev)
+                if closure_excl & forced_inc:
+                    continue
+                if any((q, sx) in lifted_set for sx in closure_excl):
+                    continue
+                cand_updated_exc = exc_q | closure_excl
+                avail_after = [i for i in range(n_s) if bool(in_dist[q, i]) and i not in cand_updated_exc]
+                if len(avail_after) < 2:
+                    continue
+                new_added = sorted(closure_excl - exc_q)
+                exc_q = cand_updated_exc
+                for sx in new_added:
+                    added_neg_pairs.append((q, sx))
+            if exc_q != set(new_exc[q]):
+                _set_exc_container(q, exc_q)
+
     prev_cnt = int(u_pack.get("reconciled_named_exclusions_count", 0))
     prev_recs = list(u_pack.get("reconciled_named_exclusions", ()))
+    prev_neg_cnt = int(u_pack.get("added_named_exclusions_count", 0))
+    prev_neg_recs = list(u_pack.get("added_named_exclusions", ()))
     out = dict(u_pack)
-    if not lifted_pairs:
+    if not lifted_pairs and not added_neg_pairs:
         out["reconciled_named_exclusions_count"] = prev_cnt
         out["reconciled_named_exclusions"] = prev_recs
+        out["added_named_exclusions_count"] = prev_neg_cnt
+        out["added_named_exclusions"] = prev_neg_recs
         return out
 
     out["exc_sets"] = new_exc
@@ -317,14 +410,25 @@ def reconcile_public_named_exclusions(
         *prev_recs,
         *((int(q), sch_ids[s]) for q, s in lifted_pairs),
     ]
+    out["added_named_exclusions_count"] = prev_neg_cnt + len(added_neg_pairs)
+    out["added_named_exclusions"] = [
+        *prev_neg_recs,
+        *((int(q), sch_ids[s]) for q, s in added_neg_pairs),
+    ]
     if "pol_mat" in u_pack:
         pm = np.asarray(u_pack["pol_mat"]).copy()
         for q, s in lifted_pairs:
             pm[q, s, 1] = 0.0
             pm[q, s, 2] = max(float(pm[q, s, 2]), 1.0)
-            pm[q, s, 3] = 0.0
+            if pm.shape[2] >= 4:
+                pm[q, s, 3] = 0.0
+        for q, s in added_neg_pairs:
+            pm[q, s, 1] = 1.0
+            pm[q, s, 2] = 0.0
+            if pm.shape[2] >= 4:
+                pm[q, s, 3] = 1.0
         out["pol_mat"] = pm
-    if "blk_neg" in u_pack:
+    if "blk_neg" in u_pack and lifted_pairs:
         bn = np.asarray(u_pack["blk_neg"]).copy()
         for q, s in lifted_pairs:
             bn[q, s] = 0.0
@@ -358,6 +462,18 @@ def _build_existential_cnf_sat_map(u_pack: dict[str, Any]) -> dict[tuple[int, in
     return out
 
 
+def is_rule_complete_proved(pk: dict[str, Any], q: int, rr: dict[str, Any]) -> bool:
+    """Check whether a `rule_known` assignment is a closed proved rule (`complete_proved == True`)."""
+    if "complete_proved" in rr:
+        return bool(rr["complete_proved"])
+    if bool(rr.get("superset_open", False)):
+        return False
+    dm = pk.get("decision_manifest")
+    if dm is not None and isinstance(dm, dict) and "known" in dm:
+        return str(q) in dm["known"]
+    return True
+
+
 def stratify_public_exclusions(
     u_pack: dict[str, Any],
     geo_prior24: np.ndarray,
@@ -365,12 +481,16 @@ def stratify_public_exclusions(
     min_net_hit: float = EXACT_PUBLIC_NAMED_HIT_MIN,
     local_radius_m: float = LOCAL_NEIGHBOR_RADIUS_M,
     extra_cozone_pairs: Any = None,
+    verified_pos_lift_pairs: Iterable[tuple[int, int]] | None = None,
+    verified_neg_exc_pairs: Iterable[tuple[int, int]] | None = None,
+    verified_clause_cov_pairs: Iterable[tuple[int, int]] | None = None,
 ) -> dict[str, Any]:
     """Stratify precompiled static `exc_sets` into proved hard exclusions vs soft negative boundaries.
 
     Zero-leakage stratification policy (zero city switches, zero Gold/target access):
-    1. Exact positive public naming (`direct_net_hit >= min_net_hit`) is lifted first via
-       `reconcile_public_named_exclusions` (`pol_mat[:, :, 2] >= 1.0`, `pol_mat[:, :, 3] = 0.0`).
+    1. Verified positive inclusions (`verified_pos_lift_pairs`, or legacy `direct_net_hit >= min_net_hit`
+       only when `verified_pos_lift_pairs is None`) and whole-school exclusions (`verified_neg_exc_pairs`)
+       are reconciled first via `reconcile_public_named_exclusions`.
     2. On policy-unknown queries (`not (rule_known and rule_school_ids)`), an exclusion `(q, s)`
        remains **hard** in `exc_sets[q]` whenever any formal or literal exclusion holds:
        - Cross-district (`same_admin[q, s] <= 0.5`);
@@ -382,11 +502,11 @@ def stratify_public_exclusions(
        - Existential `PolicyCNF` unsatisfiability under `site_obs_facts[q]`;
        - Campus distance outside unified local enrollment radius (`dist_qs[q, s] > local_radius_m`);
        - Outside a compiled closed multi-road enclosure loop (`in_cited_loop[q, s] < -0.5` and
-         `abs(dir_all_sat[q, s]) < 0.5`);
+         `abs(dir_all_sat[q, s]) < 0.5`, unless another independent clause verified coverage);
        - Zero positive public/spatial/reference compatibility when at least two non-excluded candidates
          already compete (`len(hard_avail_orig) >= 2` and none of `same_pol_qs`, `in_cited_loop`,
-         `direct_net_hit`, `core_or_block_net_hit`, `osm_corridor`, `ok_votes`, or explicit co-zoning
-         compatibility with `hard_avail_orig`).
+         `verified_clause_cov_pairs`, `direct_net_hit`, `core_or_block_net_hit`, `osm_corridor`,
+         `ok_votes`, or explicit co-zoning compatibility with `hard_avail_orig`).
     3. Remaining unproved static exclusions (caused by closed-world promotion of unresolved boundaries
        or incomplete project lists) are demoted from hard `exc_sets[q]` (`pol_mat[q, s, 1] = 0.0`) to
        soft negative policy evidence (`pol_mat[q, s, 3] = 1.0`) for continuous Module 2/3 scoring.
@@ -403,6 +523,18 @@ def stratify_public_exclusions(
         gp[:, :, 21],
         same_admin_mat=gp[:, :, 9],
         min_net_hit=min_net_hit,
+        verified_pos_lift_pairs=verified_pos_lift_pairs,
+        verified_neg_exc_pairs=verified_neg_exc_pairs,
+    )
+    clause_cov_set = (
+        {(int(q), int(s)) for q, s in verified_clause_cov_pairs}
+        if verified_clause_cov_pairs is not None
+        else set()
+    )
+    hard_neg_set = (
+        {(int(q), int(s)) for q, s in verified_neg_exc_pairs}
+        if verified_neg_exc_pairs is not None
+        else set()
     )
 
     prev_soft_cnt = int(base.get("softened_exclusions_count", 0))
@@ -452,10 +584,12 @@ def stratify_public_exclusions(
         if not exc_q:
             continue
         rr = base["rule_records"][q]
-        if bool(rr["rule_known"] and rr["rule_school_ids"]):
+        is_rk = bool(rr["rule_known"] and rr["rule_school_ids"])
+        if is_rk and is_rule_complete_proved(base, q, rr):
             continue
 
-        inc_q = set(base["inc_sets"][q])
+        ks_raw = {by_s[s] for s in rr["rule_school_ids"] if s in by_s} if is_rk else set()
+        inc_q = set(base["inc_sets"][q]) | ks_raw
         hard_avail_orig = [i for i in range(n_s) if i not in exc_q and i not in prev_soft_by_q[q]]
         free_orig = [i for i in hard_avail_orig if i not in inc_q]
         if not free_orig and inc_q:
@@ -502,6 +636,8 @@ def stratify_public_exclusions(
                 continue
             if rel_forb is not None and bool(rel_forb[q, si]):
                 continue
+            if (q, si) in hard_neg_set:
+                continue
             if float(dnh[q, si]) < -1e-6 or float(cbnh[q, si]) < -1e-6:
                 continue
             if pm_orig.shape[2] >= 4 and float(pm_orig[q, si, 3]) >= 0.5:
@@ -510,13 +646,14 @@ def stratify_public_exclusions(
                 continue
             if dist_qs is not None and bool(valid_c[si]) and float(dist_qs[q, si]) > rad_lim:
                 continue
-            if float(in_loop[q, si]) < -0.5 and abs(float(dir_all[q, si])) < 0.5:
+            if (q, si) not in clause_cov_set and float(in_loop[q, si]) < -0.5 and abs(float(dir_all[q, si])) < 0.5:
                 continue
 
             has_compat_evidence = (
                 over_constrained
                 or bool(same_pol[q, si])
                 or float(in_loop[q, si]) > 0.5
+                or ((q, si) in clause_cov_set)
                 or float(dnh[q, si]) > 1e-6
                 or float(cbnh[q, si]) > 1e-6
                 or float(osm_corr[q, si]) > 1e-6
@@ -545,6 +682,9 @@ def stratify_public_exclusions(
                     pm_new[q, si, 3] = 1.0
 
     out = dict(base)
+    out["clause_cov_softened_pairs"] = [
+        (int(q), int(si)) for q, si in softened_pairs if (q, si) in clause_cov_set
+    ]
     if not softened_pairs:
         out["softened_exclusions_count"] = prev_soft_cnt
         out["softened_exclusions"] = prev_soft_recs
@@ -570,11 +710,14 @@ def reconcile_packs_with_bundles(
     min_net_hit: float = EXACT_PUBLIC_NAMED_HIT_MIN,
     local_radius_m: float = LOCAL_NEIGHBOR_RADIUS_M,
 ) -> dict[str, int]:
-    """Reconcile and stratify `packs_map[d]` in-place from `bundles_by_d` (`geo_prior24` + `cozone_pairs`)."""
+    """Reconcile and stratify `packs_map[d]` in-place from `bundles_by_d` (`geo_prior24` + explicit lift/exc/cov pairs)."""
     counts: dict[str, int] = {}
     for d, bnd in bundles_by_d.items():
         if d in packs_map and "geo_prior24" in bnd:
             gp = np.asarray(bnd["geo_prior24"], dtype=np.float32)
+            v_pos = bnd.get("verified_pos_lift_pairs")
+            v_neg = bnd.get("verified_neg_exc_pairs")
+            v_cov = bnd.get("verified_clause_cov_pairs")
             if gp.ndim == 3 and gp.shape[2] >= 23:
                 packs_map[d] = stratify_public_exclusions(
                     packs_map[d],
@@ -582,6 +725,9 @@ def reconcile_packs_with_bundles(
                     min_net_hit=min_net_hit,
                     local_radius_m=local_radius_m,
                     extra_cozone_pairs=bnd.get("cozone_pairs"),
+                    verified_pos_lift_pairs=v_pos,
+                    verified_neg_exc_pairs=v_neg,
+                    verified_clause_cov_pairs=v_cov,
                 )
             else:
                 packs_map[d] = reconcile_public_named_exclusions(
@@ -589,6 +735,8 @@ def reconcile_packs_with_bundles(
                     gp[:, :, 21],
                     same_admin_mat=gp[:, :, 9],
                     min_net_hit=min_net_hit,
+                    verified_pos_lift_pairs=v_pos,
+                    verified_neg_exc_pairs=v_neg,
                 )
             counts[d] = int(packs_map[d]["reconciled_named_exclusions_count"])
     return counts

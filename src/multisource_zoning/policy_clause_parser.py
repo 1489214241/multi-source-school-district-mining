@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import collections
 import re
-from typing import Any
+from typing import Any, Iterable
 
 import numpy as np
 import shapely
@@ -1409,3 +1409,2268 @@ def extract_public_cozoning_pairs(
                     _link(idxs[a_i], idxs[b_i])
 
     return cozone_pairs, compat
+
+
+# ---------------------------------------------------------------------------
+# Unified Multi-Slot Sub-Scope & House-Number Three-Valued Parser (v7)
+# ---------------------------------------------------------------------------
+
+ScopedNameSpec = collections.namedtuple(
+    "ScopedNameSpec",
+    [
+        "stems",                  # frozenset[str]
+        "phases",                 # frozenset[int]
+        "zones",                  # frozenset[str]
+        "buildings",              # frozenset[str]
+        "door_specs",             # tuple[tuple[int | None, int | None, str], ...]
+        "has_unknown_narrowing",  # bool
+        "is_provisional",         # bool
+    ],
+)
+
+_ROMAN_TO_INT: dict[str, int] = {
+    "Ⅰ": 1, "Ⅱ": 2, "Ⅲ": 3, "Ⅳ": 4, "Ⅴ": 5, "Ⅵ": 6, "Ⅶ": 7, "Ⅷ": 8, "Ⅸ": 9, "Ⅹ": 10,
+    "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
+}
+
+_ZH_DIGIT_VAL: dict[str, int] = {
+    "零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
+    "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
+}
+
+_ROAD_DOOR_SUFFIX_TUP: tuple[str, ...] = (
+    "大道", "东路", "西路", "南路", "北路", "中路", "支路", "辅路", "环路", "公路",
+    "路", "街", "巷", "弄", "堤", "里",
+)
+_BARE_ROAD_SUFFIX_TUP: tuple[str, ...] = (
+    "大道", "东路", "西路", "南路", "北路", "中路", "支路", "辅路", "环路", "公路",
+    "路", "街", "巷", "弄", "堤",
+)
+_ESTATE_ENTITY_TAIL_TUP: tuple[str, ...] = (
+    "花园", "佳园", "家园", "雅苑", "名苑", "华庭", "豪庭", "锦园", "御园", "公馆",
+    "大厦", "广场", "山庄", "别墅", "新村", "小区", "公寓", "宿舍", "大院", "国际",
+    "中心", "城", "苑", "园", "庭", "府", "居", "阁", "轩", "湾", "郡", "院", "楼",
+)
+_BRAND_REJECT_SUFFIX_TUP: tuple[str, ...] = (
+    "省", "市", "区", "县", "镇", "乡", "街道", "社区", "村", "路", "街", "道", "巷",
+    "弄", "小学", "学校", "中学", "大学", "学院", "医院", "公园", "银行", "局", "厅",
+    "院", "厂", "所", "处", "站", "公司", "宿舍", "大院", "花园", "小区", "大厦", "广场",
+)
+_DOT_BRAND_SCAN_RE = re.compile(
+    r"(?:^|[；;，,、。：:\s（(\[【“\"'/—\-0-9.]|包括|包含|含|不含|不包含|不包括|除)"
+    r"([\u4e00-\u9fa5]{2,4})[·•](?=[\u4e00-\u9fa5]{2,})"
+)
+_POS_BOUNDARY_LEFT_SCAN_RE = re.compile(
+    r"(?:[东西南北]{1,2}[至起抵临达止]|[至抵临达止]|沿|起于|止于|起自)$"
+)
+_POS_BOUNDARY_RIGHT_SCAN_RE = re.compile(
+    r"^(?:[（(\[【][^）)\]】]*[）)\]】])?\s*(?:[-—~～至][^，,；;。]{0,18}?)?"
+    r"(?:以[东西南北内]|之[东西南北]|(?!(?:[东西南北][侧面边]\s*(?:单号|双号|\d+号)))[东西南北][侧面边岸]|为界|一线|"
+    r"(?:所)?(?:围成|围合|合围)|通道以[东西南北]|交汇处|交叉口|路口)"
+)
+_PROVISIONAL_PAREN_RE = re.compile(r"^(?:暂定|过渡|在建|待建|暂划|暂招|今年暂定|\d{4}年暂定)$")
+_INLINE_TRANSITION_RE = re.compile(r"(?:住宅小区|商品房|住宅|楼盘)?\d{4}年暂在[^，,；;。（）()\[\]【】]*过渡")
+_ALIAS_LEAD_RE = re.compile(r"^(?:其中部分房产称为|部分房产称为|又名|原名|曾用名|现名|俗称|即|亦称|简称)[:：\s]*")
+_NON_SYNONYM_PAREN_KW = (
+    "含", "不含", "除外", "不包括", "除", "期", "栋", "幢", "座", "单元", "单号", "双号",
+    "门面", "商铺", "商业", "办公", "居民", "户籍", "户口", "子女", "生源",
+    "安置", "拆迁", "分房", "街道", "社区", "村", "片区", "范围", "区域", "规划", "延长",
+    "延伸", "双学区", "共享", "选择", "过渡", "暂定", "在建", "待建", "部分", "原本地",
+    "小学", "学校", "中学",
+)
+_GENERIC_BARE_PAREN_TYPES: frozenset[str] = frozenset({
+    "公寓", "单身公寓", "商务公寓", "商住楼", "宿舍", "单位宿舍", "住宅", "商品房",
+    "商铺", "门面", "商业", "写字楼", "办公楼", "办公", "别墅", "高层", "多层",
+})
+_GROUP_CONNECTOR_WORDS: tuple[str, ...] = ("奥城", "瀚城", "MOMA")
+_NARROWING_TAIL_RE = re.compile(
+    r"(?:的)?(?:非深户生|非户籍生|非本市户籍[\u4e00-\u9fa5]{0,6}|原本地居民|本地居民|原居民子女|"
+    r"村民子女|第五类生源|部分住宅|部分住户|部分区域|部分房产|部分散户)$"
+)
+_ENUM_ETC_TAIL_RE = re.compile(
+    r"等(?:住宅小区|商品房|花园|小区|楼盘|大厦|住宅|区域|片区|范围|住户)?$"
+)
+_GENERIC_TRAILING_DESC_RE = re.compile(
+    r"(?:的)?(?:适龄儿童少年|适龄儿童|常住户籍居民|常住户口居民|户籍居民|居民住宅|住宅小区|商品房住宅|商品房|"
+    r"院内住宅|院内宿舍|原职工宿舍|职工宿舍|原有宿舍|原宿舍|业主子女|居民子女|职工子女|子弟|住户|住宅|楼盘)+$"
+)
+_SUFFIX_ALIGN_ESTATE_TUP: tuple[str, ...] = (
+    "国际公寓", "花园", "家园", "佳园", "嘉园", "华庭", "华府", "名苑", "雅苑",
+    "豪庭", "锦园", "御园", "公馆", "山庄", "大厦", "公寓", "宿舍", "大院",
+    "新村", "府", "苑",
+)
+_CLAUSE_TOP_SPLIT_RE = re.compile(r"(?:^|(?<=[；;。\r\n]))\s*(?=[1-9][.、](?!\d))")
+_STRICT_ONLY_PAREN_RE = re.compile(r"[（(\[【]\s*(?:仅含|只含|仅包括|只包括|仅限|限于)[:：\s]*([^（）()\[\]【】]+)[）)\]】]")
+_NARROWED_CLAUSE_KW_RE = re.compile(
+    r"(?:仅含|只含|仅包括|只包括|仅限|社区部分|部分村组|下列村组|单位宿舍|企事业单位|村民子女|村村民|第五类生源|原居民子女)"
+)
+
+
+def parse_zh_or_arabic_int(tok: str) -> int | None:
+    """Parse an Arabic, Chinese (`一..九十九`), or Roman (`I..X`) positive integer."""
+    s = canonicalize_zh_numerals(str(tok or "")).strip()
+    if not s:
+        return None
+    if s.startswith("第") and len(s) > 1:
+        s = s[1:].strip()
+    if s in _ROMAN_TO_INT:
+        return _ROMAN_TO_INT[s]
+    if s.upper() in _ROMAN_TO_INT:
+        return _ROMAN_TO_INT[s.upper()]
+    if s.isdigit():
+        v = int(s)
+        return v if v >= 0 else None
+    if all(c in _ZH_DIGIT_VAL or c == "十" for c in s):
+        if s == "十":
+            return 10
+        if "十" in s:
+            left, right = s.split("十", 1)
+            tens = 1 if not left else _ZH_DIGIT_VAL.get(left, -1)
+            ones = 0 if not right else _ZH_DIGIT_VAL.get(right, -1)
+            if tens < 0 or ones < 0:
+                return None
+            return tens * 10 + ones
+        val = 0
+        for ch in s:
+            d = _ZH_DIGIT_VAL.get(ch, -1)
+            if d < 0:
+                return None
+            val = val * 10 + d
+        return val
+    return None
+
+
+def extract_dot_brand_prefixes(
+    public_texts: Iterable[str],
+    dynamic_stops: set[str] | frozenset[str] = frozenset(),
+) -> frozenset[str]:
+    """Extract 2-4 Chinese-character developer brand prefixes attested before `·`/`•` in public corpus."""
+    brands: set[str] = set()
+    for raw in public_texts:
+        if not raw:
+            continue
+        norm = canonicalize_zh_numerals(str(raw))
+        for m in _DOT_BRAND_SCAN_RE.finditer(norm):
+            cand = m.group(1).strip()
+            if (
+                2 <= len(cand) <= 4
+                and cand not in dynamic_stops
+                and not cand.endswith(_BRAND_REJECT_SUFFIX_TUP)
+                and not any(k in cand for k in ("社区", "街道", "小学", "学校", "中学", "花园", "小区", "宿舍"))
+            ):
+                brands.add(cand)
+    return frozenset(brands)
+
+
+def _is_valid_synonym_inner(al_c: str) -> bool:
+    if not al_c or len(al_c) < 2:
+        return False
+    if al_c in _GENERIC_BARE_PAREN_TYPES:
+        return False
+    return not any(k in al_c for k in _NON_SYNONYM_PAREN_KW)
+
+
+def _clean_stem_token(raw: str, dynamic_stops: set[str] | frozenset[str] = frozenset()) -> str:
+    s = canonicalize_zh_numerals(str(raw or "")).strip()
+    s = re.sub(r"[\s·•“”\"'《》〈〉]+", "", s)
+    s = re.sub(r"^(?:包括|包含|含以下|其中|即|含)[:：\s]*", "", s)
+    for _ in range(2):
+        s_etc = _ENUM_ETC_TAIL_RE.sub("", s)
+        if len(re.findall(r"[\u4e00-\u9fa5A-Za-z0-9]", s_etc)) >= 2:
+            s = s_etc
+        s = _NARROWING_TAIL_RE.sub("", s)
+        s = _GENERIC_TRAILING_DESC_RE.sub("", s)
+    ordered_stops = sorted(dynamic_stops, key=lambda x: (-len(x), x))
+    for dst in ordered_stops:
+        if len(dst) >= 3 and dst.endswith(("市", "区", "县")) and s.startswith(dst) and len(s) - len(dst) >= 3:
+            s = s[len(dst) :]
+            break
+    return s.strip(" ，,、；;。：:-—/（）()[]【】")
+
+
+def _expand_stem_variants(
+    base_stem: str,
+    *,
+    brand_prefixes: frozenset[str] = frozenset(),
+    conflicting_debranded_stems: frozenset[str] = frozenset(),
+    dynamic_stops: set[str] | frozenset[str] = frozenset(),
+) -> set[str]:
+    """Build safe stem variants without stripping distinguishing entity suffixes (`花园` vs `佳园`)."""
+    st = _clean_stem_token(base_stem, dynamic_stops)
+    if len(st) < 2 or st.isdigit():
+        return set()
+    out: set[str] = {st}
+
+    # City-bare prefix alignment (`长沙奥林匹克花园` -> `奥林匹克花园`, `长沙粮贸大厦` -> `粮贸大厦`)
+    # NEVER strips district-bare stems (`天心`/`芙蓉`/`龙岗`/`光明`) so `天心饲料公司宿舍` never becomes `饲料公司宿舍`!
+    for dst in dynamic_stops:
+        if len(dst) >= 2 and not dst.endswith(("市", "区", "县")) and f"{dst}市" in dynamic_stops:
+            if st.startswith(dst) and len(st) - len(dst) >= 4:
+                rem_c = st[len(dst) :]
+                if not rem_c.startswith(("银行", "农村", "农商", "理工", "大学", "学院", "师范", "医科", "铁路", "一中")):
+                    out.add(rem_c)
+
+    # `原<Community/Village>` -> `<Community/Village>` (`原综合场社区` -> `综合场社区`)
+    if st.startswith("原") and st.endswith(("社区", "村")) and len(st) >= 4:
+        out.add(st[1:])
+
+    # `X小区` <-> `X` only when `len(X) >= 3` and `X` is a concrete proper name (never `花园` <-> `佳园`)
+    for cur_xq in list(out):
+        if cur_xq.endswith("小区") and len(cur_xq) - 2 >= 3:
+            core_xq = cur_xq[:-2]
+            if (
+                core_xq not in dynamic_stops
+                and not core_xq.isdigit()
+                and parse_zh_or_arabic_int(core_xq) is None
+                and not core_xq.endswith(("第一", "第二", "第三", "第四", "第五", "安置"))
+            ):
+                out.add(core_xq)
+
+    # Group-connector dual stem (`北辰三角洲奥城` -> `{"北辰三角洲奥城", "北辰三角洲"}`, `万国城MOMA` -> `{"万国城MOMA", "万国城"}`)
+    for conn in _GROUP_CONNECTOR_WORDS:
+        if st.endswith(conn) and len(st) - len(conn) >= 3:
+            pre = st[: -len(conn)]
+            if len(re.findall(r"[\u4e00-\u9fa5]", pre)) >= 3 and pre not in dynamic_stops:
+                out.add(pre)
+
+    # Attested dot-brand prefix stripping (`五矿万境水岸` -> `万境水岸`), requiring >=4 Chinese chars remaining & zero conflict
+    if brand_prefixes:
+        for cur in list(out):
+            for br in brand_prefixes:
+                if cur.startswith(br):
+                    rem = cur[len(br) :]
+                    zh_cnt = len(re.findall(r"[\u4e00-\u9fa5]", rem))
+                    if (
+                        zh_cnt >= 4
+                        and rem not in dynamic_stops
+                        and rem not in conflicting_debranded_stems
+                    ):
+                        out.add(rem)
+                        if rem.endswith("小区") and len(rem) - 2 >= 4:
+                            out.add(rem[:-2])
+    return {x for x in out if len(x) >= 2 and x not in dynamic_stops}
+
+
+def _expand_int_span(a_tok: str, b_tok: str, max_span: int = 200) -> set[int]:
+    va = parse_zh_or_arabic_int(a_tok)
+    vb = parse_zh_or_arabic_int(b_tok)
+    if va is None or vb is None or va <= 0 or vb < va or (vb - va) > max_span:
+        return set()
+    return set(range(va, vb + 1))
+
+
+def _expand_phase_expr(expr: str) -> set[int]:
+    """Expand phase expressions like `一期`, `一、二、三期`, `7-8期`, `II期`."""
+    s = canonicalize_zh_numerals(expr).strip()
+    s = re.sub(r"^(?:包括|包含|含|第)", "", s).strip()
+    if s.endswith("期"):
+        s = s[:-1].strip()
+    if not s:
+        return set()
+    out: set[int] = set()
+    for part in re.split(r"[、，,及和与/]+", s):
+        p = part.strip()
+        if not p:
+            continue
+        if p.endswith("期"):
+            p = p[:-1].strip()
+        if p.startswith("第") and len(p) > 1:
+            p = p[1:].strip()
+        m_rng = re.match(r"^([A-Za-zⅠ-Ⅹ0-9一二两三四五六七八九十]+)\s*(?:—|——|-|~|～|至)\s*([A-Za-zⅠ-Ⅹ0-9一二两三四五六七八九十]+)$", p)
+        if m_rng:
+            out.update(_expand_int_span(m_rng.group(1), m_rng.group(2), max_span=30))
+        else:
+            v = parse_zh_or_arabic_int(p)
+            if v is not None and 1 <= v <= 30:
+                out.add(v)
+    return out
+
+
+def _normalize_zone_token(tok: str) -> set[str]:
+    """Normalize zone tokens (`南区`->`{'南区'}`, `D3区`->`{'D3'}`, `B2E2`->`{'B2E2'}`, `ABCD区`->`{'A','B','C','D'}`, `5片`->`{'5片'}`)."""
+    s = canonicalize_zh_numerals(tok).strip()
+    if not s:
+        return set()
+    if s.endswith("片") and len(s) >= 2:
+        v_p = parse_zh_or_arabic_int(s[:-1].strip())
+        if v_p is not None and 1 <= v_p <= 30:
+            return {f"{v_p}片"}
+        return set()
+    if s.endswith("组团"):
+        s = s[:-2].strip()
+    elif s.endswith("区") and len(s) >= 2:
+        core = s[:-1].strip()
+        if core in {"东", "西", "南", "北", "中"}:
+            return {f"{core}区"}
+        v_zh = parse_zh_or_arabic_int(core)
+        if v_zh is not None and 1 <= v_zh <= 30:
+            return {f"{v_zh}区"}
+        s = core
+    if s in {"东", "西", "南", "北", "中"}:
+        return {f"{s}区"}
+    v_n = parse_zh_or_arabic_int(s)
+    if v_n is not None and 1 <= v_n <= 30:
+        return {f"{v_n}区"}
+    su = s.upper()
+    # Multi-letter concatenated zone (`ABCD` in `银港水晶城ABCD区`), preserving `B2E2`
+    if re.fullmatch(r"[A-HJ-Z]{2,6}", su) and su not in {"MOMA", "MALL", "LIVE", "BOBO", "PARK"}:
+        return set(su)
+    if re.fullmatch(r"[A-Z]\d{0,2}(?:[A-Z]\d{1,2})*", su):
+        return {su}
+    return set()
+
+
+def _expand_zone_expr(expr: str) -> set[str]:
+    """Expand zone expressions (`D1区-D5区`, `C2、C3、B2E2、E4、E6、E7区`, `东、西区`, `ABCD区`, `1—4片`, `1、2、3片`)."""
+    s = canonicalize_zh_numerals(expr).strip()
+    s = re.sub(r"^(?:包括|包含|含)", "", s).strip()
+    if not s:
+        return set()
+    is_pian = s.endswith("片")
+    out: set[str] = set()
+    for part in re.split(r"[、，,及和与/]+", s):
+        p = part.strip()
+        if not p:
+            continue
+        if is_pian:
+            p_core = p[:-1].strip() if p.endswith("片") else p
+            m_pr = re.match(r"^([0-9一二两三四五六七八九十]+)\s*(?:—|——|-|~|～|至)\s*([0-9一二两三四五六七八九十]+)$", p_core)
+            if m_pr:
+                for k in _expand_int_span(m_pr.group(1), m_pr.group(2), max_span=30):
+                    out.add(f"{k}片")
+                continue
+            vp = parse_zh_or_arabic_int(p_core)
+            if vp is not None and 1 <= vp <= 30:
+                out.add(f"{vp}片")
+            continue
+        m_num_z = re.match(r"^([0-9一二两三四五六七八九十]+)区?\s*(?:—|——|-|~|～|至)\s*([0-9一二两三四五六七八九十]+)区?$", p)
+        if m_num_z and s.endswith("区"):
+            for k in _expand_int_span(m_num_z.group(1), m_num_z.group(2), max_span=30):
+                out.add(f"{k}区")
+            continue
+        m_az = re.match(r"^([A-Za-z])(\d{1,2})(?:区|组团)?\s*(?:—|——|-|~|～|至)\s*([A-Za-z])?(\d{1,2})(?:区|组团)?$", p)
+        if m_az:
+            p1, n1, p2, n2 = m_az.group(1).upper(), int(m_az.group(2)), (m_az.group(3) or m_az.group(1)).upper(), int(m_az.group(4))
+            if p1 == p2 and 0 <= n2 - n1 <= 50:
+                for k in range(n1, n2 + 1):
+                    out.add(f"{p1}{k}")
+                continue
+        m_let = re.match(r"^([A-Za-z])(?:区|组团)?\s*(?:—|——|-|~|～|至)\s*([A-Za-z])(?:区|组团)?$", p)
+        if m_let:
+            c1, c2 = ord(m_let.group(1).upper()), ord(m_let.group(2).upper())
+            if 0 <= c2 - c1 <= 10:
+                for c in range(c1, c2 + 1):
+                    out.add(chr(c))
+                continue
+        out.update(_normalize_zone_token(p))
+    return out
+
+
+def _expand_building_expr(expr: str) -> set[str]:
+    """Expand building expressions preserving letter prefixes (`A1－A9栋`, `1—21栋`, `2栋—8栋`, `第一、第二两栋`, `A、B两栋`)."""
+    s = canonicalize_zh_numerals(expr).strip()
+    s = re.sub(r"^(?:包括|包含|含)", "", s).strip()
+    s = re.sub(r"两[栋幢座]$", "栋", s)
+    if s.endswith(("栋", "幢", "座", "号楼")):
+        s = re.sub(r"(?:号楼|栋|幢|座)$", "", s).strip()
+    if not s:
+        return set()
+    out: set[str] = set()
+    active_alpha = ""
+    for part in re.split(r"[、，,及和与/]+", s):
+        p = part.strip()
+        if not p:
+            continue
+        p = re.sub(r"(?:两)?(?:号楼|栋|幢|座)$", "", p).strip()
+        if p.startswith("第") and len(p) > 1:
+            p = p[1:].strip()
+        m_ar = re.match(
+            r"^([A-Za-z]?)(\d{1,3})(?:号楼|栋|幢|座)?\s*(?:—|——|－|-|~|～|至)\s*([A-Za-z]?)(\d{1,3})(?:号楼|栋|幢|座)?$",
+            p,
+        )
+        if m_ar:
+            a1 = m_ar.group(1).upper() or active_alpha
+            a2 = m_ar.group(3).upper() or a1
+            n1, n2 = int(m_ar.group(2)), int(m_ar.group(4))
+            if a1 == a2 and 0 <= n2 - n1 <= 300:
+                active_alpha = a1
+                for k in range(n1, n2 + 1):
+                    out.add(f"{a1}{k}")
+                continue
+        m_single_a = re.match(r"^([A-Za-z])(\d{1,3})$", p)
+        if m_single_a:
+            active_alpha = m_single_a.group(1).upper()
+            out.add(f"{active_alpha}{int(m_single_a.group(2))}")
+            continue
+        if re.fullmatch(r"[A-Za-z]", p):
+            out.add(p.upper())
+            continue
+        v = parse_zh_or_arabic_int(p)
+        if v is not None and 1 <= v <= 500:
+            out.add(f"{active_alpha}{v}" if active_alpha else str(v))
+    return out
+
+
+def _road_stem_variants(road_name: str, dynamic_stops: set[str] | frozenset[str] = frozenset()) -> frozenset[str]:
+    r = _clean_stem_token(road_name, dynamic_stops)
+    if len(r) < 2:
+        return frozenset()
+    out = {r}
+    # Align `藩城堤巷` <-> `藩城堤` (stacked `堤巷` suffix), without conflating `建湘路` vs `建湘巷`
+    if r.endswith("堤巷") and len(r) >= 4:
+        out.add(r[:-1])
+    # Align `芙蓉中路一段` -> keep `芙蓉中路一段` and base `芙蓉中路`
+    m_sec = re.match(r"^(.+?(?:大道|东路|西路|南路|北路|中路|路|街))(?:[一二三四五1-5]段)$", r)
+    if m_sec and len(m_sec.group(1)) >= 3:
+        out.add(m_sec.group(1))
+    return frozenset(out)
+
+
+def _parse_door_tail_specs(tail_raw: str) -> tuple[tuple[tuple[int | None, int | None, str], ...], bool]:
+    """Parse door numbers/ranges/parity from a road's tail text -> `(door_specs, has_unknown_narrowing)`."""
+    t = canonicalize_zh_numerals(tail_raw).strip()
+    if not t:
+        return (), False
+
+    has_unk = False
+    if re.search(r"[东西南北][侧面边岸]|门面|[口桥]——|[口桥]—|[口桥]-|段内", t):
+        has_unk = True
+
+    if re.search(r"(?:所有|全部)门牌号?", t):
+        return ((1, None, "any"),), has_unk
+
+    # Detect global parity if only one parity appears in the whole tail
+    has_odd_kw = "单号" in t
+    has_even_kw = "双号" in t
+    default_par = "odd" if (has_odd_kw and not has_even_kw) else ("even" if (has_even_kw and not has_odd_kw) else "any")
+
+    specs: list[tuple[int | None, int | None, str]] = []
+    # Split into parity-coherent chunks when both 单号 and 双号 appear (`单号：105—227，双号：102—162` or `1号——407号（单号）220——476号（双号）`)
+    chunks: list[tuple[str, str]] = []
+    if has_odd_kw and has_even_kw:
+        # Prefix style: `单号...双号...`
+        pos_odd = t.find("单号")
+        pos_even = t.find("双号")
+        # Check if suffix style `...（单号）...（双号）`
+        suf_matches = list(re.finditer(r"([^单双]+?)[（(]?\s*(单号|双号)\s*[）)]?", t))
+        if suf_matches and not re.match(r"^[（(：:\s]*(?:单号|双号)", t):
+            for sm in suf_matches:
+                chunks.append((sm.group(1), "odd" if sm.group(2) == "单号" else "even"))
+        else:
+            for m_p in re.finditer(r"(单号|双号)[:：\s]*([^单双]+)", t):
+                chunks.append((m_p.group(2), "odd" if m_p.group(1) == "单号" else "even"))
+    else:
+        chunks.append((t, default_par))
+
+    for ch_txt, par in chunks:
+        used_spans: list[tuple[int, int]] = []
+        # 1. Open-ended `136号以上的双号` / `136号以上`
+        for m_up in re.finditer(r"(\d+)(?:-\d+|附\d+)?\s*号?\s*(?:及)?以上", ch_txt):
+            lo = int(m_up.group(1))
+            specs.append((lo, None, par))
+            used_spans.append(m_up.span())
+        # 2. Ranges `105—227`, `271至387-1号`, `1号—233号`
+        for m_rg in re.finditer(
+            r"(\d+)(?:-\d+|附\d+)?\s*号?\s*(?:——|—|－|--|-|~|～|至)\s*(\d+)(?:-\d+|附\d+)?\s*号?",
+            ch_txt,
+        ):
+            sp = m_rg.span()
+            if any(not (sp[1] <= u0 or sp[0] >= u1) for u0, u1 in used_spans):
+                continue
+            lo, hi = int(m_rg.group(1)), int(m_rg.group(2))
+            if lo <= hi:
+                specs.append((lo, hi, par))
+                used_spans.append(sp)
+        # 3. Discrete house numbers (`2、4号`, `2号和4号`, `115号`)
+        #    Require either `号` nearby or pure number list under road-door context
+        for m_list in re.finditer(r"(?<!\d)(\d+(?:-\d+|附\d+)?(?:\s*[、和与及]\s*\d+(?:-\d+|附\d+)?)*)\s*号", ch_txt):
+            sp = m_list.span()
+            if any(not (sp[1] <= u0 or sp[0] >= u1) for u0, u1 in used_spans):
+                continue
+            for n_str in re.findall(r"\d+(?:-\d+|附\d+)?", m_list.group(1)):
+                v = int(re.match(r"^\d+", n_str).group(0))
+                eff_p = par if par != "any" else ("odd" if v % 2 == 1 else "even")
+                specs.append((v, v, eff_p))
+            used_spans.append(sp)
+
+    if not specs and (has_odd_kw or has_even_kw):
+        if has_odd_kw and not has_even_kw:
+            specs.append((None, None, "odd"))
+            has_unk = True
+        elif has_even_kw and not has_odd_kw:
+            specs.append((None, None, "even"))
+            has_unk = True
+
+    dedup: list[tuple[int | None, int | None, str]] = []
+    for item in specs:
+        if item not in dedup:
+            dedup.append(item)
+    return tuple(dedup), has_unk
+
+
+def _split_conjoined_entity_phrase(item: str) -> list[str]:
+    """Split `A和B` / `A及B` / `A以及B` only when joining two distinct proper entities without tearing `春和景园`/`润和国际广场`."""
+    parts_yiji = [p.strip() for p in item.split("以及") if p.strip()]
+    out: list[str] = []
+    for seg in parts_yiji:
+        # Match `和` / `及` where left side ends with an entity/subscope word (len >= 3) and right side len >= 3
+        m_he = re.match(
+            r"^(.{2,30}?(?:小区|花园|佳园|家园|雅苑|名苑|华庭|豪庭|公馆|大厦|广场|山庄|新村|公寓|"
+            r"宿舍|大院|疗养院|干休所|研究所|学院|大学|公司|安置房|世界|苑|府|城|期|区|栋|幢))[和及](.{3,40})$",
+            seg,
+        )
+        if m_he and not re.match(r"^(?:的|内|其|周边|附近|以[东西南北]|[东西南北]向|[0-9一二三四五六七八九十]+[期区片栋幢号])", m_he.group(2)):
+            out.append(m_he.group(1).strip())
+            out.extend(_split_conjoined_entity_phrase(m_he.group(2).strip()))
+        else:
+            out.append(seg)
+    return out
+
+
+def _strip_clause_lead_qualifiers(seg: str) -> tuple[str, bool]:
+    """Strip leading numbering, `包括：`, directional modifiers (`二环线以东的...`), or admin possessives (`东风路社区的...`).
+    Returns `(cleaned_seg, had_narrowing_modifier)`."""
+    s = seg.strip(" ，,、；;。\r\n\t")
+    had_mod = False
+    s = re.sub(r"^(?:[（(][一二三四五六七八九十0-9]+[）)]|[0-9]{1,2}[.、]|[一二三四五六七八九十]+、)\s*", "", s)
+    s = re.sub(
+        r"^(?:主要小区[、，,]?楼盘或单位宿舍包括|主要楼盘或单位宿舍包括|主要小区或楼盘包括|主要楼盘包括|主要小区包括|"
+        r"(?:下列|以下)单位在学区范围内的原有宿舍|包括以下[\u4e00-\u9fa5]{1,6}|含以下[\u4e00-\u9fa5]{1,6}|"
+        r"下列[\u4e00-\u9fa5]{1,4}|包括|包含|含以下|其中|即|含)[:：\s]*",
+        "",
+        s,
+    ).strip()
+
+    # Strip directional lead modifier before `的` (`二环线以东的美利新世界`, `人民路以南的东湖村`, `时代阳光大道以北、韶山路以东（洞井商贸城）的居民住宅`)
+    m_dir_de = re.match(
+        r"^.+?(?:以[东西南北内]|之[东西南北]|[东西南北][侧面边岸]|两侧)(?:[（(]([^（）()]+)[）)])?(?:范围内)?的(.{2,})$",
+        s,
+    )
+    if m_dir_de:
+        par_note, tail_de = (m_dir_de.group(1) or "").strip(), m_dir_de.group(2).strip()
+        # Handle `韶山路以东（洞井商贸城）的居民住宅` where the entity name sits inside the paren before `的居民住宅`!
+        if par_note and tail_de in {"居民住宅", "住宅", "住户", "适龄儿童", "户籍居民"}:
+            s = par_note
+        else:
+            s = tail_de
+        had_mod = True
+
+    # Iteratively strip admin/compound possessive prefixes (`37号庭院内的王家垅社区的汽电宿舍1—9栋`, `三联村（广深铁路以东部分区域）：含祺润家园`,
+    # `合围区域内以下小区或楼盘：恒大雅苑`)
+    changed = True
+    while changed:
+        changed = False
+        m_adm = re.match(
+            r"^.+?(?:街道办事处|街道|社区|行政村|自然村|村|居委会|村委会|片区|庭院|范围|区域)"
+            r"(?:[（(\[【][^（）()\[\]【】]*[）)\]】])?"
+            r"(?:(?:中|内)?(?:以下[\u4e00-\u9fa5（）()、或]{1,12})?(?:的|：|:)|(?:中|内)的?)\s*(.{2,})$",
+            s,
+        )
+        if m_adm:
+            cand = m_adm.group(1).strip()
+            if not re.match(r"^(?:原本地居民|本地居民|适龄儿童|所有企事业|村民子女|第五类|非深户)", cand):
+                s = re.sub(r"^(?:包括|包含|含以下[\u4e00-\u9fa5]{0,4}|含)[:：\s]*", "", cand).strip()
+                changed = True
+    return s, had_mod
+
+
+def _peel_entity_subscopes(
+    raw_entity: str,
+    *,
+    brand_prefixes: frozenset[str] = frozenset(),
+    conflicting_debranded_stems: frozenset[str] = frozenset(),
+    dynamic_stops: set[str] | frozenset[str] = frozenset(),
+) -> tuple[frozenset[str], frozenset[int], frozenset[str], frozenset[str], bool]:
+    """Peel trailing building/zone/phase qualifiers right-to-left from one entity phrase.
+    Returns `(stems, phases, zones, buildings, has_unknown_narrowing)`."""
+    s = canonicalize_zh_numerals(raw_entity).strip()
+    has_unk = False
+    for _ in range(2):
+        s_etc = _ENUM_ETC_TAIL_RE.sub("", s).strip()
+        if len(re.findall(r"[\u4e00-\u9fa5A-Za-z0-9]", s_etc)) >= 2:
+            s = s_etc
+        if _NARROWING_TAIL_RE.search(s):
+            has_unk = True
+            s = _NARROWING_TAIL_RE.sub("", s).strip()
+        s = _GENERIC_TRAILING_DESC_RE.sub("", s).strip()
+    if re.search(r"(?:及片内单位宿舍|及院内宿舍)$", s):
+        s = re.sub(r"(?:及片内单位宿舍|及院内宿舍)$", "", s).strip()
+    if re.search(r"(?:部分|局部|片区|以[东西南北]|[东西南北]侧)$", s) and not s.endswith(("东区", "西区", "南区", "北区", "中区")):
+        has_unk = True
+        s = re.sub(r"(?:部分|局部)$", "", s).strip()
+
+    phases: set[int] = set()
+    zones: set[str] = set()
+    buildings: set[str] = set()
+
+    for _ in range(4):
+        prev = s
+        # 1. Trailing building expression (`A1－A9栋`, `1—21栋`, `2栋—8栋`, `B12栋`, `第一、第二两栋`)
+        m_bld = re.match(
+            r"^(.{2,}?)((?:第?[A-Za-z0-9一二两三四五六七八九十]+(?:号楼|栋|幢|座)?\s*(?:[、———－\-~～至及和与]\s*第?[A-Za-z0-9一二两三四五六七八九十]+(?:两)?(?:号楼|栋|幢|座)?)+\s*(?:两)?(?:号楼|栋|幢|座)?)|(?:第?[A-Za-z]?\d{1,3}(?:号楼|栋|幢|座))|(?:第?[一二两三四五六七八九十]+(?:两)?(?:栋|幢|座)))$",
+            s,
+        )
+        if m_bld and m_bld.group(2).endswith(("栋", "幢", "座", "号楼")):
+            b_set = _expand_building_expr(m_bld.group(2))
+            if b_set:
+                buildings.update(b_set)
+                s = m_bld.group(1).strip(" ，,、：:-—")
+                continue
+
+        # 2. Trailing explicit zone/group (`D1区-D5区`, `E7区`, `B2E2区`, `ABCD区`, `南区`, `E组团`, `1—4片`, `5片`)
+        m_zn = re.match(
+            r"^(.{2,}?)((?:[A-Za-z0-9一二两三四五六七八九十]{1,4}(?:区|组团|片)?\s*(?:[、———－\-~～至]\s*[A-Za-z0-9一二两三四五六七八九十]{1,4}(?:区|组团|片)?)+\s*(?:区|组团|片))|(?:[A-Za-z]{1,6}(?:区|组团))|(?:[A-Za-z]\d{1,2}(?:[A-Za-z]\d{1,2})*(?:区|组团))|(?:[东西南北中一二三四五六七八九十1-9]区)|(?:[0-9一二两三四五六七八九十]{1,2}片))$",
+            s,
+        )
+        if m_zn:
+            cand_head = m_zn.group(1).strip()
+            z_raw = m_zn.group(2).strip()
+            # For `片` (`桔园小区1..8片`, `国庆新村1—4片`), require >=3 Chinese chars in `cand_head` so `火炬二片` stays intact
+            pian_ok = (not z_raw.endswith("片")) or (len(re.findall(r"[\u4e00-\u9fa5]", cand_head)) >= 3)
+            # Never strip district names (`开福区`, `龙岗区`) or generic `小区`/`社区`/`片区`/`安置区`
+            if pian_ok and not cand_head.endswith(("小", "社", "片", "学", "服务", "工业", "开发", "高新", "风景", "实验")):
+                z_set = _expand_zone_expr(z_raw)
+                if z_set:
+                    zones.update(z_set)
+                    s = cand_head.strip(" ，,、：:-—")
+                    continue
+
+        # 3. Trailing phase expression (`一、二、三期`, `7-8期`, `第一期`, `二期`, `II期`)
+        m_ph = re.match(
+            r"^(.{2,}?)((?:第?[A-Za-zⅠ-Ⅹ0-9一二两三四五六七八九十]+期?\s*(?:[、———－\-~～至]\s*第?[A-Za-zⅠ-Ⅹ0-9一二两三四五六七八九十]+)+\s*期)|(?:第?[A-Za-zⅠ-Ⅹ0-9一二两三四五六七八九十]+期))$",
+            s,
+        )
+        if m_ph:
+            p_set = _expand_phase_expr(m_ph.group(2))
+            if p_set:
+                phases.update(p_set)
+                s = m_ph.group(1).strip(" ，,、：:-—")
+                continue
+
+        # 4. Trailing plot code without `区` on >=3-Chinese-char stem (`北辰三角洲C3`, `科大景园A`, `北辰三角洲B2E2`)
+        m_bare_z = re.match(r"^(.+?[\u4e00-\u9fa5])([A-HJ-Z]\d{0,2}|B\dE\d)$", s)
+        if m_bare_z and len(re.findall(r"[\u4e00-\u9fa5]", m_bare_z.group(1))) >= 3:
+            z_set = _normalize_zone_token(m_bare_z.group(2))
+            if z_set:
+                zones.update(z_set)
+                s = m_bare_z.group(1).strip()
+                continue
+
+        if s == prev:
+            break
+
+    stems = _expand_stem_variants(
+        s,
+        brand_prefixes=brand_prefixes,
+        conflicting_debranded_stems=conflicting_debranded_stems,
+        dynamic_stops=dynamic_stops,
+    )
+    return frozenset(stems), frozenset(phases), frozenset(zones), frozenset(buildings), has_unk
+
+
+def _is_bare_subscope_token(tok: str) -> tuple[frozenset[int], frozenset[str], frozenset[str], str | None] | None:
+    """If `tok` has NO estate stem of its own (e.g., `二期`, `七期（璞悦山）`, `C3`, `B2E2`, `E7区`, `B1-B19栋`, `46—49栋`),
+    return `(phases, zones, buildings, paren_alias_or_None)`; else return `None`."""
+    s = canonicalize_zh_numerals(tok).strip()
+    if not s:
+        return None
+    alias_inner: str | None = None
+    m_par = re.match(r"^([^（）()\[\]【】]+?)[（(\[【]([^（）()\[\]【】]+)[）)\]】]$", s)
+    if m_par:
+        head_cand, inner_cand = m_par.group(1).strip(), m_par.group(2).strip()
+        inner_clean = _ALIAS_LEAD_RE.sub("", inner_cand).strip()
+        if _is_valid_synonym_inner(inner_clean):
+            s = head_cand
+            alias_inner = inner_clean
+
+    # `一期2栋` style combined bare phase + building
+    m_pb = re.match(r"^(第?[0-9一二两三四五六七八九十Ⅰ-Ⅹ]+期)\s*([A-Za-z0-9一二两三四五六七八九十—\-~至、]+(?:号楼|栋|幢|座))$", s)
+    if m_pb:
+        ps = _expand_phase_expr(m_pb.group(1))
+        bs = _expand_building_expr(m_pb.group(2))
+        if ps and bs:
+            return frozenset(ps), frozenset(), frozenset(bs), alias_inner
+
+    if s.endswith("期"):
+        ps = _expand_phase_expr(s)
+        if ps:
+            return frozenset(ps), frozenset(), frozenset(), alias_inner
+    if s.endswith(("栋", "幢", "座", "号楼")):
+        bs = _expand_building_expr(s)
+        if bs:
+            return frozenset(), frozenset(), frozenset(bs), alias_inner
+    if re.fullmatch(r"(?:[A-Za-z]\d{0,2}(?:[A-Za-z]\d{1,2})*(?:区|组团)?|[东西南北中]区|[0-9一二两三四五六七八九十]{1,2}片)", s):
+        zs = _expand_zone_expr(s)
+        if zs:
+            return frozenset(), frozenset(zs), frozenset(), alias_inner
+    return None
+
+
+def parse_site_scoped_specs(
+    own_names: Iterable[str],
+    *,
+    fallback_group_name: str | None = None,
+    brand_prefixes: frozenset[str] = frozenset(),
+    conflicting_debranded_stems: frozenset[str] = frozenset(),
+    dynamic_stops: set[str] | frozenset[str] = frozenset(),
+) -> tuple[list[ScopedNameSpec], bool]:
+    """Parse site-side names into `(q_specs, is_bare_road_site)`.
+
+    Coarse `fallback_group_name` (`kaifu:project:恒大御景天下`) is ONLY used when none of `own_names`
+    carries any phase/zone/building/door sub-scope (v7 Section 3.1 rule 2).
+    """
+    raw_clean_entries: list[str] = []
+    seen_e: set[str] = set()
+    for nm in own_names:
+        c = canonicalize_zh_numerals(str(nm or "")).strip()
+        if c and c not in seen_e:
+            seen_e.add(c)
+            raw_clean_entries.append(c)
+
+    parsed_entries: list[ScopedNameSpec] = []
+    bare_road_flags: list[bool] = []
+
+    def _parse_one_site_name(nm: str) -> tuple[ScopedNameSpec | None, bool]:
+        s = _INLINE_TRANSITION_RE.sub("（暂定）", nm).strip()
+        is_prov = False
+        extra_aliases: list[str] = []
+
+        def _site_paren_repl(m: re.Match[str]) -> str:
+            nonlocal is_prov
+            inner = m.group(1).strip()
+            if _PROVISIONAL_PAREN_RE.match(inner):
+                is_prov = True
+                return ""
+            al_c = _ALIAS_LEAD_RE.sub("", inner).strip()
+            if _is_valid_synonym_inner(al_c):
+                extra_aliases.append(al_c)
+                return ""
+            return ""
+
+        s_no_par = re.sub(r"[（(\[【]([^（）()\[\]【】]+)[）)\]】]", _site_paren_repl, s).strip()
+        if not s_no_par:
+            return None, False
+
+        # 1. Check `<Road><Num>号` site name (`幸福桥巷163号`, `藩城堤巷60号`, `车站北路316号`, `蔡锷北路387-1号`)
+        m_door = re.match(
+            r"^(.+?(?:大道|东路|西路|南路|北路|中路|支路|辅路|环路|公路|路|街|巷|弄|堤|里))\s*(\d+)(?:-\d+|附\d+)?\s*号(.*)$",
+            s_no_par,
+        )
+        if m_door:
+            rd_nm, num_s, rest = m_door.group(1).strip(), m_door.group(2), m_door.group(3).strip()
+            if not rest or rest in {"院", "大院", "宿舍", "住宅", "小区"}:
+                n_val = int(num_s)
+                par = "odd" if (n_val % 2 == 1) else "even"
+                r_stems = set(_road_stem_variants(rd_nm, dynamic_stops))
+                # Also keep full surface name (e.g., `东风路七条巷115号` or `东风路232号`) in case policy names it verbatim
+                full_cl = _clean_stem_token(s_no_par, dynamic_stops)
+                if len(full_cl) >= 3:
+                    r_stems.add(full_cl)
+                return ScopedNameSpec(
+                    stems=frozenset(r_stems),
+                    phases=frozenset(),
+                    zones=frozenset(),
+                    buildings=frozenset(),
+                    door_specs=((n_val, n_val, par),),
+                    has_unknown_narrowing=False,
+                    is_provisional=is_prov,
+                ), False
+
+        # 2. Check bare road site (`华夏路`, `藩城堤巷`), excluding digit-prefixed estate aliases like `80后街`
+        c_bare = _clean_stem_token(s_no_par, dynamic_stops)
+        if (
+            len(c_bare) >= 2
+            and c_bare.endswith(_BARE_ROAD_SUFFIX_TUP)
+            and not re.match(r"^\d", c_bare)
+            and not any(k in c_bare for k in ("花园", "小区", "大厦", "广场", "宿舍", "大院", "公馆", "新村", "市场", "学校", "小学", "中学", "医院"))
+        ):
+            r_stems = _road_stem_variants(c_bare, dynamic_stops)
+            if r_stems:
+                return ScopedNameSpec(
+                    stems=r_stems,
+                    phases=frozenset(),
+                    zones=frozenset(),
+                    buildings=frozenset(),
+                    door_specs=(),
+                    has_unknown_narrowing=False,
+                    is_provisional=is_prov,
+                ), True
+
+        # 3. Standard estate / building / phase / zone site
+        stems, phases, zones, blds, has_unk = _peel_entity_subscopes(
+            s_no_par,
+            brand_prefixes=brand_prefixes,
+            conflicting_debranded_stems=conflicting_debranded_stems,
+            dynamic_stops=dynamic_stops,
+        )
+        all_stems = set(stems)
+        for al in extra_aliases:
+            al_st, _, _, _, _ = _peel_entity_subscopes(
+                al,
+                brand_prefixes=brand_prefixes,
+                conflicting_debranded_stems=conflicting_debranded_stems,
+                dynamic_stops=dynamic_stops,
+            )
+            all_stems.update(al_st)
+        if not all_stems:
+            return None, False
+        return ScopedNameSpec(
+            stems=frozenset(all_stems),
+            phases=phases,
+            zones=zones,
+            buildings=blds,
+            door_specs=(),
+            has_unknown_narrowing=has_unk,
+            is_provisional=is_prov,
+        ), False
+
+    for nm in raw_clean_entries:
+        sp, is_br = _parse_one_site_name(nm)
+        if sp is not None:
+            parsed_entries.append(sp)
+            bare_road_flags.append(is_br)
+
+    has_any_subscope = any(
+        bool(sp.phases or sp.zones or sp.buildings or sp.door_specs)
+        for sp in parsed_entries
+    )
+    if not has_any_subscope and fallback_group_name:
+        g_sp, g_br = _parse_one_site_name(fallback_group_name)
+        if g_sp is not None:
+            if parsed_entries:
+                # Merge fallback project stem into primary spec without creating a phantom multi-phase object
+                p0 = parsed_entries[0]
+                parsed_entries[0] = p0._replace(stems=frozenset(p0.stems | g_sp.stems))
+            else:
+                parsed_entries.append(g_sp)
+                bare_road_flags.append(g_br)
+
+    # Collapse duplicate / synonym entries that represent the exact same `(phases, zones, buildings, door_specs)`;
+    # drop generic ancillary office label (`万悦山办公楼`) when sibling residential phases (`宏发万悦山一期/二期`) exist at same coord.
+    if len(parsed_entries) > 1 and has_any_subscope:
+        filtered = [
+            sp for sp in parsed_entries
+            if bool(sp.phases or sp.zones or sp.buildings or sp.door_specs)
+            or not any(st.endswith(("办公楼", "写字楼", "商铺", "商业", "车库")) for st in sp.stems)
+        ]
+        if filtered:
+            parsed_entries = filtered
+
+    merged_by_scope: dict[tuple[frozenset[int], frozenset[str], frozenset[str], tuple[Any, ...]], ScopedNameSpec] = {}
+    for sp in parsed_entries:
+        # If an un-scoped alias entry (`万科城` from `buildings.json`) coexists with a scoped primary (`万科城二期B区`),
+        # attach its extra stems onto the scoped entry instead of diluting the sub-scope!
+        if has_any_subscope and not (sp.phases or sp.zones or sp.buildings or sp.door_specs):
+            placed = False
+            for k_sc, ex_sp in list(merged_by_scope.items()):
+                if ex_sp.stems & sp.stems or any(a in b or b in a for a in sp.stems for b in ex_sp.stems):
+                    merged_by_scope[k_sc] = ex_sp._replace(stems=frozenset(ex_sp.stems | sp.stems))
+                    placed = True
+            if placed:
+                continue
+        key = (sp.phases, sp.zones, sp.buildings, sp.door_specs)
+        if key in merged_by_scope:
+            prev_sp = merged_by_scope[key]
+            merged_by_scope[key] = prev_sp._replace(
+                stems=frozenset(prev_sp.stems | sp.stems),
+                has_unknown_narrowing=bool(prev_sp.has_unknown_narrowing and sp.has_unknown_narrowing),
+                is_provisional=bool(prev_sp.is_provisional or sp.is_provisional),
+            )
+        else:
+            merged_by_scope[key] = sp
+
+    final_specs = list(merged_by_scope.values())
+    is_bare_road_site = bool(final_specs and all(bare_road_flags))
+    return final_specs, is_bare_road_site
+
+
+def _extract_top_level_bracket_spans(src: str) -> list[tuple[int, int, str]]:
+    """Return `(start_idx, end_idx, inner_text)` for balanced `(...) / （...） / [...] / 【...】` spans at depth 0."""
+    spans: list[tuple[int, int, str]] = []
+    n = len(src)
+    i = 0
+    while i < n:
+        ch = src[i]
+        if ch not in _OPEN_TO_KIND:
+            i += 1
+            continue
+        stack = [_OPEN_TO_KIND[ch]]
+        j = i + 1
+        while j < n and stack:
+            cj = src[j]
+            if cj in _OPEN_TO_KIND:
+                stack.append(_OPEN_TO_KIND[cj])
+            elif cj in _CLOSE_TO_KIND:
+                kd = _CLOSE_TO_KIND[cj]
+                if stack[-1] == kd:
+                    stack.pop()
+                elif kd in stack:
+                    while stack and stack[-1] != kd:
+                        stack.pop()
+                    if stack:
+                        stack.pop()
+            j += 1
+        if not stack:
+            spans.append((i, j, src[i + 1 : j - 1]))
+            i = j
+        else:
+            i += 1
+    return spans
+
+
+def parse_policy_clause_specs(
+    clause_text: str,
+    *,
+    is_exclusion: bool = False,
+    brand_prefixes: frozenset[str] = frozenset(),
+    conflicting_debranded_stems: frozenset[str] = frozenset(),
+    dynamic_stops: set[str] | frozenset[str] = frozenset(),
+) -> list[ScopedNameSpec]:
+    """Parse one positive or negative policy clause into a list of `ScopedNameSpec` records."""
+    if not clause_text or not str(clause_text).strip():
+        return []
+
+    text = canonicalize_zh_numerals(str(clause_text)).strip()
+    text = _INLINE_TRANSITION_RE.sub("（暂定）", text)
+    if is_exclusion:
+        text = re.sub(r"^\s*(?:不含|不包含|不包括|不属(?:于)?|除去|除)[:：\s]*", "", text)
+        text = re.sub(r"(?:不属于招生范围|不属招生范围|不在此列|除外|以外|外)\s*$", "", text).strip()
+
+    specs_out: list[ScopedNameSpec] = []
+
+    def _emit_illustrative_brackets(seg_str: str, force_prov: bool = False, force_unk: bool = False) -> None:
+        if is_exclusion or not seg_str:
+            return
+        s_trim = seg_str.strip(" ，,、；;。")
+        for sp0, sp1, inner_b in _extract_top_level_bracket_spans(s_trim):
+            in_s = inner_b.strip()
+            if not in_s or _EXC_ANY_RE.search(in_s):
+                continue
+            if re.match(r"^(?:包括|包含|含)[:：\s]*", in_s):
+                _emit_from_phrase_list(in_s, inherited_stem="", force_prov=force_prov, force_unk=force_unk)
+            elif re.match(r"^即[:：\s]*", in_s) and sp1 == len(s_trim) and s_trim[:sp0].strip().endswith(("片区", "区域", "范围")):
+                _emit_from_phrase_list(in_s, inherited_stem="", force_prov=force_prov, force_unk=force_unk)
+
+    def _is_boundary_or_regional_phrase(seg_str: str) -> bool:
+        s_t = seg_str.strip()
+        if not s_t:
+            return True
+        # Strip trailing balanced brackets when checking if the base head is a boundary/regional phrase
+        # (`新安路以北的合围区域（含...）`, `良白路围合的片区（即...）`, `宝丽路（...）以南片区（含...）`)
+        s_base = s_t
+        spans_t = _extract_top_level_bracket_spans(s_base)
+        while spans_t and spans_t[-1][1] == len(s_base) and spans_t[-1][0] > 0:
+            s_base = s_base[: spans_t[-1][0]].strip()
+            spans_t = _extract_top_level_bracket_spans(s_base)
+        if not s_base:
+            return False
+        if re.search(r"以[东西南北]片区|(?:围成|围合|合围)(?:的)?(?:区域|范围|片区)?$", s_base):
+            return True
+        if _POS_BOUNDARY_LEFT_SCAN_RE.search(s_base[:3]) or re.match(r"^[东西南北]{1,2}[至起抵临达止]", s_base):
+            return True
+        if _POS_BOUNDARY_RIGHT_SCAN_RE.search(s_base) or re.search(
+            r"(?:以[东西南北内]|之[东西南北]|(?!(?:[东西南北][侧面边]\s*(?:单号|双号|\d+号)))[东西南北][侧面边岸]|为界|一线)$",
+            s_base,
+        ):
+            return True
+        return False
+
+    def _emit_from_phrase_list(
+        phrase_blob: str,
+        inherited_stem: str = "",
+        force_prov: bool = False,
+        force_unk: bool = False,
+    ) -> None:
+        active_stem = inherited_stem
+        for major_seg in _split_top_level(phrase_blob, "；;。\r\n"):
+            ms = major_seg.strip()
+            if not ms:
+                continue
+
+            # If clause has `（仅含A、B、C）` / `（只含...）`, ONLY emit the strict inner list for this segment!
+            strict_only_m = _STRICT_ONLY_PAREN_RE.search(ms)
+            if strict_only_m and not is_exclusion:
+                _emit_from_phrase_list(strict_only_m.group(1), inherited_stem="", force_prov=force_prov, force_unk=force_unk)
+                continue
+
+            # Split top-level entity-list colon lead-ins BEFORE comma splitting!
+            # Examples:
+            #   `沙湖桥街182号—198号（沙湖桥街门面双号）包括：兴通园、金达家园...`
+            #   `...合围区域内以下小区或楼盘：恒大雅苑，圣爵菲斯...`
+            #   `1.东方半岛社区（...），含以下花园：龙园意境华府...`
+            #   `2.三联村（广深铁路以东部分区域）：含祺润家园...`
+            #   `湘江世纪城（含...社区部分苑）：湘江豪庭...`
+            #   `建湘村社区：1-42栋、46—49栋...`
+            colon_parts = _split_top_level(ms, "：:")
+            if len(colon_parts) == 2:
+                c_left, c_right = colon_parts[0].strip(), colon_parts[1].strip()
+                if (
+                    c_left
+                    and c_right
+                    and not re.search(r"[东西南北]{1,2}[至起抵临达止]$", c_left)
+                    and not c_left.endswith(_ROAD_DOOR_SUFFIX_TUP)
+                    and not re.search(r"(?:单号|双号)$", c_left)
+                ):
+                    # Check `...）包括` / `...含以下花园` mid-segment lead-in
+                    m_mid_inc = re.match(
+                        r"^(.+?[）)\]】])\s*(?:主要楼盘包括|主要小区包括|包括|包含|含以下[\u4e00-\u9fa5]{0,6}|含)$",
+                        c_left,
+                    )
+                    if m_mid_inc:
+                        _emit_from_phrase_list(m_mid_inc.group(1), inherited_stem="", force_prov=force_prov, force_unk=force_unk)
+                        _emit_from_phrase_list(c_right, inherited_stem="", force_prov=force_prov, force_unk=force_unk)
+                        continue
+                    # Pure list lead-in (`...合围区域内以下小区或楼盘`, `以下单位在学区范围内的原有宿舍`, `东方半岛社区（...），含以下花园`)
+                    if re.search(
+                        r"(?:包括|包含|含以下[\u4e00-\u9fa5]{0,6}|以下[\u4e00-\u9fa5（）()、或]{1,16}|原有宿舍|学区)$",
+                        c_left,
+                    ):
+                        # If `c_left` had an earlier comma-separated positive part (`东方半岛社区（...），含以下花园`), emit earlier comma parts too
+                        left_commas = _split_top_level(c_left, "，,")
+                        if len(left_commas) > 1:
+                            _emit_from_phrase_list("，".join(left_commas[:-1]), inherited_stem="", force_prov=force_prov, force_unk=force_unk)
+                        _emit_from_phrase_list(c_right, inherited_stem="", force_prov=force_prov, force_unk=force_unk)
+                        continue
+                    # `<Community/Estate>（...）：<SubList>` (`2.三联村（广深铁路以东部分区域）：含祺润家园`, `建湘村社区：1-42栋`, `湘江世纪城（...）：湘江豪庭`)
+                    if c_left.endswith(("社区", "村", "街道", "）", ")", "]", "】")):
+                        left_clean, _ = _strip_clause_lead_qualifiers(c_left)
+                        left_no_par = re.sub(r"[（(\[【][^（）()\[\]【】]*[）)\]】]", "", left_clean).strip()
+                        inh_c = _clean_stem_token(left_no_par, dynamic_stops) if "," not in left_no_par and "，" not in left_no_par and "、" not in left_no_par else ""
+                        # Emit left container with `force_unk=True` (since narrowed by `: SubList`) unless `c_right` starts with bare subscopes
+                        first_r = _split_top_level(c_right, "、，,")[0].strip()
+                        if _is_bare_subscope_token(first_r) is None:
+                            _emit_from_phrase_list(c_left, inherited_stem="", force_prov=force_prov, force_unk=True)
+                        _emit_from_phrase_list(c_right, inherited_stem=inh_c, force_prov=force_prov, force_unk=force_unk)
+                        continue
+
+            # Check cross-road house-number span (`五一西路928号——碧湾街6号`, `湘江中路515号——中山西路357号`)
+            m_cross = re.match(
+                r"^(?:包括[:：\s]*)?([\u4e00-\u9fa5]{2,12}?(?:大道|东路|西路|南路|北路|中路|支路|路|街|巷|弄|堤|里))\s*"
+                r"(\d+(?:-\d+)?)\s*号?\s*(?:——|—|－|--|-|~|～|至)\s*"
+                r"([\u4e00-\u9fa5]{2,12}?(?:大道|东路|西路|南路|北路|中路|支路|路|街|巷|弄|堤|里))\s*"
+                r"(\d+(?:-\d+)?)\s*号?\s*$",
+                ms,
+            )
+            if m_cross and m_cross.group(1) != m_cross.group(3):
+                for r_nm in (m_cross.group(1), m_cross.group(3)):
+                    rst = _road_stem_variants(r_nm, dynamic_stops)
+                    if rst:
+                        specs_out.append(ScopedNameSpec(rst, frozenset(), frozenset(), frozenset(), (), True, force_prov))
+                continue
+
+            # Check road + `的所有门牌号` (`教育街、巡道街的所有门牌号`, `又一村的所有门牌号`)
+            m_all_doors = re.match(r"^(?:包括[:：\s]*)?([^：:（）()\[\]【】]+?)的?(?:所有|全部)门牌号?$", ms)
+            if m_all_doors:
+                for r_tok in re.split(r"[、，,和与及]+", m_all_doors.group(1)):
+                    rst = _road_stem_variants(r_tok.strip(), dynamic_stops)
+                    if rst:
+                        specs_out.append(
+                            ScopedNameSpec(rst, frozenset(), frozenset(), frozenset(), ((1, None, "any"),), bool(force_unk), force_prov)
+                        )
+                continue
+
+            comma_segs = _split_top_level(ms, "，,")
+            active_road_for_comma: frozenset[str] = frozenset()
+
+            for c_seg in comma_segs:
+                cs_raw = c_seg.strip()
+                if not cs_raw:
+                    continue
+
+                # Only skip whole `cs_raw` if it has NO top-level `、` list of sibling items
+                top_dun_raw = [x.strip() for x in _split_top_level(cs_raw, "、") if x.strip()]
+                if len(top_dun_raw) <= 1 and _is_boundary_or_regional_phrase(cs_raw):
+                    _emit_illustrative_brackets(cs_raw, force_prov=force_prov, force_unk=force_unk)
+                    continue
+
+                cs_stripped, had_lead_mod = _strip_clause_lead_qualifiers(cs_raw)
+                if not cs_stripped:
+                    continue
+
+                dun_items_check = [x.strip() for x in _split_top_level(cs_stripped, "、") if x.strip()]
+                if len(dun_items_check) <= 1 and _is_boundary_or_regional_phrase(cs_stripped):
+                    _emit_illustrative_brackets(cs_stripped, force_prov=force_prov, force_unk=force_unk)
+                    continue
+
+                # Check road + door tail ONLY when there are no non-door proper estate items after `、`
+                # (prevents `湘春路53号（省妇幼保健院）、馨域大厦、财富中心` from swallowing `馨域大厦`!)
+                tail_dun_are_doors = all(
+                    bool(re.match(r"^(?:单号|双号|\d+)", x)) for x in dun_items_check[1:]
+                )
+                m_rd_door = None
+                if tail_dun_are_doors:
+                    m_rd_door = re.match(
+                        r"^([\u4e00-\u9fa5]{2,14}?(?:大道|东路|西路|南路|北路|中路|支路|辅路|环路|公路|路|街|巷|弄|堤|里)"
+                        r"(?:[一二三四五1-5]段)?)\s*"
+                        r"([（(：:\s]*(?:(?:[东西南北][侧面边]\s*)?(?:单号|双号)|[\u4e00-\u9fa5]{0,8}口\s*(?:——|—|-)|"
+                        r"[\u4e00-\u9fa5]{0,6}口?\d+(?:-\d+|附\d+)?\s*(?:号|——|—|－|-|~|～|至|、)).*)$",
+                        cs_stripped,
+                    )
+                    if not m_rd_door:
+                        m_rd_door = re.match(
+                            r"^([\u4e00-\u9fa5]{2,8}?)\s*(\d+\s*(?:——|—|－|-|~|～|至)\s*\d+\s*号.*)$",
+                            cs_stripped,
+                        )
+                if m_rd_door:
+                    r_name_raw, d_tail = m_rd_door.group(1).strip(), m_rd_door.group(2).strip()
+                    # Check if `d_tail` has a proper alias paren like `1号（佳兆业新都汇家园）`
+                    extra_door_alias: str | None = None
+                    m_da = re.match(r"^(\d+(?:-\d+|附\d+)?\s*号)\s*[（(\[【]([^（）()\[\]【】]+)[）)\]】]\s*$", d_tail)
+                    if m_da:
+                        d_tail = m_da.group(1)
+                        al_in = _ALIAS_LEAD_RE.sub("", m_da.group(2).strip()).strip()
+                        if _is_valid_synonym_inner(al_in):
+                            extra_door_alias = al_in
+                    elif d_tail.startswith(("（", "(", "[", "【")) and d_tail.endswith(("）", ")", "]", "】")):
+                        d_tail = d_tail[1:-1].strip()
+                    d_specs, d_unk = _parse_door_tail_specs(d_tail)
+                    if d_specs or d_unk:
+                        rst = set(_road_stem_variants(r_name_raw, dynamic_stops))
+                        if len(d_specs) == 1 and d_specs[0][0] is not None and d_specs[0][0] == d_specs[0][1] and not d_unk:
+                            rst.add(_clean_stem_token(f"{r_name_raw}{d_specs[0][0]}号", dynamic_stops))
+                        r_fset = frozenset(rst)
+                        active_road_for_comma = r_fset
+                        specs_out.append(
+                            ScopedNameSpec(r_fset, frozenset(), frozenset(), frozenset(), d_specs, bool(d_unk or force_unk), force_prov)
+                        )
+                        if extra_door_alias:
+                            st_da, ph_da, zn_da, bl_da, unk_da = _peel_entity_subscopes(
+                                extra_door_alias,
+                                brand_prefixes=brand_prefixes,
+                                conflicting_debranded_stems=conflicting_debranded_stems,
+                                dynamic_stops=dynamic_stops,
+                            )
+                            if st_da:
+                                specs_out.append(
+                                    ScopedNameSpec(st_da, ph_da, zn_da, bl_da, (), bool(unk_da or force_unk), force_prov)
+                                )
+                        continue
+
+                # Continuation of same road's door specs after comma (`双号2号和4号、14-68号` after `学宫街单号1-73号`)
+                if active_road_for_comma and re.match(r"^(?:单号|双号|\d+\s*(?:——|—|-|至)\s*\d+\s*号)", cs_stripped):
+                    d_specs2, d_unk2 = _parse_door_tail_specs(cs_stripped)
+                    if d_specs2:
+                        specs_out.append(
+                            ScopedNameSpec(
+                                active_road_for_comma, frozenset(), frozenset(), frozenset(), d_specs2, bool(d_unk2 or force_unk), force_prov
+                            )
+                        )
+                        continue
+                else:
+                    active_road_for_comma = frozenset()
+
+                # Split `、` enumeration at bracket depth 0 while tracking `active_stem` for shared-stem omitted sub-scopes!
+                dun_items = _split_top_level(cs_stripped, "、")
+                idx_di = 0
+                while idx_di < len(dun_items):
+                    raw_it = dun_items[idx_di].strip()
+                    idx_di += 1
+                    if not raw_it:
+                        continue
+
+                    # Combine consecutive bare phase/zone/building lookahead tokens like `山语城一` + `二` + `三期`,
+                    # `北辰三角洲C2` + `...` + `E7区`, or `桔园小区1` + `2` + `3` + `4` + `6` + `8片`!
+                    if (
+                        idx_di < len(dun_items)
+                        and not any(bch in raw_it for bch in "（()）[]【】")
+                        and not raw_it.endswith(("期", "区", "组团", "片", "栋", "幢", "座", "号"))
+                    ):
+                        j_la = idx_di
+                        chain = [raw_it]
+                        merged_chain = False
+                        while j_la < len(dun_items):
+                            nxt_la = dun_items[j_la].strip()
+                            if any(bch in nxt_la for bch in "（()）[]【】"):
+                                break
+                            # Strip trailing generic desc on last chain element (`桔园小区1、...、8片居民住宅及片内单位宿舍`)
+                            nxt_clean = _GENERIC_TRAILING_DESC_RE.sub("", re.sub(r"(?:及片内单位宿舍|及院内宿舍)$", "", nxt_la)).strip()
+                            chain.append(nxt_clean)
+                            if (
+                                nxt_clean.endswith(("期", "栋", "幢", "座"))
+                                or re.search(r"[A-Za-z0-9东西南北中]区$", nxt_clean)
+                                or re.search(r"[0-9一二两三四五六七八九十]片$", nxt_clean)
+                            ):
+                                mids = chain[1:-1]
+                                tail_tok = chain[-1]
+                                if tail_tok.endswith("期") and all(parse_zh_or_arabic_int(x.rstrip("期")) is not None for x in mids):
+                                    m_c0 = re.match(r"^(.*?)([0-9一二两三四五六七八九十Ⅰ-Ⅹ]+)$", chain[0])
+                                    if m_c0 and (m_c0.group(1) or active_stem):
+                                        stem_p = m_c0.group(1) or active_stem
+                                        ph_expr = "、".join([m_c0.group(2), *mids, tail_tok])
+                                        raw_it = f"{stem_p}{ph_expr}"
+                                        idx_di = j_la + 1
+                                        merged_chain = True
+                                    break
+                                if tail_tok.endswith("片") and all(parse_zh_or_arabic_int(x.rstrip("片")) is not None for x in mids):
+                                    m_p0 = re.match(r"^(.+?[\u4e00-\u9fa5])([0-9一二两三四五六七八九十]+)$", chain[0])
+                                    if m_p0 and len(re.findall(r"[\u4e00-\u9fa5]", m_p0.group(1))) >= 3:
+                                        stem_pn = m_p0.group(1)
+                                        pn_expr = "、".join([m_p0.group(2), *mids, tail_tok])
+                                        raw_it = f"{stem_pn}{pn_expr}"
+                                        idx_di = j_la + 1
+                                        merged_chain = True
+                                    break
+                                if re.search(r"[A-Za-z0-9]区$", tail_tok) and all(_normalize_zone_token(x) for x in mids):
+                                    m_z0 = re.match(r"^(.+?[\u4e00-\u9fa5])([A-Za-z]\d{0,2}(?:[A-Za-z]\d{1,2})*)$", chain[0])
+                                    if m_z0:
+                                        stem_z = m_z0.group(1)
+                                        z_all = set(_normalize_zone_token(m_z0.group(2)))
+                                        for xm in mids:
+                                            z_all.update(_normalize_zone_token(xm))
+                                        z_all.update(_expand_zone_expr(tail_tok))
+                                        stems_z = _expand_stem_variants(
+                                            stem_z,
+                                            brand_prefixes=brand_prefixes,
+                                            conflicting_debranded_stems=conflicting_debranded_stems,
+                                            dynamic_stops=dynamic_stops,
+                                        )
+                                        if stems_z and z_all:
+                                            active_stem = stem_z
+                                            specs_out.append(
+                                                ScopedNameSpec(
+                                                    frozenset(stems_z), frozenset(), frozenset(z_all), frozenset(), (), bool(force_unk), force_prov
+                                                )
+                                            )
+                                            idx_di = j_la + 1
+                                            merged_chain = True
+                                    break
+                                if tail_tok.endswith(("栋", "幢", "座")) and all(
+                                    re.fullmatch(r"[A-Za-z]?\d{1,3}|[一二两三四五六七八九十]+", x.rstrip("栋幢座")) for x in mids
+                                ):
+                                    m_b0 = re.match(r"^(.*?)([A-Za-z]?\d{1,3}|第?[一二两三四五六七八九十]+)$", chain[0])
+                                    if m_b0 and (m_b0.group(1) or active_stem):
+                                        stem_b = m_b0.group(1) or active_stem
+                                        b_expr = "、".join([m_b0.group(2), *mids, tail_tok])
+                                        raw_it = f"{stem_b}{b_expr}"
+                                        idx_di = j_la + 1
+                                        merged_chain = True
+                                    break
+                            j_la += 1
+                        if merged_chain and raw_it.startswith(chain[0]) and len(chain) > 1 and raw_it == chain[0]:
+                            continue
+
+                    for sub_it in _split_conjoined_entity_phrase(raw_it):
+                        it_s, _ = _strip_clause_lead_qualifiers(sub_it)
+                        if not it_s:
+                            continue
+                        if _is_boundary_or_regional_phrase(it_s):
+                            _emit_illustrative_brackets(it_s, force_prov=force_prov, force_unk=force_unk)
+                            continue
+
+                        # Peel item-level narrowing/provisional/generic tails BEFORE outer-bracket inspection
+                        # (`[国都花园、...]的非深户生`, `嘉福长安郡（融信澜悦）住宅2026年暂在该校过渡`,
+                        #  `林勘院（金福苑）院内宿舍`, `佳兆业四季佳苑（滨江四季）小区`, `友谊商城（东友星座）部分住宅`)
+                        it_prov = force_prov
+                        item_unk = force_unk
+                        suffix_xq_after_par = False
+                        for _ in range(3):
+                            prev_it = it_s
+                            s_etc_i = _ENUM_ETC_TAIL_RE.sub("", it_s).strip()
+                            if len(re.findall(r"[\u4e00-\u9fa5A-Za-z0-9]", s_etc_i)) >= 2:
+                                it_s = s_etc_i
+                            if _NARROWING_TAIL_RE.search(it_s):
+                                item_unk = True
+                                it_s = _NARROWING_TAIL_RE.sub("", it_s).strip()
+                            it_s = _GENERIC_TRAILING_DESC_RE.sub("", it_s).strip()
+                            if re.search(r"[）)\]】]小区$", it_s):
+                                suffix_xq_after_par = True
+                                it_s = it_s[:-2].strip()
+                            sp_check = _extract_top_level_bracket_spans(it_s)
+                            if sp_check and sp_check[-1][1] == len(it_s) and _PROVISIONAL_PAREN_RE.match(sp_check[-1][2].strip()):
+                                it_prov = True
+                                it_s = it_s[: sp_check[-1][0]].strip()
+                            if it_s == prev_it:
+                                break
+                        if not it_s:
+                            continue
+
+                        # Check single `<Road><Num>号（<Alias/Unit>）` item inside a `、` list (`龙岗大道1号（佳兆业新都汇家园）`, `湘春路53号（省妇幼保健院）`)
+                        m_item_rd = re.match(
+                            r"^([\u4e00-\u9fa5]{2,14}?(?:大道|东路|西路|南路|北路|中路|支路|辅路|环路|公路|路|街|巷|弄|堤|里))"
+                            r"\s*(\d+)(?:-\d+|附\d+)?\s*号(?:\s*[（(\[【]([^（）()\[\]【】]+)[）)\]】])?$",
+                            it_s,
+                        )
+                        if m_item_rd:
+                            rn_i, num_i, al_i = m_item_rd.group(1).strip(), int(m_item_rd.group(2)), (m_item_rd.group(3) or "").strip()
+                            rst_i = set(_road_stem_variants(rn_i, dynamic_stops))
+                            rst_i.add(_clean_stem_token(f"{rn_i}{num_i}号", dynamic_stops))
+                            specs_out.append(
+                                ScopedNameSpec(
+                                    frozenset(rst_i),
+                                    frozenset(),
+                                    frozenset(),
+                                    frozenset(),
+                                    ((num_i, num_i, "odd" if num_i % 2 == 1 else "even"),),
+                                    bool(item_unk),
+                                    it_prov,
+                                )
+                            )
+                            if al_i:
+                                al_ic = _ALIAS_LEAD_RE.sub("", al_i).strip()
+                                if _is_valid_synonym_inner(al_ic):
+                                    st_ai, ph_ai, zn_ai, bl_ai, unk_ai = _peel_entity_subscopes(
+                                        al_ic,
+                                        brand_prefixes=brand_prefixes,
+                                        conflicting_debranded_stems=conflicting_debranded_stems,
+                                        dynamic_stops=dynamic_stops,
+                                    )
+                                    if st_ai:
+                                        specs_out.append(
+                                            ScopedNameSpec(st_ai, ph_ai, zn_ai, bl_ai, (), bool(unk_ai or item_unk), it_prov)
+                                        )
+                            continue
+
+                        # Check bare sub-scope inheriting `active_stem` (`二期`, `七期（璞悦山）`, `B1-B19栋`, `46—49栋`)
+                        bare_sub = _is_bare_subscope_token(it_s)
+                        if bare_sub is not None and active_stem:
+                            b_ph, b_zn, b_bl, b_alias = bare_sub
+                            inh_stems = _expand_stem_variants(
+                                active_stem,
+                                brand_prefixes=brand_prefixes,
+                                conflicting_debranded_stems=conflicting_debranded_stems,
+                                dynamic_stops=dynamic_stops,
+                            )
+                            if inh_stems:
+                                specs_out.append(
+                                    ScopedNameSpec(frozenset(inh_stems), b_ph, b_zn, b_bl, (), bool(item_unk), it_prov)
+                                )
+                            if b_alias:
+                                al_st = _expand_stem_variants(
+                                    b_alias,
+                                    brand_prefixes=brand_prefixes,
+                                    conflicting_debranded_stems=conflicting_debranded_stems,
+                                    dynamic_stops=dynamic_stops,
+                                )
+                                if al_st:
+                                    specs_out.append(
+                                        ScopedNameSpec(frozenset(al_st), frozenset(), frozenset(), frozenset(), (), bool(item_unk), it_prov)
+                                    )
+                            continue
+
+                        # Check balanced outer bracket `<Head>(<Inner>)` / `<Head>[<Inner>]` / `[<Inner>]`
+                        it_spans = _extract_top_level_bracket_spans(it_s)
+                        if len(it_spans) == 1 and it_spans[0][1] == len(it_s):
+                            sp_s, _, inner_raw = it_spans[0]
+                            head_p = it_s[:sp_s].strip()
+                            inner_p = inner_raw.strip()
+                            if suffix_xq_after_par and head_p and not head_p.endswith("小区"):
+                                head_p = f"{head_p}小区"
+
+                            # Case 0: Headless bracket group (`[国都花园、...、佳兆业壹都汇]` after peeling `的非深户生`)
+                            if not head_p:
+                                _emit_from_phrase_list(inner_p, inherited_stem="", force_prov=it_prov, force_unk=item_unk)
+                                continue
+
+                            if _PROVISIONAL_PAREN_RE.match(inner_p):
+                                it_prov = True
+                                it_s = head_p
+                            else:
+                                # 1) Pure phase / zone / building narrowing inside brackets (`一、二期`, `7-8期`, `6-7区`, `D1区-D5区`, `1、2栋`, `包括一、二、三期`)
+                                inner_strip_inc = re.sub(r"^(?:包括|包含|含)[:：\s]*", "", inner_p).strip()
+                                p_try = _expand_phase_expr(inner_strip_inc) if inner_strip_inc.endswith("期") else set()
+                                z_try = _expand_zone_expr(inner_strip_inc) if (not p_try and re.search(r"(?:区|组团|片)$", inner_strip_inc)) else set()
+                                b_try = _expand_building_expr(inner_strip_inc) if (not p_try and not z_try and inner_strip_inc.endswith(("栋", "幢", "座", "号楼"))) else set()
+                                if p_try or z_try or b_try:
+                                    st_h, ph_h, zn_h, bl_h, unk_h = _peel_entity_subscopes(
+                                        head_p,
+                                        brand_prefixes=brand_prefixes,
+                                        conflicting_debranded_stems=conflicting_debranded_stems,
+                                        dynamic_stops=dynamic_stops,
+                                    )
+                                    # Guard `紫荆花园住宅A、B栋（2栋）` where `（2栋）` is a building count note on an already-scoped `A、B栋`
+                                    eff_bl = bl_h if (len(bl_h) >= 2 and len(b_try) == 1 and next(iter(b_try)).isdigit()) else (bl_h | b_try)
+                                    if st_h:
+                                        active_stem = _clean_stem_token(head_p, dynamic_stops)
+                                        specs_out.append(
+                                            ScopedNameSpec(
+                                                st_h,
+                                                frozenset(ph_h | p_try),
+                                                frozenset(zn_h | z_try),
+                                                frozenset(eff_bl),
+                                                (),
+                                                bool(unk_h or item_unk),
+                                                it_prov,
+                                            )
+                                        )
+                                    continue
+
+                                # 2) Nested or multi-item sub-estate / sub-phase enumeration (`大芬社区[含：...]`,
+                                #    `平南社区（九州家园、榭丽花园...）`, `万科第五园小区（万科第五园一期、二期...）`, `奥林匹克花园（含贡一贡二贡三）`)
+                                is_status_or_cozone_note = any(
+                                    k in inner_p for k in ("共享", "双学区", "选择", "招生", "学区", "小学", "学校", "中学", "过渡", "暂定", "分房", "拆迁", "户籍", "居民")
+                                )
+                                head_clean = _clean_stem_token(head_p, dynamic_stops)
+                                head_core = head_clean[:-2] if (head_clean.endswith("小区") and len(head_clean) > 4) else head_clean
+                                is_admin_or_region_head = head_clean.endswith(("社区", "村", "街道", "片区", "区域", "范围", "南端", "北端", "东端", "西端"))
+                                if not is_status_or_cozone_note and (
+                                    "、" in inner_p or "，" in inner_p or "," in inner_p or re.match(r"^(?:含|包括|包含|即)[:：\s]*", inner_p)
+                                ):
+                                    st_h, ph_h, zn_h, bl_h, unk_h = _peel_entity_subscopes(
+                                        head_p,
+                                        brand_prefixes=brand_prefixes,
+                                        conflicting_debranded_stems=conflicting_debranded_stems,
+                                        dynamic_stops=dynamic_stops,
+                                    )
+                                    if re.match(r"^(?:含|包括|包含)", inner_p):
+                                        if st_h:
+                                            # Concrete estate `奥林匹克花园（含贡一贡二贡三）` / `王家垅1—21栋（含...）` keeps its own spec;
+                                            # community/area `大芬社区[含：...]` / `马安堂社区（含...）` gets `has_unknown_narrowing=True` (Case 3B block hit only)
+                                            specs_out.append(
+                                                ScopedNameSpec(
+                                                    st_h, ph_h, zn_h, bl_h, (),
+                                                    bool(unk_h or item_unk or is_admin_or_region_head),
+                                                    it_prov,
+                                                )
+                                            )
+                                        _emit_from_phrase_list(
+                                            inner_p,
+                                            inherited_stem="" if is_admin_or_region_head else head_core,
+                                            force_prov=it_prov,
+                                            force_unk=item_unk,
+                                        )
+                                        continue
+                                    # Non-`含` multi-item list (`平南社区（九州家园、榭丽花园、东方明珠、东方瑞景苑）` or `万科第五园小区（万科第五园一期、二期...）`)
+                                    if is_admin_or_region_head and st_h:
+                                        specs_out.append(ScopedNameSpec(st_h, ph_h, zn_h, bl_h, (), True, it_prov))
+                                    _emit_from_phrase_list(
+                                        inner_p,
+                                        inherited_stem="" if is_admin_or_region_head else head_core,
+                                        force_prov=it_prov,
+                                        force_unk=item_unk,
+                                    )
+                                    continue
+
+                                # 3) Street-address qualifier inside parens (`人造板厂宿舍（新河北堤1号）`)
+                                m_addr_in = re.match(
+                                    r"^([\u4e00-\u9fa5]{2,12}?(?:大道|东路|西路|南路|北路|中路|路|街|巷|弄|堤|里))\s*(\d+)(?:-\d+)?\s*号$",
+                                    inner_p,
+                                )
+                                if m_addr_in:
+                                    st_h, ph_h, zn_h, bl_h, _ = _peel_entity_subscopes(
+                                        head_p,
+                                        brand_prefixes=brand_prefixes,
+                                        conflicting_debranded_stems=conflicting_debranded_stems,
+                                        dynamic_stops=dynamic_stops,
+                                    )
+                                    if st_h:
+                                        specs_out.append(
+                                            ScopedNameSpec(st_h, ph_h, zn_h, frozenset(bl_h | {inner_p}), (), bool(item_unk), it_prov)
+                                        )
+                                    n_ad = int(m_addr_in.group(2))
+                                    rst_ad = _road_stem_variants(m_addr_in.group(1), dynamic_stops)
+                                    if rst_ad:
+                                        specs_out.append(
+                                            ScopedNameSpec(
+                                                rst_ad, frozenset(), frozenset(), frozenset(),
+                                                ((n_ad, n_ad, "odd" if n_ad % 2 == 1 else "even"),), bool(item_unk), it_prov,
+                                            )
+                                        )
+                                    continue
+
+                                # 4) Synonym / alias parens (`翡翠星光园（又名80后街）`, `龙威花园（龙威豪庭）`, `省高院宿舍（天平公寓）`, `滨江美寓（其中部分房产称为滨江丽园）`)
+                                al_cand = _ALIAS_LEAD_RE.sub("", inner_p).strip()
+                                is_partial_alias = inner_p.startswith(("其中部分", "部分房产"))
+                                is_explicit_alias = (al_cand != inner_p) and not is_partial_alias
+                                if al_cand and (is_explicit_alias or _is_valid_synonym_inner(al_cand)):
+                                    st_h, ph_h, zn_h, bl_h, unk_h = _peel_entity_subscopes(
+                                        head_p,
+                                        brand_prefixes=brand_prefixes,
+                                        conflicting_debranded_stems=conflicting_debranded_stems,
+                                        dynamic_stops=dynamic_stops,
+                                    )
+                                    st_a, _, _, _, _ = _peel_entity_subscopes(
+                                        al_cand,
+                                        brand_prefixes=brand_prefixes,
+                                        conflicting_debranded_stems=conflicting_debranded_stems,
+                                        dynamic_stops=dynamic_stops,
+                                    )
+                                    if is_partial_alias:
+                                        if st_h:
+                                            specs_out.append(ScopedNameSpec(st_h, ph_h, zn_h, bl_h, (), bool(unk_h or item_unk), it_prov))
+                                        if st_a:
+                                            specs_out.append(ScopedNameSpec(st_a, ph_h, zn_h, bl_h, (), True, it_prov))
+                                    else:
+                                        merged_st = frozenset(st_h | st_a)
+                                        if merged_st:
+                                            active_stem = _clean_stem_token(head_p, dynamic_stops)
+                                            specs_out.append(ScopedNameSpec(merged_st, ph_h, zn_h, bl_h, (), bool(unk_h or item_unk), it_prov))
+                                    continue
+
+                                # 5) Status / household / location / co-zoning note (`承翰来座山（布吉街道）`, `远洋新干线（此楼盘为...共享招生地段）`,
+                                #    `荷韵园小区（拆迁安置的原本地居民且有分房单）`)
+                                has_narrow_note = any(k in inner_p for k in ("部分", "居民", "户籍", "分房", "拆迁", "子弟", "商铺"))
+                                st_h, ph_h, zn_h, bl_h, unk_h = _peel_entity_subscopes(
+                                    head_p,
+                                    brand_prefixes=brand_prefixes,
+                                    conflicting_debranded_stems=conflicting_debranded_stems,
+                                    dynamic_stops=dynamic_stops,
+                                )
+                                if st_h:
+                                    specs_out.append(
+                                        ScopedNameSpec(st_h, ph_h, zn_h, bl_h, (), bool(unk_h or item_unk or has_narrow_note), it_prov)
+                                    )
+                                continue
+
+                        # Plain entity item (`万科第五园一期`, `太阳雨家园`, `沁园小区A1－A9栋`, `五园社区`)
+                        it_no_par = re.sub(r"[（(\[【][^（）()\[\]【】]*[）)\]】]", "", it_s).strip()
+                        st_e, ph_e, zn_e, bl_e, unk_e = _peel_entity_subscopes(
+                            it_no_par,
+                            brand_prefixes=brand_prefixes,
+                            conflicting_debranded_stems=conflicting_debranded_stems,
+                            dynamic_stops=dynamic_stops,
+                        )
+                        if st_e:
+                            if ph_e or zn_e or bl_e:
+                                raw_tr = it_no_par
+                                for pat_tr in (
+                                    r"(?:第?[A-Za-z0-9一二两三四五六七八九十]+(?:[、———－\-~～至][A-Za-z0-9一二两三四五六七八九十]+)*(?:号楼|栋|幢|座))$",
+                                    r"(?:[A-Za-z0-9东西南北中一二两三四五六七八九十]+(?:[、———－\-~～至][A-Za-z0-9一二两三四五六七八九十]+)*(?:区|组团|片))$",
+                                    r"(?:第?[A-Za-zⅠ-Ⅹ0-9一二两三四五六七八九十]+(?:[、———－\-~～至]第?[A-Za-zⅠ-Ⅹ0-9一二两三四五六七八九十]+)*期)$",
+                                ):
+                                    raw_tr = re.sub(pat_tr, "", raw_tr).strip()
+                                if len(_clean_stem_token(raw_tr, dynamic_stops)) >= 2:
+                                    active_stem = _clean_stem_token(raw_tr, dynamic_stops)
+                            else:
+                                active_stem = _clean_stem_token(it_no_par, dynamic_stops)
+                            specs_out.append(ScopedNameSpec(st_e, ph_e, zn_e, bl_e, (), bool(unk_e or item_unk), it_prov))
+
+    _emit_from_phrase_list(text)
+    return specs_out
+
+
+def _parity_matches(p_a: str, p_b: str) -> bool:
+    return p_a == "any" or p_b == "any" or p_a == p_b
+
+
+def _door_interval_covers(
+    q_door: tuple[int | None, int | None, str],
+    p_doors: Iterable[tuple[int | None, int | None, str]],
+) -> bool:
+    """Return True iff concrete query door interval `q_door` is completely covered by `p_doors`."""
+    q_lo, q_hi, q_par = q_door
+    if q_lo is None or q_hi is None:
+        return False
+    # Single house number (99.9% of door queries)
+    if q_lo == q_hi:
+        n = int(q_lo)
+        n_par = "odd" if (n % 2 == 1) else "even"
+        for p_lo, p_hi, p_par in p_doors:
+            if p_lo is None:
+                continue
+            if n < int(p_lo):
+                continue
+            if p_hi is not None and n > int(p_hi):
+                continue
+            if _parity_matches(p_par, n_par):
+                return True
+        return False
+
+    # Query door range `[q_lo, q_hi]` (check every integer in span if <= 500)
+    if q_hi - q_lo <= 500:
+        nums = [
+            n for n in range(int(q_lo), int(q_hi) + 1)
+            if _parity_matches(q_par, "odd" if n % 2 == 1 else "even")
+        ]
+        if not nums:
+            return False
+        p_list = list(p_doors)
+        return all(_door_interval_covers((n, n, "odd" if n % 2 == 1 else "even"), p_list) for n in nums)
+    return False
+
+
+def _door_intervals_disjoint(
+    q_doors: tuple[tuple[int | None, int | None, str], ...],
+    p_doors: tuple[tuple[int | None, int | None, str], ...],
+) -> bool:
+    """Return True iff non-empty `q_doors` and `p_doors` have zero integer overlap under parity."""
+    if not q_doors or not p_doors:
+        return False
+    for q_lo, q_hi, q_par in q_doors:
+        lo1 = 1 if q_lo is None else int(q_lo)
+        hi1 = 10**9 if q_hi is None else int(q_hi)
+        eff_q_par = q_par
+        if q_lo is not None and q_hi is not None and q_lo == q_hi and eff_q_par == "any":
+            eff_q_par = "odd" if (int(q_lo) % 2 == 1) else "even"
+        for p_lo, p_hi, p_par in p_doors:
+            if not _parity_matches(eff_q_par, p_par):
+                continue
+            lo2 = 1 if p_lo is None else int(p_lo)
+            hi2 = 10**9 if p_hi is None else int(p_hi)
+            lo = max(lo1, lo2)
+            hi = min(hi1, hi2)
+            if lo > hi:
+                continue
+            req_par = p_par if eff_q_par == "any" else eff_q_par
+            if req_par == "any":
+                return False
+            # At least one integer in `[lo, hi]` with parity `req_par`
+            if lo < hi:
+                return False
+            if (lo % 2 == 1 and req_par == "odd") or (lo % 2 == 0 and req_par == "even"):
+                return False
+    return True
+
+
+def is_q_spec_strictly_covered(
+    q_spec: ScopedNameSpec,
+    p_specs: Iterable[ScopedNameSpec],
+    *,
+    is_bare_road_q: bool = False,
+) -> bool:
+    """Check whether a single query sub-object `q_spec` is strictly covered (`has_unknown_narrowing == False`)
+    by `p_specs` (including same-school non-cross-product union over phases, zones, buildings, or doors)."""
+    if q_spec.has_unknown_narrowing:
+        return False
+    matched = [p for p in p_specs if not p.has_unknown_narrowing and bool(q_spec.stems & p.stems)]
+    if not matched:
+        return False
+
+    if q_spec.door_specs:
+        # Verbatim whole-address stem match (e.g., `东风路232号` in `不含东风路232号`)
+        for p in matched:
+            if not p.door_specs and not p.phases and not p.zones and not p.buildings:
+                if any(re.search(r"\d+号$", st) for st in (q_spec.stems & p.stems)):
+                    return True
+        union_doors = [d for p in matched for d in p.door_specs]
+        if not union_doors:
+            return False
+        return all(_door_interval_covers(qd, union_doors) for qd in q_spec.door_specs)
+
+    if is_bare_road_q:
+        # Bare road query (`华夏路`) is strictly covered ONLY by `所有门牌号` `(1, None, "any")`
+        for p in matched:
+            if (1, None, "any") in p.door_specs:
+                return True
+        return False
+
+    est_p = [p for p in matched if not p.door_specs]
+    if not est_p:
+        return False
+
+    for p in est_p:
+        ph_ok = (not p.phases) or (bool(q_spec.phases) and q_spec.phases <= p.phases)
+        zn_ok = (not p.zones) or (bool(q_spec.zones) and q_spec.zones <= p.zones)
+        bl_ok = (not p.buildings) or (bool(q_spec.buildings) and q_spec.buildings <= p.buildings)
+        if ph_ok and zn_ok and bl_ok:
+            return True
+
+    # Same-school union across single-dimension sub-scopes (no cross-product across `一期2栋` + `二期3栋`)
+    if q_spec.phases and not q_spec.zones and not q_spec.buildings:
+        u_ph: set[int] = set()
+        for p in est_p:
+            if p.phases and not p.zones and not p.buildings:
+                u_ph.update(p.phases)
+        if u_ph and q_spec.phases <= u_ph:
+            return True
+
+    if q_spec.zones and not q_spec.phases and not q_spec.buildings:
+        u_zn: set[str] = set()
+        for p in est_p:
+            if p.zones and not p.phases and not p.buildings:
+                u_zn.update(p.zones)
+        if u_zn and q_spec.zones <= u_zn:
+            return True
+
+    if q_spec.buildings and not q_spec.phases and not q_spec.zones:
+        u_bl: set[str] = set()
+        for p in est_p:
+            if p.buildings and not p.phases and not p.zones:
+                u_bl.update(p.buildings)
+        if u_bl and q_spec.buildings <= u_bl:
+            return True
+
+    return False
+
+
+def _specs_have_compatible_overlap(
+    q_spec: ScopedNameSpec,
+    p_spec: ScopedNameSpec,
+) -> bool:
+    """Return True iff `q_spec` and `p_spec` share a stem AND have no explicit phase/zone/building/door conflict."""
+    if not (q_spec.stems & p_spec.stems):
+        return False
+    if q_spec.door_specs and p_spec.door_specs:
+        return not _door_intervals_disjoint(q_spec.door_specs, p_spec.door_specs)
+    if q_spec.door_specs and not p_spec.door_specs:
+        # A concrete `<Road><Num>号` query only overlaps an estate spec if they share the exact `<Road><Num>号` stem
+        # or `p_spec` is a cross-road unknown-narrowing span (`五一西路928号——碧湾街6号`)
+        if p_spec.has_unknown_narrowing:
+            return True
+        return any(re.search(r"\d+号$", st) for st in (q_spec.stems & p_spec.stems))
+    if p_spec.door_specs and not q_spec.door_specs:
+        # Policy has door numbers (`华夏路2-306双号`), query has no door number (`华夏路`) -> compatible road overlap
+        return True
+    if q_spec.phases and p_spec.phases and q_spec.phases.isdisjoint(p_spec.phases):
+        return False
+    if q_spec.zones and p_spec.zones and q_spec.zones.isdisjoint(p_spec.zones):
+        return False
+    if q_spec.buildings and p_spec.buildings and q_spec.buildings.isdisjoint(p_spec.buildings):
+        return False
+    return True
+
+
+def split_school_independent_clauses(raw_texts: Iterable[str]) -> list[str]:
+    """Split school policy texts into deduplicated independent clauses `C_1..C_m` at top-level bracket depth 0."""
+    clauses: list[str] = []
+    seen_sigs: set[str] = set()
+    for raw in raw_texts:
+        if not raw:
+            continue
+        t = canonicalize_zh_numerals(str(raw)).strip()
+        if not t:
+            continue
+        # Insert newline before top-level `1. / 2. / 1、 / 2、` markers
+        t_marked = _CLAUSE_TOP_SPLIT_RE.sub("\n", t)
+        for seg in _split_top_level(t_marked, "；;。\r\n"):
+            s = seg.strip()
+            s_body = re.sub(r"^[0-9]{1,2}[.、]\s*", "", s).strip()
+            sig = re.sub(r"[^\w\u4e00-\u9fff]", "", s_body)
+            if sig and sig not in seen_sigs:
+                seen_sigs.add(sig)
+                clauses.append(s)
+    return clauses
+
+
+def _count_stated_directional_walls(road_head: str) -> int:
+    """Count directional boundary wall phrases stated in `road_head` (including unresolved railway/park/lake walls)."""
+    cnt = 0
+    for m_s in re.finditer(r"([^，,；;。\n→：:]+?)(?:(?:以|之)[东西南北]|[东西南北][侧面边岸])", road_head):
+        ph = m_s.group(1).strip(" 、-—")
+        if ph and not re.search(r"(?:\d+号|\d+栋|\d+幢|单号|双号)$", ph):
+            cnt += max(1, len([x for x in SPLIT_CONJ_RE.split(ph) if x.strip()]))
+    for m_p in re.finditer(
+        r"(?<![以东西南北])([东西南北]{1,2}(?:[和与及][东西南北]{1,2})?)[至起抵临达止][:：\s]*([^；;。\n，,→]+?)"
+        r"(?=(?:[、\s]+(?=[东西南北]{1,2}(?:[和与及][东西南北]{1,2})?[至起抵临达止]))|[；;。\n，,→]|$)",
+        road_head,
+    ):
+        d_tok = m_p.group(1)
+        cnt += max(1, sum(1 for c in d_tok if c in "东西南北"))
+    return cnt
+
+
+def is_unrestricted_regional_enclosure_clause(raw_clause: str, pos_clause: str) -> bool:
+    """Return True iff `raw_clause` grants general residential eligibility across a bounded road region
+    (allowing illustrative `(包括...)` examples after `合围区域`, while rejecting `仅含...`, `社区部分`,
+    standalone `包括：...` lists, `单位宿舍`/`村民子女`, and `<路名>以东的<具体小区>` modifiers)."""
+    if not pos_clause or not pos_clause.strip():
+        return False
+    if not is_general_regional_branch(raw_clause):
+        return False
+    if _NARROWED_CLAUSE_KW_RE.search(raw_clause) or _STRICT_ONLY_PAREN_RE.search(raw_clause):
+        return False
+    cleaned, _ = preprocess_policy_branch(pos_clause)
+    road_head = re.split(r"(?:主要小区|主要楼盘|包括|包含|含以下)[:：]", cleaned)[0].strip(" ，,、；;。")
+    if not road_head:
+        return False
+    if re.match(r"^(?:[0-9]{1,2}[.、]\s*)?(?:包括|包含|含)[:：\s]", pos_clause.strip()):
+        return False
+    if re.search(r"(?:以[东西南北内]|之[东西南北]|[东西南北][侧面边岸]|两侧)的", road_head):
+        return False
+    if re.search(r"(?:以[东西南北内]|[东西南北][侧面边岸])\s*[：:]", road_head):
+        return False
+    if not any(kw in road_head for kw in ("以东", "以西", "以南", "以北", "至", "→", "--", "围", "以内", "范围内的")):
+        return False
+    return True
+
+
+def compute_clause_verified_geometric_coverage(
+    raw_clause: str,
+    pos_clause: str,
+    pts_geom: np.ndarray,
+    named_geoms: dict[str, shapely.Geometry],
+    *,
+    ways: list[dict[str, Any]] | None = None,
+    campus_xy: np.ndarray | None = None,
+    valid_campus: bool = False,
+    alias_to_main: dict[str, set[str]] | None = None,
+    road_delta_cache: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] | None = None,
+    cutoff_m: float = 1800.0,
+) -> np.ndarray:
+    """Return boolean mask `(nq,)` of queries genuinely covered by `raw_clause` as an unrestricted regional enclosure."""
+    nq = len(pts_geom)
+    cov = np.zeros(nq, dtype=bool)
+    if nq == 0 or not is_unrestricted_regional_enclosure_clause(raw_clause, pos_clause):
+        return cov
+
+    # 1. Validated closed road-loop polygon (`in_cited_loop_j == +1`)
+    _, _, polys = extract_school_roads_dirs_and_polygons(
+        pos_clause,
+        named_geoms,
+        ways=ways,
+        campus_xy=campus_xy,
+        valid_campus=valid_campus,
+        alias_to_main=alias_to_main,
+    )
+    if polys:
+        u_poly = shapely.unary_union(polys) if len(polys) > 1 else polys[0]
+        cov |= np.asarray(shapely.contains(shapely.buffer(u_poly, float(ROAD_SETBACK_TOL_M)), pts_geom), dtype=bool)
+        return cov
+
+    # 2. Bounded directional sub-zone with ALL stated walls resolved (or all 4 cardinal sides bounded)
+    base_only = {k: v for k, v in named_geoms.items() if "/" not in k and "@" not in k}
+    local_geoms: dict[str, shapely.Geometry] = dict(base_only) if base_only else dict(named_geoms)
+    ways_by_name = _get_ways_by_name(ways)
+    campus_pt = Point(campus_xy) if (valid_campus and campus_xy is not None) else None
+
+    cleaned_b, _ = preprocess_policy_branch(pos_clause)
+    road_head = re.split(r"(?:主要小区|主要楼盘|包括|包含|含以下)[:：]", cleaned_b)[0]
+    _, raw_dr, _ = _extract_single_clause_roads_and_dirs(
+        road_head,
+        local_geoms,
+        ways_by_name=ways_by_name,
+        campus_pt=campus_pt,
+        alias_to_main=alias_to_main,
+    )
+    drules = _filter_intra_subzone_step_conflicts(raw_dr)
+    if not _is_bounded_subzone_group(drules, local_geoms):
+        return cov
+
+    stated_walls = _count_stated_directional_walls(road_head)
+    covered_ax_signs = {(int(ax), int(sg)) for _, ax, sg in drules}
+    all_four_sides = len(covered_ax_signs) == 4
+    if stated_walls > len(raw_dr) and not all_four_sides:
+        # Unresolved missing boundary wall (e.g. `铁路以西` / `火车站广场以北` in `燕山小学` clause 2) -> do not claim whole-box cover
+        return cov
+
+    sub_ok = np.ones(nq, dtype=bool)
+    tol = float(ROAD_SETBACK_TOL_M)
+    lim = float(cutoff_m)
+    for rnm, ax, sg in drules:
+        if road_delta_cache is not None and rnm in road_delta_cache:
+            dx, dy, dist_r = road_delta_cache[rnm]
+        else:
+            lg = local_geoms.get(rnm)
+            if lg is None:
+                return np.zeros(nq, dtype=bool)
+            sl = shapely.shortest_line(pts_geom, lg)
+            ca = shapely.get_coordinates(sl).reshape(nq, 2, 2)
+            dx = ca[:, 0, 0] - ca[:, 1, 0]
+            dy = ca[:, 0, 1] - ca[:, 1, 1]
+            dist_r = np.hypot(dx, dy)
+            if road_delta_cache is not None:
+                road_delta_cache[rnm] = (dx, dy, dist_r)
+        delta = dx if int(ax) == 0 else dy
+        sub_ok &= (dist_r <= lim) & (int(sg) * delta >= -tol)
+        if not np.any(sub_ok):
+            break
+    return sub_ok
+
+
+def compile_district_scoped_naming_priors(
+    site_own_names_list: list[list[str]],
+    site_fallback_groups: list[str | None],
+    site_block_lists: list[list[str]],
+    school_raw_clause_lists: list[list[str]],
+    same_admin: np.ndarray,
+    *,
+    public_brand_corpus: Iterable[str] = (),
+    dynamic_stops: set[str] | frozenset[str] = frozenset(),
+    pts_geom: np.ndarray | None = None,
+    named_geoms: dict[str, shapely.Geometry] | None = None,
+    ways: list[dict[str, Any]] | None = None,
+    camp_xy: np.ndarray | None = None,
+    valid_c: np.ndarray | None = None,
+    s_admin_in_dist: np.ndarray | None = None,
+    alias_to_main: dict[str, set[str]] | None = None,
+    road_delta_cache: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] | None = None,
+    cutoff_m: float = 1800.0,
+) -> dict[str, Any]:
+    """Compute three-valued `(direct_net_hit, core_or_block_net_hit)` in `{-1.0, 0.0, +1.0}`
+    plus `verified_pos_lift_pairs`, `verified_neg_exc_pairs`, and `verified_clause_cov_pairs` for one district."""
+    nq = len(site_own_names_list)
+    ns = len(school_raw_clause_lists)
+    direct_net_hit = np.zeros((nq, ns), dtype=np.float32)
+    core_or_block_net_hit = np.zeros((nq, ns), dtype=np.float32)
+    verified_pos_lift_pairs: list[tuple[int, int]] = []
+    verified_neg_exc_pairs: list[tuple[int, int]] = []
+    verified_clause_cov_pairs: list[tuple[int, int]] = []
+
+    if nq == 0 or ns == 0:
+        return {
+            "direct_net_hit": direct_net_hit,
+            "core_or_block_net_hit": core_or_block_net_hit,
+            "verified_pos_lift_pairs": verified_pos_lift_pairs,
+            "verified_neg_exc_pairs": verified_neg_exc_pairs,
+            "verified_clause_cov_pairs": verified_clause_cov_pairs,
+            "brand_prefixes": frozenset(),
+        }
+
+    brand_prefixes = extract_dot_brand_prefixes(public_brand_corpus, dynamic_stops)
+
+    # Detect any in-district de-branded stem collisions (`BrandA+X` vs `BrandB+X`) so distinct projects never merge
+    debrand_owners: dict[str, set[str]] = collections.defaultdict(set)
+    for nms in site_own_names_list:
+        for nm in nms:
+            c = _clean_stem_token(nm, dynamic_stops)
+            # Strip trailing phase/zone/bldg superficially for collision check
+            c_base = re.sub(r"(?:第?[A-Za-zⅠ-Ⅹ0-9一二两三四五六七八九十]+(?:期|区|组团|栋|幢|座))+$", "", c)
+            for br in brand_prefixes:
+                if c_base.startswith(br):
+                    rem = c_base[len(br) :]
+                    if len(re.findall(r"[\u4e00-\u9fa5]", rem)) >= 4:
+                        debrand_owners[rem].add(c_base)
+    # Also check un-prefixed distinct stems in district (`X` already exists alongside `BrandA+X`? No: `万境水岸` in policy vs `五矿万境水岸` in site IS the target match! Only block if `BrandA+X` and `BrandB+X` both exist!)
+    conflicting_debranded = frozenset(rem for rem, fulls in debrand_owners.items() if len(fulls) >= 2)
+
+    in_dist_s_mask = (
+        np.asarray(s_admin_in_dist, dtype=bool)
+        if s_admin_in_dist is not None
+        else np.any(np.asarray(same_admin, dtype=np.float32) > 0.5, axis=0)
+    )
+
+    # 1. Pre-parse all schools' clauses
+    s_clause_pos: list[list[list[ScopedNameSpec]]] = []
+    s_clause_neg: list[list[list[ScopedNameSpec]]] = []
+    s_clause_raw: list[list[str]] = []
+    s_clause_pos_str: list[list[str]] = []
+    s_all_pos: list[list[ScopedNameSpec]] = []
+    s_all_neg: list[list[ScopedNameSpec]] = []
+    s_geom_cov_cache: dict[tuple[int, int], np.ndarray] = {}
+
+    pos_schools_by_stem: dict[str, set[int]] = collections.defaultdict(set)
+    neg_schools_by_stem: dict[str, set[int]] = collections.defaultdict(set)
+    cand_schools_by_stem: dict[str, set[int]] = collections.defaultdict(set)
+
+    for si in range(ns):
+        clauses = split_school_independent_clauses(school_raw_clause_lists[si])
+        c_pos_list: list[list[ScopedNameSpec]] = []
+        c_neg_list: list[list[ScopedNameSpec]] = []
+        c_raw_list: list[str] = []
+        c_pstr_list: list[str] = []
+        flat_p: list[ScopedNameSpec] = []
+        flat_n: list[ScopedNameSpec] = []
+
+        for raw_c in clauses:
+            p_str, n_str = split_positive_and_exclusion_clauses(raw_c)
+            p_sps = parse_policy_clause_specs(
+                p_str,
+                is_exclusion=False,
+                brand_prefixes=brand_prefixes,
+                conflicting_debranded_stems=conflicting_debranded,
+                dynamic_stops=dynamic_stops,
+            ) if p_str else []
+            n_sps = parse_policy_clause_specs(
+                n_str,
+                is_exclusion=True,
+                brand_prefixes=brand_prefixes,
+                conflicting_debranded_stems=conflicting_debranded,
+                dynamic_stops=dynamic_stops,
+            ) if n_str else []
+            c_raw_list.append(raw_c)
+            c_pstr_list.append(p_str)
+            c_pos_list.append(p_sps)
+            c_neg_list.append(n_sps)
+            flat_p.extend(p_sps)
+            flat_n.extend(n_sps)
+
+        s_clause_raw.append(c_raw_list)
+        s_clause_pos_str.append(c_pstr_list)
+        s_clause_pos.append(c_pos_list)
+        s_clause_neg.append(c_neg_list)
+        s_all_pos.append(flat_p)
+        s_all_neg.append(flat_n)
+
+        for sp in flat_p:
+            for st in sp.stems:
+                cand_schools_by_stem[st].add(si)
+                if bool(in_dist_s_mask[si]):
+                    pos_schools_by_stem[st].add(si)
+        for sp in flat_n:
+            for st in sp.stems:
+                cand_schools_by_stem[st].add(si)
+                if bool(in_dist_s_mask[si]):
+                    neg_schools_by_stem[st].add(si)
+
+    def _get_clause_geom_cov(si: int, cj: int) -> np.ndarray:
+        key = (si, cj)
+        if key not in s_geom_cov_cache:
+            if pts_geom is None or named_geoms is None or not bool(in_dist_s_mask[si]):
+                s_geom_cov_cache[key] = np.zeros(nq, dtype=bool)
+            else:
+                v_c = bool(valid_c[si]) if valid_c is not None else False
+                c_xy = camp_xy[si] if (camp_xy is not None and v_c) else None
+                s_geom_cov_cache[key] = compute_clause_verified_geometric_coverage(
+                    s_clause_raw[si][cj],
+                    s_clause_pos_str[si][cj],
+                    pts_geom,
+                    named_geoms,
+                    ways=ways,
+                    campus_xy=c_xy,
+                    valid_campus=v_c,
+                    alias_to_main=alias_to_main,
+                    road_delta_cache=road_delta_cache,
+                    cutoff_m=cutoff_m,
+                )
+        return s_geom_cov_cache[key]
+
+    # 2. Pre-parse all sites & build district-uniqueness-verified `<BareStem> <-> <BareStem><EntitySuffix>` map
+    #    (Never strips suffixes on two different suffixed names, so `鑫天花园` vs `鑫天佳园` stays strictly disjoint!)
+    site_parsed_list: list[tuple[list[ScopedNameSpec], bool]] = []
+    all_site_stems: set[str] = set()
+    for qi in range(nq):
+        q_sps_i, is_br_i = parse_site_scoped_specs(
+            site_own_names_list[qi],
+            fallback_group_name=site_fallback_groups[qi],
+            brand_prefixes=brand_prefixes,
+            conflicting_debranded_stems=conflicting_debranded,
+            dynamic_stops=dynamic_stops,
+        )
+        site_parsed_list.append((q_sps_i, is_br_i))
+        if not is_br_i:
+            for sp_i in q_sps_i:
+                if not sp_i.door_specs:
+                    all_site_stems.update(sp_i.stems)
+
+    all_policy_stems = set(cand_schools_by_stem.keys())
+    all_dist_stems = all_site_stems | all_policy_stems
+
+    unambig_ext_map: dict[str, set[str]] = collections.defaultdict(set)
+    ambig_ext_map: dict[str, frozenset[str]] = {}
+    comm_ext_map: dict[str, str] = {}
+
+    for b_st in sorted(all_dist_stems):
+        if (
+            len(re.findall(r"[\u4e00-\u9fa5]", b_st)) < 3
+            or b_st in dynamic_stops
+            or b_st.endswith(_ROAD_DOOR_SUFFIX_TUP)
+            or b_st.endswith(("社区", "街道", "村", "片区", "小学", "学校", "中学"))
+        ):
+            continue
+        ext_est = {
+            f"{b_st}{suf}"
+            for suf in _SUFFIX_ALIGN_ESTATE_TUP
+            if f"{b_st}{suf}" in all_dist_stems
+        }
+        if len(ext_est) == 1:
+            ext_only = next(iter(ext_est))
+            both_in_pol = (b_st in all_policy_stems) and (ext_only in all_policy_stems)
+            owners_b = pos_schools_by_stem.get(b_st, set()) | neg_schools_by_stem.get(b_st, set())
+            owners_e = pos_schools_by_stem.get(ext_only, set()) | neg_schools_by_stem.get(ext_only, set())
+            if both_in_pol and owners_b and owners_e and owners_b.isdisjoint(owners_e):
+                ambig_ext_map[b_st] = frozenset(ext_est)
+            else:
+                unambig_ext_map[b_st].add(ext_only)
+                unambig_ext_map[ext_only].add(b_st)
+        elif len(ext_est) >= 2:
+            ambig_ext_map[b_st] = frozenset(ext_est)
+        elif f"{b_st}社区" in all_policy_stems:
+            comm_ext_map[b_st] = f"{b_st}社区"
+
+    # 3. Evaluate each site against candidate schools sharing any stem or block token
+    sa_bool = np.asarray(same_admin, dtype=np.float32) > 0.5
+    local_rd_cache = road_delta_cache if road_delta_cache is not None else {}
+    if road_delta_cache is None:
+        road_delta_cache = local_rd_cache
+
+    for qi in range(nq):
+        raw_q_specs, is_bare_road = site_parsed_list[qi]
+        if raw_q_specs and not is_bare_road and unambig_ext_map:
+            q_specs = [
+                qsp._replace(
+                    stems=frozenset(
+                        qsp.stems
+                        | {
+                            ext_s
+                            for st in qsp.stems
+                            for ext_s in unambig_ext_map.get(st, ())
+                        }
+                    )
+                )
+                if not qsp.door_specs
+                else qsp
+                for qsp in raw_q_specs
+            ]
+        else:
+            q_specs = raw_q_specs
+
+        q_ambig_targets: set[str] = set()
+        q_comm_targets: set[str] = set()
+        if q_specs and not is_bare_road:
+            for qsp in q_specs:
+                if not qsp.door_specs:
+                    for st in qsp.stems:
+                        if st in ambig_ext_map:
+                            q_ambig_targets.update(ambig_ext_map[st])
+                        if st in comm_ext_map:
+                            q_comm_targets.add(comm_ext_map[st])
+
+        blk_stems: set[str] = set()
+        for b_raw in site_block_lists[qi]:
+            bc = _clean_stem_token(b_raw, dynamic_stops)
+            if len(bc) >= 2 and bc not in dynamic_stops:
+                blk_stems.add(bc)
+                if bc.endswith("社区") and len(bc) - 2 >= 2 and (bc[:-2] + "社区") == bc:
+                    blk_stems.add(bc[:-2] + "社区")
+                elif not bc.endswith(("社区", "街道", "村", "片区")) and len(bc) >= 2:
+                    blk_stems.add(bc + "社区")
+                    blk_stems.add(bc + "片区")
+
+        cand_s: set[int] = set()
+        for qsp in q_specs:
+            for st in qsp.stems:
+                cand_s.update(cand_schools_by_stem.get(st, ()))
+        for ast in q_ambig_targets:
+            cand_s.update(cand_schools_by_stem.get(ast, ()))
+        for cst in q_comm_targets:
+            cand_s.update(cand_schools_by_stem.get(cst, ()))
+        for bst in blk_stems:
+            cand_s.update(cand_schools_by_stem.get(bst, ()))
+
+        if not cand_s:
+            continue
+
+        is_general_estate_q = bool(
+            q_specs
+            and not is_bare_road
+            and all(not (sp.phases or sp.zones or sp.buildings or sp.door_specs) for sp in q_specs)
+        )
+
+        for si in sorted(cand_s):
+            p_all = s_all_pos[si]
+            n_all = s_all_neg[si]
+
+            # --- Step A: Check Case 1 (Clause-level explicit exclusion vs other clauses' whole-clause coverage) ---
+            if q_specs and n_all and not is_bare_road:
+                exc_clause_idxs: set[int] = set()
+                for ck, n_ck in enumerate(s_clause_neg[si]):
+                    if n_ck and all(is_q_spec_strictly_covered(qsp, n_ck, is_bare_road_q=False) for qsp in q_specs):
+                        exc_clause_idxs.add(ck)
+
+                if exc_clause_idxs:
+                    other_pos_cov = False
+                    other_geom_cov = False
+                    n_clauses_si = len(s_clause_raw[si])
+                    for cj in range(n_clauses_si):
+                        if cj in exc_clause_idxs:
+                            continue
+                        p_cj = s_clause_pos[si][cj]
+                        if p_cj and all(is_q_spec_strictly_covered(qsp, p_cj, is_bare_road_q=False) for qsp in q_specs):
+                            other_pos_cov = True
+                            break
+                        if _get_clause_geom_cov(si, cj)[qi]:
+                            other_geom_cov = True
+
+                    if other_pos_cov:
+                        direct_net_hit[qi, si] = 1.0
+                        core_or_block_net_hit[qi, si] = 1.0
+                        if bool(sa_bool[qi, si]):
+                            verified_pos_lift_pairs.append((qi, si))
+                        continue
+                    if other_geom_cov:
+                        # Local exclusion stays in `C_k`; whole-school naming stays `(0, 0)` and passes coverage to selector
+                        direct_net_hit[qi, si] = 0.0
+                        core_or_block_net_hit[qi, si] = 0.0
+                        if bool(sa_bool[qi, si]):
+                            verified_clause_cov_pairs.append((qi, si))
+                        continue
+
+                    # Genuine whole-school Case 1 exclusion: `(-1, -1)`
+                    direct_net_hit[qi, si] = -1.0
+                    core_or_block_net_hit[qi, si] = -1.0
+                    if bool(sa_bool[qi, si]):
+                        verified_neg_exc_pairs.append((qi, si))
+                    continue
+
+            # --- Step B: Check Case 2 (Strict positive subset `Q <= Pos(s)` with `has_unknown_narrowing == False`) ---
+            if q_specs and p_all and all(
+                is_q_spec_strictly_covered(qsp, p_all, is_bare_road_q=is_bare_road) for qsp in q_specs
+            ):
+                direct_net_hit[qi, si] = 1.0
+                core_or_block_net_hit[qi, si] = 1.0
+                if bool(sa_bool[qi, si]) and not is_bare_road:
+                    verified_pos_lift_pairs.append((qi, si))
+                continue
+
+            # --- Step C: Check compatible overlap on `q_specs` (Case 3A vs Case 3B vs Case 4) ---
+            overlapping_p: list[ScopedNameSpec] = []
+            if q_specs and p_all:
+                for qsp in q_specs:
+                    for psp in p_all:
+                        if _specs_have_compatible_overlap(qsp, psp):
+                            overlapping_p.append(psp)
+
+            if overlapping_p:
+                # Case 3A: Site gives only general estate name, policy narrows by phase/zone/building,
+                #          `si` is the unique in-district school mentioning that stem, and 0 schools exclude that stem!
+                if is_general_estate_q and bool(sa_bool[qi, si]):
+                    is_case_3a = False
+                    for qsp in q_specs:
+                        for psp in overlapping_p:
+                            if psp.door_specs or psp.has_unknown_narrowing:
+                                continue
+                            if not (psp.phases or psp.zones or psp.buildings):
+                                continue
+                            shared_sts = qsp.stems & psp.stems
+                            for st in shared_sts:
+                                if st.endswith(_BARE_ROAD_SUFFIX_TUP):
+                                    continue
+                                pos_owners = pos_schools_by_stem.get(st, set())
+                                neg_owners = neg_schools_by_stem.get(st, set())
+                                if pos_owners == {si} and not neg_owners:
+                                    is_case_3a = True
+                                    break
+                            if is_case_3a:
+                                break
+                        if is_case_3a:
+                            break
+                    if is_case_3a:
+                        direct_net_hit[qi, si] = 1.0
+                        core_or_block_net_hit[qi, si] = 1.0
+                        continue
+
+                # Otherwise compatible with ambiguity -> Case 3B `(0, +1)`
+                direct_net_hit[qi, si] = 0.0
+                core_or_block_net_hit[qi, si] = 1.0
+                continue
+
+            # --- Step D: Check `<Bare> -> <Bare>社区` (`大水坑` -> `大水坑社区`), multi-suffix ambiguity (`红星国际`), or `blk_stems` ---
+            if q_comm_targets and is_general_estate_q and p_all:
+                comm_ps = [psp for psp in p_all if not psp.door_specs and bool(q_comm_targets & psp.stems)]
+                if comm_ps:
+                    if any(not psp.has_unknown_narrowing and not (psp.phases or psp.zones or psp.buildings) for psp in comm_ps):
+                        direct_net_hit[qi, si] = 1.0
+                        core_or_block_net_hit[qi, si] = 1.0
+                    else:
+                        direct_net_hit[qi, si] = 0.0
+                        core_or_block_net_hit[qi, si] = 1.0
+                    continue
+
+            if q_ambig_targets and p_all:
+                amb_hit = any(
+                    bool(q_ambig_targets & psp.stems)
+                    and not psp.door_specs
+                    and all(
+                        (not qsp.phases or not psp.phases or not qsp.phases.isdisjoint(psp.phases))
+                        and (not qsp.zones or not psp.zones or not qsp.zones.isdisjoint(psp.zones))
+                        and (not qsp.buildings or not psp.buildings or not qsp.buildings.isdisjoint(psp.buildings))
+                        for qsp in q_specs
+                    )
+                    for psp in p_all
+                )
+                if amb_hit:
+                    direct_net_hit[qi, si] = 0.0
+                    core_or_block_net_hit[qi, si] = 1.0
+                    continue
+
+            if blk_stems and p_all:
+                blk_hit = any(bool(blk_stems & psp.stems) and not psp.door_specs for psp in p_all)
+                if blk_hit:
+                    direct_net_hit[qi, si] = 0.0
+                    core_or_block_net_hit[qi, si] = 1.0
+                    continue
+
+            # Case 4: `(0, 0)`
+            direct_net_hit[qi, si] = 0.0
+            core_or_block_net_hit[qi, si] = 0.0
+
+    return {
+        "direct_net_hit": direct_net_hit,
+        "core_or_block_net_hit": core_or_block_net_hit,
+        "verified_pos_lift_pairs": verified_pos_lift_pairs,
+        "verified_neg_exc_pairs": verified_neg_exc_pairs,
+        "verified_clause_cov_pairs": verified_clause_cov_pairs,
+        "brand_prefixes": brand_prefixes,
+    }
+
+
+

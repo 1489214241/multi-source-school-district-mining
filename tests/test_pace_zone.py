@@ -282,7 +282,19 @@ def test_open_rule_not_complete_proved_gets_non_unit_confidence() -> None:
         pk_lg = pickle.load(f)["u_hard_g1"]
     lg_vec = np.full(len(pk_lg["school_ids"]), -4.0, dtype=np.float32)
     it_rk = prepare_pace_clean_item(pk_lg, lg_vec, 195, {"pi_dist_free_multi": 0.12})
-    assert it_rk["known"] is True  # policy-known queries follow rule layer directly with zero peephole
+    by_s_lg = {s: i for i, s in enumerate(pk_lg["school_ids"])}
+    ks_195 = {by_s_lg[s] for s in pk_lg["rule_records"][195]["rule_school_ids"]}
+    assert it_rk["open_rule"] is True  # superset-open rule keeps ks_195 as mandatory subset while nominating supersets
+    assert all(ks_195 <= set(c) for c in it_rk["cand_list"])
+
+    with gzip.open(REPO_ROOT / "data" / "changsha" / "compiled_v13" / "雨花区_pack.pkl.gz", "rb") as f:
+        pk_yh = pickle.load(f)["u_hard_g1"]
+    q_cp = next(
+        int(q) for q in pk_yh["target_candidate_queries"]
+        if pk_yh["rule_records"][int(q)]["rule_known"] and pk_yh["rule_records"][int(q)]["rule_school_ids"]
+    )
+    it_cp = prepare_pace_clean_item(pk_yh, np.zeros(len(pk_yh["school_ids"]), dtype=np.float32), q_cp, {"pi_dist_free_multi": 0.01})
+    assert it_cp["known"] is True and it_cp["open_rule"] is False
     q_unk = next(
         int(q) for q in pk_lg["target_candidate_queries"]
         if not pk_lg["rule_records"][int(q)]["rule_known"]
@@ -608,5 +620,583 @@ def test_continuous_context_gate_analytic_grad_and_af_booster_zero_splits() -> N
                 assert not leaked, f"Anchor split leak in {ubj_p}: {sorted(leaked)}"
                 checked_af += 1
     assert checked_af == 24
+
+
+def test_context_safe_positive_admission_and_raw_policy_enrichment() -> None:
+    from multisource_zoning.pace_zone import (
+        _build_enriched_school_policy_texts,
+        _match_positive_admission_safe,
+        load_public_catalogs,
+    )
+
+    # Boundary endpoints, directional half-plane dividers, and prefixed compounds must score 0.0
+    assert _match_positive_admission_safe("东至锦绣华庭、西至中心路以东片区", ["锦绣华庭"]) == 0.0
+    assert _match_positive_admission_safe("德雅路以北、东风路以东围合区域", ["德雅路"]) == 0.0
+    assert _match_positive_admission_safe("主要楼盘包括：宏发饲料公司宿舍、阳光花园", ["饲料公司宿舍"]) == 0.0
+    # Bare road + narrowed house-number range gets 0.0 exact hit (0.35 removed); explicit estate admission gets 1.0
+    assert _match_positive_admission_safe("德雅路（单号1-99号）常住户籍居民", ["德雅路"]) == 0.0
+    assert _match_positive_admission_safe("主要楼盘包括：锦绣华庭、阳光花园", ["锦绣华庭"]) == 1.0
+
+    # Whitelisted `raw/{d}/policy.json` enriches omitted `named_list_text` / `map_scope_text` & renamed schools
+    cats = load_public_catalogs(REPO_ROOT)
+    for ck, dist in (("changsha", "天心区"), ("changsha", "雨花区"), ("shenzhen", "坪山区")):
+        sids = sorted(sid for sid, sr in cats["schools_csv"].items() if sr["district"] == dist)
+        pos_lex, neg_lex, enr_pol = _build_enriched_school_policy_texts(
+            REPO_ROOT, ck, dist, sids, cats["schools_csv"], cats["policy_csv"]
+        )
+        assert len(pos_lex) == len(sids) == len(neg_lex)
+        base_chars = sum(sum(len(r.get("text", "")) for r in cats["policy_csv"].get(sid, [])) for sid in sids)
+        enr_chars = sum(len(p) + len(n) for p, n in zip(pos_lex, neg_lex))
+        assert enr_chars > base_chars, f"Expected raw/policy.json enrichment in {ck}/{dist}"
+        assert len(enr_pol) >= len(cats["policy_csv"])
+
+
+def test_v7_scoped_name_spec_doors_aliases_and_dual_entry_reconciliation(tmp_path) -> None:
+    import gzip
+    import pickle
+    from multisource_zoning.audit_guard import load_registry
+    from multisource_zoning.decoder_constraints import (
+        reconcile_packs_with_bundles,
+        reconcile_public_named_exclusions,
+        stratify_public_exclusions,
+    )
+    from multisource_zoning.pace_zone import (
+        attach_public_cozone_to_packs,
+        compile_pace_city_bundles,
+        load_pace_city_bundles_cache,
+        load_public_catalogs,
+        save_pace_city_bundles_cache,
+    )
+    from multisource_zoning.policy_clause_parser import (
+        compile_district_scoped_naming_priors,
+        extract_dot_brand_prefixes,
+        parse_policy_clause_specs,
+    )
+    from multisource_zoning.v13_data import load_compiled_city_view
+
+    # 1. Brand prefix discovery (`·` / `•`) & non-blind-split guard
+    brands = extract_dot_brand_prefixes(
+        [
+            "五矿·万境潇湘、长房·东云台、中交·中央公园",
+            "湖南省长沙市开福区德雅路以北，信义假日名城",
+        ],
+        dynamic_stops={"长沙市", "长沙", "开福区", "开福"},
+    )
+    assert "五矿" in brands
+    assert not ({"湖南省", "长沙市", "德雅路", "信义假"} & brands)
+
+    res_wanjing = compile_district_scoped_naming_priors(
+        site_own_names_list=[["五矿万境水岸一期"]],
+        site_fallback_groups=[None],
+        site_block_lists=[[]],
+        school_raw_clause_lists=[["万境水岸、清溪川9号住宅"]],
+        same_admin=np.ones((1, 1), dtype=np.float32),
+        public_brand_corpus=["五矿·万境潇湘"],
+    )
+    assert float(res_wanjing["direct_net_hit"][0, 0]) == 1.0
+    assert float(res_wanjing["core_or_block_net_hit"][0, 0]) == 1.0
+    assert res_wanjing["verified_pos_lift_pairs"] == [(0, 0)]
+
+    # 2. Building prefixes, non-cross-product phase+bldg, aliases, provisional notes, entity tail preservation, B2E2
+    qin_specs = parse_policy_clause_specs("沁园小区A1－A9栋、沁园小区B1－B19栋")
+    res_bldg = compile_district_scoped_naming_priors(
+        site_own_names_list=[["沁园小区B12栋"], ["沁园小区A12栋"], ["阳光小区一期3栋"], ["80后街"], ["天翼花园"], ["鑫天花园"], ["北辰三角洲B2E2"]],
+        site_fallback_groups=[None] * 7,
+        site_block_lists=[[]] * 7,
+        school_raw_clause_lists=[
+            ["沁园小区A1－A9栋、B1－B19栋"],
+            ["阳光小区一期2栋、二期3栋"],
+            ["翡翠星光园（又名80后街）、龙威花园（龙威豪庭）"],
+            ["天翼花园住宅2026年暂在该校过渡"],
+            ["鑫天佳园"],
+            ["包括：北辰三角洲C2、C3、B2E2、E4、E6、E7区"],
+        ],
+        same_admin=np.ones((7, 6), dtype=np.float32),
+    )
+    assert len(qin_specs) == 2
+    assert (res_bldg["direct_net_hit"][0, 0], res_bldg["core_or_block_net_hit"][0, 0]) == (1.0, 1.0)  # B12 in B1-B19
+    assert (res_bldg["direct_net_hit"][1, 0], res_bldg["core_or_block_net_hit"][1, 0]) == (0.0, 0.0)  # A12 not in A1-A9
+    assert (res_bldg["direct_net_hit"][2, 1], res_bldg["core_or_block_net_hit"][2, 1]) == (0.0, 0.0)  # no cross-product
+    assert (res_bldg["direct_net_hit"][3, 2], res_bldg["core_or_block_net_hit"][3, 2]) == (1.0, 1.0)  # 80后街 alias
+    assert (res_bldg["direct_net_hit"][4, 3], res_bldg["core_or_block_net_hit"][4, 3]) == (1.0, 1.0)  # 天翼花园 transition
+    assert (res_bldg["direct_net_hit"][5, 4], res_bldg["core_or_block_net_hit"][5, 4]) == (0.0, 0.0)  # 花园 vs 佳园不串台
+    assert (res_bldg["direct_net_hit"][6, 5], res_bldg["core_or_block_net_hit"][6, 5]) == (1.0, 1.0)  # B2E2 preserved
+
+    # 2b. Square brackets `[含：...]` + trailing `等` + `<Road><Num>号（<EstateAlias>）` + per-item `、` directional guard +
+    #     unambiguous suffix alignment (`万科天誉` <-> `万科天誉花园`, multi-suffix `红星国际` -> Case 3B `(0, +1)`),
+    #     and non-stripping of `省` (`省检察院宿舍` != `检察院宿舍`) or bare district stems (`天心饲料公司宿舍` != `饲料公司宿舍`).
+    res_pub_syntax = compile_district_scoped_naming_priors(
+        site_own_names_list=[
+            ["大芬油画苑"],
+            ["佳兆业新都汇"],
+            ["新都豪庭"],
+            ["御景蓝湾公馆"],
+            ["万科天誉"],
+            ["红星国际"],
+            ["检察院宿舍"],
+            ["饲料公司宿舍"],
+            ["国都花园"],
+        ],
+        site_fallback_groups=[None] * 9,
+        site_block_lists=[[]] * 9,
+        school_raw_clause_lists=[
+            ["龙珠社区、大芬社区[含：大芬艺术大厦、大芬油画苑、龙岗大道1号（佳兆业新都汇家园）、新都豪庭等]"],
+            ["君悦龙庭、东方沁园、御景蓝湾公馆、黄阁社区清林路以北"],
+            ["万科天誉花园"],
+            ["红星国际公馆住宅"],
+            ["红星国际大厦住宅"],
+            ["省检察院宿舍"],
+            ["东二环线以东（不包含东方新城、天心饲料公司宿舍）"],
+            ["阳光花园，[国都花园、宝龙大厦]的非深户生"],
+        ],
+        same_admin=np.ones((9, 8), dtype=np.float32),
+        dynamic_stops={"深圳市", "深圳", "长沙市", "长沙", "龙岗区", "龙岗", "天心区", "天心", "芙蓉区", "芙蓉"},
+    )
+    assert (res_pub_syntax["direct_net_hit"][0, 0], res_pub_syntax["core_or_block_net_hit"][0, 0]) == (1.0, 1.0)  # 大芬油画苑 in [含：...]
+    assert (res_pub_syntax["direct_net_hit"][1, 0], res_pub_syntax["core_or_block_net_hit"][1, 0]) == (1.0, 1.0)  # 佳兆业新都汇 <-> 龙岗大道1号（佳兆业新都汇家园）
+    assert (res_pub_syntax["direct_net_hit"][2, 0], res_pub_syntax["core_or_block_net_hit"][2, 0]) == (1.0, 1.0)  # 新都豪庭等 strips 等
+    assert (res_pub_syntax["direct_net_hit"][3, 1], res_pub_syntax["core_or_block_net_hit"][3, 1]) == (1.0, 1.0)  # 御景蓝湾公馆 not killed by trailing 清林路以北
+    assert (res_pub_syntax["direct_net_hit"][4, 2], res_pub_syntax["core_or_block_net_hit"][4, 2]) == (1.0, 1.0)  # 万科天誉 <-> 万科天誉花园
+    assert (res_pub_syntax["direct_net_hit"][5, 3], res_pub_syntax["core_or_block_net_hit"][5, 3]) == (0.0, 1.0)  # 红星国际 vs 公馆/大厦 -> Case 3B
+    assert (res_pub_syntax["direct_net_hit"][5, 4], res_pub_syntax["core_or_block_net_hit"][5, 4]) == (0.0, 1.0)
+    assert (res_pub_syntax["direct_net_hit"][6, 5], res_pub_syntax["core_or_block_net_hit"][6, 5]) == (0.0, 0.0)  # 省检察院宿舍 != 检察院宿舍
+    assert (res_pub_syntax["direct_net_hit"][7, 6], res_pub_syntax["core_or_block_net_hit"][7, 6]) == (0.0, 0.0)  # 天心饲料公司宿舍 != 饲料公司宿舍
+    assert (res_pub_syntax["direct_net_hit"][8, 7], res_pub_syntax["core_or_block_net_hit"][8, 7]) == (0.0, 1.0)  # [...]的非深户生 -> Case 3B (0, +1)
+
+    # 3. Doors: multi-segment, out-of-range, side-narrowed parity, bare road, cross-road span
+    res_doors = compile_district_scoped_naming_priors(
+        site_own_names_list=[
+            ["建湘路107号"], ["建湘路104号"], ["建湘路103号"],
+            ["幸福桥巷163号"],
+            ["藩城堤巷61号"], ["藩城堤巷60号"],
+            ["华夏路"],
+            ["五一西路928号"],
+        ],
+        site_fallback_groups=[None] * 8,
+        site_block_lists=[[]] * 8,
+        school_raw_clause_lists=[
+            ["建湘路（单号：105—227，双号：102—162）"],
+            ["幸福桥巷1号至128号"],
+            ["藩城堤东侧双号"],
+            ["华夏路2号——306号（双号）"],
+            ["五一西路928号——碧湾街6号"],
+        ],
+        same_admin=np.ones((8, 5), dtype=np.float32),
+    )
+    assert (res_doors["direct_net_hit"][0, 0], res_doors["core_or_block_net_hit"][0, 0]) == (1.0, 1.0)
+    assert (res_doors["direct_net_hit"][1, 0], res_doors["core_or_block_net_hit"][1, 0]) == (1.0, 1.0)
+    assert (res_doors["direct_net_hit"][2, 0], res_doors["core_or_block_net_hit"][2, 0]) == (0.0, 0.0)
+    assert (res_doors["direct_net_hit"][3, 1], res_doors["core_or_block_net_hit"][3, 1]) == (0.0, 0.0)
+    assert (res_doors["direct_net_hit"][4, 2], res_doors["core_or_block_net_hit"][4, 2]) == (0.0, 0.0)  # 藩城堤单号 -> (0, 0)
+    assert (res_doors["direct_net_hit"][5, 2], res_doors["core_or_block_net_hit"][5, 2]) == (0.0, 1.0)  # 藩城堤双号 -> Case 3B (0, +1)
+    assert (5, 2) not in res_doors["verified_pos_lift_pairs"]
+    assert (res_doors["direct_net_hit"][6, 3], res_doors["core_or_block_net_hit"][6, 3]) == (0.0, 1.0)  # 裸路名 华夏路 -> (0, +1)
+    assert (res_doors["direct_net_hit"][7, 4], res_doors["core_or_block_net_hit"][7, 4]) == (0.0, 1.0)  # 跨路连接 -> (0, +1)
+
+    # 4. Dual-caliber Vanke 5th Garden + Houde anti-reverse-inference + Pingshan directional exclusion guard
+    map_scope = "万科第五园小区（万科第五园一期、二期、三期、五期、六期、七期（璞悦山）、八期、九期（嘉悦山）、太阳雨家园）；\r\n万科第五园四期不属于招生范围。"
+    ind_scope = "五园社区(除万科第五园四期外)"
+    wuhe_scope = "含万科第五园四期"
+    res_vk_full = compile_district_scoped_naming_priors(
+        site_own_names_list=[["万科第五园二期"], ["万科第五园五期"], ["万科第五园六期"], ["万科第五园四期"]],
+        site_fallback_groups=[None] * 4,
+        site_block_lists=[["坂田"]] * 4,
+        school_raw_clause_lists=[[map_scope, ind_scope], [wuhe_scope]],
+        same_admin=np.ones((4, 2), dtype=np.float32),
+    )
+    for qi_v in (0, 1, 2):
+        assert (res_vk_full["direct_net_hit"][qi_v, 0], res_vk_full["core_or_block_net_hit"][qi_v, 0]) == (1.0, 1.0)
+        assert (qi_v, 0) in res_vk_full["verified_pos_lift_pairs"]
+        assert (res_vk_full["direct_net_hit"][qi_v, 1], res_vk_full["core_or_block_net_hit"][qi_v, 1]) == (0.0, 0.0)
+    assert (res_vk_full["direct_net_hit"][3, 0], res_vk_full["core_or_block_net_hit"][3, 0]) == (-1.0, -1.0)
+
+    res_vk_ind = compile_district_scoped_naming_priors(
+        site_own_names_list=[["万科第五园二期"], ["万科第五园五期"], ["万科第五园六期"], ["万科第五园二期"]],
+        site_fallback_groups=[None] * 4,
+        site_block_lists=[["坂田"], ["坂田"], ["坂田"], ["五园社区"]],
+        school_raw_clause_lists=[[ind_scope]],
+        same_admin=np.ones((4, 1), dtype=np.float32),
+    )
+    for qi_v in (0, 1, 2):
+        assert (res_vk_ind["direct_net_hit"][qi_v, 0], res_vk_ind["core_or_block_net_hit"][qi_v, 0]) == (0.0, 0.0)
+    assert (res_vk_ind["direct_net_hit"][3, 0], res_vk_ind["core_or_block_net_hit"][3, 0]) == (0.0, 1.0)
+
+    res_hd_ps = compile_district_scoped_naming_priors(
+        site_own_names_list=[["颐安都会中央一期"], ["颐安都会中央二期"], ["颐安都会中央四期"], ["沙湖新村"]],
+        site_fallback_groups=[None] * 4,
+        site_block_lists=[["龙城"], ["龙城"], ["龙城"], ["沙湖"]],
+        school_raw_clause_lists=[
+            ["荷坳社区（不含颐安都会中央三期）"],
+            ["汤坑社区，沙湖社区（不含沙湖社区坪盐通道以东、业通路（规划路）以北片区）"],
+        ],
+        same_admin=np.ones((4, 2), dtype=np.float32),
+    )
+    for qi_h in (0, 1, 2):
+        assert res_hd_ps["direct_net_hit"][qi_h, 0] <= 0.0 and res_hd_ps["core_or_block_net_hit"][qi_h, 0] <= 0.0
+    assert res_hd_ps["verified_neg_exc_pairs"] == []  # Pingshan directional exclusion never triggers whole-school exc
+
+    # 5. Dual-entry empty-list `verified_pos_lift_pairs=[]` + Case 3A (`col 21 = +1`) lifts 0 schools;
+    #    3-school cross-clause bounded geometry (`verified_clause_cov_pairs`) restores candidate;
+    #    only-1-remaining guard prevents over-exclusion; `.npz` save/reload roundtrip preserves exact `exc_sets`.
+    pts_toy = shapely.points(np.array([[50.0, 50.0], [50.0, 50.0]], dtype=np.float64))
+    geoms_toy = {
+        "甲路": shapely.LineString([(0.0, -200.0), (0.0, 200.0)]),
+        "乙路": shapely.LineString([(100.0, -200.0), (100.0, 200.0)]),
+        "丙路": shapely.LineString([(-200.0, 0.0), (200.0, 0.0)]),
+        "丁路": shapely.LineString([(-200.0, 100.0), (200.0, 100.0)]),
+    }
+    res_cross = compile_district_scoped_naming_priors(
+        site_own_names_list=[["测试花园"], ["独享花园"]],
+        site_fallback_groups=[None, None],
+        site_block_lists=[[], []],
+        school_raw_clause_lists=[
+            ["无名片区"],
+            ["无名片区"],
+            [
+                "甲路以东，乙路以西，丙路以北，丁路以南合围区域；某片区（不含测试花园）",
+                "独享花园（一、二期）",
+            ],
+        ],
+        same_admin=np.ones((2, 3), dtype=np.float32),
+        pts_geom=pts_toy,
+        named_geoms=geoms_toy,
+        s_admin_in_dist=np.array([True, True, True]),
+    )
+    # q=0 (`测试花园`): Clause 2 has `不含测试花园`, Clause 1 is 4-wall bounded `+1` -> `(0, 0)` + `verified_clause_cov_pairs`
+    assert (res_cross["direct_net_hit"][0, 2], res_cross["core_or_block_net_hit"][0, 2]) == (0.0, 0.0)
+    assert (0, 2) in res_cross["verified_clause_cov_pairs"]
+    assert (0, 2) not in res_cross["verified_neg_exc_pairs"]
+    # q=1 (`独享花园`): Case 3A (`col 21 = +1, col 22 = +1`), NOT in `verified_pos_lift_pairs`
+    assert (res_cross["direct_net_hit"][1, 2], res_cross["core_or_block_net_hit"][1, 2]) == (1.0, 1.0)
+    assert res_cross["verified_pos_lift_pairs"] == []
+
+    toy_pack = {
+        "district": "测试区",
+        "school_ids": ["测试区:s:0", "测试区:s:1", "测试区:s:2"],
+        "exc_sets": [frozenset({2}), frozenset({2})],
+        "inc_sets": [frozenset(), frozenset()],
+        "rule_records": [
+            {"rule_known": False, "rule_school_ids": [], "complete_proved": False},
+            {"rule_known": False, "rule_school_ids": [], "complete_proved": False},
+        ],
+        "site_edges_list": [[], []],
+        "dist_qs": np.full((2, 3), 300.0, dtype=np.float64),
+        "valid_camp": np.array([True, True, True]),
+        "ok_votes": np.zeros((2, 3), dtype=np.float64),
+        "pol_mat": np.zeros((2, 3, 6), dtype=np.float32),
+    }
+    gp_toy = np.zeros((2, 3, 24), dtype=np.float32)
+    gp_toy[:, :, 9] = 1.0
+    gp_toy[0, 2, 13] = 1.0
+    gp_toy[:, :, 21] = res_cross["direct_net_hit"]
+    gp_toy[:, :, 22] = res_cross["core_or_block_net_hit"]
+
+    # Both entrypoints lift 0 schools when `verified_pos_lift_pairs=[]` (even though `gp_toy[1, 2, 21] == +1.0`!)
+    rec_only = reconcile_public_named_exclusions(
+        toy_pack, gp_toy[:, :, 21], same_admin_mat=gp_toy[:, :, 9], verified_pos_lift_pairs=[]
+    )
+    assert rec_only["reconciled_named_exclusions_count"] == 0
+    assert 2 in rec_only["exc_sets"][1]
+
+    strat = stratify_public_exclusions(
+        toy_pack,
+        gp_toy,
+        verified_pos_lift_pairs=[],
+        verified_neg_exc_pairs=res_cross["verified_neg_exc_pairs"],
+        verified_clause_cov_pairs=res_cross["verified_clause_cov_pairs"],
+    )
+    assert strat["reconciled_named_exclusions_count"] == 0
+    assert 2 not in strat["exc_sets"][0]  # q=0 softened via `verified_clause_cov_pairs`!
+
+    # Guard: never add whole-school exclusion when excluding would leave only 1 candidate school
+    one_left_pack = {
+        "district": "测试区",
+        "school_ids": ["测试区:s:0", "测试区:s:1", "测试区:s:2"],
+        "exc_sets": [frozenset({0})],  # only s1 and s2 remain; excluding s2 would leave only 1!
+        "inc_sets": [frozenset()],
+        "rule_records": [{"rule_known": False, "rule_school_ids": [], "complete_proved": False}],
+        "site_edges_list": [[]],
+    }
+    rec_guard = reconcile_public_named_exclusions(
+        one_left_pack,
+        np.array([[0.0, 0.0, -1.0]], dtype=np.float32),
+        same_admin_mat=np.ones((1, 3), dtype=np.float32),
+        verified_pos_lift_pairs=[],
+        verified_neg_exc_pairs=[(0, 2)],
+    )
+    assert 2 not in rec_guard["exc_sets"][0]
+
+    # `.npz` bundle cache save/reload roundtrip preserves exact `exc_sets` & `elig_s`
+    fake_bundles = {
+        "测试区": {
+            "district": "测试区",
+            "geo_prior24": gp_toy,
+            "geotopo14_clean": np.zeros((2, 3, 14), dtype=np.float32),
+            "elig_s": np.array([[True, True, False], [True, True, False]], dtype=bool),
+            "m_reach": np.zeros(2, dtype=np.float32),
+            "n_anc_eff": np.ones(3, dtype=np.float32),
+            "cozone_pairs": [],
+            "verified_pos_lift_pairs": [],
+            "verified_neg_exc_pairs": [],
+            "verified_clause_cov_pairs": [(0, 2)],
+            "ref_col_meta": {"censor_std_cols": [], "censor_std_baselines": [], "shrink_std_cols": [], "shrink_std_baselines": [], "af_zero_cols": [], "af_zero_baselines": [], "af_part_cols": [], "rel_ok_cols": [], "rel_censor_pairs": []},
+            "vocab_size": 0,
+            "n_polygons": 0,
+        }
+    }
+    shas = save_pace_city_bundles_cache(fake_bundles, tmp_path)
+    reloaded_bundles = load_pace_city_bundles_cache(["测试区"], tmp_path, expected_shas=shas)
+    assert reloaded_bundles["测试区"]["verified_pos_lift_pairs"] == []
+    assert reloaded_bundles["测试区"]["verified_clause_cov_pairs"] == [(0, 2)]
+    pk_a = {"测试区": dict(toy_pack)}
+    pk_b = {"测试区": dict(toy_pack)}
+    attach_public_cozone_to_packs(pk_a, fake_bundles)
+    attach_public_cozone_to_packs(pk_b, reloaded_bundles)
+    assert pk_a["测试区"]["exc_sets"] == pk_b["测试区"]["exc_sets"]
+    assert bool(reloaded_bundles["测试区"]["elig_s"][0, 2]) is True
+
+    # 6. Full 8-district live public-data contract verification:
+    #    - All 8 districts' two naming columns strictly in `{-1.0, 0.0, 1.0}`
+    #    - Kaifu: `万科城二期B区`, `育德小学` clause 3 (`德邦新村`/`邮电宿舍` vs `车站北路316号`/`制药厂宿舍`), `汽电宿舍`, `居民点宿舍`, `人造板厂宿舍`
+    #    - Tianxin / Furong: `湘江雅颂居`, `中交中央公园`, `鑫科明珠`
+    #    - Longgang: `万科第五园二/五/六期` (only `五期` originally in `exc_sets`, lifted; `二/六期` already eligible)
+    reg = load_registry()
+    cats = load_public_catalogs(REPO_ROOT)
+    compiled_bundles_all: dict[str, dict] = {}
+    packs_orig_all: dict[str, dict] = {}
+    packs_rec_all: dict[str, dict] = {}
+
+    from multisource_zoning.pace_zone import _build_enriched_school_policy_texts
+    from multisource_zoning.policy_clause_parser import canonicalize_zh_numerals
+    from multisource_zoning.policy_road_resolver import load_raw_osm_aliases
+    from multisource_zoning.spatial_barrier import VALID_DIVIDER_SUFFIX, recover_exact_campus_xy_from_pack
+
+    for vcfg in reg["views"]:
+        ck = str(vcfg["city_key"])
+        czh = str(vcfg["city_name_zh"])
+        dists = [str(d) for d in vcfg["districts"]]
+        raw_city = REPO_ROOT / "data" / ck / "raw"
+        with open(raw_city / "map" / "osm_lines.pkl", "rb") as f_osm:
+            ways_city = pickle.load(f_osm)
+        alias_map = load_raw_osm_aliases(raw_city / "map" / "roads_osm.json")
+        city_wtree = shapely.STRtree([shapely.LineString(w["xy"]) for w in ways_city])
+
+        brand_corpus: list[str] = []
+        for (dk, _), srow in cats["sites_csv"].items():
+            if dk in dists and srow.get("name"):
+                brand_corpus.append(str(srow["name"]))
+        for sid_c, srow in cats["schools_csv"].items():
+            if srow.get("district") in dists:
+                for pr in cats["policy_csv"].get(sid_c, ()):
+                    if pr.get("text"):
+                        brand_corpus.append(str(pr["text"]))
+        for d_nm in dists:
+            for fn, ks in (("sites.json", ("name", "building_name")), ("buildings.json", ("building_name", "building_name_original"))):
+                for rec in read_json(raw_city / d_nm / fn):
+                    for k in ks:
+                        if rec.get(k):
+                            brand_corpus.append(str(rec[k]))
+            pdoc = read_json(raw_city / d_nm / "policy.json")
+            prows = pdoc.get("schools", []) if isinstance(pdoc, dict) else pdoc
+            for rec in prows:
+                for k in ("policy_text", "scope_transcribed", "named_list_text", "map_scope_text"):
+                    if rec.get(k):
+                        brand_corpus.append(str(rec[k]))
+                for it in rec.get("independent_texts") or ():
+                    if isinstance(it, dict) and it.get("scope_text"):
+                        brand_corpus.append(str(it["scope_text"]))
+
+        comp_v = load_compiled_city_view(vcfg, reg)
+        for d_nm in dists:
+            pk_d = comp_v["u_hard_g1"][d_nm]
+            packs_orig_all[d_nm] = dict(pk_d, exc_sets=list(pk_d["exc_sets"]))
+            packs_rec_all[d_nm] = dict(pk_d, exc_sets=list(pk_d["exc_sets"]))
+
+            xy = np.asarray(pk_d["coords"], dtype=np.float64)
+            nq, ns = len(xy), len(pk_d["school_ids"])
+            school_ids = [str(s) for s in pk_d["school_ids"]]
+            site_ids = [str(s) for s in pk_d["site_ids"]]
+            camp_xy = recover_exact_campus_xy_from_pack(pk_d)
+            valid_c = np.asarray(pk_d["valid_camp"], dtype=bool)
+            q_admin = np.array([str(cats["sites_csv"][(d_nm, sid)]["administrative_district"]) if (d_nm, sid) in cats["sites_csv"] else d_nm for sid in site_ids], dtype=object)
+            s_admin = np.array([str(cats["schools_csv"][sid]["district"]) if sid in cats["schools_csv"] else d_nm for sid in school_ids], dtype=object)
+            same_admin = (q_admin[:, None] == s_admin[None, :]).astype(np.float32)
+
+            b_min, b_max = xy.min(axis=0) - 3500.0, xy.max(axis=0) + 3500.0
+            w_idxs = np.unique(city_wtree.query(shapely.box(b_min[0], b_min[1], b_max[0], b_max[1]), predicate="intersects"))
+            ways_d = [ways_city[int(i)] for i in w_idxs]
+            by_rn: dict[str, list] = {}
+            for w in ways_d:
+                if not bool(w.get("tunnel", False)):
+                    nm_w = str(w.get("name") or "").strip()
+                    if len(nm_w) >= 2 and nm_w.endswith(VALID_DIVIDER_SUFFIX) and nm_w not in {"街道", "道路", "路线"}:
+                        by_rn.setdefault(nm_w, []).append(shapely.LineString(w["xy"]))
+            named_geoms_d = {k: (shapely.unary_union(v) if len(v) > 1 else v[0]) for k, v in by_rn.items()}
+
+            s_raw_clauses: list[list[str]] = []
+            _build_enriched_school_policy_texts(
+                REPO_ROOT, ck, d_nm, school_ids, cats["schools_csv"], cats["policy_csv"], out_raw_clauses=s_raw_clauses
+            )
+
+            raw_sites = {str(r["site_id"]): r for r in read_json(raw_city / d_nm / "sites.json")}
+            raw_blds = read_json(raw_city / d_nm / "buildings.json")
+            bld_by_id = {str(b["building_id"]): b for b in raw_blds if b.get("building_id")}
+            bld_by_cgrp: dict[str, list] = {}
+            bld_by_name: dict[str, list] = {}
+            for b in raw_blds:
+                if b.get("coordinate_group_id"):
+                    bld_by_cgrp.setdefault(str(b["coordinate_group_id"]), []).append(b)
+                if b.get("building_name"):
+                    bld_by_name.setdefault(str(b["building_name"]), []).append(b)
+
+            own_lists, fb_grps, blk_lists = [], [], []
+            for sid in site_ids:
+                sr = raw_sites.get(sid, {})
+                own_l, blk_l = [], []
+                fb_g = None
+                if (d_nm, sid) in cats["sites_csv"] and cats["sites_csv"][(d_nm, sid)].get("name"):
+                    own_l.append(canonicalize_zh_numerals(str(cats["sites_csv"][(d_nm, sid)]["name"])))
+                for k in ("name", "building_name"):
+                    if sr.get(k):
+                        own_l.append(canonicalize_zh_numerals(str(sr[k])))
+                for k in ("building_names", "coordinate_group_building_names"):
+                    for x in sr.get(k) or ():
+                        own_l.append(canonicalize_zh_numerals(str(x)))
+                gid_s = str(sr.get("group_id") or "")
+                if ":project:" in gid_s:
+                    fb_g = canonicalize_zh_numerals(gid_s.split(":project:", 1)[1])
+                b_recs = []
+                if sr.get("building_id") and str(sr["building_id"]) in bld_by_id:
+                    b_recs.append(bld_by_id[str(sr["building_id"])])
+                for bid in (sr.get("building_ids") or sr.get("coordinate_group_building_ids") or ()):
+                    if str(bid) in bld_by_id:
+                        b_recs.append(bld_by_id[str(bid)])
+                if sr.get("coordinate_group_id") and str(sr["coordinate_group_id"]) in bld_by_cgrp:
+                    b_recs.extend(bld_by_cgrp[str(sr["coordinate_group_id"])])
+                if not b_recs and sr.get("name") and str(sr["name"]) in bld_by_name:
+                    b_recs.extend(bld_by_name[str(sr["name"])])
+                for br in b_recs:
+                    for bk in ("building_name", "building_name_original"):
+                        if br.get(bk):
+                            own_l.append(canonicalize_zh_numerals(str(br[bk])))
+                    for al in br.get("building_name_aliases") or ():
+                        own_l.append(canonicalize_zh_numerals(str(al)))
+                    for al_o in br.get("aliases") or ():
+                        if isinstance(al_o, dict) and al_o.get("name"):
+                            own_l.append(canonicalize_zh_numerals(str(al_o["name"])))
+                        elif isinstance(al_o, str):
+                            own_l.append(canonicalize_zh_numerals(al_o))
+                    for ak in ("source_block", "source_business_area"):
+                        if br.get(ak):
+                            blk_l.append(canonicalize_zh_numerals(str(br[ak])))
+                own_lists.append(own_l)
+                fb_grps.append(fb_g)
+                blk_lists.append(blk_l)
+
+            d_stops = {czh, f"{czh.rstrip('市')}市", czh.rstrip("市"), d_nm, d_nm.rstrip("区县市"), *dists, *(x.rstrip("区县市") for x in dists)} - {""}
+            sc_d = compile_district_scoped_naming_priors(
+                own_lists, fb_grps, blk_lists, s_raw_clauses, same_admin,
+                public_brand_corpus=brand_corpus,
+                dynamic_stops=d_stops,
+                pts_geom=shapely.points(xy),
+                named_geoms=named_geoms_d,
+                ways=ways_d,
+                camp_xy=camp_xy,
+                valid_c=valid_c,
+                s_admin_in_dist=(s_admin == d_nm),
+                alias_to_main=alias_map,
+                cutoff_m=float(VOID_REF_CUTOFF_EUC_M),
+            )
+            gp_d = np.zeros((nq, ns, 24), dtype=np.float32)
+            gp_d[:, :, 9] = same_admin
+            gp_d[:, :, 21] = sc_d["direct_net_hit"]
+            gp_d[:, :, 22] = sc_d["core_or_block_net_hit"]
+            compiled_bundles_all[d_nm] = {
+                "geo_prior24": gp_d,
+                "cozone_pairs": [],
+                "verified_pos_lift_pairs": sc_d["verified_pos_lift_pairs"],
+                "verified_neg_exc_pairs": sc_d["verified_neg_exc_pairs"],
+                "verified_clause_cov_pairs": sc_d["verified_clause_cov_pairs"],
+            }
+        reconcile_packs_with_bundles(packs_rec_all, compiled_bundles_all)
+
+    assert len(compiled_bundles_all) == 8
+    for d_nm, bnd_d in compiled_bundles_all.items():
+        cols_21_22 = bnd_d["geo_prior24"][:, :, 21:23]
+        uniq_v = set(np.unique(cols_21_22).tolist())
+        assert uniq_v <= {-1.0, 0.0, 1.0}, f"Non-ternary values in {d_nm}: {uniq_v}"
+
+    def _idx_pair(d_nm: str, site_name: str, school_name_sub: str) -> tuple[int, int]:
+        pk_d = packs_orig_all[d_nm]
+        q_map = {cats["sites_csv"][(d_nm, str(qid))]["name"]: i for i, qid in enumerate(pk_d["site_ids"]) if (d_nm, str(qid)) in cats["sites_csv"]}
+        s_map = [
+            i for i, sid in enumerate(pk_d["school_ids"])
+            if cats["schools_csv"].get(str(sid), {}).get("district") == d_nm
+            and school_name_sub in cats["schools_csv"].get(str(sid), {}).get("name", "")
+        ]
+        assert site_name in q_map and len(s_map) == 1, f"Lookup failed: {d_nm} {site_name} {school_name_sub} -> {s_map}"
+        return q_map[site_name], s_map[0]
+
+    # Kaifu checks
+    gp_kf = compiled_bundles_all["开福区"]["geo_prior24"]
+    pos_kf = set(compiled_bundles_all["开福区"]["verified_pos_lift_pairs"])
+    q_vk2b, s_sanxiao = _idx_pair("开福区", "万科城二期B区", "清水塘第三小学")
+    _, s_shijiapo = _idx_pair("开福区", "万科城二期B区", "史家坡")
+    assert (float(gp_kf[q_vk2b, s_sanxiao, 21]), float(gp_kf[q_vk2b, s_sanxiao, 22])) == (1.0, 1.0)
+    assert (q_vk2b, s_sanxiao) in pos_kf
+    assert (float(gp_kf[q_vk2b, s_shijiapo, 21]), float(gp_kf[q_vk2b, s_shijiapo, 22])) == (-1.0, -1.0)
+    assert s_shijiapo in packs_rec_all["开福区"]["exc_sets"][q_vk2b]
+
+    # Yude Primary Clause 3: covers `德邦新村` & `邮电宿舍`, NEVER covers `车站北路316号` or `制药厂宿舍`
+    q_db, s_yude = _idx_pair("开福区", "德邦新村", "育德小学")
+    q_yd, _ = _idx_pair("开福区", "邮电宿舍", "育德小学")
+    q_316, _ = _idx_pair("开福区", "车站北路316号", "育德小学")
+    q_zy, _ = _idx_pair("开福区", "制药厂宿舍", "育德小学")
+    assert (float(gp_kf[q_db, s_yude, 21]), float(gp_kf[q_db, s_yude, 22])) == (1.0, 1.0)
+    assert (float(gp_kf[q_yd, s_yude, 21]), float(gp_kf[q_yd, s_yude, 22])) == (1.0, 1.0)
+    assert (float(gp_kf[q_316, s_yude, 21]), float(gp_kf[q_316, s_yude, 22])) == (0.0, 0.0)
+    assert (q_316, s_yude) not in set(compiled_bundles_all["开福区"]["verified_clause_cov_pairs"])
+    assert (float(gp_kf[q_zy, s_yude, 21]), float(gp_kf[q_zy, s_yude, 22])) == (-1.0, -1.0)
+
+    # Guard cases: Case 3A (`(+1, +1)` without lift), `汽电宿舍` (`(0, +1)`), `居民点宿舍` (`(0, 0)`)
+    q_rzb, s_bcsy = _idx_pair("开福区", "人造板厂宿舍", "清水塘北辰实验小学")
+    assert (float(gp_kf[q_rzb, s_bcsy, 21]), float(gp_kf[q_rzb, s_bcsy, 22])) == (1.0, 1.0)
+    assert (q_rzb, s_bcsy) not in pos_kf
+
+    q_qd, s_df1 = _idx_pair("开福区", "汽电宿舍", "东风小学")
+    _, s_gq2 = _idx_pair("开福区", "汽电宿舍", "国庆二小")
+    assert (float(gp_kf[q_qd, s_df1, 21]), float(gp_kf[q_qd, s_df1, 22])) == (0.0, 1.0)
+    assert (float(gp_kf[q_qd, s_gq2, 21]), float(gp_kf[q_qd, s_gq2, 22])) == (0.0, 1.0)
+
+    q_jmd, _ = _idx_pair("开福区", "居民点宿舍", "东风小学")
+    assert (float(gp_kf[q_jmd, s_df1, 21]), float(gp_kf[q_jmd, s_df1, 22])) == (0.0, 0.0)
+
+    gp_tx = compiled_bundles_all["天心区"]["geo_prior24"]
+    q_xj, s_txsy = _idx_pair("天心区", "湘江雅颂居", "天心区实验小学")
+    assert (float(gp_tx[q_xj, s_txsy, 21]), float(gp_tx[q_xj, s_txsy, 22])) == (1.0, 1.0)
+    assert (q_xj, s_txsy) not in set(compiled_bundles_all["天心区"]["verified_pos_lift_pairs"])
+
+    gp_fr = compiled_bundles_all["芙蓉区"]["geo_prior24"]
+    q_zj, s_lp = _idx_pair("芙蓉区", "中交中央公园", "隆平学校")
+    q_xk, s_ycsx = _idx_pair("芙蓉区", "鑫科明珠", "育才双新小学")
+    assert (float(gp_fr[q_zj, s_lp, 21]), float(gp_fr[q_zj, s_lp, 22])) == (1.0, 1.0)
+    assert (q_zj, s_lp) not in set(compiled_bundles_all["芙蓉区"]["verified_pos_lift_pairs"])
+    assert (float(gp_fr[q_xk, s_ycsx, 21]), float(gp_fr[q_xk, s_ycsx, 22])) == (1.0, 1.0)
+    assert (q_xk, s_ycsx) not in set(compiled_bundles_all["芙蓉区"]["verified_pos_lift_pairs"])
+
+    # Longgang Vanke 5th Garden real pack verification
+    gp_lg = compiled_bundles_all["龙岗区"]["geo_prior24"]
+    pos_lg = set(compiled_bundles_all["龙岗区"]["verified_pos_lift_pairs"])
+    _, s_wuyuan = _idx_pair("龙岗区", "万科第五园五期", "五园小学")
+    _, s_wuhe = _idx_pair("龙岗区", "万科第五园五期", "五和学校")
+    for ph_nm, was_in_orig_exc in (("万科第五园二期", False), ("万科第五园五期", True), ("万科第五园六期", False)):
+        q_p, _ = _idx_pair("龙岗区", ph_nm, "五园小学")
+        assert (s_wuyuan in packs_orig_all["龙岗区"]["exc_sets"][q_p]) is was_in_orig_exc
+        assert (float(gp_lg[q_p, s_wuyuan, 21]), float(gp_lg[q_p, s_wuyuan, 22])) == (1.0, 1.0)
+        assert (float(gp_lg[q_p, s_wuhe, 21]), float(gp_lg[q_p, s_wuhe, 22])) == (0.0, 0.0)
+        assert (q_p, s_wuyuan) in pos_lg
+        assert s_wuyuan not in packs_rec_all["龙岗区"]["exc_sets"][q_p]
+
+
 
 

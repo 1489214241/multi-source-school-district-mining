@@ -57,6 +57,7 @@ from .decoder_constraints import (
     SPARSE_VOID_CUTOFF_M,
     reconcile_packs_with_bundles,
     reconcile_public_named_exclusions,
+    stratify_public_exclusions,
 )
 from .geo_network_zoning import (
     build_district_geotopo_bundle,
@@ -64,6 +65,7 @@ from .geo_network_zoning import (
 )
 from .policy_clause_parser import (
     canonicalize_zh_numerals,
+    compile_district_scoped_naming_priors,
     extract_policy_dividers_clean,
     extract_public_cozoning_pairs,
     extract_school_roads_dirs_and_polygons,
@@ -264,6 +266,180 @@ def _match_negative_exclusion_safe(neg_raw: str, neg_cands: list[str]) -> bool:
             if _NEG_SAFE_TAIL_RE.search(tail):
                 return True
     return False
+
+
+_POS_BOUNDARY_LEFT_RE = re.compile(
+    r"(?:[东西南北]{1,2}[至起抵临达止]|[至抵临达止]|沿|起于|止于|起自)$"
+)
+_POS_VALID_LEFT_DELIM_RE = re.compile(
+    r"(?:^|[；;，,、。：:\s（(\[【“\"'/—\-0-9.]|包括|包含|含|即|及|与|和|以及|招收|覆盖|辖|内|的|"
+    r"街道办事处|街道|社区|片区|镇|乡|行政村|自然村|村)$"
+)
+_POS_BOUNDARY_RIGHT_RE = re.compile(
+    r"^(?:[（(][^）)]*[）)])?\s*(?:[-—~～至][^，,；;。]{0,18}?)?"
+    r"(?:以[东西南北内]|之[东西南北]|[东西南北][侧面边岸]|为界|一线|"
+    r"(?:所)?(?:围成|围合|合围)|通道以[东西南北]|交汇处|交叉口|路口)"
+)
+_POS_NARROW_DOOR_RIGHT_RE = re.compile(
+    r"^[（(：:\s]*(?:单号|双号|\d+[—\-~至]\d+|\d+号)"
+)
+
+
+def _match_positive_admission_safe(pos_raw: str, cand_names: set[str] | list[str]) -> float:
+    """Match positive policy admission mentions while rejecting boundary endpoints, road dividers,
+    institutional prefix collisions, and narrowed bare road + house-number ranges (`0.0` exact hit)."""
+    if not pos_raw or not cand_names:
+        return 0.0
+    pos_norm = re.sub(r"[·•\s]+", "", canonicalize_zh_numerals(pos_raw))
+    if not pos_norm:
+        return 0.0
+    for cand in cand_names:
+        if not cand or len(cand) < 2:
+            continue
+        start_pos = 0
+        while True:
+            idx = pos_norm.find(cand, start_pos)
+            if idx < 0:
+                break
+            start_pos = idx + 1
+            left_ctx = pos_norm[max(0, idx - 6) : idx]
+            right_ctx = pos_norm[idx + len(cand) : idx + len(cand) + 24]
+            if _POS_BOUNDARY_LEFT_RE.search(left_ctx):
+                continue
+            if _POS_BOUNDARY_RIGHT_RE.search(right_ctx):
+                continue
+            if idx > 0 and not _POS_VALID_LEFT_DELIM_RE.search(left_ctx):
+                continue
+            if cand.endswith(("路", "街", "道", "巷", "弄")) and _POS_NARROW_DOOR_RIGHT_RE.search(right_ctx):
+                continue
+            return 1.0
+    return 0.0
+
+
+def _norm_public_school_name(s: str) -> str:
+    s_norm = canonicalize_zh_numerals(str(s or "")).strip()
+    s_norm = re.sub(r"[（(][^）)]*(?:原|现|过渡|公办|民办|小学部|校区)[^）)]*[）)]", "", s_norm)
+    return re.sub(r"[\s·•（）()]", "", s_norm)
+
+
+def _text_alnum_sig(s: str) -> str:
+    return re.sub(r"[^\w\u4e00-\u9fff]", "", canonicalize_zh_numerals(str(s or "")))
+
+
+def _build_enriched_school_policy_texts(
+    repo_root: Path,
+    city_key: str,
+    district: str,
+    school_ids: list[str],
+    schools_csv: dict[str, dict[str, str]],
+    policy_csv: dict[str, list[dict[str, str]]],
+    *,
+    include_map_scope_text: bool = True,
+    out_raw_clauses: list[list[str]] | None = None,
+) -> tuple[list[str], list[str], dict[str, list[dict[str, str]]]]:
+    """Combine `policy.csv` with whitelisted `data/{city}/raw/{district}/policy.json` fields
+    (`policy_text`, `scope_transcribed`, `map_scope_text`, `named_list_text`, `independent_texts`)
+    and align renamed schools uniquely via normalized name, column index, or verbatim clause match."""
+    p_path = repo_root / "data" / city_key / "raw" / district / "policy.json"
+    raw_by_sid: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    if p_path.is_file():
+        doc = read_json(p_path)
+        rows = doc.get("schools", []) if isinstance(doc, dict) else doc
+        dist_schools = {sid: sr for sid, sr in schools_csv.items() if sr["district"] == district}
+        by_col = {
+            int(sr["column_index"]): sid
+            for sid, sr in dist_schools.items()
+            if str(sr.get("column_index", "")).lstrip("-").isdigit()
+        }
+        by_nm: dict[str, list[str]] = collections.defaultdict(list)
+        for sid, sr in dist_schools.items():
+            by_nm[_norm_public_school_name(sr["name"])].append(sid)
+
+        for row in rows:
+            sid = str(row.get("school_id", ""))
+            if sid not in dist_schools:
+                raw_nm = str(row.get("school_name_normalized") or row.get("school_name") or "")
+                cands_nm = by_nm.get(_norm_public_school_name(raw_nm), [])
+                if len(cands_nm) == 1:
+                    sid = cands_nm[0]
+                elif int(row.get("column_index", -1)) in by_col:
+                    sid = by_col[int(row.get("column_index", -1))]
+                else:
+                    raw_blob = _text_alnum_sig(
+                        "\n".join(
+                            str(row.get(k, ""))
+                            for k in (
+                                "policy_text",
+                                "scope_transcribed",
+                                "named_list_text",
+                                "named_list_text_verbatim",
+                                "ocr_scope_cell",
+                                *(["map_scope_text"] if include_map_scope_text else []),
+                            )
+                        )
+                    )
+                    cands = []
+                    for c_sid in dist_schools:
+                        clauses = [_text_alnum_sig(p["text"]) for p in policy_csv.get(c_sid, []) if p.get("text")]
+                        if clauses and sum(map(len, clauses)) >= 20 and all(c in raw_blob for c in clauses):
+                            cands.append(c_sid)
+                    sid = cands[0] if len(cands) == 1 else ""
+            if sid:
+                raw_by_sid[sid].append(row)
+
+    enriched_pol = {sid: list(r_list) for sid, r_list in policy_csv.items()}
+    s_pos_out: list[str] = []
+    s_neg_out: list[str] = []
+    scope_fields = ("policy_text", "scope_transcribed", "map_scope_text") if include_map_scope_text else ("policy_text", "scope_transcribed")
+
+    for sid in school_ids:
+        base_texts = [
+            canonicalize_zh_numerals(str(pr.get("text") or ""))
+            for pr in policy_csv.get(sid, [])
+            if pr.get("text")
+        ]
+        seen_sigs = {_text_alnum_sig(t) for t in base_texts if _text_alnum_sig(t)}
+        all_texts = list(base_texts)
+
+        for r_row in raw_by_sid.get(sid, ()):
+            for fk in scope_fields:
+                v = canonicalize_zh_numerals(str(r_row.get(fk) or "")).strip()
+                sg = _text_alnum_sig(v)
+                if sg and all(sg not in ex_sg for ex_sg in seen_sigs):
+                    all_texts.append(v)
+                    seen_sigs.add(sg)
+                    if fk in ("policy_text", "scope_transcribed"):
+                        enriched_pol.setdefault(sid, []).append({"school_id": sid, "text": v})
+            for nk in ("named_list_text", "named_list_text_verbatim"):
+                nv = canonicalize_zh_numerals(str(r_row.get(nk) or "")).strip()
+                sg = _text_alnum_sig(nv)
+                if sg and all(sg not in ex_sg for ex_sg in seen_sigs):
+                    pref_v = f"主要楼盘包括：{nv}"
+                    all_texts.append(pref_v)
+                    seen_sigs.add(sg)
+                    enriched_pol.setdefault(sid, []).append({"school_id": sid, "text": pref_v})
+            for it in r_row.get("independent_texts") or ():
+                if isinstance(it, dict):
+                    st = canonicalize_zh_numerals(str(it.get("scope_text") or "")).strip()
+                    sg = _text_alnum_sig(st)
+                    if sg and all(sg not in ex_sg for ex_sg in seen_sigs):
+                        all_texts.append(st)
+                        seen_sigs.add(sg)
+
+        if out_raw_clauses is not None:
+            out_raw_clauses.append(list(all_texts))
+
+        pos_parts, neg_parts = [], []
+        for t in all_texts:
+            p_sub, n_sub = split_positive_and_exclusion_clauses(t)
+            if p_sub:
+                pos_parts.append(p_sub)
+            if n_sub:
+                neg_parts.append(n_sub)
+        s_pos_out.append("；".join(pos_parts))
+        s_neg_out.append("；".join(neg_parts))
+
+    return s_pos_out, s_neg_out, enriched_pol
 
 
 def load_public_catalogs(repo_root: Path) -> dict[str, Any]:
@@ -773,6 +949,12 @@ def attach_public_cozone_to_packs(
     for d, bnd in bundles_by_d.items():
         if d in packs_map and "cozone_pairs" in bnd:
             packs_map[d]["_public_cozone_pairs"] = set(tuple(p) for p in bnd["cozone_pairs"])
+        if d in packs_map and packs_map[d].get("clause_cov_softened_pairs") and "elig_s" in bnd:
+            elig_upd = np.asarray(bnd["elig_s"], dtype=bool).copy()
+            for q_c, s_c in packs_map[d]["clause_cov_softened_pairs"]:
+                if 0 <= int(q_c) < elig_upd.shape[0] and 0 <= int(s_c) < elig_upd.shape[1]:
+                    elig_upd[int(q_c), int(s_c)] = True
+            bnd["elig_s"] = elig_upd
     return reconciled_counts
 
 
@@ -786,6 +968,7 @@ def compile_pace_city_bundles(
     *,
     g2_anchor_packs: dict[str, dict[str, Any]] | None = None,
     hard_anchor_packs: dict[str, dict[str, Any]] | None = None,
+    include_map_scope_text: bool = True,
 ) -> dict[str, dict[str, Any]]:
     city_key = str(view_cfg["city_key"])
     city_zh = str(view_cfg["city_name_zh"])
@@ -807,6 +990,41 @@ def compile_pace_city_bundles(
     schools_csv = catalogs["schools_csv"]
     sites_csv = catalogs["sites_csv"]
     policy_csv = catalogs["policy_csv"]
+
+    # Build city-wide public corpus strictly from whitelisted Stage-1 files for dot-brand (`·`/`•`) discovery
+    city_brand_corpus: list[str] = []
+    dist_set = set(districts)
+    for (d_k, _), s_row in sites_csv.items():
+        if d_k in dist_set and s_row.get("name"):
+            city_brand_corpus.append(str(s_row["name"]))
+    for sid_c, s_row in schools_csv.items():
+        if s_row.get("district") in dist_set:
+            for pr in policy_csv.get(sid_c, ()):
+                if pr.get("text"):
+                    city_brand_corpus.append(str(pr["text"]))
+    for d in districts:
+        for fn, keys in (
+            ("sites.json", ("name", "building_name")),
+            ("buildings.json", ("building_name", "building_name_original")),
+        ):
+            fp = raw_city_dir / d / fn
+            if fp.is_file():
+                for rec in read_json(fp):
+                    for k in keys:
+                        if rec.get(k):
+                            city_brand_corpus.append(str(rec[k]))
+        pp = raw_city_dir / d / "policy.json"
+        if pp.is_file():
+            pdoc = read_json(pp)
+            prows = pdoc.get("schools", []) if isinstance(pdoc, dict) else pdoc
+            p_keys = ("policy_text", "scope_transcribed", "named_list_text", *(["map_scope_text"] if include_map_scope_text else []))
+            for rec in prows:
+                for k in p_keys:
+                    if rec.get(k):
+                        city_brand_corpus.append(str(rec[k]))
+                for it in rec.get("independent_texts") or ():
+                    if isinstance(it, dict) and it.get("scope_text"):
+                        city_brand_corpus.append(str(it["scope_text"]))
 
     bundles: dict[str, dict[str, Any]] = {}
     for d in districts:
@@ -990,6 +1208,17 @@ def compile_pace_city_bundles(
         s_polygons: list[list[shapely.Polygon]] = []
         all_needed_rnames: set[str] = set()
 
+        s_raw_clause_lists: list[list[str]] = []
+        s_pos_lex, s_neg_lex, enriched_policy_csv = _build_enriched_school_policy_texts(
+            repo_root,
+            city_key,
+            d,
+            school_ids,
+            schools_csv,
+            policy_csv,
+            include_map_scope_text=include_map_scope_text,
+            out_raw_clauses=s_raw_clause_lists,
+        )
         for si, sid in enumerate(school_ids):
             p_rows = policy_csv.get(sid, [])
             pos_parts, exc_parts = [], []
@@ -1137,7 +1366,7 @@ def compile_pace_city_bundles(
         dir_rival_gap = _rival_gap(dir_local_sat.astype(np.float64), elig_s)
 
         dynamic_stops = {
-            city_zh, city_zh.rstrip("市"), d, d.rstrip("区县市"),
+            city_zh, f"{city_zh.rstrip('市')}市", city_zh.rstrip("市"), d, d.rstrip("区县市"),
             *(str(x).rstrip("区县市") for x in view_cfg["districts"]),
             *(str(x) for x in view_cfg["districts"]),
         }
@@ -1216,24 +1445,34 @@ def compile_pace_city_bundles(
 
         q_geo_toks: list[set[str]] = []
         q_road_only_toks: list[set[str]] = []
-        direct_net_hit = np.zeros((nq, ns), dtype=np.float32)
-        core_or_block_net_hit = np.zeros((nq, ns), dtype=np.float32)
+        site_own_names_list: list[list[str]] = []
+        site_fallback_groups: list[str | None] = []
+        site_block_lists: list[list[str]] = []
 
         for qi, sid in enumerate(site_ids):
             sr = site_by_id.get(sid, {})
             nm_list: list[str] = []
+            own_nm_list: list[str] = []
             blk_list: list[str] = []
+            fallback_grp: str | None = None
             if (d, sid) in sites_csv and sites_csv[(d, sid)].get("name"):
-                nm_list.append(canonicalize_zh_numerals(str(sites_csv[(d, sid)]["name"])))
+                v_nm = canonicalize_zh_numerals(str(sites_csv[(d, sid)]["name"]))
+                nm_list.append(v_nm)
+                own_nm_list.append(v_nm)
             for k in ("name", "building_name"):
                 if sr.get(k):
-                    nm_list.append(canonicalize_zh_numerals(str(sr[k])))
+                    v_nm = canonicalize_zh_numerals(str(sr[k]))
+                    nm_list.append(v_nm)
+                    own_nm_list.append(v_nm)
             for k in ("building_names", "coordinate_group_building_names"):
                 for x in sr.get(k) or ():
-                    nm_list.append(canonicalize_zh_numerals(str(x)))
+                    v_nm = canonicalize_zh_numerals(str(x))
+                    nm_list.append(v_nm)
+                    own_nm_list.append(v_nm)
             gid_str = str(sr.get("group_id") or "")
             if ":project:" in gid_str:
-                nm_list.append(canonicalize_zh_numerals(gid_str.split(":project:", 1)[1]))
+                fallback_grp = canonicalize_zh_numerals(gid_str.split(":project:", 1)[1])
+                nm_list.append(fallback_grp)
 
             b_recs: list[dict[str, Any]] = []
             if sr.get("building_id") and str(sr["building_id"]) in bld_by_id:
@@ -1249,17 +1488,29 @@ def compile_pace_city_bundles(
             for br in b_recs:
                 for bk in ("building_name", "building_name_original"):
                     if br.get(bk):
-                        nm_list.append(canonicalize_zh_numerals(str(br[bk])))
+                        v_nm = canonicalize_zh_numerals(str(br[bk]))
+                        nm_list.append(v_nm)
+                        own_nm_list.append(v_nm)
                 for al in br.get("building_name_aliases") or ():
-                    nm_list.append(canonicalize_zh_numerals(str(al)))
+                    v_nm = canonicalize_zh_numerals(str(al))
+                    nm_list.append(v_nm)
+                    own_nm_list.append(v_nm)
                 for al_o in br.get("aliases") or ():
                     if isinstance(al_o, dict) and al_o.get("name"):
-                        nm_list.append(canonicalize_zh_numerals(str(al_o["name"])))
+                        v_nm = canonicalize_zh_numerals(str(al_o["name"]))
+                        nm_list.append(v_nm)
+                        own_nm_list.append(v_nm)
                     elif isinstance(al_o, str):
-                        nm_list.append(canonicalize_zh_numerals(al_o))
+                        v_nm = canonicalize_zh_numerals(al_o)
+                        nm_list.append(v_nm)
+                        own_nm_list.append(v_nm)
                 for ak in ("source_block", "source_business_area"):
                     if br.get(ak):
                         blk_list.append(canonicalize_zh_numerals(str(br[ak])))
+
+            site_own_names_list.append(own_nm_list)
+            site_fallback_groups.append(fallback_grp)
+            site_block_lists.append(blk_list)
 
             nm_geo_only = _tokenize_geo_lexical(nm_list, dynamic_stops) & verified_geo_stems
             blk_toks = _tokenize_geo_lexical(blk_list, dynamic_stops) & verified_geo_stems
@@ -1267,24 +1518,110 @@ def compile_pace_city_bundles(
             q_geo_toks.append(nm_geo_only | blk_toks | rd_toks)
             q_road_only_toks.append(rd_toks)
 
-            f_names, c_names = _extract_core_estate_names(nm_list, dynamic_stops)
-            neg_cands = _extract_neg_candidate_names(nm_list, dynamic_stops)
-            b_clean = {_clean_zh(b) for b in blk_list if len(_clean_zh(b)) >= 2} - dynamic_stops
-            if f_names or c_names or b_clean or neg_cands:
-                for si in range(ns):
-                    cp = s_clean_pos[si]
-                    exact_pos = 1.0 if (cp and any(fn in cp for fn in f_names)) else 0.0
-                    coarse_pos = (
-                        1.0
-                        if (cp and (any(cnm in cp for cnm in c_names) or (b_clean and any(bc in cp for bc in b_clean))))
-                        else 0.0
-                    )
-                    neg_v = 1.0 if (neg_cands and _match_negative_exclusion_safe(s_neg_raw[si], neg_cands)) else 0.0
-                    direct_net_hit[qi, si] = exact_pos - neg_v
-                    core_or_block_net_hit[qi, si] = coarse_pos - neg_v
+        scoped_res = compile_district_scoped_naming_priors(
+            site_own_names_list,
+            site_fallback_groups,
+            site_block_lists,
+            s_raw_clause_lists,
+            same_admin,
+            public_brand_corpus=city_brand_corpus,
+            dynamic_stops=dynamic_stops,
+            pts_geom=pts_geom,
+            named_geoms=named_geoms,
+            ways=ways,
+            camp_xy=camp_xy,
+            valid_c=valid_c,
+            s_admin_in_dist=(s_admin == d),
+            alias_to_main=alias_to_main,
+            road_delta_cache=road_delta_cache,
+            cutoff_m=float(VOID_REF_CUTOFF_EUC_M),
+        )
+        direct_net_hit = scoped_res["direct_net_hit"]
+        core_or_block_net_hit = scoped_res["core_or_block_net_hit"]
+        verified_pos_lift_pairs = list(scoped_res["verified_pos_lift_pairs"])
+        verified_neg_exc_pairs = list(scoped_res["verified_neg_exc_pairs"])
+        verified_clause_cov_pairs = list(scoped_res["verified_clause_cov_pairs"])
 
-        pk_rec = reconcile_public_named_exclusions(pk, direct_net_hit, same_admin_mat=same_admin)
-        if int(pk_rec.get("reconciled_named_exclusions_count", 0)) > 0:
+        def _build_idf_csr(tok_sets: list[set[str]], weighted: bool) -> tuple[csr_matrix, np.ndarray]:
+            rows_i, cols_i, vals_i = [], [], []
+            norms = np.zeros(len(tok_sets), dtype=np.float32)
+            for idx_r, tset in enumerate(tok_sets):
+                v_ids = sorted(vocab[t] for t in tset if t in vocab)
+                if not v_ids:
+                    continue
+                if weighted:
+                    ws = idf_vec[v_ids]
+                    norms[idx_r] = float(ws.sum())
+                    rows_i.extend([idx_r] * len(v_ids))
+                    cols_i.extend(v_ids)
+                    vals_i.extend(ws.tolist())
+                else:
+                    rows_i.extend([idx_r] * len(v_ids))
+                    cols_i.extend(v_ids)
+                    vals_i.extend([1.0] * len(v_ids))
+            mat = csr_matrix((vals_i, (rows_i, cols_i)), shape=(len(tok_sets), v_sz), dtype=np.float32)
+            return mat, norms
+
+        if v_sz > 0:
+            q_mat, q_norm = _build_idf_csr(q_geo_toks, weighted=True)
+            qr_mat, qr_norm = _build_idf_csr(q_road_only_toks, weighted=True)
+            sid_mat, _ = _build_idf_csr(s_id_toks, weighted=False)
+            spol_mat, _ = _build_idf_csr(s_pol_toks, weighted=False)
+            srd_mat, _ = _build_idf_csr(s_road_toks, weighted=False)
+
+            idf_sch_id = np.clip((q_mat @ sid_mat.T).toarray() / np.maximum(q_norm[:, None], 1.0), 0.0, 1.0).astype(np.float32)
+            idf_pol_pos = np.clip((q_mat @ spol_mat.T).toarray() / np.maximum(q_norm[:, None], 1.0), 0.0, 1.0).astype(np.float32)
+            osm_corridor = np.clip((qr_mat @ srd_mat.T).toarray() / np.maximum(qr_norm[:, None], 1.0), 0.0, 1.0).astype(np.float32)
+        else:
+            idf_sch_id = np.zeros((nq, ns), dtype=np.float32)
+            idf_pol_pos = np.zeros((nq, ns), dtype=np.float32)
+            osm_corridor = np.zeros((nq, ns), dtype=np.float32)
+
+        cozone_pairs, cozone_compat = extract_public_cozoning_pairs(school_ids, enriched_policy_csv, schools_csv, d)
+
+        pk_rec = reconcile_public_named_exclusions(
+            pk,
+            direct_net_hit,
+            same_admin_mat=same_admin,
+            verified_pos_lift_pairs=verified_pos_lift_pairs,
+            verified_neg_exc_pairs=verified_neg_exc_pairs,
+        )
+        clause_cov_softened: list[tuple[int, int]] = []
+        if verified_clause_cov_pairs and any(int(s) in pk_rec["exc_sets"][int(q)] for q, s in verified_clause_cov_pairs):
+            gp_probe = np.zeros((nq, ns, 24), dtype=np.float32)
+            gp_probe[:, :, 6] = same_pol_qs
+            gp_probe[:, :, 9] = same_admin
+            gp_probe[:, :, 11] = in_cited_loop
+            gp_probe[:, :, 13] = dir_all_sat
+            gp_probe[:, :, 20] = osm_corridor
+            gp_probe[:, :, 21] = direct_net_hit
+            gp_probe[:, :, 22] = core_or_block_net_hit
+            pk_strat_probe = stratify_public_exclusions(
+                pk_rec,
+                gp_probe,
+                extra_cozone_pairs=set(cozone_pairs),
+                verified_pos_lift_pairs=[],
+                verified_neg_exc_pairs=verified_neg_exc_pairs,
+                verified_clause_cov_pairs=verified_clause_cov_pairs,
+            )
+            clause_cov_softened = list(pk_strat_probe.get("clause_cov_softened_pairs", ()))
+            if clause_cov_softened:
+                exc_copy = list(pk_rec["exc_sets"])
+                by_q_soft: dict[int, set[int]] = collections.defaultdict(set)
+                for q_c, s_c in clause_cov_softened:
+                    by_q_soft[int(q_c)].add(int(s_c))
+                for q_c, s_set in by_q_soft.items():
+                    upd = set(exc_copy[q_c]) - s_set
+                    orig_c = exc_copy[q_c]
+                    exc_copy[q_c] = frozenset(upd) if isinstance(orig_c, frozenset) else sorted(upd)
+                pk_rec = dict(pk_rec)
+                pk_rec["exc_sets"] = exc_copy
+
+        if (
+            int(pk_rec.get("reconciled_named_exclusions_count", 0)) > 0
+            or int(pk_rec.get("added_named_exclusions_count", 0)) > 0
+            or len(clause_cov_softened) > 0
+        ):
             elig_s = (not_forb & not_carved).copy()
             for qi in range(nq):
                 for s_ex_i in pk_rec["exc_sets"][qi]:
@@ -1327,45 +1664,9 @@ def compile_pace_city_bundles(
             detour_adv = np.where(eff_elig_c & (riv_det < 5e6), np.tanh((riv_det - det_el) / float(REF_KERNEL_SCALE_M)), 0.0)
             dir_rival_gap = _rival_gap(dir_local_sat.astype(np.float64), elig_s)
 
-        def _build_idf_csr(tok_sets: list[set[str]], weighted: bool) -> tuple[csr_matrix, np.ndarray]:
-            rows_i, cols_i, vals_i = [], [], []
-            norms = np.zeros(len(tok_sets), dtype=np.float32)
-            for idx_r, tset in enumerate(tok_sets):
-                v_ids = sorted(vocab[t] for t in tset if t in vocab)
-                if not v_ids:
-                    continue
-                if weighted:
-                    ws = idf_vec[v_ids]
-                    norms[idx_r] = float(ws.sum())
-                    rows_i.extend([idx_r] * len(v_ids))
-                    cols_i.extend(v_ids)
-                    vals_i.extend(ws.tolist())
-                else:
-                    rows_i.extend([idx_r] * len(v_ids))
-                    cols_i.extend(v_ids)
-                    vals_i.extend([1.0] * len(v_ids))
-            mat = csr_matrix((vals_i, (rows_i, cols_i)), shape=(len(tok_sets), v_sz), dtype=np.float32)
-            return mat, norms
-
-        if v_sz > 0:
-            q_mat, q_norm = _build_idf_csr(q_geo_toks, weighted=True)
-            qr_mat, qr_norm = _build_idf_csr(q_road_only_toks, weighted=True)
-            sid_mat, _ = _build_idf_csr(s_id_toks, weighted=False)
-            spol_mat, _ = _build_idf_csr(s_pol_toks, weighted=False)
-            srd_mat, _ = _build_idf_csr(s_road_toks, weighted=False)
-
-            idf_sch_id = np.clip((q_mat @ sid_mat.T).toarray() / np.maximum(q_norm[:, None], 1.0), 0.0, 1.0).astype(np.float32)
-            idf_pol_pos = np.clip((q_mat @ spol_mat.T).toarray() / np.maximum(q_norm[:, None], 1.0), 0.0, 1.0).astype(np.float32)
-            osm_corridor = np.clip((qr_mat @ srd_mat.T).toarray() / np.maximum(qr_norm[:, None], 1.0), 0.0, 1.0).astype(np.float32)
-        else:
-            idf_sch_id = np.zeros((nq, ns), dtype=np.float32)
-            idf_pol_pos = np.zeros((nq, ns), dtype=np.float32)
-            osm_corridor = np.zeros((nq, ns), dtype=np.float32)
-
         idf_sch_gap = _rival_gap(idf_sch_id.astype(np.float64), elig_s)
         idf_pol_gap = _rival_gap(idf_pol_pos.astype(np.float64), elig_s)
 
-        cozone_pairs, cozone_compat = extract_public_cozoning_pairs(school_ids, policy_csv, schools_csv, d)
         partner_max_huff = np.zeros((nq, ns), dtype=np.float32)
         if cozone_pairs:
             huff_elig = np.where(elig_s, huff_topo, 0.0).astype(np.float32)
@@ -1419,6 +1720,9 @@ def compile_pace_city_bundles(
             "m_reach": m_reach_full,
             "n_anc_eff": n_anc_eff,
             "cozone_pairs": sorted(list(cozone_pairs)),
+            "verified_pos_lift_pairs": sorted(set((int(q), int(s)) for q, s in verified_pos_lift_pairs)),
+            "verified_neg_exc_pairs": sorted(set((int(q), int(s)) for q, s in verified_neg_exc_pairs)),
+            "verified_clause_cov_pairs": sorted(set((int(q), int(s)) for q, s in verified_clause_cov_pairs)),
             "d_eff_qr_g1": d_eff_qr.astype(np.float32),
             "ref_col_meta": ref_col_meta_d,
             "vocab_size": v_sz,
@@ -1481,6 +1785,9 @@ def save_pace_city_bundles_cache(
 
     for d, bnd in bundles.items():
         coz_arr = np.asarray(bnd["cozone_pairs"], dtype=np.int32).reshape(-1, 2)
+        pos_lift_arr = np.asarray(bnd.get("verified_pos_lift_pairs", ()), dtype=np.int32).reshape(-1, 2)
+        neg_exc_arr = np.asarray(bnd.get("verified_neg_exc_pairs", ()), dtype=np.int32).reshape(-1, 2)
+        clause_cov_arr = np.asarray(bnd.get("verified_clause_cov_pairs", ()), dtype=np.int32).reshape(-1, 2)
         npz_path = pub_dir / f"{d}.npz"
         with open(npz_path, "wb") as f_out:
             np.savez_compressed(
@@ -1491,6 +1798,9 @@ def save_pace_city_bundles_cache(
                 m_reach=bnd["m_reach"],
                 n_anc_eff=bnd["n_anc_eff"],
                 cozone_pairs=coz_arr,
+                verified_pos_lift_pairs=pos_lift_arr,
+                verified_neg_exc_pairs=neg_exc_arr,
+                verified_clause_cov_pairs=clause_cov_arr,
                 vocab_size=np.array([int(bnd["vocab_size"])], dtype=np.int32),
                 n_polygons=np.array([int(bnd["n_polygons"])], dtype=np.int32),
             )
@@ -1520,6 +1830,21 @@ def load_pace_city_bundles_cache(
         with np.load(npz_path, allow_pickle=False) as z:
             coz_arr = z["cozone_pairs"]
             coz_list = [(int(a), int(b)) for a, b in coz_arr.tolist()]
+            pos_lift_list = (
+                [(int(a), int(b)) for a, b in z["verified_pos_lift_pairs"].tolist()]
+                if "verified_pos_lift_pairs" in z
+                else None
+            )
+            neg_exc_list = (
+                [(int(a), int(b)) for a, b in z["verified_neg_exc_pairs"].tolist()]
+                if "verified_neg_exc_pairs" in z
+                else None
+            )
+            clause_cov_list = (
+                [(int(a), int(b)) for a, b in z["verified_clause_cov_pairs"].tolist()]
+                if "verified_clause_cov_pairs" in z
+                else None
+            )
             bundles[d] = {
                 "district": d,
                 "geo_prior24": z["geo_prior24"].astype(np.float32),
@@ -1528,6 +1853,9 @@ def load_pace_city_bundles_cache(
                 "m_reach": z["m_reach"].astype(np.float32),
                 "n_anc_eff": z["n_anc_eff"].astype(np.float32),
                 "cozone_pairs": coz_list,
+                "verified_pos_lift_pairs": pos_lift_list,
+                "verified_neg_exc_pairs": neg_exc_list,
+                "verified_clause_cov_pairs": clause_cov_list,
                 "ref_col_meta": ref_col_meta,
                 "vocab_size": int(z["vocab_size"][0]),
                 "n_polygons": int(z["n_polygons"][0]),
