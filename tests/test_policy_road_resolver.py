@@ -6,11 +6,21 @@ import numpy as np
 from shapely.geometry import Point
 
 from multisource_zoning.policy_road_resolver import (
+    CAMPUS_LOOP_TOL_M,
+    LOCAL_NEIGHBOR_RADIUS_M,
+    MAX_ROAD_SURFACE_OVERLAP,
+    MIN_BLOCK_EROSION_M,
+    MIN_ENCLOSED_AREA_M2,
+    ROAD_SETBACK_TOL_M,
+    ROAD_SURFACE_HALF_WIDTH_M,
+    WATERWAY_SUFFIXES,
     build_chain_feasibility_mask,
+    clean_road_candidates,
     compile_policy_branch,
     extract_policy_dividers_repaired,
     is_general_regional_branch,
     parse_directional_side_specs,
+    resolve_named_line,
 )
 
 
@@ -140,4 +150,57 @@ def test_chain_feasibility_mask_keeps_loupan_schools_and_rejects_broken_macro_ch
             ways,
             np.array([500.0, 500.0]),
         )
+
+
+def test_unified_surveying_constants_and_waterway_suffixes() -> None:
+    assert ROAD_SETBACK_TOL_M == 25.0
+    assert MIN_BLOCK_EROSION_M == 55.0
+    assert MIN_ENCLOSED_AREA_M2 == 15000.0
+    assert MAX_ROAD_SURFACE_OVERLAP == 0.15
+    assert ROAD_SURFACE_HALF_WIDTH_M == 18.0
+    assert CAMPUS_LOOP_TOL_M == 400.0
+    assert LOCAL_NEIGHBOR_RADIUS_M == 3200.0
+    assert "湖" in WATERWAY_SUFFIXES and "湾" in WATERWAY_SUFFIXES
+
+
+def test_clean_road_candidates_preserves_short_roads_and_strips_nested_admin_prefixes() -> None:
+    assert clean_road_candidates("新区大道") == (["新区大道"], False)
+    assert clean_road_candidates("西乡大道") == (["西乡大道"], False)
+    assert clean_road_candidates("新村东路") == (["新村东路"], False)
+    assert clean_road_candidates("光明新区大道") == (["光明新区大道"], False)
+    assert clean_road_candidates("沙坪街道中青社区大明片区中大明大道") == (["大明大道"], False)
+    assert clean_road_candidates("业通路（规划路）") == (["业通路"], False)
+    assert clean_road_candidates("长板巷（夹城巷）") == (["长板巷", "夹城巷"], False)
+
+
+def test_cardinal_trunk_priority_generalized_rings_and_dunhao_prefix_specs() -> None:
+    # `黄兴路` must merge downtown `黄兴北/中/南路` near campus instead of being hijacked by 11.5km `黄兴大道`
+    ways = [
+        {"name": "黄兴北路", "cls": "major", "xy": np.array([[800.0, 600.0], [800.0, 1200.0]])},
+        {"name": "黄兴中路", "cls": "major", "xy": np.array([[800.0, 200.0], [800.0, 600.0]])},
+        {"name": "黄兴南路", "cls": "major", "xy": np.array([[800.0, -200.0], [800.0, 200.0]])},
+        {"name": "黄兴大道", "cls": "major", "xy": np.array([[11500.0, 0.0], [11500.0, 2000.0]])},
+        {"name": "东三环", "cls": "major", "xy": np.array([[2000.0, 0.0], [2000.0, 1000.0]])},
+        {"name": "北三环路", "cls": "major", "xy": np.array([[0.0, 1000.0], [2000.0, 1000.0]])},
+        {"name": "五一大道", "cls": "major", "xy": np.array([[0.0, 500.0], [1000.0, 500.0]])},
+    ]
+    campus = Point(500.0, 500.0)
+    g_hx, info_hx = resolve_named_line(["黄兴路"], False, ways, campus)
+    assert info_hx["match_rule"] == "cardinal_trunk_union"
+    assert info_hx["resolved"] == "黄兴中路+黄兴北路+黄兴南路"
+    assert g_hx.distance(campus) < 500.0
+
+    # Generalized `[一二三四五]环` support (`三环线`) and string-input guard
+    _, info_r3 = resolve_named_line(["三环线"], False, ways, campus)
+    assert info_r3["match_rule"] == "ring_road_union"
+    assert info_r3["resolved"] == "东三环+北三环路"
+
+    _, info_str = resolve_named_line("五一路", False, ways, campus)  # type: ignore[arg-type]
+    assert info_str["resolved"] == "五一大道"
+
+    # Dunhao-separated prefix clauses must not swallow subsequent `东至...` / `西至...`
+    specs, _, _ = parse_directional_side_specs("南至龙岗大道、东至向银路、西至吉祥路、北至龙平西路")
+    assert len(specs) == 4
+    assert [s[0][0][0] for s in specs] == [["龙岗大道"], ["向银路"], ["吉祥路"], ["龙平西路"]]
+
 

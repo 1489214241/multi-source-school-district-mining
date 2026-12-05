@@ -38,13 +38,17 @@ def _compute_ir_comp_features(x_pair: np.ndarray, *, mask_refs: bool = False) ->
     inc_m = x[:, :, 10] if x.shape[-1] > 10 else np.zeros_like(camp_prox)
     exc_m = x[:, :, 11] if x.shape[-1] > 11 else np.zeros_like(camp_prox)
 
+    n_terms = 5.0 if mask_refs else 6.0
     strength = (
-        1.20 * camp_prox
-        + 0.70 * sdf_fine
-        - 0.85 * bar_pen
-        + (0.0 if mask_refs else 1.35 * ok_votes)
-        + 2.00 * inc_m
-        - 3.50 * exc_m
+        (
+            camp_prox
+            + sdf_fine
+            - bar_pen
+            + (0.0 if mask_refs else ok_votes)
+            + inc_m
+            - exc_m
+        )
+        / math.sqrt(n_terms)
     ).astype(np.float32)
 
     if n_s <= 1:
@@ -112,12 +116,12 @@ def _compute_ir_psi_qs(
     s16 = np.take_along_axis(d_elig, ord_r, axis=1)
     w16 = r_w[ord_r]
     w_reach = np.where(
-        s16 <= 3200.0,
-        w16 * np.exp(-s16 / 1050.0) * np.exp(-np.square(np.maximum(0.0, s16 - 1350.0) / 550.0)),
+        np.isfinite(s16) & (s16 <= 5000.0),
+        w16 * np.exp(-s16 / 600.0),
         0.0,
     )
     m_reach = w_reach.sum(axis=1)
-    psi_q = 1.0 - np.exp(-np.power(np.maximum(m_reach, 0.0) / max(tau0, 1e-4), 1.35))
+    psi_q = 1.0 - np.exp(-np.maximum(m_reach, 0.0) / max(tau0, 1e-4))
 
     if tau_s <= 1e-6:
         return np.clip(np.broadcast_to(psi_q[:, None], (n_q, n_s)), 0.0, 1.0).astype(np.float32)
@@ -151,7 +155,7 @@ class PACEZoneScorer:
         max_depth: int = 5,
         learning_rate: float = 0.06,
         censor_prob: float = 0.30,
-        pos_weight: float = 4.5,
+        pos_weight: float = 4.0,
         nthread: int = 8,
     ) -> None:
         self.seeds = [int(s) for s in seeds]
@@ -237,7 +241,7 @@ class PACEZoneScorer:
                 xc_cens = _compute_ir_comp_features(pf_cens, mask_refs=False)
 
                 w_clean = np.where(yb_tr > 0.5, self.pos_weight, 1.0).astype(np.float32)
-                w_cens = (0.65 * w_clean).astype(np.float32)
+                w_cens = w_clean.copy()
                 x_sync_tr.append(xc_clean.reshape(-1, self._d_feat))
                 x_sync_tr.append(xc_cens.reshape(-1, self._d_feat))
                 y_sync_tr.append(yb_tr.reshape(-1))

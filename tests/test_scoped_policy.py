@@ -157,3 +157,116 @@ def test_menu_expansion_admits_supported_bundle_in_both_effective_pools(real_pac
     base,new=frozen_pools(expanded,p,q,menu["route"],p["inc_sets"][q],p["exc_sets"][q],p["site_edges_list"][q])
     assert any(set(available[-2:]) <= set(c) for c in base & new)
     assert expand_frozen_menu(expanded,p,q,[bundle])==expanded
+
+
+def test_clean_decoder_frozen_menu_strictly_restricts_candidates(real_pack):
+    from multisource_zoning.decoder import prepare_pace_clean_item
+    p = real_pack
+    q = next(int(q) for q in p["target_candidate_queries"] if not p["rule_records"][int(q)]["rule_known"])
+    cal_clean = {
+        "decoder_version": "v9_learned_energy",
+        "beam_b": 10,
+        "ref_k": 16,
+        "learned_weights": [0.88, 0.25, 2.0, 0.0, 0.0, 0.0, 0.85, 0.0],
+        "base_cfg": {"tau_lik": 0.88, "eta_thresh": -0.25 / 0.88, "rho_excl": 2.0, "kappa_card": 0.85},
+        "disc_cfg": ("LearnedEnergy", 0.0, 0.0, 0.0),
+        "target_pool_regime": {"pi_dist_free_multi": 0.12},
+    }
+    lg = np.zeros(len(p["school_ids"]), dtype=np.float32)
+    menu = freeze_query_menu(p, q, lg, None, cal_clean)
+    assert menu is not None and menu["route"] == "clean"
+    frozen_sets = {tuple(p["school_ids"][i] for i in c) for c in menu["cand_list"]}
+
+    pred_base, _ = decode_target_unified(p, cal_clean, np.array([q]), lg[None])
+    pred_froz, _ = decode_target_unified(p, cal_clean, np.array([q]), lg[None], frozen_menu_by_query={q: menu})
+    assert pred_base == pred_froz
+
+    in_menu_schools = {i for c in menu["cand_list"] for i in c}
+    outside_idx = next(
+        i for i in range(len(p["school_ids"]))
+        if i not in p["exc_sets"][q] and i not in in_menu_schools
+    )
+    lg_outside = lg.copy()
+    lg_outside[outside_idx] = 50.0
+    pred_unrestricted, _ = decode_target_unified(p, cal_clean, np.array([q]), lg_outside[None])
+    pred_restricted, _ = decode_target_unified(p, cal_clean, np.array([q]), lg_outside[None], frozen_menu_by_query={q: menu})
+    assert p["school_ids"][outside_idx] in pred_unrestricted[0]
+    assert tuple(pred_restricted[0]) in frozen_sets
+    assert p["school_ids"][outside_idx] not in pred_restricted[0]
+
+    bad = copy.deepcopy(menu)
+    bad["constraint_signature"] = "tampered-sig"
+    with pytest.raises(ValueError, match="constraints"):
+        prepare_pace_clean_item(p, lg, q, cal_clean["target_pool_regime"], frozen_menu=bad)
+
+
+def test_clean_nomination_noncontiguous_pairs_greedy_cliques_and_unwarped_energy(real_pack):
+    from multisource_zoning.decoder import (
+        _nominate_clean_candidates,
+        _solve_learned_energy_lbfgs,
+        decode_pace_clean_item,
+        prepare_pace_clean_item,
+    )
+
+    # 1. Non-contiguous pair/triple nomination & greedy co-zoning clique immune to non-clique intruder
+    adj = np.eye(8, dtype=bool)
+    # Clique {0, 1, 3, 5}, plus intruder school 2 co-zoned ONLY with 0 (used to block prefix cliques in old logic)
+    clique_members = (0, 1, 3, 5)
+    for a in clique_members:
+        for b in clique_members:
+            adj[a, b] = True
+    adj[0, 2] = adj[2, 0] = True
+    ranked = [0, 1, 2, 3, 4, 5, 6, 7]
+    prov = _nominate_clean_candidates(ranked, set(), set(), [], adj, (), beam_b=10)
+
+    assert (0, 2) in prov and "top_b_pair" in prov[(0, 2)]
+    assert (1, 4) in prov and "top_b_pair" in prov[(1, 4)]
+    assert sum(1 for tags in prov.values() if "top_b_pair" in tags) <= 10
+    assert (0, 1, 3, 5) in prov and "cozone_clique" in prov[(0, 1, 3, 5)]
+
+    # 2. Non-contiguous dual-school `{ranked[0], ranked[2]}` nominated & cleanly separated by learned energy
+    p = real_pack
+    q = next(
+        int(q) for q in p["target_candidate_queries"]
+        if not p["rule_records"][int(q)]["rule_known"] and not p["inc_sets"][int(q)]
+    )
+    inc_q, exc_q, edges_q = set(p["inc_sets"][q]), set(p["exc_sets"][q]), p["site_edges_list"][q]
+    from multisource_zoning.schemas import close_set_indices
+    standalone = [
+        i for i in range(len(p["school_ids"]))
+        if i not in exc_q and close_set_indices({i}, inc_q, exc_q, edges_q) == (i,)
+    ]
+    s0, s1, s2 = standalone[0], standalone[1], standalone[2]
+    p_copy = dict(p)
+    pm_copy = np.asarray(p["pol_mat"]).copy()
+    pm_copy[q, s1, 3] = 1.0  # intruder s1 has soft negative policy evidence while {s0, s2} is clean
+    p_copy["pol_mat"] = pm_copy
+    lg = np.full(len(p["school_ids"]), -5.0, dtype=np.float32)
+    lg[s0], lg[s1], lg[s2] = 4.2, 3.8, 3.6  # ranked[:3] == [s0, s1, s2]; truth is non-contiguous {s0, s2}!
+    it = prepare_pace_clean_item(p_copy, lg, q, {"pi_dist_free_multi": 0.45})
+    pair_target = tuple(sorted((s0, s2)))
+    assert pair_target in it["cand_list"] and "top_b_pair" in it["provenance"][pair_target]
+    idx_pair = it["cand_list"].index(pair_target)
+    idx_s0 = it["cand_list"].index((s0,))
+    assert float(it["sum_lo"][idx_pair]) > float(it["sum_lo"][idx_s0]) + 1.0
+
+    # 3. Learned L-BFGS-B energy recovers non-contiguous dual-school pair & suppresses false pairs in single regime
+    j_gold = np.array(
+        [len(set(c) & {s0, s2}) / max(1, len(set(c) | {s0, s2})) for c in it["cand_list"]],
+        dtype=np.float64,
+    )
+    q_tgt = (j_gold >= 0.999).astype(np.float64)
+    q_tgt /= float(np.sum(q_tgt))
+    w_multi = _solve_learned_energy_lbfgs([(it["phi"], it["j_cc"], j_gold, q_tgt, 1.0)], 0.0, l2_reg=0.03)
+    assert decode_pace_clean_item(it, w_multi) == list(pair_target)
+
+    # Single-school regime (`pi_dist_free_multi = 0.01`) & truth {s0}: learned energy cleanly suppresses pairs
+    it_s1 = prepare_pace_clean_item(p_copy, lg, q, {"pi_dist_free_multi": 0.01})
+    j_gold_s1 = np.array(
+        [len(set(c) & {s0}) / max(1, len(set(c) | {s0})) for c in it_s1["cand_list"]],
+        dtype=np.float64,
+    )
+    q_tgt_s1 = (j_gold_s1 >= 0.999).astype(np.float64)
+    q_tgt_s1 /= float(np.sum(q_tgt_s1))
+    w_single = _solve_learned_energy_lbfgs([(it_s1["phi"], it_s1["j_cc"], j_gold_s1, q_tgt_s1, 1.0)], 0.0, l2_reg=0.03)
+    assert decode_pace_clean_item(it_s1, w_single) == [s0]

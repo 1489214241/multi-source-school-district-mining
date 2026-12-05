@@ -27,7 +27,14 @@ import shapely
 from shapely.geometry import Point, Polygon
 
 from .policy_road_resolver import (
+    CAMPUS_LOOP_TOL_M,
+    LOCAL_NEIGHBOR_RADIUS_M,
+    MAX_ROAD_SURFACE_OVERLAP,
+    MIN_BLOCK_EROSION_M,
+    MIN_ENCLOSED_AREA_M2,
     OPPOSITE_DIR,
+    ROAD_SETBACK_TOL_M,
+    ROAD_SURFACE_HALF_WIDTH_M,
     SPLIT_CONJ_RE,
     build_polygon_from_ordered_sides,
     clean_road_candidates,
@@ -57,12 +64,13 @@ _ZH_NUMERAL_TABLE = str.maketrans({
 _OPEN_TO_KIND = {"(": "paren", "（": "paren", "[": "sq", "【": "sq"}
 _CLOSE_TO_KIND = {")": "paren", "）": "paren", "]": "sq", "】": "sq"}
 
-_EXC_ANY_RE = re.compile(r"(?:不含|不包含|不包括|除外|不属|(?:^|[，,；;\s])除[^，,；;]+?外)")
+_EXC_ANY_RE = re.compile(r"(?:不含|不包含|不包括|除外|不属|除[^，,；;。（）()\[\]【】]+?外)")
 _EXC_START_RE = re.compile(r"^\s*(?:不含|不包含|不包括|不属)")
 _EXC_CIRCUMFIX_RE = re.compile(r"^\s*除(.+?)外\s*$")
 _EXC_END_RE = re.compile(r"(?:除外|(?<!之)以外)\s*$")
-_POS_RESTART_RE = re.compile(r"(?:[；;，,]\s*(?:含|包括|包含)[:：\s])")
+_POS_RESTART_RE = re.compile(r"(?:(?:^|[；;，,])\s*(?:含|包括|包含)(?!有))")
 _INLINE_NOINC_RE = re.compile(r"(不含|不包含|不包括)")
+_INLINE_CHU_WAI_RE = re.compile(r"除([^，,；;。（）()\[\]【】]+?)外(?:的|之)?")
 
 _GENERIC_SCHOOL_ALIASES: frozenset[str] = frozenset({
     "小学", "学校", "中学", "实验小学", "实验学校", "中心小学", "中心学校",
@@ -77,11 +85,11 @@ _COZONE_PRED_RE = re.compile(
     r"|可根据意愿选择|可自愿选择|可以选择到|可选择到|可选择报读|也可选择)"
 )
 _COZONE_SKIP_SENT_RE = re.compile(
-    r"(?:非[\u4e00-\u9fa5]{0,4}户籍|借址|搬迁|调剂|第五类生源|原居民子女)"
+    r"(?:非[\u4e00-\u9fa5]{0,4}户籍|借址|搬迁|调剂|第五类生源|原居民子女|原[\u4e00-\u9fa5]{1,14}(?:小学|学校)(?:的)?(?:招生|学区))"
 )
 _SCOPE_OVERLAY_RE = re.compile(
-    r"(?:(?<!原)[\u4e00-\u9fa5]{2,14}(?:小学|学校)(?:[、和与及][\u4e00-\u9fa5]{2,14}(?:小学|学校))*的?(?:招生范围|招生地段|学区范围)"
-    r"|(?:^|[1-9.、：:\s])[\u4e00-\u9fa5]{2,10}(?:小学|学校)[^，,；;。]{1,14}区域内适龄儿童)"
+    r"(?:(?:^|[，,；;。：:、和与及为属含即\s])(?!原)[\u4e00-\u9fa5]{2,14}(?:小学|学校)(?:[、和与及](?!原)[\u4e00-\u9fa5]{2,14}(?:小学|学校))*的?(?:招生范围|招生地段|学区范围)"
+    r"|(?:^|[1-9.、：:\s])(?!原)[\u4e00-\u9fa5]{2,10}(?:小学|学校)[^，,；;。]{1,14}区域内适龄儿童)"
 )
 
 
@@ -124,15 +132,53 @@ def _is_exclusion_subclause(sub: str) -> bool:
     return False
 
 
-def split_positive_and_exclusion_clauses(text: str) -> tuple[str, str]:
-    """Split a policy text into `(pos_text, neg_text)` without amputating clauses after `（不含...）`."""
-    if not text or not str(text).strip():
-        return "", ""
+def _search_inline_noinc_top_level(text: str) -> re.Match[str] | None:
+    """Find the first `不含|不包含|不包括` occurring at bracket nesting depth 0."""
+    depth_at: list[int] = []
+    depth = 0
+    for ch in text:
+        if ch in _OPEN_TO_KIND:
+            depth += 1
+        depth_at.append(depth)
+        if ch in _CLOSE_TO_KIND:
+            depth = max(0, depth - 1)
+    for m in _INLINE_NOINC_RE.finditer(text):
+        if depth_at[m.start()] == 0:
+            return m
+    return None
 
-    src = str(text)
-    neg_parts: list[str] = []
+
+def _strip_inline_chu_wai_top_level(cs: str, neg_parts: list[str]) -> str:
+    """Peel inline `除...外` exclusions at bracket nesting depth 0 while keeping surrounding positive text."""
+    depth_at: list[int] = []
+    depth = 0
+    for ch in cs:
+        if ch in _OPEN_TO_KIND:
+            depth += 1
+        depth_at.append(depth)
+        if ch in _CLOSE_TO_KIND:
+            depth = max(0, depth - 1)
+
+    kept_spans: list[str] = []
+    last = 0
+    for m in _INLINE_CHU_WAI_RE.finditer(cs):
+        if depth_at[m.start()] != 0:
+            continue
+        exc_body = m.group(1).strip()
+        if not exc_body or exc_body in {"此", "此之", "外"}:
+            continue
+        kept_spans.append(cs[last : m.start()])
+        neg_parts.append(f"除{exc_body}外")
+        last = m.end()
+    if last == 0:
+        return cs
+    kept_spans.append(cs[last:])
+    return "".join(kept_spans).strip()
+
+
+def _peel_bracket_exclusions(src: str, neg_parts: list[str]) -> str:
+    """Recursively peel balanced bracket exclusions without tearing outer brackets on inner `（不含...）`."""
     outer_chars: list[str] = []
-
     n = len(src)
     i = 0
     while i < n:
@@ -150,7 +196,6 @@ def split_positive_and_exclusion_clauses(text: str) -> tuple[str, str]:
             if cj in _OPEN_TO_KIND:
                 stack.append(_OPEN_TO_KIND[cj])
             elif cj in _CLOSE_TO_KIND:
-                # Pop matching bracket kind if present, or top of stack on mixed punctuation
                 kd = _CLOSE_TO_KIND[cj]
                 if stack[-1] == kd:
                     stack.pop()
@@ -162,7 +207,6 @@ def split_positive_and_exclusion_clauses(text: str) -> tuple[str, str]:
             j += 1
 
         if stack:
-            # Unbalanced opening bracket: keep literal char and advance
             outer_chars.append(ch)
             i += 1
             continue
@@ -181,9 +225,10 @@ def split_positive_and_exclusion_clauses(text: str) -> tuple[str, str]:
         ):
             neg_parts.append(inner_s)
         else:
-            # Mixed bracket (e.g. `慢城（包括一、二、三期，不含来座山）` or `[...除外；含：新都汇...]`)
+            # Mixed or nested bracket (e.g. `[...联兴街、格塘一巷（不含和兴街）；一村路以东]` or `慢城（包括一、二、三期，不含来座山）`)
+            inner_peeled = _peel_bracket_exclusions(inner_s, neg_parts)
             kept_in_bracket: list[str] = []
-            for m_seg in _split_top_level(inner_s, "；;"):
+            for m_seg in _split_top_level(inner_peeled, "；;"):
                 sub_kept: list[str] = []
                 for c_seg in _split_top_level(m_seg, "，,"):
                     cs = c_seg.strip()
@@ -191,25 +236,36 @@ def split_positive_and_exclusion_clauses(text: str) -> tuple[str, str]:
                         continue
                     if _is_exclusion_subclause(cs):
                         neg_parts.append(cs)
+                        continue
+                    cs = _strip_inline_chu_wai_top_level(cs, neg_parts)
+                    if not cs:
+                        continue
+                    m_in = _search_inline_noinc_top_level(cs)
+                    if m_in:
+                        left_p = cs[: m_in.start()].strip(" ，,、")
+                        right_n = cs[m_in.start() :].strip()
+                        if left_p:
+                            sub_kept.append(left_p)
+                        if right_n:
+                            neg_parts.append(right_n)
                     else:
-                        m_in = _INLINE_NOINC_RE.search(cs)
-                        if m_in:
-                            left_p = cs[: m_in.start()].strip(" ，,、")
-                            right_n = cs[m_in.start() :].strip()
-                            if left_p:
-                                sub_kept.append(left_p)
-                            if right_n:
-                                neg_parts.append(right_n)
-                        else:
-                            sub_kept.append(cs)
+                        sub_kept.append(cs)
                 if sub_kept:
                     kept_in_bracket.append("，".join(sub_kept))
             if kept_in_bracket:
                 outer_chars.append(f"{open_ch}{'；'.join(kept_in_bracket)}{close_ch}")
 
         i = j
+    return "".join(outer_chars)
 
-    outer_str = "".join(outer_chars)
+
+def split_positive_and_exclusion_clauses(text: str) -> tuple[str, str]:
+    """Split a policy text into `(pos_text, neg_text)` without amputating clauses after `（不含...）`."""
+    if not text or not str(text).strip():
+        return "", ""
+
+    neg_parts: list[str] = []
+    outer_str = _peel_bracket_exclusions(str(text), neg_parts)
     pos_clauses: list[str] = []
 
     for major in _split_top_level(outer_str, "；;。\n"):
@@ -224,7 +280,10 @@ def split_positive_and_exclusion_clauses(text: str) -> tuple[str, str]:
             if _EXC_START_RE.search(cs) or _EXC_END_RE.search(cs) or _EXC_CIRCUMFIX_RE.match(cs) or "不属" in cs:
                 neg_parts.append(cs)
                 continue
-            m_in = _INLINE_NOINC_RE.search(cs)
+            cs = _strip_inline_chu_wai_top_level(cs, neg_parts)
+            if not cs:
+                continue
+            m_in = _search_inline_noinc_top_level(cs)
             if m_in:
                 left_p = cs[: m_in.start()].strip(" 、：:")
                 right_n = cs[m_in.start() :].strip()
@@ -285,9 +344,12 @@ def extract_policy_dividers_clean(
             continue
 
         # Railway naming equivalence (`京广铁路 -> 京广线`, `广深铁路 -> 广深线`)
-        for m_r in re.finditer(r"([\u4e00-\u9fa5]{2,6})(?:铁路|高铁)", txt):
-            stem = m_r.group(1)
-            if (stem + "铁路") not in clean_osm and (stem + "高铁") not in clean_osm:
+        for m_r in re.finditer(
+            r"([\u4e00-\u9fa5]{2,6}?)(?:铁路|高铁)(?!(?:宿舍|小区|花园|新村|大院|社区|学校|小学|中学))",
+            txt,
+        ):
+            stem = re.sub(r"^.*?(?:[东西南北][至起抵临达止]|[沿由自从及与和])", "", m_r.group(1))
+            if len(stem) >= 2 and (stem + "铁路") not in clean_osm and (stem + "高铁") not in clean_osm:
                 for nm in sorted_clean_osm:
                     if nm.startswith(stem) and nm.endswith("线"):
                         _credit(nm, 1)
@@ -300,8 +362,11 @@ def extract_policy_dividers_clean(
             txt,
         ):
             stem, suf = m_t.group(1), m_t.group(2)
-            # Strip any leading directional preposition captured inside `stem`
-            stem = re.sub(r"^.*?(?:[东西南北][至起抵临达止]|[沿由自从及与和])", "", stem)
+            # Strip any leading directional preposition captured inside `stem` without amputating `五和`/`和平`
+            stem_cand = re.sub(r"^.*?(?:[东西南北][至起抵临达止]|[沿由自从及与])", "", stem)
+            if len(stem_cand) > 2 and stem_cand.startswith("和"):
+                stem_cand = stem_cand[1:]
+            stem = stem_cand
             if len(stem) < 2:
                 continue
             full_nm = stem + suf
@@ -356,34 +421,79 @@ def _resolve_road_key_in_geoms(
             try:
                 geom, info = resolve_named_line(cands, ext, sub_ways, campus_pt, alias_to_main)
                 lbl = str(info["resolved"]).replace("+", "/")
-                if lbl in named_geoms and not ext:
-                    # If OSM had distant homonymous segments merged into `named_geoms[lbl]`, prefer local cluster key
+                cx_tag = f"{int(round(campus_pt.x))}_{int(round(campus_pt.y))}"
+                if "/" not in lbl and lbl in named_geoms and not ext:
+                    # If OSM had distant homonymous segments merged into `named_geoms[lbl]`, prefer campus-local key
                     g_all = named_geoms[lbl]
                     if g_all.distance(campus_pt) + 1.0 < geom.distance(campus_pt) or geom.length >= 0.70 * g_all.length:
                         return lbl
-                    local_lbl = f"{lbl}/{cands[0]}" if cands[0] != lbl else lbl
-                    named_geoms.setdefault(local_lbl, geom)
+                    local_lbl = f"{lbl}@{cx_tag}"
+                    named_geoms[local_lbl] = geom
                     return local_lbl
-                key = f"{lbl}/延长线" if ext else lbl
-                named_geoms.setdefault(key, geom)
-                return key
+                if ext:
+                    key = f"{lbl}/延长线@{cx_tag}"
+                    named_geoms[key] = geom
+                    return key
+                parts_lbl = [p for p in lbl.split("/") if p]
+                if len(parts_lbl) >= 2 and all(p in named_geoms for p in parts_lbl):
+                    g_union_all = shapely.unary_union([named_geoms[p] for p in parts_lbl])
+                    if g_union_all.distance(campus_pt) + 1.0 < geom.distance(campus_pt) or geom.length >= 0.70 * g_union_all.length:
+                        named_geoms.setdefault(lbl, g_union_all)
+                        return lbl
+                    local_lbl = f"{lbl}@{cx_tag}"
+                    named_geoms[local_lbl] = geom
+                    return local_lbl
+                named_geoms.setdefault(lbl, geom)
+                return lbl
             except ValueError:
                 pass
 
     # Geometry-dict fallback (when `ways` is omitted or campus is outside `max_campus_dist_m`)
+    atomic_keys = [k for k in named_geoms if "/" not in k and "@" not in k]
+    atomic_set = set(atomic_keys)
     for opt in cands:
-        if opt in named_geoms:
+        if opt in atomic_set:
             return opt
         if opt in alias_to_main:
-            hits = sorted(m for m in alias_to_main[opt] if m in named_geoms)
+            hits = sorted(m for m in alias_to_main[opt] if m in atomic_set)
             if hits:
                 key = "/".join(hits)
                 if key not in named_geoms:
                     named_geoms[key] = shapely.unary_union([named_geoms[h] for h in hits])
                 return key
         m_sec = re.match(r"^(.+?)(?:东段|西段|南段|北段|中段|一段|二段|三段)$", opt)
-        if m_sec and m_sec.group(1) in named_geoms:
+        if m_sec and m_sec.group(1) in atomic_set:
             return m_sec.group(1)
+
+        m_ring_pat = re.match(r"^([一二三四五]环)(?:线|路)?$", opt)
+        if m_ring_pat:
+            rk = m_ring_pat.group(1)
+            ring_cands = (
+                {f"{d}{rk}" for d in ("东", "西", "南", "北")}
+                | {f"{d}{rk}路" for d in ("东", "西", "南", "北")}
+                | {rk, f"{rk}路", f"{rk}线"}
+            )
+            r_hits = sorted(k for k in ring_cands if k in atomic_set)
+            if r_hits:
+                key = "/".join(r_hits)
+                if key not in named_geoms:
+                    named_geoms[key] = shapely.unary_union([named_geoms[h] for h in r_hits])
+                return key
+
+        for suf in ("大道", "路", "街", "道"):
+            if opt.endswith(suf) and len(opt) >= len(suf) + 2:
+                st = opt[: -len(suf)]
+                if not st.endswith(("东", "西", "南", "北", "中")):
+                    t_hits = sorted(
+                        f"{st}{d}{suf}" for d in ("东", "西", "南", "北", "中", "一", "二", "三")
+                        if f"{st}{d}{suf}" in atomic_set
+                    )
+                    if len(t_hits) >= 2 or (len(t_hits) == 1 and t_hits[0].endswith(("一路", "二路"))):
+                        key = "/".join(t_hits)
+                        if key not in named_geoms:
+                            named_geoms[key] = shapely.unary_union([named_geoms[h] for h in t_hits])
+                        return key
+                break
 
         equiv: list[str] = []
         if opt.endswith("大道") and len(opt) >= 4:
@@ -402,50 +512,24 @@ def _resolve_road_key_in_geoms(
         elif opt.endswith("环线"):
             equiv.extend([opt[:-1], opt[:-1] + "路"])
 
-        eq_hits = [e for e in equiv if e in named_geoms]
+        eq_hits = [e for e in equiv if e in atomic_set]
         if eq_hits:
             key = "/".join(sorted(set(eq_hits)))
             if key not in named_geoms:
                 named_geoms[key] = shapely.unary_union([named_geoms[h] for h in sorted(set(eq_hits))])
             return key
 
-        if opt in ("二环线", "二环", "二环路"):
-            r_hits = sorted(
-                k for k in ("东二环", "西二环", "南二环", "北二环", "东二环路", "西二环路", "南二环路", "北二环路")
-                if k in named_geoms
-            )
-            if r_hits:
-                key = "/".join(r_hits)
-                if key not in named_geoms:
-                    named_geoms[key] = shapely.unary_union([named_geoms[h] for h in r_hits])
-                return key
-
-        for suf in ("大道", "路", "街", "道"):
-            if opt.endswith(suf) and len(opt) >= len(suf) + 2:
-                st = opt[: -len(suf)]
-                if not st.endswith(("东", "西", "南", "北", "中")):
-                    t_hits = sorted(
-                        f"{st}{d}{suf}" for d in ("东", "西", "南", "北", "中", "一", "二", "三")
-                        if f"{st}{d}{suf}" in named_geoms
-                    )
-                    if len(t_hits) >= 2 or (len(t_hits) == 1 and t_hits[0].endswith(("一路", "二路"))):
-                        key = "/".join(t_hits)
-                        if key not in named_geoms:
-                            named_geoms[key] = shapely.unary_union([named_geoms[h] for h in t_hits])
-                        return key
-                break
-
         m_rail = re.match(r"^(.+?)(?:铁路|高铁)$", opt)
         if m_rail:
             rs = m_rail.group(1)
-            rl_hits = sorted(k for k in named_geoms if k.startswith(rs) and k.endswith("线"))
+            rl_hits = sorted(k for k in atomic_keys if "/" not in k and k.startswith(rs) and k.endswith("线"))
             if rl_hits:
                 key = "/".join(rl_hits)
                 if key not in named_geoms:
                     named_geoms[key] = shapely.unary_union([named_geoms[h] for h in rl_hits])
                 return key
 
-        suf_hits = [k for k in named_geoms if k.endswith(opt)]
+        suf_hits = [k for k in atomic_keys if k.endswith(opt)]
         if suf_hits:
             if campus_pt is not None:
                 return min(suf_hits, key=lambda k: float(named_geoms[k].distance(campus_pt)))
@@ -466,7 +550,7 @@ def _compile_extended_branch_polygon(
         return None
     try:
         poly, info = compile_policy_branch(branch_text, ways, campus_xy, alias_to_main)
-        if info.get("campus_inside", False) or poly.buffer(350.0).covers(Point(campus_xy)):
+        if info.get("campus_inside", False) or poly.buffer(CAMPUS_LOOP_TOL_M).covers(Point(campus_xy)):
             return poly
     except ValueError:
         pass
@@ -498,7 +582,7 @@ def _compile_extended_branch_polygon(
         if ok and len(resolved_sides) >= 4:
             try:
                 poly, info = build_polygon_from_ordered_sides(resolved_sides, campus)
-                if info.get("campus_inside", False) or poly.buffer(350.0).covers(campus):
+                if info.get("campus_inside", False) or poly.buffer(CAMPUS_LOOP_TOL_M).covers(campus):
                     return poly
             except ValueError:
                 pass
@@ -532,7 +616,7 @@ def _compile_extended_branch_polygon(
             for cand_order in orders:
                 try:
                     poly, info = build_polygon_from_ordered_sides(cand_order, campus)
-                    if info.get("campus_inside", False) or poly.buffer(350.0).covers(campus):
+                    if info.get("campus_inside", False) or poly.buffer(CAMPUS_LOOP_TOL_M).covers(campus):
                         return poly
                 except ValueError:
                     continue
@@ -544,8 +628,11 @@ _NAMED_WAYS_CACHE: dict[int, tuple[int, dict[str, list[dict[str, Any]]]]] = {}
 _STEM_STRIP_RE = re.compile(
     r"(?:延伸段|延长段|延长线|东段|西段|南段|北段|中段|一段|二段|三段)?$"
 )
-_TYPE_STRIP_RE = re.compile(
+_COMPOUND_TYPE_STRIP_RE = re.compile(
     r"(?:大道|快速路|高速路|高架路|快速|高速|高架|环线|环路|东路|西路|南路|北路|中路|一路|二路|三路|路|街|道|铁路|高铁)$"
+)
+_TYPE_STRIP_RE = re.compile(
+    r"(?:大道|快速路|高速路|高架路|快速|高速|高架|环线|环路|路|街|道|铁路|高铁)$"
 )
 
 
@@ -585,12 +672,14 @@ def _select_candidate_ways(
             continue
         substrings.add(opt)
         exact_targets.update(alias_to_main.get(opt, ()))
-        if "二环" in opt:
-            substrings.add("二环")
+        for m_rg in re.finditer(r"[一二三四五]环", opt):
+            substrings.add(m_rg.group(0))
         base = _STEM_STRIP_RE.sub("", opt).strip()
         if len(base) >= 2:
             substrings.add(base)
-        stem = _TYPE_STRIP_RE.sub("", base).strip()
+        stem = _COMPOUND_TYPE_STRIP_RE.sub("", base).strip()
+        if len(stem) < 2:
+            stem = _TYPE_STRIP_RE.sub("", base).strip()
         if len(stem) >= 2:
             substrings.add(stem)
 
@@ -601,32 +690,59 @@ def _select_candidate_ways(
     return out
 
 
-def extract_school_roads_dirs_and_polygons(
-    pos_text: str,
-    named_geoms: dict[str, shapely.Geometry],
+def _road_distinct_stem(rkey: str) -> str:
+    """Normalize a resolved road key to a canonical trunk stem for distinct-road counting."""
+    base = rkey.split("@", 1)[0].strip()
+    parts = [p for p in base.split("/") if p and p != "延长线"]
+    first = parts[0] if parts else base
+    s = _STEM_STRIP_RE.sub("", first).strip()
+    s_no_type = _TYPE_STRIP_RE.sub("", s).strip()
+    if len(s_no_type) >= 2:
+        if len(s_no_type) >= 3 and s_no_type[-1] in "东西南北中":
+            return s_no_type[:-1]
+        return s_no_type
+    return s
+
+
+def _canonical_road_conflict_tokens(rkey: str, axis: int) -> set[str]:
+    """Build canonical road tokens on `axis` so `车站北路` and `车站中/北/南路` share conflict keys
+    without falsely colliding parallel corridors (`东二环` vs `西二环`, `建设一路` vs `建设二路`)."""
+    base = rkey.split("@", 1)[0].strip()
+    parts = [p for p in base.split("/") if p and p != "延长线"] or [base]
+    longitudinal_dirs = "南北中" if int(axis) == 0 else "东西中"
+    tokens: set[str] = set()
+    for p in parts:
+        p_clean = _STEM_STRIP_RE.sub("", p).strip()
+        if not p_clean:
+            continue
+        tokens.add(p_clean)
+        m_rd = re.match(r"^(.+?)(大道|路|街|道)$", p_clean)
+        if m_rd and len(m_rd.group(1)) >= 2:
+            st = m_rd.group(1)
+            tokens.add(f"{st}#rd")
+            if len(st) >= 3 and st[-1] in longitudinal_dirs:
+                tokens.add(f"{st[:-1]}#rd")
+    return tokens or {base}
+
+
+def _extract_single_clause_roads_and_dirs(
+    clause_text: str,
+    work_geoms: dict[str, shapely.Geometry],
     *,
-    ways: list[dict[str, Any]] | None = None,
-    campus_xy: np.ndarray | None = None,
-    valid_campus: bool = False,
+    ways_by_name: dict[str, list[dict[str, Any]]] | None = None,
+    campus_pt: Point | None = None,
     alias_to_main: dict[str, set[str]] | None = None,
-) -> tuple[list[str], list[tuple[str, int, int]], list[Polygon]]:
-    """Extract `(cited_roads, dir_rules, polygons)` from positive school policy text."""
-    if not pos_text or (not named_geoms and not ways):
-        return [], [], []
-
-    pos_only, _ = split_positive_and_exclusion_clauses(pos_text)
-    if not pos_only:
-        return [], [], []
-
-    ways_by_name = _get_ways_by_name(ways)
-    campus_pt = Point(campus_xy) if (valid_campus and campus_xy is not None) else None
-    cleaned_branch, _ = preprocess_policy_branch(pos_only)
+) -> tuple[set[str], list[tuple[str, int, int]], list[str]]:
+    """Extract `(cited_set, dir_rules, raw_cands)` from one positive clause without cross-clause truncation."""
+    cleaned_branch, _ = preprocess_policy_branch(clause_text)
     cleaned_head = re.split(r"(?:主要楼盘|包括|包含|含以下)[:：]", cleaned_branch)[0]
+    if not cleaned_head.strip():
+        return set(), [], []
 
     cited_set: set[str] = set()
     dir_rules: list[tuple[str, int, int]] = []
     seen_dir: set[tuple[str, int, int]] = set()
-    branch_raw_cands: list[str] = []
+    raw_cands: list[str] = []
 
     def _add_dir(rkey: str, axis: int, sign: int) -> None:
         cited_set.add(rkey)
@@ -648,20 +764,20 @@ def extract_school_roads_dirs_and_polygons(
         ax, sg = dir_to_ax_sign_sfx[d_ch]
         parts = [p.strip() for p in SPLIT_CONJ_RE.split(phrase) if p.strip()]
         for p in parts:
-            # Guard against house-number suffixes like `东风路232号`
             if re.search(r"(?:\d+号|\d+栋|\d+幢|单号|双号)$", p):
                 continue
-            branch_raw_cands.extend(clean_road_candidates(p)[0])
+            raw_cands.extend(clean_road_candidates(p)[0])
             rk = _resolve_road_key_in_geoms(
-                p, named_geoms, ways_by_name=ways_by_name, campus_pt=campus_pt, alias_to_main=alias_to_main
+                p, work_geoms, ways_by_name=ways_by_name, campus_pt=campus_pt, alias_to_main=alias_to_main
             )
             if rk is not None:
                 _add_dir(rk, ax, sg)
 
-    # 2. Inverted-polarity prefix clauses (`东至德雅路`, `北至永香路，西至永甘路`, `东北至广达路、广宁路和广安路`)
+    # 2. Inverted-polarity prefix clauses (`东至德雅路`, `南至龙岗大道、东至向银路`, `东北至广达路、广宁路和广安路`)
     dir_to_ax_sign_pref = {"东": (0, -1), "西": (0, 1), "南": (1, 1), "北": (1, -1)}
     for m_pref in re.finditer(
-        r"(?<![以东西南北])([东西南北]{1,2})[至起抵临达止][:：\s]*([^；;。\n，,→]+)",
+        r"(?<![以东西南北])([东西南北]{1,2}(?:[和与及][东西南北]{1,2})?)[至起抵临达止][:：\s]*([^；;。\n，,→]+?)"
+        r"(?=(?:[、\s]+(?=[东西南北]{1,2}(?:[和与及][东西南北]{1,2})?[至起抵临达止]))|[；;。\n，,→]|$)",
         cleaned_head,
     ):
         d_tok = m_pref.group(1)
@@ -669,16 +785,14 @@ def extract_school_roads_dirs_and_polygons(
         if not axes_signs:
             continue
         phrase = m_pref.group(2).strip(" 、-—")
-        phrase = re.split(r"[、]\s*(?=[东西南北]{1,2}[至起抵临达止])", phrase)[0].strip()
-        # Strip trailing directional/house modifiers on a road (e.g. `德雅路以西249号` -> `德雅路`)
         parts = [p.strip() for p in SPLIT_CONJ_RE.split(phrase) if p.strip()]
         for p in parts:
             p_clean = re.sub(r"(?:以[东西南北]|[东西南北][侧面边岸]).*$", "", p).strip()
             if not p_clean or re.search(r"(?:\d+号|\d+栋|\d+幢|单号|双号)$", p_clean):
                 continue
-            branch_raw_cands.extend(clean_road_candidates(p_clean)[0])
+            raw_cands.extend(clean_road_candidates(p_clean)[0])
             rk = _resolve_road_key_in_geoms(
-                p_clean, named_geoms, ways_by_name=ways_by_name, campus_pt=campus_pt, alias_to_main=alias_to_main
+                p_clean, work_geoms, ways_by_name=ways_by_name, campus_pt=campus_pt, alias_to_main=alias_to_main
             )
             if rk is not None:
                 for ax, sg in axes_signs:
@@ -697,88 +811,164 @@ def extract_school_roads_dirs_and_polygons(
             tok = tok.strip()
             if not tok or re.search(r"(?:\d+号|\d+栋|\d+幢|单号|双号)$", tok):
                 continue
-            branch_raw_cands.extend(clean_road_candidates(tok)[0])
+            raw_cands.extend(clean_road_candidates(tok)[0])
             rk = _resolve_road_key_in_geoms(
-                tok, named_geoms, ways_by_name=ways_by_name, campus_pt=campus_pt, alias_to_main=alias_to_main
+                tok, work_geoms, ways_by_name=ways_by_name, campus_pt=campus_pt, alias_to_main=alias_to_main
             )
             if rk is not None:
                 cited_set.add(rk)
 
-    # 4. Fast direct divider scan restricted to candidate keys actually present in `cleaned_head`
-    present_keys = {k for k in named_geoms if "/" not in k and k in cleaned_head}
+    # 4. Fast direct divider scan restricted to atomic candidate keys actually present in `cleaned_head`
+    present_keys = {k for k in work_geoms if "/" not in k and "@" not in k and k in cleaned_head}
     if present_keys:
         div_hits = extract_policy_salient_dividers([cleaned_head], present_keys)
         for k in sorted(div_hits):
             cited_set.add(k)
-            branch_raw_cands.append(k)
+            raw_cands.append(k)
     if alias_to_main:
         for al_nm, m_set in sorted(alias_to_main.items()):
             if al_nm in cleaned_head:
                 for m_nm in sorted(m_set):
-                    if m_nm in named_geoms:
+                    if m_nm in work_geoms and "/" not in m_nm and "@" not in m_nm:
                         cited_set.add(m_nm)
-                        branch_raw_cands.append(m_nm)
+                        raw_cands.append(m_nm)
+
+    return cited_set, dir_rules, raw_cands
+
+
+def extract_school_roads_dirs_and_polygons(
+    pos_text: str,
+    named_geoms: dict[str, shapely.Geometry],
+    *,
+    ways: list[dict[str, Any]] | None = None,
+    campus_xy: np.ndarray | None = None,
+    valid_campus: bool = False,
+    alias_to_main: dict[str, set[str]] | None = None,
+) -> tuple[list[str], list[tuple[str, int, int]], list[Polygon]]:
+    """Extract `(cited_roads, dir_rules, polygons)` from positive school policy text without mutating `named_geoms`."""
+    if not pos_text or (not named_geoms and not ways):
+        return [], [], []
+
+    pos_only, _ = split_positive_and_exclusion_clauses(pos_text)
+    if not pos_only:
+        return [], [], []
+
+    base_only = {k: v for k, v in named_geoms.items() if "/" not in k and "@" not in k}
+    work_geoms: dict[str, shapely.Geometry] = dict(base_only) if base_only else dict(named_geoms)
+
+    ways_by_name = _get_ways_by_name(ways)
+    campus_pt = Point(campus_xy) if (valid_campus and campus_xy is not None) else None
+
+    raw_branches = [
+        b.strip()
+        for b in re.split(r"[；;。\n]+|(?=(?:^|\s)[1-9][.、])", pos_only)
+        if b and b.strip()
+    ]
+
+    cited_set: set[str] = set()
+    general_cited_set: set[str] = set()
+    dir_rules: list[tuple[str, int, int]] = []
+    seen_dir: set[tuple[str, int, int]] = set()
+    branch_raw_cands: list[str] = []
+
+    for br in raw_branches:
+        c_set, c_dirs, c_raw = _extract_single_clause_roads_and_dirs(
+            br,
+            work_geoms,
+            ways_by_name=ways_by_name,
+            campus_pt=campus_pt,
+            alias_to_main=alias_to_main,
+        )
+        cited_set.update(c_set)
+        if is_general_regional_branch(br):
+            general_cited_set.update(c_set)
+        for tup in c_dirs:
+            if tup not in seen_dir:
+                seen_dir.add(tup)
+                dir_rules.append(tup)
+        branch_raw_cands.extend(c_raw)
 
     cited_sorted = sorted(cited_set)
 
-    # 5. Polygon compilation: validated closed road-chain polygons (`buffer(-55m).area >= 15000 m^2`),
-    #    with strict interior-hole guard preventing fake 90m buffered road-ribbon polygons.
+    # 5A. Validated closed road-chain polygons (`buffer(-MIN_BLOCK_EROSION_M).area >= MIN_ENCLOSED_AREA_M2`)
     polygons: list[Polygon] = []
     if ways_by_name is not None and valid_campus and campus_xy is not None and (len(dir_rules) >= 3 or len(cited_sorted) >= 3):
         school_sub_ways = _select_candidate_ways(branch_raw_cands, ways_by_name, alias_to_main)
         if school_sub_ways:
-            raw_branches = [b.strip() for b in re.split(r"[；;\n]+|(?=(?:^|\s)[1-9][.、])", pos_only) if b and b.strip()]
             seen_areas: list[float] = []
             for br in raw_branches:
                 if not any(kw in br for kw in ("以东", "以西", "以南", "以北", "至", "→", "--", "围", "以内", "范围内的")):
                     continue
                 poly = _compile_extended_branch_polygon(br, school_sub_ways, campus_xy, alias_to_main)
-                if poly is not None and float(shapely.area(shapely.buffer(poly, -55.0))) >= 15000.0:
+                if poly is not None and float(shapely.area(shapely.buffer(poly, -MIN_BLOCK_EROSION_M))) >= MIN_ENCLOSED_AREA_M2:
                     a = float(poly.area)
                     if not any(abs(a - prev_a) / max(a, prev_a, 1.0) < 0.02 for prev_a in seen_areas):
                         polygons.append(poly)
                         seen_areas.append(a)
-            if not polygons and len(raw_branches) > 1:
+            if not polygons and len(raw_branches) > 1 and is_general_regional_branch(pos_only):
                 poly = _compile_extended_branch_polygon(pos_only, school_sub_ways, campus_xy, alias_to_main)
-                if poly is not None and float(shapely.area(shapely.buffer(poly, -55.0))) >= 15000.0:
+                if poly is not None and float(shapely.area(shapely.buffer(poly, -MIN_BLOCK_EROSION_M))) >= MIN_ENCLOSED_AREA_M2:
                     polygons.append(poly)
 
-    if not polygons and len(cited_sorted) >= 3:
-        loop_lines = [named_geoms[nm] for nm in cited_sorted if nm in named_geoms]
-        if len(loop_lines) >= 3:
-            for buf_m in (18.0, 45.0):
-                road_union = shapely.unary_union([shapely.buffer(g, buf_m) for g in loop_lines])
+    # 5B. Tightened `polygonize` fallback: requires general regional scope, valid campus within `CAMPUS_LOOP_TOL_M`,
+    #     `>= 3` stem-distinct roads, and centerline-restored `p_full` asphalt overlap `<= MAX_ROAD_SURFACE_OVERLAP`.
+    general_cited_sorted = sorted(general_cited_set)
+    if not polygons and campus_pt is not None and len(general_cited_sorted) >= 3:
+        stem_geom_pairs: list[tuple[str, shapely.Geometry]] = [
+            (_road_distinct_stem(nm), work_geoms[nm])
+            for nm in general_cited_sorted
+            if nm in work_geoms
+        ]
+        distinct_all_stems = {st for st, _ in stem_geom_pairs if st}
+        if len(stem_geom_pairs) >= 3 and len(distinct_all_stems) >= 3:
+            loop_lines = [g for _, g in stem_geom_pairs]
+            road_surface_18 = shapely.unary_union(
+                [shapely.buffer(g, ROAD_SURFACE_HALF_WIDTH_M) for g in loop_lines]
+            )
+            for buf_m in (ROAD_SURFACE_HALF_WIDTH_M, 45.0):
+                road_union = (
+                    road_surface_18
+                    if buf_m == ROAD_SURFACE_HALF_WIDTH_M
+                    else shapely.unary_union([shapely.buffer(g, buf_m) for g in loop_lines])
+                )
                 snapped = shapely.boundary(road_union)
-                cand_polys = []
+                cand_polys: list[Polygon] = []
                 for p in shapely.get_parts(shapely.polygonize([snapped])):
                     if not isinstance(p, Polygon):
                         continue
                     p_area = float(shapely.area(p))
-                    if not (1.5e4 <= p_area <= 4.0e7):
+                    if not (MIN_ENCLOSED_AREA_M2 <= p_area <= 4.0e7):
                         continue
-                    # Reject asphalt road-buffer ribbons (`p` inside `road_union`): require true enclosed
-                    # block (`>= 15,000 m^2` after `55m` inward erosion from road centerlines) bounded by `>=3` roads.
-                    if float(shapely.area(shapely.intersection(p, road_union))) > 0.15 * p_area:
+                    if float(shapely.area(shapely.intersection(p, road_union))) > MAX_ROAD_SURFACE_OVERLAP * p_area:
                         continue
                     p_full = shapely.buffer(p, buf_m)
                     if not isinstance(p_full, Polygon):
                         continue
-                    if float(shapely.area(shapely.buffer(p_full, -55.0))) < 15000.0:
+                    p_full_area = float(shapely.area(p_full))
+                    if p_full_area <= 0.0:
                         continue
-                    if sum(1 for g in loop_lines if float(shapely.distance(p_full, g)) <= buf_m + 20.0) < 3:
+                    if (
+                        float(shapely.area(shapely.intersection(p_full, road_surface_18)))
+                        > MAX_ROAD_SURFACE_OVERLAP * p_full_area
+                    ):
+                        continue
+                    if float(shapely.area(shapely.buffer(p_full, -MIN_BLOCK_EROSION_M))) < MIN_ENCLOSED_AREA_M2:
+                        continue
+                    touching_stems = {
+                        st
+                        for st, g in stem_geom_pairs
+                        if st and float(shapely.distance(p_full, g)) <= buf_m + 20.0
+                    }
+                    if len(touching_stems) < 3:
                         continue
                     cand_polys.append(p_full)
                 if not cand_polys:
                     continue
-                target_poly: Polygon | None = None
-                if campus_pt is not None:
-                    containing = [p for p in cand_polys if shapely.contains(shapely.buffer(p, 450.0), campus_pt)]
-                    if containing:
-                        target_poly = min(containing, key=lambda p: float(shapely.area(p)))
-                elif len(cand_polys) == 1:
-                    target_poly = cand_polys[0]
-                if target_poly is not None:
-                    polygons.append(target_poly)
+                containing = [
+                    p for p in cand_polys if shapely.covers(shapely.buffer(p, CAMPUS_LOOP_TOL_M), campus_pt)
+                ]
+                if containing:
+                    polygons.append(min(containing, key=lambda p: float(shapely.area(p))))
                     break
 
     return cited_sorted, dir_rules, polygons
@@ -788,26 +978,60 @@ _SUBZONE_SPLIT_RE = re.compile(
     r"[。\n]+|(?=(?:^|[；;\s])(?:[1-9][.、]|[（(][一二三四五六七八九十1-9][）)]|"
     r"[一二三四五六七八九十]+、|范围[一二三四1-4]|片区[一二三四1-4]|单校划片|多校联动))"
 )
-_PREFIX_SIDE_CONT_RE = re.compile(r"^\s*[东西南北]{1,2}[至起抵临达止]")
 
 
 def _filter_intra_subzone_step_conflicts(drules: list[tuple[str, int, int]]) -> list[tuple[str, int, int]]:
     """Remove stepped-jog connector roads that appear with both `+1` and `-1` inside one single sub-zone."""
     if len(drules) <= 1:
         return drules
-    signs_by_ra: dict[tuple[str, int], set[int]] = collections.defaultdict(set)
+    signs_by_ca: dict[tuple[str, int], set[int]] = collections.defaultdict(set)
+    toks_per_rule: list[set[str]] = []
     for rnm, ax, sg in drules:
-        signs_by_ra[(rnm, ax)].add(int(sg))
+        ctoks = _canonical_road_conflict_tokens(rnm, int(ax))
+        toks_per_rule.append(ctoks)
+        for ct in ctoks:
+            signs_by_ca[(ct, int(ax))].add(int(sg))
     seen: set[tuple[str, int, int]] = set()
     cleaned: list[tuple[str, int, int]] = []
-    for rnm, ax, sg in drules:
-        if len(signs_by_ra[(rnm, ax)]) >= 2:
+    for (rnm, ax, sg), ctoks in zip(drules, toks_per_rule):
+        if any(len(signs_by_ca[(ct, int(ax))]) >= 2 for ct in ctoks):
             continue
         tup = (rnm, int(ax), int(sg))
         if tup not in seen:
             seen.add(tup)
             cleaned.append(tup)
     return cleaned
+
+
+def _is_bounded_subzone_group(
+    drules: list[tuple[str, int, int]],
+    geoms_map: dict[str, shapely.Geometry],
+) -> bool:
+    """Return True iff `drules` bounds both axes (`0` and `1`) or forms a genuine non-inverted two-sided strip."""
+    if len(drules) < 2:
+        return False
+    axes = {int(ax) for _, ax, _ in drules}
+    if 0 in axes and 1 in axes:
+        return True
+    for ax in (0, 1):
+        pos_roads = [rnm for rnm, a, sg in drules if int(a) == ax and int(sg) > 0]
+        neg_roads = [rnm for rnm, a, sg in drules if int(a) == ax and int(sg) < 0]
+        if not pos_roads or not neg_roads:
+            continue
+        for rp in pos_roads:
+            tp = _canonical_road_conflict_tokens(rp, ax)
+            gp = geoms_map.get(rp)
+            for rn in neg_roads:
+                if tp & _canonical_road_conflict_tokens(rn, ax):
+                    continue
+                gn = geoms_map.get(rn)
+                if gp is None or gn is None or gp.is_empty or gn.is_empty:
+                    continue
+                cp = float(gp.centroid.x if ax == 0 else gp.centroid.y)
+                cn = float(gn.centroid.x if ax == 0 else gn.centroid.y)
+                if cp + ROAD_SETBACK_TOL_M < cn:
+                    return True
+    return False
 
 
 _EXPLICIT_MULTIZONE_RE = re.compile(r"范围[一二三四1-4]|片区[一二三四1-4]|(?=.*单校划片)(?=.*多校联动)", re.DOTALL)
@@ -824,96 +1048,137 @@ def extract_school_subzone_dir_groups(
 ) -> list[list[tuple[str, int, int]]]:
     """Extract disjunctive (`OR`) sub-zone groups of conjunctive (`AND`) directional rules for one school.
 
-    Preserves single-box conjunctive (`AND`) semantics whenever a school's directional clauses have
-    no opposite-sign `(road, axis)` conflict and no explicit multi-zone headers (`范围一/二`, `片区一/二`),
-    preventing semicolon-separated 4-wall boxes (`A以东；B以南；C以西；D以北`) from splitting into
-    whole-plane unions (`X > x1 OR X < x2`).
+    1. Resolves each clause independently (preventing earlier `包括：` clauses from truncating later entries)
+       on an isolated base-geometry map before registering final needed road keys.
+    2. Detects opposite-sign `(road_stem, axis)` conflicts across canonical road tokens (`车站北路` vs `车站路`).
+    3. Enforces a strict dual-axis / two-sided boundedness gate on multi-zone `OR` lists so attached
+       single-direction estate qualifiers (`洪山路以南的藏珑小区`) never pollute whole-district scores.
     """
     valid_clauses = [c.strip() for c in pos_clauses if c and c.strip()]
     if not valid_clauses or (not named_geoms and not ways):
         return []
 
-    joined_pos = "；".join(valid_clauses)
-    _, flat_dr, _ = extract_school_roads_dirs_and_polygons(
-        joined_pos,
-        named_geoms,
-        ways=ways,
-        campus_xy=campus_xy,
-        valid_campus=valid_campus,
-        alias_to_main=alias_to_main,
-    )
+    base_only = {k: v for k, v in named_geoms.items() if "/" not in k and "@" not in k}
+    local_geoms: dict[str, shapely.Geometry] = dict(base_only) if base_only else dict(named_geoms)
+    ways_by_name = _get_ways_by_name(ways)
+    campus_pt = Point(campus_xy) if (valid_campus and campus_xy is not None) else None
+
+    chunk_seg_rules: list[list[list[tuple[str, int, int]]]] = []
+    flat_dr: list[tuple[str, int, int]] = []
+    seen_flat: set[tuple[str, int, int]] = set()
+
+    for p_clause in valid_clauses:
+        pos_c, _ = split_positive_and_exclusion_clauses(p_clause)
+        if not pos_c:
+            continue
+        for chunk in _SUBZONE_SPLIT_RE.split(pos_c):
+            chunk_s = chunk.strip(" ；;。\n\t")
+            if not chunk_s:
+                continue
+            segs_dr: list[list[tuple[str, int, int]]] = []
+            for seg in re.split(r"[；;]+", chunk_s):
+                seg_s = seg.strip()
+                if not seg_s:
+                    continue
+                _, dr_seg, _ = _extract_single_clause_roads_and_dirs(
+                    seg_s,
+                    local_geoms,
+                    ways_by_name=ways_by_name,
+                    campus_pt=campus_pt,
+                    alias_to_main=alias_to_main,
+                )
+                if dr_seg:
+                    segs_dr.append(dr_seg)
+                    for tup in dr_seg:
+                        if tup not in seen_flat:
+                            seen_flat.add(tup)
+                            flat_dr.append(tup)
+            if segs_dr:
+                chunk_seg_rules.append(segs_dr)
+
     if not flat_dr:
         return []
 
     flat_signs: dict[tuple[str, int], set[int]] = collections.defaultdict(set)
     for rnm, ax, sg in flat_dr:
-        flat_signs[(rnm, int(ax))].add(int(sg))
+        for ct in _canonical_road_conflict_tokens(rnm, int(ax)):
+            flat_signs[(ct, int(ax))].add(int(sg))
     has_global_conflict = any(len(sgs) >= 2 for sgs in flat_signs.values())
+    joined_pos = "；".join(valid_clauses)
     has_explicit_multizone = bool(_EXPLICIT_MULTIZONE_RE.search(joined_pos))
 
-    if not has_global_conflict and not has_explicit_multizone:
-        return [flat_dr]
+    # Also detect separate dual-axis-bounded entries/chunks that repeat wall directions (disjoint 4-wall boxes)
+    bounded_chunk_dirs: list[set[tuple[int, int]]] = []
+    for segs_dr in chunk_seg_rules:
+        ch_flat = [t for seg in segs_dr for t in seg]
+        if {int(ax) for _, ax, _ in ch_flat} == {0, 1}:
+            bounded_chunk_dirs.append({(int(ax), int(sg)) for _, ax, sg in ch_flat})
+    has_multi_bounded_chunks = (
+        len(bounded_chunk_dirs) >= 2
+        and any(
+            bool(bounded_chunk_dirs[i] & bounded_chunk_dirs[j])
+            for i in range(len(bounded_chunk_dirs))
+            for j in range(i + 1, len(bounded_chunk_dirs))
+        )
+    )
 
-    raw_groups: list[list[tuple[str, int, int]]] = []
-    for p_clause in valid_clauses:
-        for chunk in _SUBZONE_SPLIT_RE.split(p_clause):
-            chunk_s = chunk.strip(" ；;。\n\t")
-            if not chunk_s:
-                continue
+    if not has_global_conflict and not has_explicit_multizone and not has_multi_bounded_chunks:
+        final_groups = [flat_dr]
+    else:
+        raw_groups: list[list[tuple[str, int, int]]] = []
+        for segs_dr in chunk_seg_rules:
             cur_grp: list[tuple[str, int, int]] = []
-            cur_ra_signs: dict[tuple[str, int], int] = {}
+            cur_ca_signs: dict[tuple[str, int], int] = {}
             cur_dirs: set[tuple[int, int]] = set()
-            for seg in re.split(r"[；;]+", chunk_s):
-                seg_s = seg.strip()
-                if not seg_s:
-                    continue
-                _, dr_seg, _ = extract_school_roads_dirs_and_polygons(
-                    seg_s,
-                    named_geoms,
-                    ways=ways,
-                    campus_xy=campus_xy,
-                    valid_campus=valid_campus,
-                    alias_to_main=alias_to_main,
-                )
-                if not dr_seg:
-                    continue
+            for dr_seg in segs_dr:
                 seg_ax_signs = {(int(ax), int(sg)) for _, ax, sg in dr_seg}
                 has_ra_conflict = any(
-                    (rnm, int(ax)) in cur_ra_signs and cur_ra_signs[(rnm, int(ax))] != int(sg)
+                    (ct, int(ax)) in cur_ca_signs and cur_ca_signs[(ct, int(ax))] != int(sg)
                     for rnm, ax, sg in dr_seg
+                    for ct in _canonical_road_conflict_tokens(rnm, int(ax))
                 )
-                can_merge = (
-                    not cur_grp
-                    or (
-                        not has_ra_conflict
-                        and not (seg_ax_signs & cur_dirs)
-                    )
-                )
+                can_merge = not cur_grp or (not has_ra_conflict and not (seg_ax_signs & cur_dirs))
                 if not can_merge:
                     cleaned_g = _filter_intra_subzone_step_conflicts(cur_grp)
                     if cleaned_g:
                         raw_groups.append(cleaned_g)
                     cur_grp = []
-                    cur_ra_signs = {}
+                    cur_ca_signs = {}
                     cur_dirs = set()
 
                 cur_grp.extend(dr_seg)
                 for rnm, ax, sg in dr_seg:
-                    cur_ra_signs.setdefault((rnm, int(ax)), int(sg))
+                    for ct in _canonical_road_conflict_tokens(rnm, int(ax)):
+                        cur_ca_signs.setdefault((ct, int(ax)), int(sg))
                 cur_dirs |= seg_ax_signs
 
             cleaned_last = _filter_intra_subzone_step_conflicts(cur_grp)
             if cleaned_last:
                 raw_groups.append(cleaned_last)
 
-    dedup_groups: list[list[tuple[str, int, int]]] = []
-    seen_keys: set[tuple[tuple[str, int, int], ...]] = set()
-    for g in raw_groups:
-        gk = tuple(sorted(g))
-        if gk and gk not in seen_keys:
-            seen_keys.add(gk)
-            dedup_groups.append(g)
-    return dedup_groups
+        dedup_groups: list[list[tuple[str, int, int]]] = []
+        seen_keys: set[tuple[tuple[str, int, int], ...]] = set()
+        for g in raw_groups:
+            gk = tuple(sorted(g))
+            if gk and gk not in seen_keys:
+                seen_keys.add(gk)
+                dedup_groups.append(g)
+
+        if len(dedup_groups) > 1 or has_global_conflict:
+            bounded_groups = [g for g in dedup_groups if _is_bounded_subzone_group(g, local_geoms)]
+            if bounded_groups:
+                final_groups = bounded_groups
+            else:
+                cleaned_flat = _filter_intra_subzone_step_conflicts(flat_dr)
+                final_groups = [cleaned_flat] if cleaned_flat else []
+        else:
+            final_groups = dedup_groups
+
+    for grp in final_groups:
+        for rnm, _, _ in grp:
+            if rnm not in named_geoms and rnm in local_geoms:
+                named_geoms[rnm] = local_geoms[rnm]
+    return final_groups
 
 
 _PROV_PREFIX_RE = re.compile(r"^[\u4e00-\u9fa5]{2,8}?(?:省|自治区|特别行政区)")
@@ -929,7 +1194,7 @@ def _build_school_aliases_for_cozoning(
     district: str,
 ) -> tuple[set[str], set[str]]:
     """Generate unambiguous school aliases and campus-stem fallbacks without province/city hardcoding."""
-    nm = canonicalize_zh_numerals(raw_name.strip())
+    nm = re.sub(r"\s+", "", canonicalize_zh_numerals(raw_name))
     if not nm:
         return set(), set()
 

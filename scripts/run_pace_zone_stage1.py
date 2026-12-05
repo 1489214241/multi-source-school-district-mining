@@ -135,6 +135,7 @@ from multisource_zoning.pace_zone import (  # noqa: E402
     calibrate_pace_scorer_on_sources,
     compile_pace_city_bundles,
     compute_candidate_aware_psi,
+    compute_source_loso_oof_margins,
     decode_pace_target,
     extract_anchor_free_competitive_features,
     extract_sync_ref_competitive_features,
@@ -244,11 +245,10 @@ def run_view(
     compiled = load_compiled_city_view(view_cfg, registry)
     districts = [str(d) for d in compiled["districts"]]
     packs_h = compiled["u_hard_g1"]
-    packs_s_025 = compiled["g2_grid_packs"][(1.0, 0.25)][0]
     ph_10 = compiled["g2_grid_packs"][(1.0, 0.0)][1]
     neural_u = compiled["neural_u"]
 
-    if mode != "retrain":
+    if mode == "reload":
         expected_view_shas = None
         if manifest_expected is not None:
             pref = f"{view_id}/"
@@ -256,16 +256,8 @@ def run_view(
                 k[len(pref) :]: v for k, v in manifest_expected.items() if k.startswith(pref)
             }
         bundles_by_d = load_pace_city_bundles_cache(
-            districts, view_ckpt_dir, expected_shas=(expected_view_shas if mode == "reload" else None)
+            districts, view_ckpt_dir, expected_shas=expected_view_shas
         )
-        if mode == "refresh_calibration":
-            for d in districts:
-                bundles_by_d[d]["n_anc_eff"] = _compute_effective_school_anchor_counts(
-                    packs_h[d], ph_10[d], packs_s_025[d], neural_u[d]
-                )
-            bundle_shas = save_pace_city_bundles_cache(bundles_by_d, view_ckpt_dir)
-            for rel_k, sha_v in bundle_shas.items():
-                ckpt_sha_out[f"{view_id}/{rel_k}"] = sha_v
         print(
             f"  Loaded cached PACE public bundles for {city_key}: "
             f"{[(d, bundles_by_d[d]['vocab_size'], bundles_by_d[d]['n_polygons'], len(bundles_by_d[d]['cozone_pairs']) // 2) for d in districts]}",
@@ -280,7 +272,7 @@ def run_view(
             neural_u,
             catalogs,
             DEVICE,
-            g2_anchor_packs=packs_s_025,
+            g2_anchor_packs=ph_10,
             hard_anchor_packs=ph_10,
         )
         bundle_shas = save_pace_city_bundles_cache(bundles_by_d, view_ckpt_dir)
@@ -318,6 +310,7 @@ def run_view(
     fold_audits: dict[str, Any] = {}
     fold_cache_dir = stage1_out / "fold_cache"
     view_sha = _view_input_sha(view_cfg, view_ckpt_dir)
+    loso_cache: dict[Any, Any] = {}
 
     for target in districts:
         f_ckpt = fold_cache_dir / f"{view_id}_{target}.json"
@@ -379,8 +372,8 @@ def run_view(
                 )
                 dense_t = (1.0 - bg_v) * lg_ref_tgt + bg_v * lg_geo_tgt
                 fused_t = (p_cand_d[:, None] * dense_t + (1.0 - p_cand_d[:, None]) * lg_af_tgt).astype(np.float32)
-                at_t = at_tgt_full[tgt_queries].copy()
-                at_t[p_cand_d[tgt_queries] < 0.25] = 0.0
+                p_tgt_q = np.clip(p_cand_d[tgt_queries], 0.0, 1.0)[:, None]
+                at_t = (at_tgt_full[tgt_queries] * p_tgt_q).astype(np.float32)
                 return {
                     "tau0": t0_v,
                     "beta_geo": bg_v,
@@ -448,12 +441,18 @@ def run_view(
                 for sm in (*res_sync_ref["seed_metas"], *res_sync_geo["seed_metas"], *res_af_geo["seed_metas"]):
                     ckpt_sha_out[f"{view_id}/{target}/{sm['ubj_file']}"] = str(sm["ubj_sha256"])
 
+            oof_margins = compute_source_loso_oof_margins(
+                seeds[0], sources, packs_h, neural_u, bundles_by_d, src_sup, DEVICE,
+                precomputed_base=precomputed_base, precomputed_af=precomputed_af, loso_cache=loso_cache,
+            )
+
             # Primary vFinal PACE-Zone (`NoDiff`, locked `hard` decoder)
             m2_primary = calibrate_pace_scorer_on_sources(
                 sources, target, tgt_queries, packs_h, bundles_by_d, src_sup,
                 res_sync_ref, res_sync_geo, res_af_geo,
                 allow_candidate_gating=True,
                 enable_block_diffusion=False,
+                oof_margins=oof_margins,
             )
             tpk_primary, cal_primary = calibrate_pace_g1_decoder(
                 ph_10, m2_primary["psi_full"], src_sup, sources, target,
@@ -471,12 +470,14 @@ def run_view(
                     res_sync_ref, res_sync_geo, res_af_geo,
                     allow_candidate_gating=False,
                     enable_block_diffusion=False,
+                    oof_margins=oof_margins,
                 )
                 tpk_qpsi, cal_qpsi = calibrate_pace_g1_decoder(
                     ph_10, m2_qpsi["psi_full"], src_sup, sources, target,
                     m2_qpsi["va_lg"], m2_qpsi["va_at"],
                     extra_cozone_by_d=extra_coz,
                 )
+            del oof_margins
 
             fcal_doc = {
                 "schema": "pace_zone_fold_calibration_v3",
@@ -600,7 +601,7 @@ def run_view(
         "rows": all_rows_out,
     }
     write_stage1_json(pred_path, out_doc, stage1_out)
-    del compiled, bundles_by_d, precomputed_base, precomputed_af
+    del compiled, bundles_by_d, precomputed_base, precomputed_af, loso_cache
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     gc.collect()
@@ -640,7 +641,7 @@ def main(argv: list[str] | None = None) -> None:
             f"Expected {exp_ubj} UBJ boosters in {man_path}, got {man_doc.get('ubj_booster_count')}"
         )
         manifest_expected = dict(man_doc["files_sha256"])
-    else:
+    if mode != "reload":
         catalogs = load_public_catalogs(REPO_ROOT)
 
     ckpt_sha_out: dict[str, str] = {}

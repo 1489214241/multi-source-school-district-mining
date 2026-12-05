@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">（1）三值政策编译</title><desc id="desc">从公开招生条款与示意地图得到小区与学校的三值状态，分别输出待判小区的政策可行学校组合和跨组政策锚点。底部附深圳龙岗真实招生条款。</desc>
+<defs><clipPath id="map-clip"><rect width="384" height="193" rx="8"/></clipPath><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" fill="none" stroke="#819E9A" stroke-width="1" opacity=".53"/></pattern></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#FFFFFF" stroke-width="1"/>
+<text x="48" y="79" fill="#172F38" font-family="Noto Serif SC, Source Han Serif SC, SimSun, STSong, serif" font-size="46" font-weight="700" text-anchor="start">（1）三值政策编译</text>
+<text x="52" y="122" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="23" font-weight="400" text-anchor="start">从招生条款与地图证据，推导可行学校组合和跨小区参照。</text>
+<text x="1388" y="74" fill="#50656C" font-family="Georgia, Cambria, Times New Roman, serif" font-size="21" font-weight="500" text-anchor="end">图 3.1</text>
+<text x="1388" y="110" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="17" font-weight="500" text-anchor="end">研究内容一局部图</text>
+<line x1="52" y1="151" x2="1388" y2="151" stroke="#9FB6B6" stroke-width="1.3" stroke-linecap="round"/>
+<text x="52" y="201" fill="#60747A" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" font-weight="400" text-anchor="start" font-style="italic">(a)</text>
+<text x="94" y="201" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="26" font-weight="700" text-anchor="start">条款与地理证据</text>
+<text x="481" y="201" fill="#60747A" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" font-weight="400" text-anchor="start" font-style="italic">(b)</text>
+<text x="523" y="201" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="26" font-weight="700" text-anchor="start">三值判定与集合核验</text>
+<text x="953" y="201" fill="#60747A" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" font-weight="400" text-anchor="start" font-style="italic">(c)</text>
+<text x="995" y="201" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="26" font-weight="700" text-anchor="start">可行组合与政策锚点</text>
+<line x1="438" y1="192" x2="468" y2="192" stroke="#698281" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M463 187 l6 5 -6 5" fill="none" stroke="#698281" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="902" y1="192" x2="941" y2="192" stroke="#698281" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M936 187 l6 5 -6 5" fill="none" stroke="#698281" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="457" y1="227" x2="457" y2="733" stroke="#D5DFDF" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 6"/>
+<line x1="923" y1="227" x2="923" y2="293" stroke="#D5DFDF" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 6"/>
+<line x1="923" y1="568" x2="923" y2="733" stroke="#D5DFDF" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 6"/>
+<text x="53" y="250" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="19" font-weight="600" text-anchor="start">招生范围（示意）</text>
+<text x="54" y="297" fill="#172F38" font-family="Georgia, Cambria, Times New Roman, serif" font-size="24" font-weight="700" text-anchor="start">A</text>
+<text x="73" y="296" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="16" font-weight="500" text-anchor="start">校</text>
+<line x1="102" y1="280" x2="102" y2="300" stroke="#CCD7D7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="118" y="297" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="22" font-weight="500" text-anchor="start">仅招青禾苑、桂园。</text>
+<line x1="52" y1="318" x2="436" y2="318" stroke="#CCD7D7" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="352" fill="#172F38" font-family="Georgia, Cambria, Times New Roman, serif" font-size="24" font-weight="700" text-anchor="start">B</text>
+<text x="73" y="351" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="16" font-weight="500" text-anchor="start">校</text>
+<line x1="102" y1="335" x2="102" y2="355" stroke="#CCD7D7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="118" y="352" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="22" font-weight="500" text-anchor="start">文桥路 15–89 号单号。</text>
+<text x="118" y="384" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="21" font-weight="500" text-anchor="start">东湾片与 C 校共片。</text>
+<line x1="52" y1="405" x2="436" y2="405" stroke="#CCD7D7" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="438" fill="#172F38" font-family="Georgia, Cambria, Times New Roman, serif" font-size="24" font-weight="700" text-anchor="start">C</text>
+<text x="73" y="437" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="16" font-weight="500" text-anchor="start">校</text>
+<line x1="102" y1="421" x2="102" y2="441" stroke="#CCD7D7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="118" y="438" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20.6" font-weight="500" text-anchor="start">清溪东岸围合区（不含松苑）。</text>
+<g transform="translate(52 474)"><g clip-path="url(#map-clip)">
+<rect x="0" y="0" width="384" height="193" rx="0" fill="#F3F3EB" stroke-width="1"/>
+<rect x="8" y="9" width="52" height="27" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="82" y="7" width="41" height="28" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="135" y="8" width="40" height="24" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="20" y="55" width="49" height="22" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="91" y="50" width="32" height="23" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="4" y="157" width="43" height="37" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="59" y="145" width="40" height="26" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="110" y="151" width="36" height="39" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="155" y="149" width="36" height="28" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="253" y="7" width="63" height="19" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="328" y="6" width="43" height="23" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="249" y="158" width="28" height="29" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="305" y="153" width="38" height="32" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<rect x="354" y="163" width="35" height="26" rx="3" fill="#E9ECE4" stroke-width="1"/>
+<path d="M218 32 L347 32 L363 158 L208 158 C193 130 196 106 204 82 C210 59 216 46 218 32 Z" fill="#E2ECEB" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16 35 L90 39 L161 33 L219 32 L364 32 L408 40" fill="none" stroke="#D1D7D2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16 35 L90 39 L161 33 L219 32 L364 32 L408 40" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 143 L57 130 L113 119 L159 118 L208 113 L306 107 L396 101" fill="none" stroke="#D1D7D2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 143 L57 130 L113 119 L159 118 L208 113 L306 107 L396 101" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 196 L63 171 L132 160 L207 158 L370 158 L401 153" fill="none" stroke="#D1D7D2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 196 L63 171 L132 160 L207 158 L370 158 L401 153" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 -12 L68 48 L77 87 L85 125 L105 209" fill="none" stroke="#D1D7D2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 -12 L68 48 L77 87 L85 125 L105 209" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 -12 L152 32 L165 71 L171 115 L184 209" fill="none" stroke="#D1D7D2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 -12 L152 32 L165 71 L171 115 L184 209" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M344 -12 L347 32 L353 83 L359 132 L368 207" fill="none" stroke="#D1D7D2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M344 -12 L347 32 L353 83 L359 132 L368 207" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253 -13 L257 31 L260 74 L270 106 L278 157 L285 207" fill="none" stroke="#D1D7D2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253 -13 L257 31 L260 74 L270 106 L278 157 L285 207" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 84 L54 78 L117 76 L164 72 L208 64 L260 74 L352 78 L399 79" fill="none" stroke="#D1D7D2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 84 L54 78 L117 76 L164 72 L208 64 L260 74 L352 78 L399 79" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M211 -12 C236 20 211 53 204 82 C196 109 194 133 212 166 Q231 193 223 218" fill="none" stroke="#ADC9CF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M211 -12 C236 20 211 53 204 82 C196 109 194 133 212 166 Q231 193 223 218" fill="none" stroke="#C8E0E3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218 32 L347 32 L363 158 L208 158 C193 130 196 106 204 82 C210 59 216 46 218 32 Z" fill="none" stroke="#6C9290" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M254 77 L351 80 L361 154 L280 154 L269 111 Z" fill="#D7E5E3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 77 L351 80 L361 154 L280 154 L269 111 Z" fill="url(#hatch)" stroke="#759490" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18" y="16" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="29" y="16" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="99" y="18" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="116" y="17" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="133" y="54" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="143" y="57" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="20" y="166" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="33" y="167" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="144" y="173" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="260" y="13" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="301" y="13" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<rect x="322" y="168" width="7" height="4" rx="1" fill="#D1D8D2" stroke-width="1"/>
+<text x="111" y="112" fill="#576B6F" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="15" font-weight="500" text-anchor="start" transform="rotate(-9 111 112)" paint-order="stroke" stroke="#F5F6EF" stroke-width="4">文桥路</text>
+<text x="233" y="133" fill="#416B7D" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="14" font-weight="500" text-anchor="start" transform="rotate(-78 233 133)" paint-order="stroke" stroke="#EFF4EF" stroke-width="3.5">清溪</text>
+<text x="265" y="53" fill="#476568" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="15" font-weight="600" text-anchor="start">C 校围合区</text>
+<text x="280" y="142" fill="#486666" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="14" font-weight="600" text-anchor="start" paint-order="stroke" stroke="#E4EEEA" stroke-width="4">东湾共片区</text>
+<path d="M126 118 L139 136 L148 136" fill="none" stroke="#657A7F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126 109 l8 8 -8 8 -8 -8 Z" fill="#1D5062" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="155" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" paint-order="stroke" stroke="#F9FAF3" stroke-width="4">q 青禾苑</text>
+<circle cx="58" cy="122" r="6" fill="#325C77" stroke="white" stroke-width="2"/>
+<path d="M54 115 L42 102 L20 102" fill="none" stroke="#657A7F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="11" y="93" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="15" font-weight="600" text-anchor="start" paint-order="stroke" stroke="#F8F9F2" stroke-width="4">桂园 8 号</text>
+<circle cx="306" cy="105" r="6" fill="#325C77" stroke="#FFFFFF" stroke-width="2"/>
+<text x="275" y="95" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="16" font-weight="600" text-anchor="start" paint-order="stroke" stroke="#E5EFEB" stroke-width="4">东湾里</text>
+</g>
+<rect x="0" y="0" width="384" height="193" rx="8" fill="none" stroke="#BFCFCE" stroke-width="1"/>
+</g>
+<text x="52" y="707" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="21" font-weight="500" text-anchor="start">青禾苑在文桥路，门牌未载。</text>
+<text x="52" y="739" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="17" font-weight="400" text-anchor="start">地图与三校条款均为机制示例。</text>
+<text x="482" y="250" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="19" font-weight="600" text-anchor="start">各校条款在三个小区的判定</text>
+<text x="668" y="291" fill="#172F38" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" font-weight="700" text-anchor="middle">A</text>
+<text x="751" y="291" fill="#172F38" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" font-weight="700" text-anchor="middle">B</text>
+<text x="834" y="291" fill="#172F38" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" font-weight="700" text-anchor="middle">C</text>
+<text x="490" y="290" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="18" font-weight="500" text-anchor="start">小区</text>
+<line x1="482" y1="302" x2="887" y2="302" stroke="#AABDBE" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M490 327 l6 6 -6 6 -6 -6 Z" fill="#1D5062" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="504" y="341" fill="#172F38" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" font-weight="400" text-anchor="start" font-style="italic">q</text>
+<text x="537" y="341" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20" font-weight="500" text-anchor="start">青禾苑</text>
+<rect x="630" y="312" width="76" height="46" rx="5" fill="#DDF1E9" stroke-width="1"/>
+<text x="668" y="344" fill="#126554" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">+1</text>
+<rect x="713" y="312" width="76" height="46" rx="5" fill="#FBECCB" stroke-width="1"/>
+<text x="751" y="344" fill="#8D5109" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">0</text>
+<rect x="796" y="312" width="76" height="46" rx="5" fill="#F6E5DF" stroke-width="1"/>
+<text x="834" y="344" fill="#9A4739" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">−1</text>
+<circle cx="490" cy="391" r="4.7" fill="#325C77" stroke-width="1"/>
+<text x="504" y="399" fill="#172F38" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" text-anchor="start" font-style="italic">u<tspan dy="5.5" font-size="13.8">1</tspan></text>
+<text x="537" y="399" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20" font-weight="500" text-anchor="start">桂园</text>
+<rect x="630" y="370" width="76" height="46" rx="5" fill="#DDF1E9" stroke-width="1"/>
+<text x="668" y="402" fill="#126554" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">+1</text>
+<rect x="713" y="370" width="76" height="46" rx="5" fill="#F6E5DF" stroke-width="1"/>
+<text x="751" y="402" fill="#9A4739" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">−1</text>
+<rect x="796" y="370" width="76" height="46" rx="5" fill="#F6E5DF" stroke-width="1"/>
+<text x="834" y="402" fill="#9A4739" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">−1</text>
+<circle cx="490" cy="449" r="4.7" fill="#325C77" stroke-width="1"/>
+<text x="504" y="457" fill="#172F38" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" text-anchor="start" font-style="italic">u<tspan dy="5.5" font-size="13.8">2</tspan></text>
+<text x="537" y="457" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20" font-weight="500" text-anchor="start">东湾里</text>
+<rect x="630" y="428" width="76" height="46" rx="5" fill="#F6E5DF" stroke-width="1"/>
+<text x="668" y="460" fill="#9A4739" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">−1</text>
+<rect x="713" y="428" width="76" height="46" rx="5" fill="#DDF1E9" stroke-width="1"/>
+<text x="751" y="460" fill="#126554" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">+1</text>
+<rect x="796" y="428" width="76" height="46" rx="5" fill="#DDF1E9" stroke-width="1"/>
+<text x="834" y="460" fill="#126554" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle">+1</text>
+<line x1="482" y1="485" x2="887" y2="485" stroke="#AABDBE" stroke-width="1.3" stroke-linecap="round"/>
+<rect x="485" y="504" width="30" height="24" rx="3" fill="#DDF1E9" stroke-width="1"/>
+<text x="500" y="521" fill="#126554" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">+1</text>
+<text x="522" y="523" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="17" font-weight="500" text-anchor="start">命中</text>
+<rect x="621" y="504" width="30" height="24" rx="3" fill="#FBECCB" stroke-width="1"/>
+<text x="636" y="521" fill="#8D5109" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="658" y="523" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="17" font-weight="500" text-anchor="start">未知</text>
+<rect x="752" y="504" width="30" height="24" rx="3" fill="#F6E5DF" stroke-width="1"/>
+<text x="767" y="521" fill="#9A4739" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">−1</text>
+<text x="789" y="523" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="17" font-weight="500" text-anchor="start">排除</text>
+<path d="M879 335 H895 C915 335 914 311 935 311 H946" fill="none" stroke="#639283" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M940 306 L946 311 L940 316" fill="none" stroke="#639283" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M879 390 H885 V448 H879" fill="none" stroke="#587789" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M886 419 H898 C919 419 914 536 938 536 H946" fill="none" stroke="#587789" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M940 531 L946 536 L940 541" fill="none" stroke="#587789" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="482" y="570" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start">核验每个非空学校组合</text>
+<text x="482" y="606" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="18" font-weight="500" text-anchor="start">条款 → Tseitin 编译 → 合取范式（CNF）</text>
+<line x1="482" y1="622" x2="887" y2="622" stroke="#CCD7D7" stroke-width="1" stroke-linecap="round"/>
+<text x="484" y="655" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="18" font-weight="600" text-anchor="start">必含与必排</text>
+<text x="602" y="655" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20" font-weight="500" text-anchor="start">q 须含 A，须排除 C</text>
+<text x="484" y="694" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="18" font-weight="600" text-anchor="start">局部共片</text>
+<text x="602" y="694" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20" font-weight="500" text-anchor="start">东湾片内 B、C 同入</text>
+<text x="484" y="733" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="18" font-weight="600" text-anchor="start">可满足性</text>
+<text x="602" y="733" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20" font-weight="500" text-anchor="start">代入名单与事实，CNF 有解</text>
+<rect x="953" y="230" width="435" height="244" rx="9" fill="#F1F8F4" stroke-width="1"/>
+<rect x="953" y="243" width="4" height="217" rx="2" fill="#5A9988" stroke-width="1"/>
+<text x="979" y="269" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start">待判小区的可行组合</text>
+<text x="1358" y="266" fill="#126554" font-family="Georgia, Cambria, Times New Roman, serif" font-size="31" text-anchor="end" font-style="italic">F<tspan dy="7.4" font-size="18.6">q</tspan></text>
+<path d="M983 316 l5 5 l10 -12" fill="none" stroke="#126554" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1010" y="328" fill="#126554" font-family="Georgia, Cambria, Times New Roman, serif" font-size="35" font-weight="700" text-anchor="start">{A}</text>
+<path d="M1130 316 l5 5 l10 -12" fill="none" stroke="#126554" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1157" y="328" fill="#126554" font-family="Georgia, Cambria, Times New Roman, serif" font-size="35" font-weight="700" text-anchor="start">{A, B}</text>
+<text x="979" y="369" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20" font-weight="400" text-anchor="start">B 校门牌条件未知，两种组合均保留。</text>
+<line x1="979" y1="390" x2="1363" y2="390" stroke="#C8DCD4" stroke-width="1" stroke-linecap="round"/>
+<line x1="981.8" y1="416.8" x2="990.2" y2="425.2" stroke="#9A4739" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="981.8" y1="425.2" x2="990.2" y2="416.8" stroke="#9A4739" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1002" y="428" fill="#9A4739" font-family="Georgia, Cambria, Times New Roman, serif" font-size="21" font-weight="700" text-anchor="start">{B}</text>
+<text x="1045" y="427" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">漏掉 A</text>
+<line x1="1154.8" y1="416.8" x2="1163.2" y2="425.2" stroke="#9A4739" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1154.8" y1="425.2" x2="1163.2" y2="416.8" stroke="#9A4739" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1176" y="428" fill="#9A4739" font-family="Georgia, Cambria, Times New Roman, serif" font-size="21" font-weight="700" text-anchor="start">{A, C}</text>
+<text x="1245" y="427" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="18" font-weight="400" text-anchor="start">含已排除的 C</text>
+<rect x="953" y="496" width="435" height="254" rx="9" fill="#F0F5F8" stroke-width="1"/>
+<rect x="953" y="510" width="4" height="225" rx="2" fill="#7796A9" stroke-width="1"/>
+<text x="979" y="535" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="23" font-weight="700" text-anchor="start">跨组政策锚点</text>
+<text x="1358" y="532" fill="#325C77" font-family="Georgia, Cambria, Times New Roman, serif" font-size="31" text-anchor="end" font-style="italic">R<tspan dy="7.4" font-size="18.6">d</tspan></text>
+<text x="979" y="574" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">只取与 q 不同组、名单已确定的小区。</text>
+<circle cx="986" cy="608" r="4.8" fill="#325C77" stroke-width="1"/>
+<text x="1000" y="615" fill="#325C77" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" text-anchor="start" font-style="italic">u<tspan dy="5.5" font-size="13.8">1</tspan></text>
+<text x="1033" y="615" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20" font-weight="500" text-anchor="start">桂园</text>
+<line x1="1080" y1="607" x2="1098" y2="607" stroke="#587789" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M1093 602 l6 5 -6 5" fill="none" stroke="#587789" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1110" y="615" fill="#325C77" font-family="Georgia, Cambria, Times New Roman, serif" font-size="22" font-weight="700" text-anchor="start">{A}</text>
+<circle cx="1181" cy="608" r="4.8" fill="#325C77" stroke-width="1"/>
+<text x="1194" y="615" fill="#325C77" font-family="Georgia, Cambria, Times New Roman, serif" font-size="23" text-anchor="start" font-style="italic">u<tspan dy="5.5" font-size="13.8">2</tspan></text>
+<text x="1226" y="615" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="20" font-weight="500" text-anchor="start">东湾里</text>
+<line x1="1293" y1="607" x2="1306" y2="607" stroke="#587789" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M1301 602 l6 5 -6 5" fill="none" stroke="#587789" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1316" y="615" fill="#325C77" font-family="Georgia, Cambria, Times New Roman, serif" font-size="20" font-weight="700" text-anchor="start">{B, C}</text>
+<line x1="979" y1="640" x2="1363" y2="640" stroke="#CEDBE1" stroke-width="1" stroke-linecap="round"/>
+<text x="981" y="674" fill="#325C77" font-family="Georgia, Cambria, Times New Roman, serif" font-size="24" text-anchor="start" font-style="italic">M<tspan dy="5.8" font-size="14.4">q</tspan></text>
+<text x="1032" y="675" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">异组锚点对 q 的局部支撑度</text>
+<text x="981" y="714" fill="#325C77" font-family="Georgia, Cambria, Times New Roman, serif" font-size="24" text-anchor="start" font-style="italic">X<tspan dy="5.8" font-size="14.4">q</tspan></text>
+<text x="1032" y="715" fill="#2F4650" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="19" font-weight="400" text-anchor="start">政策、参照、词干与阻隔特征</text>
+<line x1="52" y1="776" x2="1388" y2="776" stroke="#9FB6B6" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="53" y1="806" x2="53" y2="848" stroke="#126554" stroke-width="3" stroke-linecap="round"/>
+<text x="69" y="826" fill="#172F38" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="21" font-weight="700" text-anchor="start">真实政策条款</text>
+<text x="69" y="856" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="17" font-weight="500" text-anchor="start">深圳龙岗 · 振新小学</text>
+<text x="287" y="827" fill="#172F38" font-family="Noto Serif SC, Source Han Serif SC, SimSun, STSong, serif" font-size="23" font-weight="600" text-anchor="start">“远洋新干线（此楼盘为振新小学、南联学校共享招生地段）”</text>
+<text x="288" y="858" fill="#50656C" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" font-size="17" font-weight="400" text-anchor="start">《龙岗区2026年义务教育阶段小学一年级学位申请指南》第 13 页</text>
+</svg>

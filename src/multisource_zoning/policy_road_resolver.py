@@ -36,6 +36,14 @@ from shapely.ops import linemerge, nearest_points
 
 from .spatial_barrier import VALID_DIVIDER_SUFFIX
 
+ROAD_SETBACK_TOL_M: float = 25.0
+MIN_BLOCK_EROSION_M: float = 55.0
+MIN_ENCLOSED_AREA_M2: float = 15000.0
+MAX_ROAD_SURFACE_OVERLAP: float = 0.15
+ROAD_SURFACE_HALF_WIDTH_M: float = 18.0
+CAMPUS_LOOP_TOL_M: float = 400.0
+LOCAL_NEIGHBOR_RADIUS_M: float = 3200.0
+
 INWARD: dict[str, np.ndarray] = {
     "东": np.array([1.0, 0.0]),
     "西": np.array([-1.0, 0.0]),
@@ -44,10 +52,10 @@ INWARD: dict[str, np.ndarray] = {
 }
 OPPOSITE_DIR: dict[str, str] = {"东": "西", "西": "东", "南": "北", "北": "南"}
 CLOCKWISE_DIRS: tuple[str, str, str, str] = ("南", "西", "北", "东")
-WATERWAY_SUFFIXES: tuple[str, ...] = ("江", "河", "涌", "港", "渠", "溪", "水")
+WATERWAY_SUFFIXES: tuple[str, ...] = ("江", "河", "涌", "港", "渠", "溪", "水", "湖", "湾")
 WIDE_WATERWAY_MIN_SPAN_M: float = 800.0
 
-ROAD_END_CHARS = "路街巷道弄河江涌港渠溪桥线铁速架湾水"
+ROAD_END_CHARS = "路街巷道弄河江涌港渠溪桥线铁速架湾水湖"
 SPLIT_CONJ_RE = re.compile(
     rf"(?<=[{ROAD_END_CHARS}])(?:东段|西段|南段|北段|中段|一段|二段|三段|延伸段|延长段|延长线)?\s*(?:以及|[和与及、\-—])+\s*"
 )
@@ -55,6 +63,14 @@ SPLIT_CONJ_RE = re.compile(
 RESTRICTED_SUBGROUP_RE = re.compile(
     r"(?:村民子女|村村民|原有宿舍|单位宿舍|家属区|大院内|部分[（(])"
 )
+_ADMIN_LEAD_PREFIX_RE = re.compile(
+    r"^.+?(?:街道办事处|街道|区|镇|乡|社区|行政村|村|居委会|村委会|片区(?:中|内)?|小学|学校|中学)(.+)$"
+)
+_BARE_ROAD_TYPE_RE = re.compile(
+    r"^(?:大道|大路|公路|高速路|快速路|高架路|高速|快速|高架|环线|环路|[东西南北中一二三]?[路街巷道弄线桥])"
+    r"(?:延伸段|延长段|延长线|[东西南北中一二三四]段)?$"
+)
+_NON_ALIAS_PAREN_RE = re.compile(r"^(?:规划路|规划道路|内部路|在建|待建|暂定名|.+?段)$")
 
 
 def _parts(g: shapely.Geometry | None) -> list[shapely.Geometry]:
@@ -133,15 +149,24 @@ def clean_road_candidates(raw: str) -> tuple[list[str], bool]:
 
     # Strip leading prepositions / section headers — never strip standalone `和` (`和睦路`/`和顺路`/`和平路`)
     s = re.sub(r"^(?:即|由|自|从|沿|以及|其中|单校划片学区|多校联动学区|范围[一二三四1234])", "", s).strip(" ：:，,")
-    m_pref = re.match(r"^.+?(?:区|街道|镇|乡|社区|村|居委会|小学|学校|中学)(.+)$", s)
-    if m_pref and len(m_pref.group(1)) >= 2:
-        s = m_pref.group(1).strip()
+    # Iteratively strip leading admin qualifiers (`精英路社区芙蓉中路`, `沙坪街道中青社区大明片区中大明大道`),
+    # never amputating <=4-char road names (`新区大道`, `西乡大道`, `新村东路`) or leaving bare suffixes (`大道`).
+    while len(s) > 4:
+        m_pref = _ADMIN_LEAD_PREFIX_RE.match(s)
+        if not m_pref:
+            break
+        tail = m_pref.group(1).strip(" ：:，,、")
+        if len(tail) < 2 or _BARE_ROAD_TYPE_RE.fullmatch(tail):
+            break
+        s = tail
 
     raw_opts: list[str] = []
     m_par = re.match(r"^(.+?)[（(]([^（）()]+)[）)](.*)$", s)
     if m_par:
         raw_opts.append((m_par.group(1) + m_par.group(3)).strip())
-        raw_opts.append((m_par.group(2) + m_par.group(3)).strip())
+        par_inner = re.sub(r"^(?:现|原|即|俗称)", "", m_par.group(2).strip()).strip()
+        if par_inner and not _NON_ALIAS_PAREN_RE.match(par_inner):
+            raw_opts.append((par_inner + m_par.group(3)).strip())
     else:
         raw_opts.append(s)
 
@@ -187,10 +212,13 @@ def parse_directional_side_specs(text: str) -> tuple[list[tuple[list[tuple[list[
     # 2. Inverted-polarity prefix syntax: `([东西南北])[至起抵临达止][:：\s]*<phrase>` (`东至 R` => inward = `西`)
     if len(side_specs) < 4:
         pref_specs: list[tuple[list[tuple[list[str], bool]], str]] = []
-        for m_p in re.finditer(r"([东西南北])[至起抵临达止][:：\s]*([^；;。\n，,]+)", cleaned):
+        for m_p in re.finditer(
+            r"(?<![以东西南北])([东西南北])[至起抵临达止][:：\s]*([^；;。\n，,]+?)"
+            r"(?=(?:[、\s]+(?=[东西南北]{1,2}(?:[和与及][东西南北]{1,2})?[至起抵临达止]))|[；;。\n，,]|$)",
+            cleaned,
+        ):
             inward_dir = OPPOSITE_DIR[m_p.group(1)]
             phrase = m_p.group(2).strip(" 、-—")
-            phrase = re.split(r"[、]\s*(?=[东西南北][至起抵临达止])", phrase)[0].strip()
             parts = [p.strip() for p in SPLIT_CONJ_RE.split(phrase) if p.strip()]
             sub_cands = []
             for p in parts:
@@ -230,6 +258,8 @@ def resolve_named_line(
     max_campus_dist_m: float = 12000.0,
 ) -> tuple[shapely.Geometry, dict[str, Any]]:
     """Deterministically resolve candidate road/rail/river names against public OSM ways near `campus`."""
+    if isinstance(cands, str):
+        cands = [cands]
     alias_to_main = alias_to_main or {}
 
     def _collect(pred) -> dict[str, list[LineString]]:
@@ -297,7 +327,37 @@ def resolve_named_line(
                 selected_gs, resolved_label, match_rule = m2[base], base, "section_strip"
                 break
 
-        # 4. Bidirectional road-type equivalence (`福龙大道 <-> 福龙路`, `五一路 <-> 五一大道`, `南坪快速路 <-> 南坪快速`, `东二环线 -> 东二环`)
+        # 4. Ring-road (`[一二三四五]环`) & cardinal/numbered trunk road unions (`黄兴路 -> 黄兴北/中/南路`, `远大路 -> 远大一路+远大二路`)
+        m_ring_pat = re.match(r"^([一二三四五]环)(?:线|路)?$", opt)
+        if m_ring_pat:
+            rk = m_ring_pat.group(1)
+            ring_targets = (
+                {f"{d}{rk}" for d in ("东", "西", "南", "北")}
+                | {f"{d}{rk}路" for d in ("东", "西", "南", "北")}
+                | {rk, f"{rk}路", f"{rk}线"}
+            )
+            m_ring = _collect(lambda nm, w, tg=ring_targets: nm in tg)
+            if m_ring:
+                selected_gs = [g for gs in m_ring.values() for g in gs]
+                resolved_label = "+".join(sorted(m_ring.keys()))
+                match_rule = "ring_road_union"
+                break
+
+        for suf in ("大道", "路", "街", "道"):
+            if opt.endswith(suf) and len(opt) >= len(suf) + 2:
+                stem = opt[: -len(suf)]
+                if not stem.endswith(("东", "西", "南", "北", "中")):
+                    targets = {f"{stem}{d}{suf}" for d in ("东", "西", "南", "北", "中", "一", "二", "三")}
+                    m4 = _collect(lambda nm, w, tg=targets: nm in tg or nm == opt)
+                    if len(m4) >= 2 or (len(m4) == 1 and next(iter(m4.keys())).endswith(("一路", "二路"))):
+                        selected_gs = [g for gs in m4.values() for g in gs]
+                        resolved_label = "+".join(sorted(m4.keys()))
+                        match_rule = "cardinal_trunk_union"
+                break
+        if selected_gs:
+            break
+
+        # 5. Bidirectional road-type equivalence (`福龙大道 <-> 福龙路`, `五一路 <-> 五一大道`, `南坪快速路 <-> 南坪快速`, `东二环线 -> 东二环`)
         equiv_targets: list[str] = []
         if opt.endswith("大道") and len(opt) >= 4:
             stem = opt[:-2]
@@ -322,29 +382,6 @@ def resolve_named_line(
                 resolved_label = "+".join(sorted(m_eq.keys()))
                 match_rule = "road_type_equiv"
                 break
-
-        # 5. Ring-road & cardinal/numbered trunk road unions (`远大路 -> 远大一路+远大二路`, `二环线 -> 东/南/西/北二环`)
-        if opt in ("二环线", "二环", "二环路"):
-            m_ring = _collect(lambda nm, w: nm in {"东二环", "西二环", "南二环", "北二环", "东二环路", "南二环路", "北二环路", "西二环路"})
-            if m_ring:
-                selected_gs = [g for gs in m_ring.values() for g in gs]
-                resolved_label = "+".join(sorted(m_ring.keys()))
-                match_rule = "ring_road_union"
-                break
-
-        for suf in ("大道", "路", "街", "道"):
-            if opt.endswith(suf) and len(opt) >= len(suf) + 2:
-                stem = opt[: -len(suf)]
-                if not stem.endswith(("东", "西", "南", "北", "中")):
-                    targets = {f"{stem}{d}{suf}" for d in ("东", "西", "南", "北", "中", "一", "二", "三")}
-                    m4 = _collect(lambda nm, w, tg=targets: nm in tg or nm == opt)
-                    if len(m4) >= 2 or (len(m4) == 1 and next(iter(m4.keys())).endswith(("一路", "二路"))):
-                        selected_gs = [g for gs in m4.values() for g in gs]
-                        resolved_label = "+".join(sorted(m4.keys()))
-                        match_rule = "cardinal_trunk_union"
-                break
-        if selected_gs:
-            break
 
         # 6. Official railway line (`京广铁路 -> 京广线`, `广深铁路 -> 广深线`)
         m_rail = re.match(r"^(.+?)(铁路|高铁)$", opt)
@@ -594,13 +631,13 @@ def build_polygon_from_ordered_sides(
         }
         polygon = largest
 
-    if not 20000.0 < polygon.area < 40e6:
+    if not MIN_ENCLOSED_AREA_M2 < polygon.area < 40e6:
         raise ValueError(f"implausible enclosed area {polygon.area / 1e6:.3f}km2")
 
     dir_checks = []
     for point, dr in zip(midpoints, dirs):
         if dr in INWARD:
-            dir_checks.append(bool(polygon.covers(Point(np.asarray(point.coords[0]) + 25.0 * INWARD[dr]))))
+            dir_checks.append(bool(polygon.covers(Point(np.asarray(point.coords[0]) + ROAD_SETBACK_TOL_M * INWARD[dr]))))
     dir_cons = float(np.mean(dir_checks)) if dir_checks else 1.0
     if dir_checks and dir_cons < 0.75:
         raise ValueError(f"direction clauses disagree with polygon interior ({dir_cons:.2f})")
@@ -612,7 +649,7 @@ def build_polygon_from_ordered_sides(
         "river_embankment_bridged": river_bridged,
         "area_km2": float(polygon.area / 1e6),
         "direction_consistency": dir_cons,
-        "campus_inside": bool(polygon.buffer(120.0).covers(campus)),
+        "campus_inside": bool(polygon.buffer(CAMPUS_LOOP_TOL_M).covers(campus)),
         "repair": repair,
         "boundary_xy": [list(x) for x in polygon.exterior.coords],
     }

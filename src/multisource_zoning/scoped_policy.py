@@ -280,8 +280,34 @@ def frozen_pools(menu: dict, pack: dict, q: int, route: str, inc: set,
 
 def freeze_query_menu(pack: dict, q: int, logits, attention, cal: dict,
                       district_prior: dict | None = None) -> dict | None:
-    from .decoder_candidates import _prepare_item_core, check_zerosingle_comm_route, prepare_partner_comm_item
     prior = cal["target_pool_regime"] if district_prior is None else district_prior
+    if (
+        cal.get("decoder_version") in ("v9_learned_energy", "v8_clean_unified", "v7_pure_nomination")
+        or cal.get("learned_weights") is not None
+        or len(cal.get("disc_cfg", ())) == 4
+    ):
+        if pack["rule_records"][q].get("rule_known"):
+            return None
+        from .decoder import DEFAULT_BEAM_B, prepare_pace_clean_item
+        it_c = prepare_pace_clean_item(
+            pack,
+            logits,
+            q,
+            prior,
+            beam_b=int(cal.get("beam_b", DEFAULT_BEAM_B)),
+            ref_k=int(cal.get("ref_k", 16)),
+        )
+        if it_c["known"]:
+            return None
+        n_c = len(it_c["cand_list"])
+        return {
+            "route": "clean",
+            "constraint_signature": constraint_signature(pack, q),
+            "cand_list": [list(c) for c in it_c["cand_list"]],
+            "in_base": [True] * n_c,
+            "in_new": [True] * n_c,
+        }
+    from .decoder_candidates import _prepare_item_core, check_zerosingle_comm_route, prepare_partner_comm_item
     kwargs = {"alpha_sp": cal["alpha_sp"], "ref_k": cal["ref_k"],
         "cozoning_prop_cfg": cal["cozoning_prop_cfg"], "ablation_regime": cal.get("ablation_regime")}
     routed = check_zerosingle_comm_route(pack, q, prior, cal.get("comm_prior_weight", 0.0),

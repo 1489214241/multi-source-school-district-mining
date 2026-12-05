@@ -47,15 +47,22 @@ from .custom_set_tree import (
     _require_tree_deps,
     build_verified_monotone_constraints,
 )
+from .policy_clause_parser import extract_policy_dividers_clean
+from .policy_road_resolver import LOCAL_NEIGHBOR_RADIUS_M
 from .road_feature_tree import replay_reference_dropout
 from .set_tabm import quick_val_jaccard
 from .spatial_barrier import (
     EXPRESS_PAT,
     SUBWAY_PAT,
     _assign_enclosure_ids,
-    extract_policy_salient_dividers,
+    _extract_atomic_crossing_xy,
     recover_exact_campus_xy_from_pack,
 )
+
+CAMPUS_BARRIER_RADIUS_M: float = 6500.0
+SUPERBLOCK_MESO_PENALTY_M: float = 80.0
+SUPERBLOCK_MACRO_PENALTY_M: float = 110.0
+SUPERBLOCK_POL_PENALTY_M: float = 150.0
 
 try:
     from catboost import CatBoostClassifier, Pool
@@ -88,37 +95,49 @@ class FastPurifiedCorridorIndex:
 
     def __init__(self, ways: list[dict[str, Any]], policy_divider_counts: dict[str, int] | None = None) -> None:
         div_counts = policy_divider_counts or {}
+        bridge_road_geoms: list[shapely.Geometry] = []
         surface_road_geoms: list[shapely.Geometry] = []
         river_raw: list[tuple[str, np.ndarray]] = []
         for w in ways:
             if bool(w.get("tunnel", False)):
                 continue
             cls = str(w.get("cls", ""))
+            nm = str(w.get("name") or "").strip()
+            is_bridge = bool(w.get("bridge", False))
             xy = np.asarray(w["xy"], dtype=np.float64)
             if len(xy) < 2:
                 continue
             if cls in ("major", "secondary", "tertiary", "local"):
-                surface_road_geoms.append(shapely.LineString(xy))
+                if cls == "major" and EXPRESS_PAT.search(nm):
+                    continue
+                g_rd = shapely.LineString(xy)
+                if is_bridge:
+                    bridge_road_geoms.append(g_rd)
+                else:
+                    surface_road_geoms.append(g_rd)
             elif cls == "river":
-                river_raw.append((str(w.get("name") or "").strip(), xy))
+                river_raw.append((nm, xy))
 
         bridge_kdtree: cKDTree | None = None
         n_bridges = 0
-        if river_raw and surface_road_geoms:
-            rv_geoms = [shapely.LineString(xy) for _, xy in river_raw]
-            rd_tree = shapely.STRtree(surface_road_geoms)
-            ri, rdi = rd_tree.query(rv_geoms, predicate="intersects")
-            if len(ri) > 0:
-                inter = shapely.intersection(
-                    np.asarray(rv_geoms, dtype=object)[ri],
-                    np.asarray(surface_road_geoms, dtype=object)[rdi],
-                )
-                inter = inter[~shapely.is_empty(inter)]
-                if len(inter) > 0:
-                    cents = shapely.centroid(inter)
-                    bxy = np.column_stack([shapely.get_x(cents), shapely.get_y(cents)])
-                    bridge_kdtree = cKDTree(bxy)
-                    n_bridges = int(len(bxy))
+        if river_raw and (bridge_road_geoms or surface_road_geoms):
+            rv_geoms = np.asarray([shapely.LineString(xy) for _, xy in river_raw], dtype=object)
+            bxy_parts: list[np.ndarray] = []
+            for rd_list, pred in ((bridge_road_geoms, "intersects"), (surface_road_geoms, "crosses")):
+                if not rd_list:
+                    continue
+                rd_arr = np.asarray(rd_list, dtype=object)
+                rd_tree = shapely.STRtree(rd_list)
+                ri, rdi = rd_tree.query(rv_geoms, predicate=pred)
+                if len(ri) > 0:
+                    inter = shapely.intersection(rv_geoms[ri], rd_arr[rdi])
+                    pts_xy, _ = _extract_atomic_crossing_xy(inter)
+                    if len(pts_xy) > 0:
+                        bxy_parts.append(pts_xy)
+            if bxy_parts:
+                bxy = np.unique(np.round(np.vstack(bxy_parts), 3), axis=0)
+                bridge_kdtree = cKDTree(bxy)
+                n_bridges = int(len(bxy))
 
         geoms: list[shapely.Geometry] = []
         costs: list[float] = []
@@ -132,6 +151,7 @@ class FastPurifiedCorridorIndex:
             cls = str(w.get("cls", ""))
             nm = str(w.get("name") or "").strip()
             is_tunnel = bool(w.get("tunnel", False))
+            is_bridge = bool(w.get("bridge", False))
             xy = np.asarray(w["xy"], dtype=np.float64)
             if len(xy) < 2:
                 continue
@@ -142,6 +162,14 @@ class FastPurifiedCorridorIndex:
                 if is_tunnel or (SUBWAY_PAT.search(nm) and cite_cnt == 0):
                     continue
                 g = shapely.LineString(xy)
+                if is_bridge:
+                    # Elevated national rail / HSR viaduct: ground streets pass underneath;
+                    # never slice `macro_lines`/`meso_lines`, exempt physical dead-wall penalty.
+                    if cite_cnt > 0:
+                        c = 240.0 * s_pol
+                        pol_lines.append(g)
+                        self._add_seg(geoms, costs, named_keys, unnamed_meta, g, xy, "rail", nm, c)
+                    continue
                 c = 420.0 + 240.0 * s_pol
                 pol_lines.append(g)
                 macro_lines.append(g)
@@ -296,6 +324,8 @@ def build_district_geotopo_bundle(
     ways_all: list[dict[str, Any]],
     city_wtree: shapely.STRtree,
     pol_texts: list[str],
+    *,
+    alias_to_main: dict[str, set[str]] | None = None,
 ) -> dict[str, Any]:
     """Build matched `plain`/`topo` direct & geodesic distances, superblocks, and `qu_sep_csr` for one district."""
     t0 = time.monotonic()
@@ -312,16 +342,28 @@ def build_district_geotopo_bundle(
     nc = int(valid_c.sum())
     s_len = len(valid_c)
 
-    core_pts = np.vstack([xy, camp_xy[valid_c]]) if nc > 0 else xy
-    clip_box = shapely.box(*(core_pts.min(axis=0) - 2000.0), *(core_pts.max(axis=0) + 2000.0))
-    ways = [ways_all[int(i)] for i in city_wtree.query(clip_box, predicate="intersects")]
+    xy_min, xy_max = xy.min(axis=0), xy.max(axis=0)
+    if nc > 0:
+        c_in_box = (
+            valid_c
+            & (camp_xy[:, 0] >= xy_min[0] - 4500.0)
+            & (camp_xy[:, 0] <= xy_max[0] + 4500.0)
+            & (camp_xy[:, 1] >= xy_min[1] - 4500.0)
+            & (camp_xy[:, 1] <= xy_max[1] + 4500.0)
+        )
+        core_pts = np.vstack([xy, camp_xy[c_in_box]]) if c_in_box.any() else xy
+    else:
+        core_pts = xy
+    clip_box = shapely.box(*(core_pts.min(axis=0) - 2200.0), *(core_pts.max(axis=0) + 2200.0))
+    hit_w = np.unique(city_wtree.query(clip_box, predicate="intersects"))
+    ways = [ways_all[int(i)] for i in hit_w]
     osm_names = {str(w.get("name") or "").strip() for w in ways if w.get("name")}
-    pol_counts = extract_policy_salient_dividers(pol_texts, osm_names) if pol_texts else {}
+    pol_counts = extract_policy_dividers_clean(pol_texts, osm_names, alias_to_main=alias_to_main) if pol_texts else {}
     p_idx = FastPurifiedCorridorIndex(ways, pol_counts)
 
     anchors = np.vstack([refs_xy, camp_xy[valid_c]]) if (nr + nc) > 0 else np.zeros((0, 2), dtype=np.float64)
     all_pts = np.vstack([xy, anchors]) if len(anchors) > 0 else xy
-    bbox = shapely.box(*(all_pts.min(axis=0) - 500.0), *(all_pts.max(axis=0) + 500.0))
+    bbox = shapely.box(*(core_pts.min(axis=0) - 500.0), *(core_pts.max(axis=0) + 500.0))
     cmeso = _assign_enclosure_ids(all_pts, p_idx.meso_lines, bbox)
     cmacro = _assign_enclosure_ids(all_pts, p_idx.macro_lines, bbox)
     cpol = _assign_enclosure_ids(all_pts, p_idx.pol_lines, bbox)
@@ -337,14 +379,9 @@ def build_district_geotopo_bundle(
 
     check_mask = np.zeros_like(elig_qa)
     if nc > 0:
-        check_mask[:, nr:] = elig_qa[:, nr:] & (straight[:, nr:] > 1e-3) & (straight[:, nr:] <= 6000.0)
+        check_mask[:, nr:] = elig_qa[:, nr:] & (straight[:, nr:] > 1e-3) & (straight[:, nr:] <= CAMPUS_BARRIER_RADIUS_M)
     if nr > 0:
-        r_dist = np.where(elig_qa[:, :nr], straight[:, :nr], np.inf)
-        k_ref = min(48, nr)
-        top_r = np.argpartition(r_dist, k_ref - 1, axis=1)[:, :k_ref]
-        row_ar = np.broadcast_to(np.arange(nq)[:, None], top_r.shape)
-        vt = (r_dist[row_ar, top_r] > 1e-3) & (r_dist[row_ar, top_r] <= 3200.0)
-        check_mask[row_ar[vt], top_r[vt]] = True
+        check_mask[:, :nr] = elig_qa[:, :nr] & (straight[:, :nr] > 1e-3) & (straight[:, :nr] <= float(LOCAL_NEIGHBOR_RADIUS_M))
 
     qi, ai = np.nonzero(check_mask)
     pen_sub = p_idx.penalty(xy[qi], anchors[ai]) if len(qi) > 0 else np.zeros(0, dtype=np.float32)
@@ -360,7 +397,11 @@ def build_district_geotopo_bundle(
     direct_plain = np.where(elig_qa, straight, np.inf).astype(np.float32)
     direct_topo = np.where(
         elig_qa,
-        straight + pen_mat + 90.0 * diff_meso + 120.0 * diff_macro + 150.0 * diff_pol,
+        straight
+        + pen_mat
+        + SUPERBLOCK_MESO_PENALTY_M * diff_meso
+        + SUPERBLOCK_MACRO_PENALTY_M * diff_macro
+        + SUPERBLOCK_POL_PENALTY_M * diff_pol,
         np.inf,
     ).astype(np.float32)
 
@@ -425,10 +466,13 @@ def build_district_geotopo_bundle(
         qu_i, qu_j = qu_pairs[:, 0], qu_pairs[:, 1]
         qu_pen = p_idx.penalty(xy[qu_i], xy[qu_j])
         qu_sep = (
-            np.tanh(qu_pen / 350.0)
-            + 0.30 * (cmeso_q[qu_i] != cmeso_q[qu_j]).astype(np.float32)
-            + 0.40 * (cmacro_q[qu_i] != cmacro_q[qu_j]).astype(np.float32)
-            + 0.45 * (cpol_q[qu_i] != cpol_q[qu_j]).astype(np.float32)
+            np.tanh(qu_pen / 600.0)
+            + (
+                (cmeso_q[qu_i] != cmeso_q[qu_j]).astype(np.float32)
+                + (cmacro_q[qu_i] != cmacro_q[qu_j]).astype(np.float32)
+                + (cpol_q[qu_i] != cpol_q[qu_j]).astype(np.float32)
+            )
+            / 3.0
         ).astype(np.float32)
         qu_sep_csr = csr_matrix(
             (np.r_[qu_sep, qu_sep], (np.r_[qu_i, qu_j], np.r_[qu_j, qu_i])),
@@ -440,15 +484,18 @@ def build_district_geotopo_bundle(
     same_score_c = np.zeros((nq, s_len), dtype=np.float32)
     if nc > 0:
         same_score_c[:, valid_c] = (
-            0.45 * (1.0 - diff_pol[:, nr:])
-            + 0.35 * (1.0 - diff_macro[:, nr:])
-            + 0.20 * (1.0 - diff_meso[:, nr:])
-        )
+            (1.0 - diff_pol[:, nr:])
+            + (1.0 - diff_macro[:, nr:])
+            + (1.0 - diff_meso[:, nr:])
+        ) / 3.0
     same_score_r = (
         (
-            0.45 * (1.0 - diff_pol[:, :nr])
-            + 0.35 * (1.0 - diff_macro[:, :nr])
-            + 0.20 * (1.0 - diff_meso[:, :nr])
+            (
+                (1.0 - diff_pol[:, :nr])
+                + (1.0 - diff_macro[:, :nr])
+                + (1.0 - diff_meso[:, :nr])
+            )
+            / 3.0
         ).astype(np.float32)
         if nr > 0
         else np.zeros((nq, 0), dtype=np.float32)
@@ -478,7 +525,7 @@ def build_district_geotopo_bundle(
                     d1_dt_base[:, s] = np.min(dt_r[:, ms], axis=1).astype(np.float32)
                     d1_gp_base[:, s] = np.min(gp_r[:, ms], axis=1).astype(np.float32)
                     d1_gt_base[:, s] = np.min(gt_r[:, ms], axis=1).astype(np.float32)
-                    w_prox_r = np.where(np.isfinite(dp_r[:, ms]), np.exp(-np.minimum(dp_r[:, ms] / 700.0, 50.0)), 0.0)
+                    w_prox_r = np.where(np.isfinite(dp_r[:, ms]), np.exp(-np.minimum(dp_r[:, ms] / 600.0, 50.0)), 0.0)
                     sc_r_best_base[:, s] = np.max(w_prox_r * same_score_r[:, ms], axis=1).astype(np.float32)
 
     return {
@@ -497,6 +544,16 @@ def build_district_geotopo_bundle(
         "nc": nc,
         "s_len": s_len,
         "qu_sep_csr": qu_sep_csr,
+        "corridor_index": p_idx,
+        "clipped_ways": ways,
+        "pol_counts": pol_counts,
+        "cmeso_q": cmeso_q,
+        "cmacro_q": cmacro_q,
+        "cpol_q": cpol_q,
+        "cmeso_c": cmeso_a[nr:],
+        "cmacro_c": cmacro_a[nr:],
+        "cpol_c": cpol_a[nr:],
+        "pen_qr": pen_mat[:, :nr],
         "audit": {
             "sites": nq,
             "exemplars": nr,
@@ -602,19 +659,19 @@ def extract_geotopo14_features(
     c2 = np.take_along_axis(comb_t, ord_ct[:, 2:3], axis=1) if s_len >= 3 else c1
     r1_ct = np.where(s_ar == ord_ct[:, 0:1], c1, c0)
     r2_ct = np.where((s_ar == ord_ct[:, 0:1]) | (s_ar == ord_ct[:, 1:2]), c2, c1)
-    scale_ct = min_ct + 350.0
+    scale_ct = min_ct + 600.0
     f3_margin1 = np.where(elig_c, np.clip((r1_ct - comb_t) / scale_ct, -2.0, 2.0) * has_2c, 0.0)
     f4_margin2 = np.where(elig_c, np.clip((r2_ct - comb_t) / scale_ct, -2.0, 2.0) * has_2c, 0.0)
 
-    bw_cp = np.maximum(350.0, 0.55 * min_dp)
-    bw_ct = np.maximum(350.0, 0.55 * min_ct)
+    bw_cp = np.maximum(600.0, min_dp)
+    bw_ct = np.maximum(600.0, min_ct)
     kp_c = np.where(elig_c, np.exp(-np.minimum((comb_p - np.min(comb_p, axis=1, keepdims=True)) / bw_cp, 60.0)), 0.0)
     kt_c = np.where(elig_c, np.exp(-np.minimum((comb_t - min_ct) / bw_ct, 60.0)), 0.0)
     shp_c = kp_c / np.maximum(kp_c.sum(axis=1, keepdims=True), 1e-12)
     sht_c = kt_c / np.maximum(kt_c.sum(axis=1, keepdims=True), 1e-12)
     f5_share_diff = np.where(elig_c, (sht_c - shp_c) * has_2c, 0.0)
 
-    f6_pur_prox = np.where(elig_c, np.exp(-np.minimum(dt_el, 5e4) / 900.0), 0.0)
+    f6_pur_prox = np.where(elig_c, np.exp(-np.minimum(dt_el, 5e4) / 600.0), 0.0)
 
     if use_roads and nc > 0:
         det_raw = np.maximum(np.minimum(gt_c, 1e6) - np.minimum(dp_c, 1e6), 0.0)
@@ -623,7 +680,7 @@ def extract_geotopo14_features(
         dv0 = np.take_along_axis(det, ord_d[:, 0:1], axis=1)
         dv1 = np.take_along_axis(det, ord_d[:, 1:2], axis=1) if s_len >= 2 else dv0
         rd1 = np.where(s_ar == ord_d[:, 0:1], dv1, dv0)
-        f7_det_adv = np.where(elig_c & (rd1 < 5e6), np.tanh((rd1 - det) / 400.0) * prox_gate_c, 0.0)
+        f7_det_adv = np.where(elig_c & (rd1 < 5e6), np.tanh((rd1 - det) / 600.0) * prox_gate_c, 0.0)
     else:
         f7_det_adv = np.zeros((nq, s_len), dtype=np.float64)
 
@@ -655,17 +712,15 @@ def extract_geotopo14_features(
         d1_gt = np.where(elig_s, d1_gt, np.inf)
         sc_r_best = np.where(elig_s, sc_r_best, 0.0)
 
-        n_cov_schools = np.sum(d1_dp <= 2200.0, axis=1, keepdims=True)
+        n_cov_schools = np.sum(d1_dp <= 1800.0, axis=1, keepdims=True)
         min_ref_p = np.minimum(np.min(d1_dp, axis=1, keepdims=True), 50000.0)
-        g_ref = np.exp(-min_ref_p / 900.0) * (n_cov_schools >= 2).astype(np.float64)
+        g_ref = np.exp(-min_ref_p / 600.0) * (n_cov_schools >= 2).astype(np.float64)
 
         def _school_share(d_mat: np.ndarray) -> np.ndarray:
             mn = np.min(d_mat, axis=1, keepdims=True)
             mn_safe = np.where(np.isfinite(mn), mn, 0.0)
-            bw = np.maximum(300.0, 0.50 * np.minimum(mn, 5000.0))
-            kv = np.where(np.isfinite(d_mat), np.exp(-np.minimum((d_mat - mn_safe) / bw, 60.0)), 0.0)
-            kv2 = np.where(np.isfinite(d_mat), np.exp(-np.minimum((d_mat - mn_safe) / 750.0, 60.0)), 0.0)
-            k = 0.6 * kv + 0.4 * kv2
+            bw = np.maximum(600.0, np.minimum(mn, 5000.0))
+            k = np.where(np.isfinite(d_mat), np.exp(-np.minimum((d_mat - mn_safe) / bw, 60.0)), 0.0)
             return k / np.maximum(k.sum(axis=1, keepdims=True), 1e-12)
 
         sh_dp = _school_share(d1_dp)

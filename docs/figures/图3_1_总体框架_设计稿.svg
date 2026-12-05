@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="518" viewBox="0 0 1340 518" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">由招生政策与街廓证据推断小区的对口学校集合</title>
+  <desc id="desc">开题方案图3.1设计稿。条款限定可选名单并提供其他小区的公开参照。候选校与最强对手比较后，两路专家按可达参照支持度融合打分。街廓调和修正校分。解码器在政策允许的名单中选择期望交并比最高者。数字为开题报告的示意值。</desc>
+  <style>text { font-family:"Microsoft YaHei","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif; } path,line,polyline,polygon,rect { stroke-linejoin:round; stroke-linecap:round; }</style>
+  <defs>
+    <marker id="arrow-flow" markerUnits="userSpaceOnUse" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 L2.2,4 Z" fill="#526974" />
+    </marker>
+    <marker id="arrow-blue" markerUnits="userSpaceOnUse" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 L2.2,4 Z" fill="#315D82" />
+    </marker>
+    <marker id="arrow-green" markerUnits="userSpaceOnUse" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 L2.2,4 Z" fill="#317967" />
+    </marker>
+    <marker id="arrow-gate" markerUnits="userSpaceOnUse" viewBox="0 0 9 8" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 L2.2,4 Z" fill="#577B90" />
+    </marker>
+    <clipPath id="map-clip">
+      <rect x="790" y="227" width="177" height="140" rx="3" fill="#FFFFFF" />
+    </clipPath>
+  </defs>
+  <rect x="0" y="0" width="1340" height="518" rx="0" fill="#FFFFFF" />
+  <g id="caption-title">
+    <text x="28" y="47" fill="#182E3A" font-size="29" font-weight="650" text-anchor="start">由招生政策与街廓证据推断小区的对口学校集合</text>
+    <text x="1310" y="45" fill="#506875" font-size="17" font-weight="400" text-anchor="end">图 3.1   开题方案设计稿</text>
+    <path d="M28 66 L1312 66" fill="none" stroke="#B7C6CD" stroke-width="1.2" />
+  </g>
+  <g id="policy-and-inputs">
+    <text x="27" y="164" fill="#182E3A" font-size="22" font-weight="600" text-anchor="start">①</text>
+    <text x="61" y="164" fill="#182E3A" font-size="23" font-weight="650" text-anchor="start">政策编译</text>
+    <text x="27" y="194" fill="#506875" font-size="16.8" font-weight="400" text-anchor="start">核对示意小区 Q 的条款</text>
+    <text x="28" y="235" fill="#182E3A" font-size="17" font-weight="600" text-anchor="start">甲校</text>
+    <text x="74" y="235" fill="#374F5B" font-size="15" font-weight="400" text-anchor="start">明确点名 Q</text>
+    <text x="233" y="235" fill="#166754" font-size="16" font-weight="650" text-anchor="end">必含</text>
+    <path d="M28 247 L234 247" fill="none" stroke="#D9E1E4" stroke-width="1" />
+    <text x="28" y="274" fill="#182E3A" font-size="17" font-weight="600" text-anchor="start">乙校</text>
+    <text x="74" y="274" fill="#374F5B" font-size="15" font-weight="400" text-anchor="start">限单号，门牌缺失</text>
+    <text x="233" y="274" fill="#A45B2B" font-size="16" font-weight="650" text-anchor="end">待定</text>
+    <path d="M28 286 L234 286" fill="none" stroke="#D9E1E4" stroke-width="1" />
+    <text x="28" y="313" fill="#182E3A" font-size="17" font-weight="600" text-anchor="start">丙校</text>
+    <text x="74" y="313" fill="#374F5B" font-size="15" font-weight="400" text-anchor="start">限西岸，Q 在东岸</text>
+    <text x="233" y="313" fill="#6D6672" font-size="16" font-weight="650" text-anchor="end">排除</text>
+    <path d="M28 325 L234 325" fill="none" stroke="#D9E1E4" stroke-width="1" />
+    <text x="28" y="377" fill="#506875" font-size="16" font-weight="600" text-anchor="start">打分所用的公开证据</text>
+    <text x="28" y="407" fill="#182E3A" font-size="18" font-weight="400" text-anchor="start">其他小区的政策参照点</text>
+    <text x="28" y="434" fill="#182E3A" font-size="18" font-weight="400" text-anchor="start">地名、点位与开放路网</text>
+    <path d="M 239 216 H 244 V 318 H 239" fill="none" stroke="#84A99D" stroke-width="1.35" />
+    <path d="M 244 267 H 254 V 98 H 1177 V 137" fill="none" stroke="#317967" stroke-width="1.8" marker-end="url(#arrow-green)" />
+    <rect x="518" y="83" width="264" height="27" rx="0" fill="#FFFFFF" />
+    <text x="650" y="103" fill="#166754" font-size="17" font-weight="600" text-anchor="middle">政策允许的组合   {甲}、{甲，乙}</text>
+  </g>
+  <g id="competition-and-expert-gate">
+    <rect x="278" y="137" width="483" height="309" rx="7" fill="#F2F6FA" stroke="#C2D2DE" stroke-width="1.3" />
+    <text x="294" y="171" fill="#315D82" font-size="23" font-weight="600" text-anchor="start">②</text>
+    <text x="328" y="171" fill="#315D82" font-size="24" font-weight="650" text-anchor="start">候选学校竞争打分</text>
+    <rect x="296" y="195" width="440" height="37" rx="4" fill="#E6EFF6" />
+    <text x="307" y="220" fill="#315D82" font-size="17" font-weight="500" text-anchor="start">可达参照越充分，有参照权重 w 越大</text>
+    <path d="M 628 221 H 713" fill="none" stroke="#ADBDC8" stroke-width="0.9" />
+    <path d="M 631 220 C 642 217, 646 208, 657 205 S 685 202, 708 202" fill="none" stroke="#315D82" stroke-width="2.0" />
+    <circle cx="632" cy="220" r="2.3" fill="#315D82" />
+    <circle cx="706" cy="202" r="2.3" fill="#315D82" />
+    <path d="M697 232 V 284" fill="none" stroke="#577B90" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-gate)" />
+    <text x="297" y="273" fill="#315D82" font-size="19" font-weight="650" text-anchor="start">留一竞争</text>
+    <text x="298" y="301" fill="#374F5B" font-size="15.5" font-weight="500" text-anchor="start">甲</text>
+    <text x="298" y="322" fill="#374F5B" font-size="15.5" font-weight="500" text-anchor="start">乙</text>
+    <rect x="323" y="291" width="78" height="9" rx="1" fill="#5D82A1" />
+    <rect x="323" y="312" width="45" height="9" rx="1" fill="#AEC1CE" />
+    <path d="M 368 326 V 332 H 401 V 326" fill="none" stroke="#315D82" stroke-width="1.0" />
+    <text x="297" y="354" fill="#374F5B" font-size="15.5" font-weight="400" text-anchor="start">与最强对手的差值</text>
+    <path d="M 425 317 H 434 V 276 H 449" fill="none" stroke="#315D82" stroke-width="1.65" marker-end="url(#arrow-blue)" />
+    <path d="M 434 317 V 367 H 449" fill="none" stroke="#315D82" stroke-width="1.65" marker-end="url(#arrow-blue)" />
+    <circle cx="434" cy="317" r="2.7" fill="#315D82" />
+    <rect x="452" y="249" width="152" height="54" rx="4" fill="#E8F1F7" stroke="#7F9FBB" stroke-width="1.45" />
+    <text x="528" y="274" fill="#182E3A" font-size="18.5" font-weight="650" text-anchor="middle">有参照专家</text>
+    <text x="528" y="293" fill="#506875" font-size="14.4" font-weight="400" text-anchor="middle">用邻近参照增强证据</text>
+    <rect x="452" y="339" width="152" height="55" rx="4" fill="#FFFFFF" stroke="#7F9FBB" stroke-width="1.45" />
+    <text x="528" y="364" fill="#182E3A" font-size="18.5" font-weight="650" text-anchor="middle">无参照专家</text>
+    <text x="528" y="384" fill="#506875" font-size="14.4" font-weight="400" text-anchor="middle">用地名与地理证据</text>
+    <path d="M 604 276 H 637 L 676 303" fill="none" stroke="#315D82" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+    <path d="M 604 367 H 637 L 676 331" fill="none" stroke="#315D82" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+    <text x="630" y="266" fill="#315D82" font-size="17" font-weight="600" text-anchor="middle">w</text>
+    <text x="631" y="389" fill="#315D82" font-size="16.5" font-weight="600" text-anchor="middle">1 − w</text>
+    <circle cx="697" cy="317" r="22" fill="#FFFFFF" stroke="#315D82" stroke-width="1.9" />
+    <text x="697" y="324" fill="#315D82" font-size="22" font-weight="600" text-anchor="middle">Σ</text>
+    <text x="697" y="365" fill="#315D82" font-size="16.5" font-weight="600" text-anchor="middle">加权融合</text>
+    <path d="M296 408 L737 408" fill="none" stroke="#CEDBE4" stroke-width="1" />
+    <text x="296" y="432" fill="#506875" font-size="15.8" font-weight="400" text-anchor="start">两路打分器均在同城源区训练</text>
+  </g>
+  <path d="M 231 403 H 263 V 312 H 290" fill="none" stroke="#526974" stroke-width="1.7" marker-end="url(#arrow-flow)" />
+  <path d="M 263 312 V 213 H 293" fill="none" stroke="#577B90" stroke-width="1.45" marker-end="url(#arrow-gate)" />
+  <circle cx="263" cy="312" r="2.4" fill="#526974" />
+  <path d="M 720 317 H 787" fill="none" stroke="#526974" stroke-width="1.7" marker-end="url(#arrow-flow)" />
+  <text x="750" y="306" fill="#374F5B" font-size="15.5" font-weight="500" text-anchor="middle">初始分</text>
+  <g id="street-block-correction">
+    <text x="787" y="167" fill="#182E3A" font-size="22" font-weight="600" text-anchor="start">③</text>
+    <text x="821" y="167" fill="#182E3A" font-size="23" font-weight="650" text-anchor="start">街廓修正</text>
+    <text x="787" y="197" fill="#506875" font-size="16.5" font-weight="400" text-anchor="start">固定上游打分器</text>
+    <g clip-path="url(#map-clip)">
+      <rect x="790" y="227" width="177" height="140" rx="0" fill="#F7F7F0" />
+      <polygon points="790,227 842,227 841,255 807,261 790,259" fill="#E9EBE0" stroke="#D5D9CD" stroke-width="0.65" />
+      <polygon points="850,227 908,227 898,251 851,255" fill="#E8EADF" stroke="#D5D9CD" stroke-width="0.65" />
+      <polygon points="793,270 829,268 837,314 790,316" fill="#E8EBDF" stroke="#D5D9CD" stroke-width="0.65" />
+      <polygon points="836,268 895,259 907,312 847,323" fill="#E4EDD9" stroke="#D5D9CD" stroke-width="0.65" />
+      <polygon points="791,326 839,325 850,367 790,367" fill="#EDE9DB" stroke="#D5D9CD" stroke-width="0.65" />
+      <polygon points="853,330 903,321 915,367 865,367" fill="#E9EBDD" stroke="#D5D9CD" stroke-width="0.65" />
+      <polygon points="933,231 967,227 967,261 938,268" fill="#EEEADB" stroke="#D5D9CD" stroke-width="0.65" />
+      <polygon points="943,277 967,268 967,317 950,321" fill="#E9EDDF" stroke="#D5D9CD" stroke-width="0.65" />
+      <polygon points="953,331 967,329 967,367 958,367" fill="#E9EBDD" stroke="#D5D9CD" stroke-width="0.65" />
+      <rect x="795" y="242" width="13" height="7" rx="1" fill="#D8DCCD" />
+      <rect x="812" y="239" width="14" height="7" rx="1" fill="#D8DCCD" />
+      <rect x="801" y="251" width="13" height="5" rx="1" fill="#D8DCCD" />
+      <rect x="855" y="236" width="24" height="7" rx="1" fill="#D8DCCD" />
+      <rect x="859" y="246" width="12" height="6" rx="1" fill="#D8DCCD" />
+      <rect x="800" y="279" width="13" height="8" rx="1" fill="#D8DCCD" />
+      <rect x="803" y="292" width="15" height="7" rx="1" fill="#D8DCCD" />
+      <rect x="854" y="277" width="9" height="5" rx="1" fill="#D8DCCD" />
+      <rect x="869" y="274" width="15" height="7" rx="1" fill="#D8DCCD" />
+      <rect x="851" y="300" width="11" height="6" rx="1" fill="#D8DCCD" />
+      <rect x="870" y="298" width="8" height="5" rx="1" fill="#D8DCCD" />
+      <rect x="802" y="334" width="16" height="7" rx="1" fill="#D8DCCD" />
+      <rect x="821" y="346" width="10" height="7" rx="1" fill="#D8DCCD" />
+      <rect x="867" y="342" width="20" height="6" rx="1" fill="#D8DCCD" />
+      <rect x="945" y="241" width="17" height="6" rx="1" fill="#D8DCCD" />
+      <rect x="949" y="290" width="14" height="8" rx="1" fill="#D8DCCD" />
+      <path d="M 785 265 L 850 261 L 907 252 L 980 235" fill="none" stroke="#FFFFFF" stroke-width="6" />
+      <path d="M 833 219 L 833 257 L 850 324 L 870 377" fill="none" stroke="#FFFFFF" stroke-width="6" />
+      <path d="M 787 322 L 840 319 L 911 310 L 976 300" fill="none" stroke="#FFFFFF" stroke-width="6" />
+      <path d="M 911 219 C 896 257, 928 282, 933 308 S 941 349, 948 377" fill="none" stroke="#8DBACA" stroke-width="16" />
+      <path d="M 911 219 C 896 257, 928 282, 933 308 S 941 349, 948 377" fill="none" stroke="#B9DAE6" stroke-width="13" />
+      <path d="M875 311 L852 283" fill="none" stroke="#166754" stroke-width="2.8" />
+      <path d="M875 311 L950 283" fill="none" stroke="#76878B" stroke-width="1.6" stroke-dasharray="4 4" />
+      <circle cx="852" cy="283" r="5.5" fill="#166754" stroke="#FFFFFF" stroke-width="1.5" />
+      <circle cx="950" cy="283" r="5.2" fill="#829196" stroke="#FFFFFF" stroke-width="1.5" />
+      <polygon points="875,304.2 881.8,311 875,317.8 868.2,311" fill="#CE7434" stroke="#FFFFFF" stroke-width="1.35" />
+      <text x="872" y="335" fill="#182E3A" font-size="16" font-weight="650" text-anchor="start">Q</text>
+    </g>
+    <rect x="790" y="227" width="177" height="140" rx="3" fill="none" stroke="#AEBFC3" stroke-width="1" />
+    <path d="M791 394 L813 394" fill="none" stroke="#166754" stroke-width="2.8" />
+    <text x="821" y="400" fill="#374F5B" font-size="15.4" font-weight="400" text-anchor="start">同街廓借用邻近分数</text>
+    <path d="M 791 425 H 813" fill="none" stroke="#76878B" stroke-width="1.7" stroke-dasharray="4 4" />
+    <text x="821" y="431" fill="#374F5B" font-size="15.4" font-weight="400" text-anchor="start">跨阻隔的影响减弱</text>
+  </g>
+  <path d="M 968 317 H 1010" fill="none" stroke="#526974" stroke-width="1.7" marker-end="url(#arrow-flow)" />
+  <text x="990" y="305" fill="#374F5B" font-size="14.7" font-weight="500" text-anchor="middle">修正分</text>
+  <g id="constrained-set-decoding">
+    <text x="1019" y="167" fill="#166754" font-size="22.5" font-weight="600" text-anchor="start">④</text>
+    <text x="1053" y="167" fill="#166754" font-size="23.5" font-weight="650" text-anchor="start">学校集合解码</text>
+    <text x="1019" y="197" fill="#506875" font-size="16.5" font-weight="400" text-anchor="start">结合校分、锚点共现与多校先验</text>
+    <path d="M1018 229 L1311 229" fill="none" stroke="#7AA799" stroke-width="1.5" />
+    <text x="1057" y="254" fill="#374F5B" font-size="16.4" font-weight="600" text-anchor="middle">可选名单</text>
+    <text x="1155" y="254" fill="#374F5B" font-size="16.4" font-weight="600" text-anchor="middle">后验概率</text>
+    <text x="1261" y="254" fill="#374F5B" font-size="16.4" font-weight="600" text-anchor="middle">期望交并比</text>
+    <path d="M1018 267 L1311 267" fill="none" stroke="#CEDBD6" stroke-width="1" />
+    <text x="1057" y="295" fill="#182E3A" font-size="18.5" font-weight="400" text-anchor="middle">仅甲</text>
+    <text x="1155" y="295" fill="#182E3A" font-size="18.5" font-weight="400" text-anchor="middle">0.30</text>
+    <text x="1261" y="295" fill="#182E3A" font-size="18.5" font-weight="400" text-anchor="middle">0.65</text>
+    <rect x="1018" y="311" width="293" height="42" rx="0" fill="#E0F0E9" />
+    <text x="1057" y="339" fill="#166754" font-size="18.5" font-weight="650" text-anchor="middle">甲、乙</text>
+    <text x="1155" y="339" fill="#166754" font-size="18.5" font-weight="650" text-anchor="middle">0.70</text>
+    <text x="1261" y="339" fill="#166754" font-size="18.5" font-weight="650" text-anchor="middle">0.85</text>
+    <path d="M1018 355 L1311 355" fill="none" stroke="#96B9A9" stroke-width="1.1" />
+    <text x="1018" y="391" fill="#506875" font-size="16.3" font-weight="400" text-anchor="start">选期望交并比最高的名单</text>
+    <text x="1018" y="427" fill="#166754" font-size="25.5" font-weight="650" text-anchor="start">甲校、乙校</text>
+    <text x="1311" y="425" fill="#166754" font-size="16.5" font-weight="500" text-anchor="end">置信分 0.85</text>
+  </g>
+  <path d="M28 466 L1312 466" fill="none" stroke="#C9D4D7" stroke-width="1" />
+  <text x="28" y="495" fill="#506875" font-size="16" font-weight="400" text-anchor="start">Q 为待判小区。条款与数值为示意，置信分表示所选名单的期望交并比。</text>
+</svg>

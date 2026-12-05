@@ -199,7 +199,10 @@ def attach_source_val_preds(
 
 def serialize_cal_slim(cal: dict[str, Any]) -> dict[str, Any]:
     """Serialize calibrated Module-03 decoder hyperparameters for Stage-1 fold audit logs."""
-    return {
+    out: dict[str, Any] = {}
+    if "decoder_version" in cal:
+        out["decoder_version"] = str(cal["decoder_version"])
+    out.update({
         "declared_city_regime": cal.get("declared_city_regime"),
         "ablation_regime": cal.get("ablation_regime"),
         "chosen_policy_channel": str(cal["chosen_policy_channel"]),
@@ -214,4 +217,13 @@ def serialize_cal_slim(cal: dict[str, Any]) -> dict[str, Any]:
             k: (round(float(v), 6) if isinstance(v, (int, float, np.floating)) and v is not None else v)
             for k, v in cal["source_val_metrics"].items()
         },
-    }
+    })
+    if "beam_b" in cal and cal["beam_b"] is not None:
+        out["beam_b"] = int(cal["beam_b"])
+    if "selected_l2_reg" in cal and cal["selected_l2_reg"] is not None:
+        out["selected_l2_reg"] = float(cal["selected_l2_reg"])
+    if "learned_weights" in cal and cal["learned_weights"] is not None:
+        out["learned_weights"] = [float(x) for x in cal["learned_weights"]]
+    if "learned_feature_names" in cal and cal["learned_feature_names"] is not None:
+        out["learned_feature_names"] = [str(x) for x in cal["learned_feature_names"]]
+    return out

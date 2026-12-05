@@ -22,77 +22,78 @@
     "sync_ref": [
       {
         "seed": 2026112201,
-        "best_iteration": 240,
+        "best_iteration": 320,
         "ubj_file": "sync_ref_seed2026112201.ubj",
-        "ubj_sha256": "c9b74113f8aba8e6a2d39729c14410175b67ee1df6fa6eef22215ccd9c997a89"
+        "ubj_sha256": "2ce1b4c4748936c3a599e8e660fe8fe87575e95f9dbbcd0cad84ef45ae8c1f11"
       },
       {
         "seed": 2026112202,
         "best_iteration": 320,
         "ubj_file": "sync_ref_seed2026112202.ubj",
-        "ubj_sha256": "dd2e647a9bf55cccdd1c7cc12e8aff8b30ad7bb25561eee412b38716f6efb636"
+        "ubj_sha256": "e2166e90010f7e934668bc7030eacc8f9fd3b3868911946dbdd374cca497e7a0"
       },
       {
         "seed": 2026112203,
-        "best_iteration": 320,
+        "best_iteration": 280,
         "ubj_file": "sync_ref_seed2026112203.ubj",
-        "ubj_sha256": "bf1964edaf401005c32304da955350327bf12359c8fb301f349e08e5bd13cd29"
+        "ubj_sha256": "3defb9e44309ab7fb59653090f7c9d271ee61bd2bee4752bba2fdb504828b379"
       }
     ],
     "sync_geo": [
       {
         "seed": 2026112201,
-        "best_iteration": 320,
+        "best_iteration": 240,
         "ubj_file": "sync_geo_seed2026112201.ubj",
-        "ubj_sha256": "9271ee83450825278eff87015d72fe4cb15f2e016d329f58d762eaf720416f42"
+        "ubj_sha256": "79be4c2a924cc37ce7998a2ad6b69de9d9fb52d4da831c8969b00952007d13e8"
       },
       {
         "seed": 2026112202,
         "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112202.ubj",
-        "ubj_sha256": "364d8c213f5b10325a265beb51a953d588f55a862ae2111a9f69bbdcc9ad77b3"
+        "ubj_sha256": "b7dd7a80ad451bd405db9000c359d2d2cc14c579ebc238ffbe171e43f88717a3"
       },
       {
         "seed": 2026112203,
-        "best_iteration": 180,
+        "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112203.ubj",
-        "ubj_sha256": "5a5f89c2600d20a636e6997c2510f830e145ccac54c39bd3a9351c214b663420"
+        "ubj_sha256": "76b96c8cfc616931a76505e438fd80c7a9a5a0c87e029971bb65570f4e2fcb66"
       }
     ],
     "af_geo": [
       {
         "seed": 2026112201,
-        "best_iteration": 270,
+        "best_iteration": 160,
         "ubj_file": "af_geo_seed2026112201.ubj",
-        "ubj_sha256": "97a110e2490050b05fec8a756214363419d4b98eb926967dabe3fe700f9fa800"
+        "ubj_sha256": "025c6d90ac5670af6c6cc83ae3a827f131c7a42e481db187a261ebd93fb7221e"
       },
       {
         "seed": 2026112202,
-        "best_iteration": 320,
+        "best_iteration": 220,
         "ubj_file": "af_geo_seed2026112202.ubj",
-        "ubj_sha256": "2d18c31ab5185eb8afa9c4fd4458074fce459fecdcf3c8cb90b9574573cfba9e"
+        "ubj_sha256": "7646d23a7cbb523a254ae611fab057608a3e72213dcd7ff8d0607fa8aacb7ae7"
       },
       {
         "seed": 2026112203,
-        "best_iteration": 270,
+        "best_iteration": 160,
         "ubj_file": "af_geo_seed2026112203.ubj",
-        "ubj_sha256": "501a00d1af8afffd2173e1aebbbd95de334759e9ea460aba9ade42675ed4527a"
+        "ubj_sha256": "cae30c1d0813055522c2aa366f6b33362039f9eb9869ce75c86a122c4ebedcf5"
       }
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.11,
-    "beta_geo": 0.0,
+    "tau0": 0.03817,
+    "beta_geo": 0.855814,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
   "qpsi_scorer_calibration": {
-    "tau0": 0.11,
-    "beta_geo": 0.0,
+    "tau0": 0.03817,
+    "beta_geo": 0.855814,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
   "decoder_calibration": {
+    "decoder_version": "v9_learned_energy",
     "declared_city_regime": "auto_zero_decl",
     "ablation_regime": null,
     "chosen_policy_channel": "hard",
@@ -103,49 +104,69 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.8,
-      "eta_thresh": -0.35,
-      "rho_excl": 2.0,
-      "kappa_card": 1.0
+      "tau_lik": 0.9633266630259084,
+      "eta_thresh": -0.4,
+      "rho_excl": 0.8332178845492757,
+      "w_cnf": 0.30610157981875585,
+      "kappa_card": 1.2619429124538415,
+      "p_rule_src": 0.5
     },
     "disc_cfg": [
-      "M1_PureMarginal_Pol",
-      0.0,
-      0.0,
-      0.35,
-      0.45,
-      0.7,
-      0.0,
-      0.0,
-      false
+      "LearnedEnergy",
+      0.0013280893151269048,
+      0.3783617600629632,
+      1.0306715087962435
     ],
     "tau_rc": null,
-    "comm_prior_weight": 0.35,
+    "comm_prior_weight": 0.0,
     "source_val_metrics": {
       "groups": 110.0,
       "single_groups": 8.0,
       "multi_groups": 102.0,
-      "jaccard": 0.731263,
-      "precision": 0.9,
-      "recall": 0.742778,
-      "exact": 0.563636,
-      "pr_sum": 1.642778,
-      "single_jaccard": 0.666667,
+      "jaccard": 0.798005,
+      "precision": 0.922727,
+      "recall": 0.819369,
+      "exact": 0.663636,
+      "pr_sum": 1.742096,
+      "single_jaccard": 0.708333,
       "single_exact": 0.625,
-      "multi_jaccard": 0.736329
+      "multi_jaccard": 0.805038
     },
+    "beam_b": 10,
+    "selected_l2_reg": 0.1,
+    "learned_weights": [
+      0.9633266630259084,
+      0.3853306652103634,
+      0.8332178845492757,
+      0.30610157981875585,
+      0.3783617600629632,
+      1.0306715087962435,
+      1.2619429124538415,
+      0.0013280893151269048
+    ],
+    "learned_feature_names": [
+      "sum_lo",
+      "sz_vec",
+      "neg_n_excl",
+      "sat_ok",
+      "sum_soft_pos",
+      "neg_sum_soft_neg",
+      "regime_prior",
+      "log_ref"
+    ],
     "theta": null,
     "cozoning_prop_cfg": null,
     "target_pool_regime": {
       "pool_units": 260.0,
       "pool_free_multi_units": 8.0,
       "pool_raw_free_multi_rate": 0.030769,
-      "pi_dist_free_multi": 0.058689823529411767,
+      "pi_dist_free_multi": 0.052014735294117646,
       "explicit_cozoned_school_pairs": 140.0,
       "policy_explicit_share_ratio": 1.0
     }
   },
   "qpsi_decoder_calibration": {
+    "decoder_version": "v9_learned_energy",
     "declared_city_regime": "auto_zero_decl",
     "ablation_regime": null,
     "chosen_policy_channel": "hard",
@@ -156,44 +177,63 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.8,
-      "eta_thresh": -0.35,
-      "rho_excl": 2.0,
-      "kappa_card": 1.0
+      "tau_lik": 0.9633266630259084,
+      "eta_thresh": -0.4,
+      "rho_excl": 0.8332178845492757,
+      "w_cnf": 0.30610157981875585,
+      "kappa_card": 1.2619429124538415,
+      "p_rule_src": 0.5
     },
     "disc_cfg": [
-      "M1_PureMarginal_Pol",
-      0.0,
-      0.0,
-      0.35,
-      0.45,
-      0.7,
-      0.0,
-      0.0,
-      false
+      "LearnedEnergy",
+      0.0013280893151269048,
+      0.3783617600629632,
+      1.0306715087962435
     ],
     "tau_rc": null,
-    "comm_prior_weight": 0.35,
+    "comm_prior_weight": 0.0,
     "source_val_metrics": {
       "groups": 110.0,
       "single_groups": 8.0,
       "multi_groups": 102.0,
-      "jaccard": 0.731263,
-      "precision": 0.9,
-      "recall": 0.742778,
-      "exact": 0.563636,
-      "pr_sum": 1.642778,
-      "single_jaccard": 0.666667,
+      "jaccard": 0.798005,
+      "precision": 0.922727,
+      "recall": 0.819369,
+      "exact": 0.663636,
+      "pr_sum": 1.742096,
+      "single_jaccard": 0.708333,
       "single_exact": 0.625,
-      "multi_jaccard": 0.736329
+      "multi_jaccard": 0.805038
     },
+    "beam_b": 10,
+    "selected_l2_reg": 0.1,
+    "learned_weights": [
+      0.9633266630259084,
+      0.3853306652103634,
+      0.8332178845492757,
+      0.30610157981875585,
+      0.3783617600629632,
+      1.0306715087962435,
+      1.2619429124538415,
+      0.0013280893151269048
+    ],
+    "learned_feature_names": [
+      "sum_lo",
+      "sz_vec",
+      "neg_n_excl",
+      "sat_ok",
+      "sum_soft_pos",
+      "neg_sum_soft_neg",
+      "regime_prior",
+      "log_ref"
+    ],
     "theta": null,
     "cozoning_prop_cfg": null,
     "target_pool_regime": {
       "pool_units": 260.0,
       "pool_free_multi_units": 8.0,
       "pool_raw_free_multi_rate": 0.030769,
-      "pi_dist_free_multi": 0.058689823529411767,
+      "pi_dist_free_multi": 0.052014735294117646,
       "explicit_cozoned_school_pairs": 140.0,
       "policy_explicit_share_ratio": 1.0
     }

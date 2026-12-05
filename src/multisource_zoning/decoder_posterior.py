@@ -55,10 +55,11 @@ def score_canonical_item(
     lik = base_cfg["tau_lik"] * (sum_lo_use - base_cfg["eta_thresh"] * it["sz_vec"]) + tau_shift_term
 
     kappa_card = float(base_cfg.get("kappa_card", 1.0))
+    w_cnf = float(base_cfg.get("w_cnf", 0.5 * float(w_sp)))
     card_prior = kappa_card * float(it["logit_pi_free_gap"]) * it["free_extra_vec"]
     struct = g_scale * (
         -base_cfg["rho_excl"] * n_excl_eff
-        + 0.24 * it["sat_ok"]
+        + w_cnf * it["sat_ok"]
         + w_sp * it["sum_soft_pos"]
         - w_sn * it["sum_soft_neg"]
         - w_min_pen * min_pen
@@ -283,7 +284,11 @@ def _decode_site_indices_internal(
             tau_rc=(None if ablation_regime == "forced_single" else tau_rc),
             delta_tau=delta_tau, ref_k=ref_k, precomputed_p_net=p_ovr_q,
         )
-        if not need_confidence or _is_rule_complete_proved(pk, q, rr):
+        if not need_confidence:
+            return idxs, None, 1.0
+        is_cp = _is_rule_complete_proved(pk, q, rr)
+        p_rule_src = float(base_cfg.get("p_rule_src", 1.0))
+        if is_cp and p_rule_src >= 1.0 - 1e-9:
             return idxs, None, 1.0
         conf_open = _compute_open_rule_expected_jaccard_conf(
             pk, lg_q, at_q, p_ovr_q, q, dp, idxs,
@@ -292,6 +297,9 @@ def _decode_site_indices_internal(
             lambda_prior_scale=lambda_prior_scale, delta_tau=delta_tau,
             ref_k=ref_k, ablation_regime=ablation_regime,
         )
+        if is_cp:
+            conf_closed = float(np.clip(p_rule_src + (1.0 - p_rule_src) * conf_open, 0.0, 1.0))
+            return idxs, None, conf_closed
         return idxs, None, conf_open
 
     it = _prepare_item_core(
@@ -599,6 +607,24 @@ def decode_target_unified(
 ):
     assert _GUARD_STATE["stage"] != "fit_source", "Target inference forbidden while fit_source active!"
     assert "city" not in target_pack and "output_mode" not in target_pack
+
+    if (
+        calibrated.get("decoder_version") in ("v9_learned_energy", "v8_clean_unified", "v7_pure_nomination")
+        or calibrated.get("learned_weights") is not None
+        or len(calibrated.get("disc_cfg", ())) == 4
+    ):
+        from .decoder import decode_pace_clean_target
+        return decode_pace_clean_target(
+            target_pack,
+            calibrated,
+            tgt_queries,
+            tgt_logits,
+            tgt_probs_override,
+            arm_label=arm_label,
+            orig_manifest=orig_manifest,
+            return_confidences=return_confidences,
+            frozen_menu_by_query=frozen_menu_by_query,
+        )
 
     sch_ids = target_pack["school_ids"]
     k_use = int(calibrated["ref_k"])

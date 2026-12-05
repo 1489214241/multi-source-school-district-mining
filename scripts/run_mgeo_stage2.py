@@ -35,7 +35,11 @@ from multisource_zoning.evaluator import (  # noqa: E402
 )
 from multisource_zoning.mgeo_replay import calibrate_mgeo_mod3, load_mgeo_target_scores  # noqa: E402
 from multisource_zoning.mgeo_sampling import MGEO_THRESHOLDS, sigmoid  # noqa: E402
-from multisource_zoning.pace_zone import compute_psi_from_reach, load_pace_city_bundles_cache  # noqa: E402
+from multisource_zoning.pace_zone import (  # noqa: E402
+    attach_public_cozone_to_packs,
+    compute_psi_from_reach,
+    load_pace_city_bundles_cache,
+)
 from multisource_zoning.v13_data import load_compiled_city_view, load_three_source_supervision  # noqa: E402
 
 STUDY = Path(os.environ.get("MGEO_STUDY_DIR", REPO_ROOT / "outputs/mgeo_calibrated_20261203")).resolve()
@@ -138,18 +142,22 @@ def verified_public_and_mod3(registry: dict[str, Any]) -> tuple[dict[str, list[d
         pace_rows = _index_rows(pace_doc["rows"])
 
         compiled = load_compiled_city_view(vcfg, registry)
-        packs_h = compiled["u_hard_g1"]
+        raw_packs_h = dict(compiled["u_hard_g1"])
+        packs_h = dict(compiled["u_hard_g1"])
         ph_10 = compiled["g2_grid_packs"][(1.0, 0.0)][1]
         districts = [str(d) for d in compiled["districts"]]
         view_ckpt = REPO_ROOT / "checkpoints" / "pace_zone" / vid
         bundles = load_pace_city_bundles_cache(districts, view_ckpt)
-        cozone = {d: set(bundles[d]["cozone_pairs"]) for d in districts}
+        attach_public_cozone_to_packs(packs_h, bundles)
+        attach_public_cozone_to_packs(ph_10, bundles)
+        cozone = {d: set(tuple(p) for p in bundles[d]["cozone_pairs"]) for d in districts}
 
         current_meta: dict[tuple[str, str], tuple[int, str]] = {}
         mod3_by_key: dict[tuple[str, str], tuple[list[str], float]] = {}
 
         for d in districts:
             pk = packs_h[d]
+            pk_raw = raw_packs_h[d]
             loc = STAGE / "folds" / city / d
             _verify_sha(loc / "complete.json", sv["folds"][d])
             info = read_json(loc / "complete.json")
@@ -192,23 +200,23 @@ def verified_public_and_mod3(registry: dict[str, Any]) -> tuple[dict[str, list[d
             fold_pred = _index_rows(read_json(loc / "predictions.json"))
             independent_multi, pure_tau, _ = info["calibration"][PURE]
             rule_multi, rule_tau, _ = info["calibration"][RULE]
-            b0, aud_b0 = predict_b0_policy_only(pk, qs, orig_manifest=pk.get("decision_manifest"))
+            b0, aud_b0 = predict_b0_policy_only(pk_raw, qs, orig_manifest=pk_raw.get("decision_manifest"))
             assert aud_b0["policy_violations"] == 0 and aud_b0["empty_predictions"] == 0
 
             for ri, (q, probs, baseline) in enumerate(zip(qs, sigmoid(cal_lg), b0)):
-                key = (d, str(pk["site_ids"][q]))
+                key = (d, str(pk_raw["site_ids"][q]))
                 if mgeo_rows.get(key) != fold_pred.get(key) or key not in fold_pred:
                     raise ValueError(f"Fold/city predictions disagree at {key}")
-                independent = [pk["school_ids"][i] for i in decode_pure_threshold_site(probs, pure_tau, independent_multi)]
-                ruled = [pk["school_ids"][i] for i in _decode_marginal_single_site(pk, int(q), probs, rule_tau, rule_multi)]
+                independent = [pk_raw["school_ids"][i] for i in decode_pure_threshold_site(probs, pure_tau, independent_multi)]
+                ruled = [pk_raw["school_ids"][i] for i in _decode_marginal_single_site(pk_raw, int(q), probs, rule_tau, rule_multi)]
                 if mgeo_rows[key]["predictions"] != {PURE: independent, RULE: ruled, B0: baseline}:
                     raise ValueError(f"Prediction replay failed for {key}")
-                current_meta[key] = (int(q), str(pk["groups"][q]))
+                current_meta[key] = (int(q), str(pk_raw["groups"][q]))
                 mod3_by_key[key] = (pr_mod3[ri], round(float(conf_mod3[ri]), 6))
 
             _ = verify_manifest_zero_violations(
-                pk, qs, [mgeo_rows[(d, str(pk["site_ids"][q]))]["predictions"][RULE] for q in qs],
-                f"{d}::{RULE}", orig_manifest=pk.get("decision_manifest"),
+                pk_raw, qs, [mgeo_rows[(d, str(pk_raw["site_ids"][q]))]["predictions"][RULE] for q in qs],
+                f"{d}::{RULE}", orig_manifest=pk_raw.get("decision_manifest"),
             )
             fold_summaries[f"{city}/{d}"] = {
                 **info["target_scoring"],

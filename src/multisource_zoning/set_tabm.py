@@ -29,12 +29,9 @@ from torch.nn import functional as F
 from .audit_guard import sha256_file
 from .schemas import DistrictEvidenceIR, ScorerOutput, close_set_indices, sigmoid_np
 
-DEFAULT_W_POS_PRIOR: tuple[float, ...] = (
-    0.550, 0.425, 0.325, 0.240, 0.300, 0.210, 0.320, 0.320, 0.275, 0.425,
-)
-DEFAULT_W_NEG_PRIOR: tuple[float, ...] = (
-    0.450, 0.650, 0.415, 0.300, 0.195, 0.275, 0.350, 0.290, 0.200, 0.600,
-)
+_UNIT_NORM_10: float = 1.0 / math.sqrt(10.0)
+DEFAULT_W_POS_PRIOR: tuple[float, ...] = (_UNIT_NORM_10,) * 10
+DEFAULT_W_NEG_PRIOR: tuple[float, ...] = (_UNIT_NORM_10,) * 10
 
 
 class BatchEnsembleLinear(nn.Module):
@@ -183,11 +180,11 @@ def compute_rival_competition_torch(
     elig = torch.where(too_few, torch.ones_like(elig), elig)
 
     v0 = torch.matmul(z_pos, w_pos_ref) - torch.matmul(z_neg, w_neg_ref)
-    v1 = z_pos[:, :, 4] + 0.60 * z_pos[:, :, 5] - z_neg[:, :, 3] - 0.50 * z_neg[:, :, 4]
-    v2 = z_pos[:, :, 0] + z_pos[:, :, 1] + 0.70 * z_pos[:, :, 2] + 0.50 * z_pos[:, :, 8] - z_neg[:, :, 9]
-    v3 = z_pos[:, :, 3] + 0.50 * z_pos[:, :, 9] - z_neg[:, :, 6] - 0.80 * z_neg[:, :, 7]
-    v4 = 0.60 * agg7[:, :, 1] + 0.40 * z_pos[:, :, 7] - 0.40 * z_neg[:, :, 8]
-    v5 = agg7[:, :, 2] - 0.15 * agg7[:, :, 3]
+    v1 = (z_pos[:, :, 4] + z_pos[:, :, 5] - z_neg[:, :, 3] - z_neg[:, :, 4]) / math.sqrt(4.0)
+    v2 = (z_pos[:, :, 0] + z_pos[:, :, 1] + z_pos[:, :, 2] + z_pos[:, :, 8] - z_neg[:, :, 9]) / math.sqrt(5.0)
+    v3 = (z_pos[:, :, 3] + z_pos[:, :, 9] - z_neg[:, :, 6] - z_neg[:, :, 7]) / math.sqrt(4.0)
+    v4 = (agg7[:, :, 1] + z_pos[:, :, 7] - z_neg[:, :, 8]) / math.sqrt(3.0)
+    v5 = (agg7[:, :, 2] + torch.exp(-agg7[:, :, 3])) / math.sqrt(2.0)
     v_stack = torch.stack([v0, v1, v2, v3, v4, v5], dim=-1)
 
     if s_len >= 2:
@@ -201,7 +198,7 @@ def compute_rival_competition_torch(
     else:
         rival_gap = torch.zeros_like(v_stack)
 
-    plaus_raw = v0 + 1.40 * agg7[:, :, 1] + 0.70 * z_pos[:, :, 7]
+    plaus_raw = v0 + agg7[:, :, 1] + z_pos[:, :, 7]
     plaus = torch.where(elig, plaus_raw, torch.full_like(plaus_raw, -1e4))
     p_dom = torch.softmax(plaus, dim=-1) * elig.float()
 

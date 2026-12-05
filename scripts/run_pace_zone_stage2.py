@@ -53,7 +53,10 @@ from multisource_zoning.baselines import (  # noqa: E402
     decode_marginal_target,
     decode_pure_threshold_site,
 )
-from multisource_zoning.decoder import decode_target_unified  # noqa: E402
+from multisource_zoning.decoder import (  # noqa: E402
+    calibrate_pace_hard_decoder,
+    decode_target_unified,
+)
 from multisource_zoning.evaluator import (  # noqa: E402
     CS_DS,
     SZ_DS,
@@ -278,113 +281,28 @@ def _calibrate_mod3_no_neighbor_vote(
     sources: list[str],
     target: str,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Calibrate Module-03 with query-level neighbor set voting stripped (`alpha_sp=0, lam_base=0, comm_w=0`)."""
+    """Calibrate `v9_learned_energy` Module-03 with local neighbor reference evidence stripped."""
     src_regime = DEC.compute_source_empirical_regime_stats(packs_h, src_sup_by_sd, sources)
-    dist_priors_src = {sd: DEC.compute_district_pool_regime_prior(packs_h[sd], src_regime) for sd in sources}
-    dist_prior_tgt = DEC.compute_district_pool_regime_prior(packs_h[target], src_regime)
-
+    dist_priors = {
+        d: DEC.compute_district_pool_regime_prior(packs_h[d], src_regime)
+        for d in [*sources, target]
+    }
     z_packs = {
-        sd: _build_zero_neighbor_vote_pack(
-            packs_h[sd],
-            1.0 if float(dist_priors_src[sd]["pi_dist_free_multi"]) < 0.02 else (1.0 + min(0.8, float(dist_priors_src[sd]["pi_dist_free_multi"]))),
+        d: _build_zero_neighbor_vote_pack(
+            packs_h[d],
+            1.0 + min(0.8, float(dist_priors[d]["pi_dist_free_multi"])),
         )
-        for sd in sources
+        for d in [*sources, target]
     }
-    tgt_z_pack = _build_zero_neighbor_vote_pack(
-        packs_h[target],
-        1.0 if float(dist_prior_tgt["pi_dist_free_multi"]) < 0.02 else (1.0 + min(0.8, float(dist_prior_tgt["pi_dist_free_multi"]))),
+    tpk_z, cal_z = calibrate_pace_hard_decoder(
+        z_packs,
+        src_sup_by_sd,
+        sources,
+        target,
+        allow_neighbor_ref=False,
     )
-
-    zero_vote_discs = (
-        ("M0_PureMarginal", 0.0, 0.0, 0.35, 0.0, 0.0, 0.0, 0.0, False),
-        ("M0_PureV2Menu", 0.0, 0.0, 0.35, 0.0, 0.0, 0.0, 0.0, True),
-    )
-
-    all_recs = []
-    for sd in sources:
-        pk = z_packs[sd]
-        sup = src_sup_by_sd[sd]
-        dp = dist_priors_src[sd]
-        va_idx = sup["va_idx"]
-        mlg = sup["mean_lg"]
-        scope_set = sup.get("scope_set")
-        for ri, q in enumerate(va_idx):
-            q = int(q)
-            ys_raw = set(np.flatnonzero(sup["labels"][q] > 0.5).tolist())
-            ys = (ys_raw & scope_set) if scope_set is not None else ys_raw
-            if not ys:
-                continue
-            gk = f"{sd}::{pk['groups'][q]}"
-            rr = pk["rule_records"][q]
-            if rr["rule_known"] and rr["rule_school_ids"]:
-                rk_pred = set(
-                    DEC.complete_rule_known_superset_canonical(
-                        pk, mlg[ri], None, q, dp, tau_rc=None, ref_k=DEC.DEFAULT_REF_K, precomputed_p_net=None,
-                    )
-                )
-                all_recs.append(({"known": True, "known_set": sorted(rk_pred)}, gk, ys, scope_set, sd, ri))
-            else:
-                it = DEC._prepare_item_core(
-                    pk, mlg[ri], None, q, dp,
-                    alpha_sp=0.0, ref_k=DEC.DEFAULT_REF_K, cozoning_prop_cfg=None,
-                    precomputed_p_net=None, ablation_regime=None,
-                )
-                all_recs.append((it, gk, ys, scope_set, sd, ri))
-
-    def _eval(bcfg: dict[str, float], dcfg: tuple) -> tuple[float, float, float]:
-        by_g = collections.defaultdict(list)
-        for it, gk, ys, scope_set, _, _ in all_recs:
-            pr_raw = set(DEC.decode_canonical_item(it, bcfg, dcfg, None))
-            pr = (pr_raw & scope_set) if scope_set is not None else pr_raw
-            if not pr:
-                by_g[gk].append((0.0, 0.0, 0.0))
-            else:
-                inter = len(pr & ys)
-                by_g[gk].append((inter / len(pr | ys), 1.0 if pr == ys else 0.0, inter / len(pr) + inter / len(ys)))
-        arr = np.array([np.mean(v, axis=0) for v in by_g.values()], dtype=np.float64)
-        m = arr.mean(axis=0)
-        return float(m[0]), float(m[1]), float(m[2])
-
-    best_base = {"tau_lik": 0.90, "eta_thresh": -0.25, "rho_excl": 2.2, "kappa_card": 1.00}
-    best_disc = zero_vote_discs[0]
-    best_key = None
-    for dcfg in zero_vote_discs:
-        for tl, et, re_v in DEC.BASE_LIK_GRID:
-            for kp in (1.00, 0.65, 1.35):
-                bc = {"tau_lik": tl, "eta_thresh": et, "rho_excl": re_v, "kappa_card": kp}
-                mj, mex, mpr = _eval(bc, dcfg)
-                kt = (round(mj, 6), round(mex, 6), round(mpr, 6), 1 if dcfg is zero_vote_discs[0] else 0)
-                if best_key is None or kt > best_key:
-                    best_key = kt
-                    best_base = bc
-                    best_disc = dcfg
-
-    preds_map: dict[tuple[str, int], set[int]] = {
-        (sd, ri): set() for sd in sources for ri in range(len(src_sup_by_sd[sd]["va_idx"]))
-    }
-    for it, _, _, _, sd, ri in all_recs:
-        preds_map[(sd, ri)] = set(DEC.decode_canonical_item(it, best_base, best_disc, None))
-
-    src_metrics = DEC._score_pred_map_on_sources(z_packs, src_sup_by_sd, sources, preds_map)
-    cal = {
-        "declared_city_regime": "auto_zero_decl",
-        "ablation_regime": None,
-        "chosen_policy_channel": "hard",
-        "selected_pubref_weights": [0.0, 0.0],
-        "ref_k": int(DEC.DEFAULT_REF_K),
-        "alpha_sp": 0.0,
-        "base_cfg": best_base,
-        "disc_cfg": best_disc,
-        "theta": None,
-        "tau_rc": None,
-        "cozoning_prop_cfg": None,
-        "comm_prior_weight": 0.0,
-        "source_regime": src_regime,
-        "source_dist_priors": dist_priors_src,
-        "target_pool_regime": dist_prior_tgt,
-        "source_val_metrics": src_metrics,
-    }
-    return tgt_z_pack, cal
+    cal_z["selected_pubref_weights"] = [0.0, 0.0]
+    return tpk_z, cal_z
 
 
 def _replay_single_factor_ablations_and_mgeo_mod3(
@@ -488,18 +406,34 @@ def _replay_single_factor_ablations_and_mgeo_mod3(
             tgt_queries = pk_t["target_candidate_queries"]
             orig_man = pk_t.get("decision_manifest")
 
-            va_lg = {sd: fused_full[sd][src_sup[sd]["va_idx"]] for sd in sources}
+            va_lg: dict[str, np.ndarray] = {}
+            for sd in sources:
+                va_idx = src_sup[sd]["va_idx"]
+                p_va = np.clip(psi_full[sd][va_idx].astype(np.float64), 0.0, 1.0)[:, None]
+                dense_va_nat = (
+                    (1.0 - bg_v) * res_sync_ref["va_lg"][sd].astype(np.float64)
+                    + bg_v * res_sync_geo["va_lg"][sd].astype(np.float64)
+                )
+                dense_va_hol = (
+                    (1.0 - bg_v) * res_sync_ref["va_hole_lg"][sd].astype(np.float64)
+                    + bg_v * res_sync_geo["va_hole_lg"][sd].astype(np.float64)
+                )
+                af_va = res_af_geo["va_lg"][sd].astype(np.float64)
+                lg_va_nat = p_va * dense_va_nat + (1.0 - p_va) * af_va
+                lg_va_hol = p_va * dense_va_hol + (1.0 - p_va) * af_va
+                w_hole_va = 1.0 - p_va
+                va_lg[sd] = ((1.0 - w_hole_va) * lg_va_nat + w_hole_va * lg_va_hol).astype(np.float32)
             va_probs = {sd: sigmoid_np(va_lg[sd]) for sd in sources}
             tgt_lg = fused_full[target][tgt_queries]
             tgt_probs = sigmoid_np(tgt_lg)
 
             # 1) Pillar ④: Marginal threshold decoder (with symbolic policy rules)
-            marg_multi, marg_tau, _ = calibrate_marginal_on_sources(packs_h, src_sup, sources, va_probs, policy_rules=True)
+            marg_multi, marg_tau, _ = calibrate_marginal_on_sources(ph_10, src_sup, sources, va_probs, policy_rules=True)
             # 2) Pillar ①: Pure threshold readout WITHOUT symbolic policy rules & co-zoning
-            norule_multi, norule_tau, _ = calibrate_marginal_on_sources(packs_h, src_sup, sources, va_probs, policy_rules=False)
+            norule_multi, norule_tau, _ = calibrate_marginal_on_sources(ph_10, src_sup, sources, va_probs, policy_rules=False)
             # 3) Pillar ③: Module-03 WITHOUT neighbor set voting
             tpk_novote, cal_novote = _calibrate_mod3_no_neighbor_vote(
-                packs_h, attach_source_val_preds(src_sup, sources, va_lg, {sd: None for sd in sources}), sources, target
+                ph_10, attach_source_val_preds(src_sup, sources, va_lg, {sd: None for sd in sources}), sources, target
             )
             # 4) Pillar ②: Scorer WITHOUT cross-estate SyncRef/SyncGeo (`af_geo` only, `psi=0`)
             psi_zero = {d: np.zeros(len(packs_h[d]["coords"]), dtype=np.float32) for d in districts}
@@ -522,7 +456,7 @@ def _replay_single_factor_ablations_and_mgeo_mod3(
             set_audit_stage("infer_target", target=target, active_view=vid)
 
             pr_marg, _ = decode_marginal_target(
-                pk_t, tgt_queries, tgt_probs, marg_multi, marg_tau, arm_label="Abl_MarginalDecoder", orig_manifest=orig_man
+                ph_10[target], tgt_queries, tgt_probs, marg_multi, marg_tau, arm_label="Abl_MarginalDecoder", orig_manifest=orig_man
             )
             sch_ids = pk_t["school_ids"]
             pr_norule = [
@@ -726,7 +660,7 @@ def _write_markdown_summary(
         "## 三、相同打分权重下的解码与分支对照",
         "",
         "Abl_NoPolicyRules 同时采用独立边际阈值并关闭解码时的政策约束。Abl_NoSyncRef 仅使用无锚打分分支，"
-        "同时去掉两个密集分支及其融合。Abl_NoNeighborVote 同时关闭集合投票、社区先验并重新校准无投票菜单。",
+        "同时去掉两个密集分支及其融合。Abl_NoNeighborVote 移除局部近邻参考证据（关闭近邻候选集合、近邻似然项与局部近邻规模统计）并重新校准无近邻菜单。",
         "",
         f"单独检验边际解码时的政策约束时，配对比较 Abl_MarginalDecoder 与 Abl_NoPolicyRules。"
         f"两者使用相同学校分数和阈值搜索范围，分别在源区校准。ΔJ 为 {rules['delta_jaccard_pp']:+.2f} 个百分点，"

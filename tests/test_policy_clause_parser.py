@@ -12,10 +12,18 @@ import shapely
 from multisource_zoning.audit_guard import REPO_ROOT
 import multisource_zoning.policy_clause_parser as pcp
 from multisource_zoning.policy_clause_parser import (
+    CAMPUS_LOOP_TOL_M,
+    LOCAL_NEIGHBOR_RADIUS_M,
+    MAX_ROAD_SURFACE_OVERLAP,
+    MIN_BLOCK_EROSION_M,
+    MIN_ENCLOSED_AREA_M2,
+    ROAD_SETBACK_TOL_M,
+    ROAD_SURFACE_HALF_WIDTH_M,
     canonicalize_zh_numerals,
     extract_policy_dividers_clean,
     extract_public_cozoning_pairs,
     extract_school_roads_dirs_and_polygons,
+    extract_school_subzone_dir_groups,
     split_positive_and_exclusion_clauses,
 )
 import multisource_zoning.spatial_barrier as sb
@@ -266,3 +274,200 @@ def test_zero_hardcoded_river_and_province_names_in_road_resolver_and_parser() -
         consts = _collect_string_constants_without_docstrings(Path(mod.__file__))
         hits = {c for c in consts if _re.search(pat, c)}
         assert not hits, f"Hardcoded river/province names in {mod.__name__}: {sorted(hits)[:10]}"
+
+
+def test_nested_brackets_inline_chu_wai_and_scope_overlay_real_cases() -> None:
+    _, policy_csv = _load_catalog()
+
+    # 1. Longgang physical line 806: outer `[...]` containing inner `（不含和兴街）` must stay balanced
+    lg_806 = policy_csv["sz:longgang:school:496FFFE16C905558E053BC09A8C0A5ED"][0]["text"]
+    pos_806, neg_806 = split_positive_and_exclusion_clauses(lg_806)
+    assert pos_806.count("[") == pos_806.count("]")
+    assert pos_806.count("（") == pos_806.count("）")
+    assert "联兴街、格塘一巷" in pos_806 and "一村路以东" in pos_806 and "乐民路两侧" in pos_806
+    assert "不含和兴街" in neg_806 and "和兴街" not in pos_806
+
+    # Nested exclusion inside enumeration must not swallow trailing positive estates
+    pos_nest, neg_nest = split_positive_and_exclusion_clauses("[含翠竹花园、锦绣花园（不含一期）、阳光花园]")
+    for est in ("翠竹花园", "锦绣花园", "阳光花园"):
+        assert est in pos_nest and est not in neg_nest
+    assert "不含一期" in neg_nest
+
+    # 2. Kaifu `s:58`: inline `除...外` strips all 5 villager groups into `neg`
+    kf_58 = [r["text"] for r in policy_csv["开福区:s:58"] if "白沙河组" in r["text"]][0]
+    pos_58, neg_58 = split_positive_and_exclusion_clauses(kf_58)
+    assert "原伍家岭村所有组" in pos_58
+    for grp in ("白沙河组", "曾家塘组", "洞坡组", "谢家湾组", "林角塘组"):
+        assert grp in neg_58 and grp not in pos_58
+
+    # 3. `_SCOPE_OVERLAY_RE` ignores abolished `原XX小学` without broken `(?<!原)` shift
+    assert pcp._SCOPE_OVERLAY_RE.search("原育才实验小学的招生范围") is None
+    assert pcp._SCOPE_OVERLAY_RE.search("原向阳小学学区范围内的学生暂时调剂入学") is None
+    assert pcp._SCOPE_OVERLAY_RE.search("为和美小学、坂田实验学校的招生范围") is not None
+
+
+def test_multizone_dual_axis_bounded_gate_per_entry_and_shared_dict_safety() -> None:
+    assert not hasattr(pcp, "_PREFIX_SIDE_CONT_RE")
+    assert (
+        ROAD_SETBACK_TOL_M,
+        MIN_BLOCK_EROSION_M,
+        MIN_ENCLOSED_AREA_M2,
+        MAX_ROAD_SURFACE_OVERLAP,
+        ROAD_SURFACE_HALF_WIDTH_M,
+        CAMPUS_LOOP_TOL_M,
+        LOCAL_NEIGHBOR_RADIUS_M,
+    ) == (25.0, 55.0, 15000.0, 0.15, 18.0, 400.0, 3200.0)
+
+    ways = [
+        {"cls": "major", "name": "车站北路", "xy": [(500.0, 500.0), (500.0, 1500.0)]},
+        {"cls": "major", "name": "车站中路", "xy": [(500.0, 0.0), (500.0, 500.0)]},
+        {"cls": "major", "name": "车站南路", "xy": [(500.0, -500.0), (500.0, 0.0)]},
+        {"cls": "major", "name": "韶山北路", "xy": [(0.0, 0.0), (0.0, 1500.0)]},
+        {"cls": "major", "name": "五一大道", "xy": [(0.0, 0.0), (1500.0, 0.0)]},
+        {"cls": "major", "name": "远大一路", "xy": [(500.0, 1200.0), (1000.0, 1200.0)]},
+        {"cls": "major", "name": "远大二路", "xy": [(1000.0, 1200.0), (1500.0, 1200.0)]},
+        {"cls": "major", "name": "福元中路", "xy": [(0.0, 1000.0), (1000.0, 1000.0)]},
+        {"cls": "major", "name": "万家丽北路", "xy": [(1000.0, 0.0), (1000.0, 1200.0)]},
+        {"cls": "major", "name": "洪山路", "xy": [(0.0, 200.0), (1000.0, 200.0)]},
+        {"cls": "major", "name": "龙岗大道", "xy": [(0.0, 0.0), (1000.0, 0.0)]},
+        {"cls": "major", "name": "向银路", "xy": [(1000.0, 0.0), (1000.0, 1000.0)]},
+        {"cls": "secondary", "name": "茶馆巷", "xy": [(200.0, 0.0), (200.0, 1000.0)]},
+        {"cls": "major", "name": "城南东路", "xy": [(0.0, -200.0), (500.0, -200.0)]},
+        {"cls": "major", "name": "八一路", "xy": [(0.0, 300.0), (500.0, 300.0)]},
+        {"cls": "major", "name": "东三环", "xy": [(2000.0, 0.0), (2000.0, 1000.0)]},
+        {"cls": "rail", "name": "京广线", "xy": [(-200.0, 0.0), (-200.0, 2000.0)]},
+        {"cls": "rail", "name": "京广高速线", "xy": [(-220.0, 0.0), (-220.0, 2000.0)]},
+    ]
+    base_geoms = {w["name"]: shapely.LineString(w["xy"]) for w in ways}
+    wbn = pcp._get_ways_by_name(ways)
+    for three_char in ("五一路", "八一路", "城南路", "三环线"):
+        assert len(pcp._select_candidate_ways([three_char], wbn)) >= 1
+
+    # 1. `车站北路以西` vs `车站路以东` splits into 2 bounded `OR` groups (not contradictory `AND`)
+    ng1 = dict(base_geoms)
+    grps_ys = extract_school_subzone_dir_groups(
+        ["韶山北路以东，车站北路以西，五一路以北", "车站路以东，远大路以南"],
+        ng1,
+        ways=ways,
+        campus_xy=np.array([300.0, 500.0]),
+        valid_campus=True,
+    )
+    assert len(grps_ys) == 2
+    assert all({ax for _, ax, _ in g} == {0, 1} for g in grps_ys)
+    assert all(nm in ng1 for g in grps_ys for nm, _, _ in g)
+
+    # 2. Fuyuan Primary (`开福区:s:34`) pattern: single-axis estate clauses (`洪山路以南`, `福元中路以北`) are dropped
+    grps_fy = extract_school_subzone_dir_groups(
+        [
+            "福元中路以南，万家丽北路以西，洪山路以北合围区域",
+            "洪山路以南的藏珑小区",
+            "福元中路以北的世茂璀璨风华",
+            "洪山路以北的月湖兰庭",
+        ],
+        dict(base_geoms),
+        ways=ways,
+        campus_xy=np.array([500.0, 600.0]),
+        valid_campus=True,
+    )
+    assert len(grps_fy) == 1
+    assert {ax for _, ax, _ in grps_fy[0]} == {0, 1}
+    assert ("洪山路", 1, -1) not in grps_fy[0]
+
+    # Single-axis-only school falls back to single `AND` group cleanly
+    grps_single = extract_school_subzone_dir_groups(["五一路以北区域"], dict(base_geoms))
+    assert grps_single == [[("五一大道", 1, 1)]]
+
+    # 3. Earlier `包括：` must NOT amputate later boundaries, and `、` prefix must not swallow `东至向银路` / `西至茶馆巷`
+    shared_ng = dict(base_geoms)
+    orig_keys = set(shared_ng.keys())
+    cited_m, dirs_m, _ = extract_school_roads_dirs_and_polygons(
+        "片区一：北至远大路，包括：曙光大邸；片区二：南至龙岗大道、东至向银路、西至茶馆巷",
+        shared_ng,
+    )
+    assert set(shared_ng.keys()) == orig_keys  # caller's `named_geoms` untouched
+    assert ("龙岗大道", 1, 1) in dirs_m
+    assert ("向银路", 0, -1) in dirs_m
+    assert ("茶馆巷", 0, 1) in dirs_m
+    assert any("远大" in k for k in cited_m)
+
+    # 4. Repeated out-of-district railway resolution (`ways=None`) never triggers `O(2^m)` key explosion
+    ng_rail = dict(base_geoms)
+    for _ in range(25):
+        extract_school_subzone_dir_groups(["东至京广铁路，北至五一路"], ng_rail, ways=None, valid_campus=False)
+    assert max(len(k) for k in ng_rail) < 40
+    assert "京广线/京广高速线" in ng_rail
+
+
+def test_branch_5b_tightened_scope_overlap_stems_and_campus_guards() -> None:
+    # 600m x 600m block (`area = 360,000 m^2`, `18m` road overlap `~11.5% <= 15%`)
+    big_ways = [
+        {"cls": "major", "name": "万家丽路", "xy": [(0.0, 0.0), (0.0, 600.0)]},
+        {"cls": "major", "name": "体院路", "xy": [(600.0, 0.0), (600.0, 600.0)]},
+        {"cls": "major", "name": "香樟路", "xy": [(0.0, 0.0), (600.0, 0.0)]},
+        {"cls": "major", "name": "劳动路", "xy": [(0.0, 600.0), (600.0, 600.0)]},
+    ]
+    big_ng = {w["name"]: shapely.LineString(w["xy"]) for w in big_ways}
+    campus = np.array([300.0, 300.0], dtype=np.float64)
+
+    # 1. Restricted subgroup (`范围内所有单位宿舍`, `雨花区:s:56`) must NOT compile a polygon in 5A or 5B
+    _, _, polys_dorm = extract_school_roads_dirs_and_polygons(
+        "圭塘村住宅；万家丽路、劳动路、体院路、香樟路范围内所有单位宿舍",
+        dict(big_ng),
+        ways=None,
+        campus_xy=campus,
+        valid_campus=True,
+    )
+    assert polys_dorm == []
+
+    # 2. Missing campus (`valid_campus=False` / out-of-district) must NOT blindly accept `len(cand_polys) == 1`
+    _, _, polys_nocamp = extract_school_roads_dirs_and_polygons(
+        "万家丽路、劳动路、体院路、香樟路围成范围",
+        dict(big_ng),
+        ways=None,
+        campus_xy=None,
+        valid_campus=False,
+    )
+    assert polys_nocamp == []
+
+    # Valid general scope + valid campus within `CAMPUS_LOOP_TOL_M` compiles cleanly via 5B
+    _, _, polys_ok = extract_school_roads_dirs_and_polygons(
+        "万家丽路、劳动路、体院路、香樟路围成范围",
+        dict(big_ng),
+        ways=None,
+        campus_xy=campus,
+        valid_campus=True,
+    )
+    assert len(polys_ok) == 1
+
+    # 3. Narrow 160m x 400m block (`area = 64,000 m^2`): `-55m` erosion is `50 * 290 = 14,500` or
+    #    170m x 400m (`68,000 m^2`, `-55m` = `60 * 290 = 17,400 >= 15,000`, but `18m` road surface overlap `> 25% > 15%`)!
+    sliver_ng = {
+        "西界路": shapely.LineString([(0.0, 0.0), (0.0, 400.0)]),
+        "东界路": shapely.LineString([(170.0, 0.0), (170.0, 400.0)]),
+        "南界路": shapely.LineString([(0.0, 0.0), (170.0, 0.0)]),
+        "北界路": shapely.LineString([(0.0, 400.0), (170.0, 400.0)]),
+    }
+    _, _, polys_sliver = extract_school_roads_dirs_and_polygons(
+        "西界路、东界路、南界路、北界路围成范围",
+        dict(sliver_ng),
+        ways=None,
+        campus_xy=np.array([85.0, 200.0]),
+        valid_campus=True,
+    )
+    assert polys_sliver == []
+
+    # 4. Duplicate stems (`人民路` + `人民东路` + `黄兴路` -> only 2 distinct stems) must be rejected even if closed
+    dup_stem_ng = {
+        "人民路": shapely.LineString([(0.0, 0.0), (600.0, 0.0)]),
+        "人民东路": shapely.LineString([(0.0, 600.0), (600.0, 600.0)]),
+        "黄兴路": shapely.LineString([(0.0, 0.0), (0.0, 600.0), (600.0, 600.0), (600.0, 0.0)]),
+    }
+    _, _, polys_dup = extract_school_roads_dirs_and_polygons(
+        "人民路、人民东路、黄兴路围成范围",
+        dict(dup_stem_ng),
+        ways=None,
+        campus_xy=campus,
+        valid_campus=True,
+    )
+    assert polys_dup == []
+
