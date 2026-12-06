@@ -34,7 +34,7 @@ import shapely
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import linemerge, nearest_points
 
-from .spatial_barrier import VALID_DIVIDER_SUFFIX
+from .spatial_barrier import SUBWAY_PAT, VALID_DIVIDER_SUFFIX
 
 ROAD_SETBACK_TOL_M: float = 25.0
 MIN_BLOCK_EROSION_M: float = 55.0
@@ -420,16 +420,40 @@ def resolve_named_line(
         raise ValueError(f"no usable geometry: {requested_label}")
 
     if extended:
-        merged = union if union.geom_type == "LineString" else linemerge(union)
-        long = [g for g in _parts(merged) if g.geom_type == "LineString"]
-        nearest = min(g.distance(campus) for g in long)
-        line = max((g for g in long if g.distance(campus) <= nearest + 100.0), key=lambda g: g.length)
-        xy = np.asarray(line.coords)
-        left = xy[0] - xy[min(3, len(xy) - 1)]
-        right = xy[-1] - xy[max(0, len(xy) - 4)]
-        left /= max(float(np.linalg.norm(left)), 1e-9)
-        right /= max(float(np.linalg.norm(right)), 1e-9)
-        union = shapely.unary_union([union, LineString(np.vstack([xy[0] + 3000.0 * left, xy, xy[-1] + 3000.0 * right]))])
+        pts_ext = np.vstack([np.asarray(g.coords, dtype=np.float64) for g in lines])
+        if len(pts_ext) >= 2:
+            mean_xy = pts_ext.mean(axis=0)
+            centered = pts_ext - mean_xy
+            eigvals, eigvecs = np.linalg.eigh(centered.T @ centered)
+            u_pca = eigvecs[:, int(np.argmax(eigvals))]
+            if u_pca[0] < 0.0 or (abs(float(u_pca[0])) < 1e-9 and u_pca[1] < 0.0):
+                u_pca = -u_pca
+            proj = centered @ u_pca
+            p_lo, p_hi = float(proj.min()), float(proj.max())
+            if p_hi - p_lo >= 25.0:
+                pt_lo = pts_ext[int(np.argmin(proj))]
+                pt_hi = pts_ext[int(np.argmax(proj))]
+                mask_lo = (proj >= p_lo + 80.0) & (proj <= p_lo + 450.0)
+                if np.any(mask_lo):
+                    v_lo = pt_lo - pts_ext[mask_lo].mean(axis=0)
+                    n_lo = float(np.linalg.norm(v_lo))
+                    d_lo = (v_lo / n_lo) if (n_lo > 10.0 and float(np.dot(v_lo / n_lo, -u_pca)) >= 0.75) else -u_pca
+                else:
+                    d_lo = -u_pca
+                mask_hi = (proj >= p_hi - 450.0) & (proj <= p_hi - 80.0)
+                if np.any(mask_hi):
+                    v_hi = pt_hi - pts_ext[mask_hi].mean(axis=0)
+                    n_hi = float(np.linalg.norm(v_hi))
+                    d_hi = (v_hi / n_hi) if (n_hi > 10.0 and float(np.dot(v_hi / n_hi, u_pca)) >= 0.75) else u_pca
+                else:
+                    d_hi = u_pca
+                union = shapely.unary_union(
+                    [
+                        union,
+                        LineString([pt_lo, pt_lo + 3000.0 * d_lo]),
+                        LineString([pt_hi, pt_hi + 3000.0 * d_hi]),
+                    ]
+                )
 
     resolved_parts = [p for p in resolved_label.split("+") if p]
     has_river_cls = any(
@@ -510,6 +534,59 @@ def find_valid_boundary_cycles(
     _dfs([0], 1, 0.0)
     found_paths.sort(key=lambda t: t[0])
     return [[sides[i] for i in p] for _, p in found_paths[:16]]
+
+
+def find_open_boundary_paths(
+    sides: list[tuple[shapely.Geometry, list[dict[str, Any]], str | None]],
+    max_gap_m: float = 320.0,
+    max_river_gap_m: float = 1200.0,
+    max_paths: int = 16,
+) -> list[list[tuple[shapely.Geometry, list[dict[str, Any]], str | None]]]:
+    """Find Hamiltonian open boundary paths (`3 <= k <= 10`) whose interior `k - 1` joints connect cleanly."""
+    k = len(sides)
+    if k < 3 or k > 10:
+        return [sides]
+    is_riv = [_is_wide_river_side(s) for s in sides]
+    dist_mat = np.zeros((k, k), dtype=np.float64)
+    lim_mat = np.full((k, k), max_gap_m, dtype=np.float64)
+    for i in range(k):
+        for j in range(i + 1, k):
+            d = float(sides[i][0].distance(sides[j][0]))
+            dist_mat[i, j] = dist_mat[j, i] = d
+            if is_riv[i] or is_riv[j]:
+                lim_mat[i, j] = lim_mat[j, i] = max_river_gap_m
+
+    nbrs = [
+        sorted([j for j in range(k) if j != i and dist_mat[i, j] <= lim_mat[i, j]], key=lambda j: dist_mat[i, j])
+        for i in range(k)
+    ]
+    found: list[tuple[float, list[int]]] = []
+
+    def _dfs(path: list[int], used: int, cur_max: float) -> None:
+        if len(found) >= max_paths * 2:
+            return
+        if len(path) == k:
+            found.append((cur_max, list(path)))
+            return
+        u = path[-1]
+        for v in nbrs[u]:
+            if not (used & (1 << v)):
+                _dfs(path + [v], used | (1 << v), max(cur_max, dist_mat[u, v]))
+
+    for start_i in range(k):
+        _dfs([start_i], 1 << start_i, 0.0)
+    found.sort(key=lambda t: t[0])
+
+    uniq: list[list[tuple[shapely.Geometry, list[dict[str, Any]], str | None]]] = []
+    seen: set[tuple[int, ...]] = set()
+    for _, p in found:
+        key = min(tuple(p), tuple(reversed(p)))
+        if key not in seen:
+            seen.add(key)
+            uniq.append([sides[i] for i in p])
+            if len(uniq) >= max_paths:
+                break
+    return uniq
 
 
 def road_subpath_bridged(geometry: shapely.Geometry, start: Point, end: Point, max_bridge_m: float = 220.0) -> LineString:
@@ -655,14 +732,107 @@ def build_polygon_from_ordered_sides(
     }
 
 
+def _try_close_open_chain_via_divider(
+    open_sides: list[tuple[shapely.Geometry, list[dict[str, Any]], str | None]],
+    divider_ways: list[dict[str, Any]],
+    campus: Point,
+    *,
+    allow_rail: bool = True,
+    allow_major: bool = False,
+    max_end_gap_m: float = 240.0,
+) -> tuple[Polygon, dict[str, Any]] | None:
+    """Close an open boundary road chain along an unwritten natural waterway, surface railway, or trunk divider."""
+    if len(open_sides) < 3 or not divider_ways:
+        return None
+    used_names: set[str] = set()
+    for s in open_sides:
+        for m in s[1]:
+            for tok in (*str(m.get("resolved", "")).split("+"), *str(m.get("requested", "")).split("|")):
+                if tok:
+                    used_names.add(tok)
+
+    g_last = open_sides[-1][0]
+    g_first = open_sides[0][0]
+    by_cls_nm: dict[tuple[str, str], list[LineString]] = {}
+    for w in divider_ways:
+        if bool(w.get("tunnel", False)):
+            continue
+        cls = str(w.get("cls") or "")
+        nm = str(w.get("name") or "").strip()
+        if not nm or nm in used_names or len(w.get("xy", ())) < 2:
+            continue
+        if cls == "river":
+            if not nm.endswith(WATERWAY_SUFFIXES):
+                continue
+        elif cls == "rail":
+            if not allow_rail or SUBWAY_PAT.search(nm):
+                continue
+        elif cls == "major":
+            if not allow_major:
+                continue
+        else:
+            continue
+        g = LineString(w["xy"])
+        if g.distance(campus) <= 6000.0:
+            by_cls_nm.setdefault((cls, nm), []).append(g)
+
+    cls_prio = {"river": 0, "rail": 1, "major": 2}
+    cands: list[tuple[int, float, str, str, shapely.Geometry]] = []
+    for (cls, nm), gs in by_cls_nm.items():
+        gs_loc = _keep_campus_local_cluster(gs, campus, cluster_gap_m=1500.0)
+        ug = shapely.unary_union(gs_loc) if len(gs_loc) > 1 else gs_loc[0]
+        d_last = float(g_last.distance(ug))
+        d_first = float(g_first.distance(ug))
+        if d_last <= max_end_gap_m and d_first <= max_end_gap_m:
+            cands.append((cls_prio[cls], d_last + d_first, cls, nm, ug))
+
+    cands.sort(key=lambda t: (t[0], t[1], t[3]))
+    for _, _, cls, nm, ug in cands[:12]:
+        b0, b1, b2, b3 = ug.bounds
+        meta_div = {
+            "requested": nm,
+            "resolved": nm,
+            "match_rule": f"open_chain_{cls}_closure",
+            "extension_m": 0,
+            "length_m": float(ug.length),
+            "span_m": float(np.hypot(b2 - b0, b3 - b1)),
+            "is_waterway": bool(cls == "river" or nm.endswith(WATERWAY_SUFFIXES)),
+            "campus_distance_m": float(ug.distance(campus)),
+            "direction": None,
+        }
+        cand_order = [*open_sides, (ug, [meta_div], None)]
+        try:
+            poly, info = build_polygon_from_ordered_sides(
+                cand_order, campus, max_joint_gap_m=320.0, max_river_joint_gap_m=1200.0
+            )
+            if not info.get("campus_inside", False):
+                continue
+            if float(info.get("direction_consistency", 0.0)) < 0.85:
+                continue
+            if not (
+                MIN_ENCLOSED_AREA_M2 <= float(shapely.area(poly.buffer(-MIN_BLOCK_EROSION_M)))
+                and poly.area <= 8.0e6
+            ):
+                continue
+            info["natural_divider_closed"] = f"{cls}:{nm}"
+            info["uncertainty_buffer_m"] = max(float(info.get("uncertainty_buffer_m", 0.0)), 80.0)
+            return poly, info
+        except ValueError:
+            continue
+    return None
+
+
 def compile_policy_branch(
     branch_text: str,
     ways: list[dict[str, Any]],
     campus_xy: np.ndarray,
     alias_to_main: dict[str, set[str]] | None = None,
+    *,
+    divider_ways: list[dict[str, Any]] | None = None,
 ) -> tuple[Polygon, dict[str, Any]]:
-    """Compile a policy branch (suffix, inverted-prefix, stepped staircase, or loop) across all 3 cities."""
+    """Compile a policy branch (suffix, inverted-prefix, stepped staircase, open-chain divider, or loop)."""
     campus = Point(campus_xy)
+    eff_div_ways = divider_ways if divider_ways is not None else ways
     cleaned, notes = preprocess_policy_branch(branch_text)
     cleaned = re.split(r"(?:主要楼盘|包括|包含|含以下)[:：]", cleaned)[0]
     has_ordered_perimeter = ("→" in cleaned) or bool(re.search(r"以[东西南北]\s*(?:—|--)", cleaned))
@@ -730,14 +900,77 @@ def compile_policy_branch(
                 last_err = e
         if best_campus_in is not None:
             return best_campus_in
+        if regional_ok and best_any is None and has_ordered_perimeter:
+            allow_maj = bool(len(resolved_sides) >= 5)
+            closed_div = _try_close_open_chain_via_divider(
+                resolved_sides, eff_div_ways, campus, allow_major=allow_maj
+            )
+            if closed_div is not None:
+                poly_d, info_d = closed_div
+                if not (partial_sub_missing and poly_d.area > 3.0e6):
+                    has_ext_d = any(int(c.get("extension_m", 0)) > 0 for c in info_d["clauses"])
+                    info_d["uncertainty_buffer_m"] = float(
+                        max(
+                            uncertainty_buffer_m,
+                            float(info_d.get("uncertainty_buffer_m", 80.0)),
+                            150.0 if has_ext_d else 0.0,
+                        )
+                    )
+                    info_d["partial_sub_missing"] = partial_sub_missing
+                    info_d["notes"] = notes
+                    info_d["general_regional_scope"] = regional_ok
+                    info_d["policy_text"] = branch_text
+                    return poly_d, info_d
         if best_any is not None:
             return best_any
         assert last_err is not None
         raise last_err
 
-    # Enclosed road loop (`围成区域 / 围合区域 / 围合范围内 / 合围区域 / 以内区域`)
-    m_loop = re.search(r"([^。；;\n：:]{6,140}?)(?:围成区域|围合区域|围合范围内|围合的|合围区域|以内区域)", cleaned)
-    if m_loop:
+    if len(side_specs) == 3 and regional_ok and re.search(r"(?:区域|范围|片区|辖区)内?", cleaned):
+        resolved_sides3: list[tuple[shapely.Geometry, list[dict[str, Any]], str | None]] = []
+        ok3 = True
+        for sub_cands, dr in side_specs:
+            geoms_s, metas_s = [], []
+            for cands, ext in sub_cands:
+                try:
+                    g, info = resolve_named_line(cands, ext, ways, campus, alias_to_main)
+                    geoms_s.append(g)
+                    metas_s.append({**info, "direction": dr})
+                except ValueError:
+                    pass
+            if not geoms_s:
+                ok3 = False
+                break
+            resolved_sides3.append((shapely.unary_union(geoms_s) if len(geoms_s) > 1 else geoms_s[0], metas_s, dr))
+        if ok3 and len(resolved_sides3) == 3:
+            open_orders3 = [resolved_sides3] if has_ordered_perimeter else find_open_boundary_paths(resolved_sides3)
+            for op3 in open_orders3[:4]:
+                closed_div3 = _try_close_open_chain_via_divider(
+                    op3, eff_div_ways, campus, allow_rail=False, allow_major=False
+                )
+                if closed_div3 is not None:
+                    poly_3, info_3 = closed_div3
+                    has_ext_3 = any(int(c.get("extension_m", 0)) > 0 for c in info_3["clauses"])
+                    info_3["uncertainty_buffer_m"] = float(
+                        max(uncertainty_buffer_m, float(info_3.get("uncertainty_buffer_m", 80.0)), 150.0 if has_ext_3 else 0.0)
+                    )
+                    info_3["partial_sub_missing"] = []
+                    info_3["notes"] = notes
+                    info_3["general_regional_scope"] = regional_ok
+                    info_3["policy_text"] = branch_text
+                    return poly_3, info_3
+
+    # Enclosed road loop (`围成区域 / 围合区域 / 围合范围内 / 合围区域 / 以内区域 / →...范围内的`)
+    m_loop = re.search(
+        r"([^。；;\n：:]{6,180}?)(?:围成区域|围成的区域|围合区域|围合范围内|围合的|合围区域|合围范围|合围|以内区域|以内范围|以内|范围内的)",
+        cleaned,
+    )
+    if m_loop and (
+        ("→" in m_loop.group(1))
+        or ("--" in m_loop.group(1))
+        or ("围" in m_loop.group(0))
+        or ("以内" in m_loop.group(0))
+    ):
         loop_phrase = m_loop.group(1).strip()
         loop_phrase = re.sub(r"^.*?(?:社区|村)[^。；;\n]*?及", "", loop_phrase).strip()
         loop_phrase = re.sub(r"^(?:\d+[.、]|由)", "", loop_phrase).strip()
@@ -753,12 +986,12 @@ def compile_policy_branch(
                 g, info = resolve_named_line(cands, ext, ways, campus, alias_to_main)
                 loop_sides.append((g, [{**info, "direction": None}], None))
             except ValueError:
-                if cands[0].endswith(("桥", "江口", "路口", "桥头")):
+                if cands[0].endswith(("桥", "江口", "路口", "桥头")) or cands[0].endswith("段"):
                     skipped_connectors.append(cands[0])
                 else:
                     raise
 
-        if 3 <= len(loop_sides) <= 12:
+        if 3 <= len(loop_sides) <= 14:
             orders = [loop_sides] if is_arrow_loop else find_valid_boundary_cycles(loop_sides)
             best_res: tuple[Polygon, dict[str, Any]] | None = None
             for cand_order in orders:
@@ -769,9 +1002,19 @@ def compile_policy_branch(
                             best_res = (poly, info)
                 except ValueError:
                     continue
+            if best_res is None and regional_ok:
+                open_loop_orders = [loop_sides] if is_arrow_loop else find_open_boundary_paths(loop_sides)
+                allow_maj_loop = bool(is_arrow_loop and len(loop_sides) >= 5)
+                for op_l in open_loop_orders[:4]:
+                    best_res = _try_close_open_chain_via_divider(
+                        op_l, eff_div_ways, campus, allow_major=allow_maj_loop
+                    )
+                    if best_res is not None:
+                        break
             if best_res is not None:
                 eff_buf = float(max(
                     uncertainty_buffer_m,
+                    float(best_res[1].get("uncertainty_buffer_m", 0.0)),
                     80.0 if (skipped_connectors or best_res[1].get("river_embankment_bridged")) else 0.0,
                 ))
                 best_res[1]["uncertainty_buffer_m"] = eff_buf

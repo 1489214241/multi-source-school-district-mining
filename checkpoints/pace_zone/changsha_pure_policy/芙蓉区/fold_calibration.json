@@ -82,12 +82,12 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.88698320466964,
-      "eta_thresh": -0.2329956533780324,
-      "rho_excl": 2.001631830210251,
+      "tau_lik": 0.9207063812501218,
+      "eta_thresh": -0.24966862124073214,
+      "rho_excl": 1.500001235751921,
       "w_cnf": 0.0,
-      "kappa_card": 0.8840466808701627,
-      "p_rule_src": 0.96875
+      "kappa_card": 1.0000204874753287,
+      "p_rule_src": 0.961521
     },
     "disc_cfg": [
       "LearnedEnergy",
@@ -111,15 +111,15 @@
       "multi_jaccard": 0.5
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.1,
+    "selected_l2_reg": 0.3,
     "learned_weights": [
-      0.88698320466964,
-      0.20666323130734382,
-      2.001631830210251,
+      0.9207063812501218,
+      0.22987149277426178,
+      1.500001235751921,
       0.0,
       0.0,
       0.0,
-      0.8840466808701627,
+      1.0000204874753287,
       0.0
     ],
     "learned_feature_names": [
@@ -139,6 +139,7 @@
       "pool_free_multi_units": 0.0,
       "pool_raw_free_multi_rate": 0.0,
       "pi_dist_free_multi": 0.0001,
+      "pi_dist_open_extra": 0.0001,
       "explicit_cozoned_school_pairs": 0.0,
       "policy_explicit_share_ratio": 0.0
     }
@@ -155,12 +156,12 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.88698320466964,
-      "eta_thresh": -0.2329956533780324,
-      "rho_excl": 2.001631830210251,
+      "tau_lik": 0.9207063812501218,
+      "eta_thresh": -0.24966862124073214,
+      "rho_excl": 1.500001235751921,
       "w_cnf": 0.0,
-      "kappa_card": 0.8840466808701627,
-      "p_rule_src": 0.96875
+      "kappa_card": 1.0000204874753287,
+      "p_rule_src": 0.961521
     },
     "disc_cfg": [
       "LearnedEnergy",
@@ -184,15 +185,15 @@
       "multi_jaccard": 0.5
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.1,
+    "selected_l2_reg": 0.3,
     "learned_weights": [
-      0.88698320466964,
-      0.20666323130734382,
-      2.001631830210251,
+      0.9207063812501218,
+      0.22987149277426178,
+      1.500001235751921,
       0.0,
       0.0,
       0.0,
-      0.8840466808701627,
+      1.0000204874753287,
       0.0
     ],
     "learned_feature_names": [
@@ -212,6 +213,7 @@
       "pool_free_multi_units": 0.0,
       "pool_raw_free_multi_rate": 0.0,
       "pi_dist_free_multi": 0.0001,
+      "pi_dist_open_extra": 0.0001,
       "explicit_cozoned_school_pairs": 0.0,
       "policy_explicit_share_ratio": 0.0
     }

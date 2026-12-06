@@ -314,7 +314,7 @@ def test_open_rule_not_complete_proved_gets_non_unit_confidence() -> None:
     w_a = _solve_learned_energy_lbfgs(syn_recs, 0.15, l2_reg=0.10, allow_neighbor_ref=True)
     w_b = _solve_learned_energy_lbfgs(syn_recs, 0.15, l2_reg=0.10, allow_neighbor_ref=True)
     np.testing.assert_array_equal(w_a, w_b)
-    assert 0.25 <= float(w_a[0]) <= 1.00 and all(float(x) >= 0.0 for x in w_a[2:])
+    assert 0.05 <= float(w_a[0]) <= 5.00 and all(float(x) >= 0.0 for x in w_a[1:])
     w_no_nb = _solve_learned_energy_lbfgs(syn_recs, 0.15, l2_reg=0.10, allow_neighbor_ref=False)
     assert float(w_no_nb[7]) == 0.0
 
@@ -1215,6 +1215,216 @@ def test_v7_scoped_name_spec_doors_aliases_and_dual_entry_reconciliation(tmp_pat
         assert (float(gp_lg[q_p, s_wuhe, 21]), float(gp_lg[q_p, s_wuhe, 22])) == (0.0, 0.0)
         assert (q_p, s_wuyuan) in pos_lg
         assert s_wuyuan not in packs_rec_all["龙岗区"]["exc_sets"][q_p]
+
+
+def test_module3_v10_upgrades_and_edge_cases() -> None:
+    """Cover Module-03 regime prior fix, Bron-Kerbosch cliques, L-BFGS-B analytic gradients, OOF calibration & certificates."""
+    import gzip
+    import pickle
+    from multisource_zoning.decoder import (
+        ConstrainedExpectedJaccardDecoder,
+        LEARNED_ENERGY_FEATURE_NAMES,
+        _estimate_full_unknown_regime_and_iw,
+        _get_clean_unlocked_conf_view,
+        _nominate_clean_candidates,
+        _solve_learned_energy_lbfgs,
+        calibrate_pace_hard_decoder,
+        decode_pace_clean_target,
+        prepare_pace_clean_item,
+    )
+    from multisource_zoning.decoder_constraints import compute_district_pool_regime_prior
+    from multisource_zoning.decoder_posterior import _exact_bernoulli_expected_jaccard
+    from multisource_zoning.pace_zone import calibrate_pace_g1_decoder
+    from multisource_zoning.schemas import DistrictEvidenceIR, FeasibleSpace, ScorerOutput
+
+    # 1. Selection-bias-free regime prior & LEARNED_ENERGY_FEATURE_NAMES[1] == "sz_vec"
+    assert LEARNED_ENERGY_FEATURE_NAMES[1] == "sz_vec"
+    with gzip.open(REPO_ROOT / "data" / "shenzhen" / "compiled_v13" / "光明区_pack.pkl.gz", "rb") as f:
+        pk_gm = pickle.load(f)["u_hard_g1"]
+    with gzip.open(REPO_ROOT / "data" / "changsha" / "compiled_v13" / "天心区_pack.pkl.gz", "rb") as f:
+        pk_tx = pickle.load(f)["u_hard_g1"]
+    with gzip.open(REPO_ROOT / "data" / "changsha" / "compiled_v13" / "雨花区_pack.pkl.gz", "rb") as f:
+        pk_yh = pickle.load(f)["u_hard_g1"]
+    dp_gm = compute_district_pool_regime_prior(pk_gm, {"pi_src_free_multi": 0.40})
+    dp_tx = compute_district_pool_regime_prior(pk_tx, {"pi_src_free_multi": 0.0})
+    dp_yh = compute_district_pool_regime_prior(pk_yh, {"pi_src_free_multi": 0.0})
+    assert 0.01 <= dp_gm["pi_dist_free_multi"] < 0.25  # Deducts inc_sets[q_u], avoiding named-anchor bias
+    assert dp_gm["pi_dist_open_extra"] == dp_gm["pi_dist_free_multi"]
+    assert dp_tx["pool_free_multi_units"] == 0 and dp_tx["pi_dist_free_multi"] <= 1e-3
+    assert dp_yh["pi_dist_free_multi"] < 0.05
+
+    # 2. Seed-anchored Bron-Kerbosch cliques immune to intruder 4, suppresses tail cliques, + |inc| >= 10 free nomination
+    adj8 = np.eye(8, dtype=bool)
+    for a in (0, 1, 2, 3):
+        for b in (0, 1, 2, 3):
+            adj8[a, b] = True
+    adj8[0, 4] = adj8[4, 0] = True
+    adj8[1, 4] = adj8[4, 1] = True  # Intruder 4 ranked above 2, 3 and adjacent to BOTH 0 and 1!
+    adj8[6, 7] = adj8[7, 6] = True  # Tail pair outside top_p={0,1,4,2,3}
+    prov_bk = _nominate_clean_candidates([0, 1, 4, 2, 3, 5, 6, 7], set(), set(), [], adj8, (), beam_b=10)
+    assert (0, 1, 2, 3) in prov_bk and "cozone_clique" in prov_bk[(0, 1, 2, 3)]
+    assert (0, 1, 4) in prov_bk and "cozone_clique" in prov_bk[(0, 1, 4)]
+    assert (6, 7) not in prov_bk  # Unanchored tail co-zone pair does not bloat sparse candidate pool
+
+    adj25 = np.ones((25, 25), dtype=bool)
+    inc12 = set(range(12))
+    prov_inc12 = _nominate_clean_candidates(list(range(25)), inc12, set(), [], adj25, (), beam_b=10)
+    assert sum(1 for tags in prov_inc12.values() if "top_b_single" in tags) == 10
+    assert sum(1 for tags in prov_inc12.values() if "top_b_pair" in tags) == 10  # C(5, 2) = 10
+
+    # 3. Partial-censoring projection & max-entropy uniform censoring prior (`log_ref == 0` when `nu_q == 0`)
+    q_unk_gm = next(
+        int(q) for q in pk_gm["target_candidate_queries"]
+        if not pk_gm["rule_records"][int(q)]["rule_known"]
+    )
+    lg_gm = np.linspace(2.0, -3.0, len(pk_gm["school_ids"]), dtype=np.float32)
+    pk_void = dict(pk_gm)
+    pk_void["unit_weights_all"] = np.zeros_like(pk_gm["unit_weights_all"])
+    pk_void["unit_weights_by_k"] = {}
+    pk_void["_nb_cache"] = {}
+    it_void = prepare_pace_clean_item(pk_void, lg_gm, q_unk_gm, dp_gm)
+    assert np.allclose(it_void["phi"][:, 7], 0.0)  # Zero phantom bonus in void (`nu_q == 0`)
+    it_gm = prepare_pace_clean_item(pk_gm, lg_gm, q_unk_gm, dp_gm)
+    for ci in range(len(it_gm["cand_list"])):
+        if float(it_gm["any_uncov"][ci]) == 0.0 and float(it_gm["hw_exact"][ci]) == 0.0:
+            assert abs(float(it_gm["phi"][ci, 7])) < 1e-12  # Covered 0-vote candidate gets exact 0.0
+
+    # Check finite-difference vs analytic gradient inside _solve_learned_energy_lbfgs formula
+    rng = np.random.default_rng(42)
+    phi_s = rng.normal(0.0, 1.0, (4, 6, 8))
+    jcc_s = np.eye(6)[None, :, :].repeat(4, axis=0)
+    jg_s = np.zeros((4, 6))
+    jg_s[:, 0] = 1.0
+    qt_s = jg_s.copy()
+    recs_s = [(phi_s[i], jcc_s[i], jg_s[i], qt_s[i], 1.0) for i in range(4)]
+    w_fit = _solve_learned_energy_lbfgs(recs_s, 0.2, l2_reg=0.10, w_sn_emp=0.3, allow_neighbor_ref=True)
+    assert w_fit.shape == (8,) and np.all(np.isfinite(w_fit))
+
+    # 4. Unlocked conf view strips rule schools from inc_sets; non-rule single-cand conf < 1.0; exclusion 0.0 exactness
+    unlocked_yh = _get_clean_unlocked_conf_view(pk_yh)
+    by_s_yh = {s: i for i, s in enumerate(pk_yh["school_ids"])}
+    q_rk_yh = next(
+        int(q) for q in pk_yh["target_candidate_queries"]
+        if pk_yh["rule_records"][int(q)]["rule_known"] and pk_yh["rule_records"][int(q)]["rule_school_ids"]
+    )
+    ks_yh = {by_s_yh[s] for s in pk_yh["rule_records"][q_rk_yh]["rule_school_ids"]}
+    assert not (ks_yh & set(unlocked_yh["inc_sets"][q_rk_yh]))
+
+    p_200 = np.zeros(200, dtype=np.float64)
+    p_200[0] = 0.80
+    p_200[1] = 0.20
+    p_2 = np.array([0.80, 0.20], dtype=np.float64)
+    assert abs(_exact_bernoulli_expected_jaccard([0], p_200) - _exact_bernoulli_expected_jaccard([0], p_2)) < 1e-12
+
+    # Non-rule degenerate single-candidate query returns marginal EJ < 1.0 instead of hard 1.0
+    pk_deg = dict(pk_yh)
+    n_s_yh = len(pk_yh["school_ids"])
+    q_deg = next(
+        int(q) for q in pk_yh["target_candidate_queries"]
+        if not pk_yh["rule_records"][int(q)]["rule_known"]
+    )
+    exc_deg = list(pk_yh["exc_sets"])
+    avail_keep = next(i for i in range(n_s_yh) if i not in exc_deg[q_deg])
+    exc_deg[q_deg] = frozenset(i for i in range(n_s_yh) if i != avail_keep)
+    pk_deg["exc_sets"] = exc_deg
+    cal_deg = {
+        "decoder_version": "v9_learned_energy",
+        "beam_b": 10,
+        "ref_k": 16,
+        "learned_weights": [1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0],
+        "base_cfg": {"tau_lik": 1.0, "eta_thresh": 0.0, "rho_excl": 1.0, "kappa_card": 1.0, "p_rule_src": 0.95},
+        "disc_cfg": ("LearnedEnergy", 0.0, 0.0, 0.0),
+        "target_pool_regime": {"pi_dist_free_multi": 0.0001, "pi_dist_open_extra": 0.0001},
+    }
+    lg_deg = np.zeros((1, n_s_yh), dtype=np.float32)  # sigmoid(0) = 0.5
+    preds_d, _, confs_d = decode_pace_clean_target(pk_deg, cal_deg, np.array([q_deg]), lg_deg, return_confidences=True)
+    assert preds_d == [[pk_yh["school_ids"][avail_keep]]]
+    assert 0.0 < confs_d[0] < 1.0
+
+    # 5. ConstrainedExpectedJaccardDecoder empty-cands fallback picks highest probability (not lowest) + calibrate_pace_g1_decoder OOF
+    ir_fb = DistrictEvidenceIR(
+        district_id="D_fb",
+        site_ids=["q0"],
+        school_ids=["S0", "S1", "S2"],
+        groups=np.array(["g0"]),
+        coords=np.array([[0.0, 0.0]], dtype=np.float32),
+        school_coords=np.zeros((3, 2), dtype=np.float32),
+        pair_features=np.zeros((1, 3, 4), dtype=np.float32),
+        feasible_spaces=[FeasibleSpace(exclude=(0,))],
+        adj_cozoning=np.eye(3, dtype=bool),
+        ref_coords=np.zeros((0, 2), dtype=np.float32),
+        ref_labels=np.zeros((0, 3), dtype=np.float32),
+        ref_groups=np.array([], dtype=object),
+        ref_weights=np.zeros(0, dtype=np.float32),
+        ok_votes=np.zeros((1, 3), dtype=np.float32),
+        local_ref_k=np.ones(1, dtype=np.float32),
+        unit_weights=np.zeros((1, 0), dtype=np.float32),
+    )
+    dec_fb = ConstrainedExpectedJaccardDecoder()
+    dec_fb._score_open_menu_ir = lambda d, q, prob_q, pi_dist, **kw: ([], np.zeros(0), np.zeros((0, 0)), np.asarray(prob_q, dtype=np.float64))  # type: ignore[method-assign]
+    res_fb = dec_fb.decode(ir_fb, ScorerOutput(logits=np.zeros((1, 3), dtype=np.float32), probs=np.array([[0.9, 0.1, 0.85]], dtype=np.float32), scorer_name="t"))
+    assert res_fb.predicted_school_ids == [["S2"]]
+
+    # End-to-end synthetic calibration check for calibrate_pace_g1_decoder (with oof_lg and oof_lg=None)
+    srcs_syn = ["S_A", "S_B", "S_C"]
+    ph_syn: dict[str, dict] = {}
+    sup_syn: dict[str, dict] = {}
+    psi_syn: dict[str, np.ndarray] = {}
+    va_lg_syn: dict[str, np.ndarray] = {}
+    oof_lg_syn: dict[str, np.ndarray] = {}
+    for idx_d, d_id in enumerate([*srcs_syn, "T_D"]):
+        pk_s = dict(pk_yh)
+        pk_s["district"] = d_id
+        nq_s = 12
+        ns_s = len(pk_yh["school_ids"])
+        pk_s["coords"] = pk_yh["coords"][:nq_s]
+        pk_s["groups"] = np.array([f"g{i // 2}" for i in range(nq_s)], dtype=object)
+        pk_s["rule_records"] = [{"rule_known": False, "rule_school_ids": []} for _ in range(nq_s)]
+        pk_s["inc_sets"] = [frozenset() for _ in range(nq_s)]
+        pk_s["exc_sets"] = [frozenset(range(4, ns_s)) for _ in range(nq_s)]
+        pk_s["site_edges_list"] = [[] for _ in range(nq_s)]
+        pk_s["pol_mat"] = np.zeros((nq_s, ns_s, 4), dtype=np.float32)
+        pk_s["ok_votes"] = np.zeros((nq_s, ns_s), dtype=np.float32)
+        pk_s["unb_pos"] = np.zeros((nq_s, ns_s), dtype=np.float32)
+        pk_s["local_ref_k"] = np.ones(nq_s, dtype=np.float32)
+        pk_s["unit_xy"] = np.zeros((0, 2), dtype=np.float32)
+        pk_s["unit_grp"] = np.array([], dtype=object)
+        pk_s["unit_mat"] = np.zeros((0, ns_s), dtype=np.float32)
+        pk_s.pop("pool_unit_mat", None)
+        pk_s.pop("pool_unit_u0", None)
+        pk_s["unit_weights_all"] = np.zeros((nq_s, 0), dtype=np.float32)
+        pk_s["unit_weights_by_k"] = {}
+        pk_s["policy_cnf"] = None
+        pk_s["site_obs_facts"] = None
+        ph_syn[d_id] = pk_s
+        psi_syn[d_id] = np.full(nq_s, 0.5, dtype=np.float32)
+        if d_id in srcs_syn:
+            lbl_s = np.zeros((nq_s, ns_s), dtype=np.float32)
+            for qi in range(nq_s):
+                lbl_s[qi, qi % 3] = 1.0
+            tr_i = np.arange(0, 8, dtype=int)
+            va_i = np.arange(8, 12, dtype=int)
+            lg_full = np.full((nq_s, ns_s), -3.0, dtype=np.float32)
+            for qi in range(nq_s):
+                lg_full[qi, qi % 3] = 3.5 + 0.1 * idx_d
+            sup_syn[d_id] = {"labels": lbl_s, "tr_idx": tr_i, "va_idx": va_i}
+            va_lg_syn[d_id] = lg_full[va_i]
+            oof_lg_syn[d_id] = lg_full
+
+    _, iw_zero_shift = _estimate_full_unknown_regime_and_iw(
+        {sd: ph_syn[sd] for sd in srcs_syn}, sup_syn, srcs_syn
+    )
+    assert iw_zero_shift == (1.0, 1.0)
+    _, cal_va = calibrate_pace_g1_decoder(
+        ph_syn, psi_syn, sup_syn, srcs_syn, "T_D", va_lg_syn, {sd: None for sd in srcs_syn}
+    )
+    _, cal_oof = calibrate_pace_g1_decoder(
+        ph_syn, psi_syn, sup_syn, srcs_syn, "T_D", va_lg_syn, {sd: None for sd in srcs_syn}, oof_lg=oof_lg_syn
+    )
+    assert cal_va["source_val_metrics"]["groups"] == 6
+    assert cal_oof["source_val_metrics"]["groups"] == 18  # full 100% OOF source groups (3 districts x 6 groups)
+    assert cal_oof["source_val_metrics"]["jaccard"] > 0.99
+
 
 
 

@@ -204,3 +204,30 @@ def test_cardinal_trunk_priority_generalized_rings_and_dunhao_prefix_specs() -> 
     assert [s[0][0][0] for s in specs] == [["龙岗大道"], ["向银路"], ["吉祥路"], ["龙平西路"]]
 
 
+def test_open_chain_staircase_closed_by_natural_waterway_and_pca_extension() -> None:
+    # 5-wall clockwise staircase whose south side (`y = 0`) is an unwritten boundary creek (`清溪`),
+    # plus a dual-carriageway u-turn hook on the extended east road (`东延路延伸段`)!
+    ways = [
+        {
+            "name": "东延路",
+            "cls": "major",
+            "xy": np.array([[1200.0, 220.0], [1200.0, 600.0], [1215.0, 600.0], [1215.0, 590.0]]),
+        },
+        {"name": "中横街", "cls": "secondary", "xy": np.array([[600.0, 600.0], [1200.0, 600.0]])},
+        {"name": "中竖路", "cls": "secondary", "xy": np.array([[600.0, 600.0], [600.0, 1200.0]])},
+        {"name": "北横街", "cls": "secondary", "xy": np.array([[0.0, 1200.0], [600.0, 1200.0]])},
+        {"name": "西畔路", "cls": "secondary", "xy": np.array([[0.0, 30.0], [0.0, 1200.0]])},
+        {"name": "清溪", "cls": "river", "xy": np.array([[-100.0, 0.0], [1400.0, 0.0]])},
+    ]
+    text = "东延路延伸段以西—中横街以南—中竖路以西—北横街以南—西畔路以东的中心街道区域内的常住户口"
+    poly, info = compile_policy_branch(text, ways, np.array([400.0, 400.0]))
+    assert poly.is_valid
+    assert info["campus_inside"] is True
+    assert info.get("natural_divider_closed") == "river:清溪"
+    assert info["direction_consistency"] >= 0.95
+    assert poly.covers(Point(300.0, 900.0))
+    assert poly.covers(Point(900.0, 300.0))
+    assert not poly.covers(Point(900.0, 900.0))
+
+
+

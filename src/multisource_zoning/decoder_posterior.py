@@ -115,9 +115,13 @@ def _exact_bernoulli_expected_jaccard(pred_idxs: list[int], probs: np.ndarray) -
     if not pred_idxs:
         return 0.0
     s_set = set(pred_idxs)
-    p = np.clip(np.asarray(probs, dtype=np.float64), 1e-6, 1.0 - 1e-6)
-    in_p = [float(p[i]) for i in range(len(p)) if i in s_set]
-    out_p = [float(p[i]) for i in range(len(p)) if i not in s_set]
+    p_raw = np.asarray(probs, dtype=np.float64)
+    in_p = [float(np.clip(p_raw[i], 1e-6, 1.0 - 1e-6)) for i in range(len(p_raw)) if i in s_set]
+    out_p = [
+        float(np.clip(p_raw[i], 1e-6, 1.0 - 1e-6))
+        for i in range(len(p_raw))
+        if i not in s_set and float(p_raw[i]) > 0.0
+    ]
 
     dist_in = np.array([1.0], dtype=np.float64)
     for pi in in_p:
@@ -353,6 +357,20 @@ def _score_pred_map_on_sources(
             else:
                 by_g_multi[gk].append((j, ex))
 
+    if not by_g_all:
+        return {
+            "groups": 0,
+            "single_groups": 0,
+            "multi_groups": 0,
+            "jaccard": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "exact": 0.0,
+            "pr_sum": 0.0,
+            "single_jaccard": None,
+            "single_exact": None,
+            "multi_jaccard": None,
+        }
     arr = np.array([np.mean(v, axis=0) for v in by_g_all.values()], dtype=np.float64)
     means = arr.mean(axis=0)
     s_j = float(np.mean([np.mean(v, axis=0)[0] for v in by_g_single.values()])) if by_g_single else None

@@ -36,9 +36,11 @@ from .policy_road_resolver import (
     ROAD_SETBACK_TOL_M,
     ROAD_SURFACE_HALF_WIDTH_M,
     SPLIT_CONJ_RE,
+    _try_close_open_chain_via_divider,
     build_polygon_from_ordered_sides,
     clean_road_candidates,
     compile_policy_branch,
+    find_open_boundary_paths,
     find_valid_boundary_cycles,
     is_general_regional_branch,
     parse_directional_side_specs,
@@ -544,12 +546,17 @@ def _compile_extended_branch_polygon(
     ways: list[dict[str, Any]],
     campus_xy: np.ndarray,
     alias_to_main: dict[str, set[str]] | None = None,
+    *,
+    divider_ways: list[dict[str, Any]] | None = None,
 ) -> Polygon | None:
     """Compile a policy branch into a validated `Polygon`, extending `compile_policy_branch` to 12+ side & `范围内的` loops."""
     if not is_general_regional_branch(branch_text):
         return None
+    eff_div_ways = divider_ways if divider_ways is not None else ways
     try:
-        poly, info = compile_policy_branch(branch_text, ways, campus_xy, alias_to_main)
+        poly, info = compile_policy_branch(
+            branch_text, ways, campus_xy, alias_to_main, divider_ways=eff_div_ways
+        )
         if info.get("campus_inside", False) or poly.buffer(CAMPUS_LOOP_TOL_M).covers(Point(campus_xy)):
             return poly
     except ValueError:
@@ -586,6 +593,11 @@ def _compile_extended_branch_polygon(
                     return poly
             except ValueError:
                 pass
+            closed_ext = _try_close_open_chain_via_divider(
+                resolved_sides, eff_div_ways, campus, allow_major=True
+            )
+            if closed_ext is not None:
+                return closed_ext[0]
 
     # Extended arrow/dash loop ending in `范围内的` / `以内` / `合围` / `围成`
     m_loop = re.search(
@@ -620,11 +632,19 @@ def _compile_extended_branch_polygon(
                         return poly
                 except ValueError:
                     continue
+            open_orders_l = [loop_sides] if is_arrow else find_open_boundary_paths(loop_sides)
+            for op_l in open_orders_l[:4]:
+                closed_l = _try_close_open_chain_via_divider(
+                    op_l, eff_div_ways, campus, allow_major=bool(is_arrow and len(loop_sides) >= 5)
+                )
+                if closed_l is not None:
+                    return closed_l[0]
 
     return None
 
 
 _NAMED_WAYS_CACHE: dict[int, tuple[int, dict[str, list[dict[str, Any]]]]] = {}
+_DIVIDER_WAYS_CACHE: dict[int, tuple[int, list[dict[str, Any]], np.ndarray]] = {}
 _STEM_STRIP_RE = re.compile(
     r"(?:延伸段|延长段|延长线|东段|西段|南段|北段|中段|一段|二段|三段)?$"
 )
@@ -656,6 +676,52 @@ def _get_ways_by_name(ways: list[dict[str, Any]] | None) -> dict[str, list[dict[
         _NAMED_WAYS_CACHE.clear()
     _NAMED_WAYS_CACHE[key] = (len(ways), res)
     return res
+
+
+def _get_local_divider_ways(
+    ways: list[dict[str, Any]] | None,
+    campus_xy: np.ndarray,
+    radius_m: float = 6000.0,
+) -> list[dict[str, Any]]:
+    """Return non-tunnel `river`/`rail`/`major` ways within `radius_m` bbox of `campus_xy`."""
+    if ways is None:
+        return []
+    key = id(ways)
+    cached = _DIVIDER_WAYS_CACHE.get(key)
+    if cached is None or cached[0] != len(ways):
+        div_list: list[dict[str, Any]] = []
+        bboxes: list[tuple[float, float, float, float]] = []
+        for w in ways:
+            if bool(w.get("tunnel", False)):
+                continue
+            cls = str(w.get("cls") or "")
+            if cls not in ("river", "rail", "major"):
+                continue
+            nm = str(w.get("name") or "").strip()
+            xy_w = w.get("xy", ())
+            if not nm or len(xy_w) < 2:
+                continue
+            arr = np.asarray(xy_w, dtype=np.float64)
+            div_list.append(w)
+            bboxes.append((float(arr[:, 0].min()), float(arr[:, 1].min()), float(arr[:, 0].max()), float(arr[:, 1].max())))
+        bbox_arr = np.asarray(bboxes, dtype=np.float64) if bboxes else np.zeros((0, 4), dtype=np.float64)
+        if len(_DIVIDER_WAYS_CACHE) > 8:
+            _DIVIDER_WAYS_CACHE.clear()
+        cached = (len(ways), div_list, bbox_arr)
+        _DIVIDER_WAYS_CACHE[key] = cached
+
+    _, div_list, bbox_arr = cached
+    if len(div_list) == 0:
+        return []
+    cx, cy = float(campus_xy[0]), float(campus_xy[1])
+    r = float(radius_m)
+    hit = np.flatnonzero(
+        (bbox_arr[:, 0] <= cx + r)
+        & (bbox_arr[:, 2] >= cx - r)
+        & (bbox_arr[:, 1] <= cy + r)
+        & (bbox_arr[:, 3] >= cy - r)
+    )
+    return [div_list[int(i)] for i in hit]
 
 
 def _select_candidate_ways(
@@ -894,19 +960,24 @@ def extract_school_roads_dirs_and_polygons(
     polygons: list[Polygon] = []
     if ways_by_name is not None and valid_campus and campus_xy is not None and (len(dir_rules) >= 3 or len(cited_sorted) >= 3):
         school_sub_ways = _select_candidate_ways(branch_raw_cands, ways_by_name, alias_to_main)
+        local_div_ways = _get_local_divider_ways(ways, campus_xy)
         if school_sub_ways:
             seen_areas: list[float] = []
             for br in raw_branches:
                 if not any(kw in br for kw in ("以东", "以西", "以南", "以北", "至", "→", "--", "围", "以内", "范围内的")):
                     continue
-                poly = _compile_extended_branch_polygon(br, school_sub_ways, campus_xy, alias_to_main)
+                poly = _compile_extended_branch_polygon(
+                    br, school_sub_ways, campus_xy, alias_to_main, divider_ways=local_div_ways
+                )
                 if poly is not None and float(shapely.area(shapely.buffer(poly, -MIN_BLOCK_EROSION_M))) >= MIN_ENCLOSED_AREA_M2:
                     a = float(poly.area)
                     if not any(abs(a - prev_a) / max(a, prev_a, 1.0) < 0.02 for prev_a in seen_areas):
                         polygons.append(poly)
                         seen_areas.append(a)
             if not polygons and len(raw_branches) > 1 and is_general_regional_branch(pos_only):
-                poly = _compile_extended_branch_polygon(pos_only, school_sub_ways, campus_xy, alias_to_main)
+                poly = _compile_extended_branch_polygon(
+                    pos_only, school_sub_ways, campus_xy, alias_to_main, divider_ways=local_div_ways
+                )
                 if poly is not None and float(shapely.area(shapely.buffer(poly, -MIN_BLOCK_EROSION_M))) >= MIN_ENCLOSED_AREA_M2:
                     polygons.append(poly)
 
@@ -1257,7 +1328,7 @@ def _build_school_aliases_for_cozoning(
                         break
     aliases |= expanded
 
-    # Standard Chinese university-affiliated primary abbreviation (`师范大学附属小学` -> `师范大附小`, `师范附小`)
+    # Standard Chinese university/college/middle-school-affiliated primary abbreviation
     for al in sorted(aliases):
         m_univ = re.match(r"^([\u4e00-\u9fa5]{2,8})大学附属小学$", al)
         if m_univ:
@@ -1267,6 +1338,9 @@ def _build_school_aliases_for_cozoning(
             if len(ustem) >= 4:
                 aliases.add(f"{ustem[2:]}大附小")
                 aliases.add(f"{ustem[2:]}附小")
+        m_col = re.match(r"^([\u4e00-\u9fa5]{1,8}(?:学院|师范|中学))附属小学$", al)
+        if m_col:
+            aliases.add(f"{m_col.group(1)}附小")
 
     aliases = {a for a in aliases if len(a) >= 3 and a not in _GENERIC_SCHOOL_ALIASES}
 
@@ -1357,7 +1431,15 @@ def extract_public_cozoning_pairs(
         pos_txt = "。".join(pos_parts_i)
         pos_by_i[i] = pos_txt
 
-        for m_de in re.finditer(r"([\u4e00-\u9fa5A-Za-z0-9]{2,12})[（(]双学区[）)]", pos_txt):
+        for m_grp_dual in re.finditer(
+            r"([\u4e00-\u9fa5A-Za-z0-9]{2,12}?)[（(]([^（）()]{2,30})[）)]\s*[（(]双(?:学区)?[）)]",
+            pos_txt,
+        ):
+            for sub_ent in re.split(r"[、，,；;/]+", m_grp_dual.group(2)):
+                se = sub_ent.strip()
+                if len(se) >= 2:
+                    dual_tagged_entities[se].add(i)
+        for m_de in re.finditer(r"(?<![）)])([\u4e00-\u9fa5A-Za-z0-9]{2,12})[（(]双(?:学区)?[）)]", pos_txt):
             dual_tagged_entities[m_de.group(1)].add(i)
 
         for sent in re.split(r"[。；;\n]+", pos_txt):
@@ -1409,6 +1491,192 @@ def extract_public_cozoning_pairs(
                     _link(idxs[a_i], idxs[b_i])
 
     return cozone_pairs, compat
+
+
+_WHOLE_DUAL_SYM_RE = re.compile(r"(?:实行双学区|为双学区|是双学区|属双学区)")
+_VOLUNTARY_CHOICE_RE = re.compile(r"(?:可根据意愿选择|可自愿选择|可以选择到|可选择到|可选择报读)")
+
+
+def extract_public_cozoning_directives(
+    school_ids: list[str],
+    policy_csv: dict[str, list[dict[str, str]]],
+    schools_csv: dict[str, dict[str, str]],
+    district: str,
+) -> tuple[set[tuple[int, int]], np.ndarray, set[tuple[int, int]], list[dict[str, Any]]]:
+    """Extract symmetric co-zoning pairs, compatibility matrix, whole-zone directed edges `(src, dst)`,
+    and scoped directed implication rules `{"src", "dst", "sub_clause", "kind"}` from public policies."""
+    cozone_pairs, compat = extract_public_cozoning_pairs(school_ids, policy_csv, schools_csv, district)
+    ns = len(school_ids)
+    global_edges: set[tuple[int, int]] = set()
+    scoped_rules: list[dict[str, Any]] = []
+    seen_scoped: set[tuple[int, int, str]] = set()
+    if ns < 2:
+        return cozone_pairs, compat, global_edges, scoped_rules
+
+    aliases_by_i: dict[int, set[str]] = {}
+    stems_by_i: dict[int, set[str]] = {}
+    in_dist_indices: list[int] = []
+    for i, sid in enumerate(school_ids):
+        srec = schools_csv.get(str(sid), {})
+        s_dist = str(srec.get("district") or district)
+        if district and s_dist != district:
+            continue
+        in_dist_indices.append(i)
+        als, sts = _build_school_aliases_for_cozoning(
+            str(srec.get("name") or ""),
+            str(srec.get("city") or ""),
+            district,
+        )
+        aliases_by_i[i] = als
+        stems_by_i[i] = sts
+
+    alias_owners: dict[str, list[int]] = collections.defaultdict(list)
+    stem_owners: dict[str, list[int]] = collections.defaultdict(list)
+    for i in in_dist_indices:
+        for a in sorted(aliases_by_i[i]):
+            alias_owners[a].append(i)
+        for st in sorted(stems_by_i[i]):
+            stem_owners[st].append(i)
+
+    unique_alias = {a: v[0] for a, v in alias_owners.items() if len(v) == 1}
+    unique_stem = {st: v[0] for st, v in stem_owners.items() if len(v) == 1}
+    sorted_aliases = sorted(unique_alias, key=lambda x: (-len(x), x))
+    sorted_stems = sorted(unique_stem, key=lambda x: (-len(x), x))
+
+    def _link_sym(a_i: int, b_i: int) -> None:
+        if a_i != b_i and 0 <= a_i < ns and 0 <= b_i < ns:
+            cozone_pairs.add((a_i, b_i))
+            cozone_pairs.add((b_i, a_i))
+            compat[a_i, b_i] = 1.0
+            compat[b_i, a_i] = 1.0
+
+    def _add_scoped(src_i: int, dst_j: int, sub_c: str, kind: str) -> None:
+        sc_norm = sub_c.strip()
+        if src_i == dst_j or not sc_norm:
+            return
+        key = (int(src_i), int(dst_j), sc_norm)
+        if key not in seen_scoped:
+            seen_scoped.add(key)
+            scoped_rules.append({"src": int(src_i), "dst": int(dst_j), "sub_clause": sc_norm, "kind": kind})
+
+    def _find_mentions(text_s: str) -> list[tuple[int, int, int]]:
+        hits: list[tuple[int, int, int]] = []
+        occupied: list[tuple[int, int]] = []
+        for al in sorted_aliases:
+            j = unique_alias[al]
+            for m in re.finditer(re.escape(al), text_s):
+                sp = (m.start(), m.end())
+                if any(not (sp[1] <= o[0] or sp[0] >= o[1]) for o in occupied):
+                    continue
+                occupied.append(sp)
+                hits.append((sp[0], sp[1], j))
+        for st in sorted_stems:
+            j = unique_stem[st]
+            for m in re.finditer(re.escape(st) + r"[东西南北本]?校区", text_s):
+                sp = (m.start(), m.end())
+                if any(not (sp[1] <= o[0] or sp[0] >= o[1]) for o in occupied):
+                    continue
+                occupied.append(sp)
+                hits.append((sp[0], sp[1], j))
+        hits.sort(key=lambda t: t[0])
+        return hits
+
+    dual_tagged_entities: dict[str, set[int]] = collections.defaultdict(set)
+    pos_by_i: dict[int, str] = {}
+
+    for i in in_dist_indices:
+        sid = str(school_ids[i])
+        p_rows = policy_csv.get(sid, [])
+        if not p_rows:
+            continue
+        pos_parts_i: list[str] = []
+        for r in p_rows:
+            t_raw = canonicalize_zh_numerals(str(r.get("text") or ""))
+            p_str, _ = split_positive_and_exclusion_clauses(t_raw)
+            if p_str:
+                pos_parts_i.append(p_str)
+        pos_txt = "。".join(pos_parts_i)
+        pos_by_i[i] = pos_txt
+
+        for m_grp_dual in re.finditer(
+            r"([\u4e00-\u9fa5A-Za-z0-9]{2,12}?)[（(]([^（）()]{2,30})[）)]\s*[（(]双(?:学区)?[）)]",
+            pos_txt,
+        ):
+            for sub_ent in re.split(r"[、，,；;/]+", m_grp_dual.group(2)):
+                se = sub_ent.strip()
+                if len(se) >= 2:
+                    dual_tagged_entities[se].add(i)
+        for m_de in re.finditer(r"(?<![）)])([\u4e00-\u9fa5A-Za-z0-9]{2,12})[（(]双(?:学区)?[）)]", pos_txt):
+            dual_tagged_entities[m_de.group(1)].add(i)
+
+        for sent in re.split(r"[。；;\n]+", pos_txt):
+            sent_s = sent.strip()
+            if not sent_s or _COZONE_SKIP_SENT_RE.search(sent_s) or _EXC_ANY_RE.search(sent_s):
+                continue
+            mentions = _find_mentions(sent_s)
+            other_schools = [j for _, _, j in mentions if j != i]
+
+            if _WHOLE_DUAL_SYM_RE.search(sent_s) and other_schools:
+                if not re.search(r"(?:社区|行政村|村|以[东西南北]|号|幢|栋).*?(?:实行双学区|为双学区|是双学区|属双学区)", sent_s):
+                    for j in other_schools:
+                        _link_sym(i, j)
+                        global_edges.add((i, j))
+                        global_edges.add((j, i))
+
+            m_vol = _VOLUNTARY_CHOICE_RE.search(sent_s)
+            if m_vol and other_schools:
+                for j in other_schools:
+                    _link_sym(i, j)
+                after_vol = sent_s[m_vol.end() :]
+                after_mentions = [j for _, _, j in _find_mentions(after_vol)]
+                before_vol = sent_s[: m_vol.start()]
+                before_mentions = _find_mentions(before_vol)
+                if i in after_mentions or not after_mentions:
+                    for s0, _, j in before_mentions:
+                        if j == i:
+                            continue
+                        left_ctx = before_vol[:s0]
+                        is_paren_equiv = bool(re.search(r"[（(]\s*$", left_ctx))
+                        n_dir_walls = len(parse_directional_side_specs(left_ctx)[0])
+                        if is_paren_equiv or n_dir_walls >= 4 or not left_ctx.strip(" ，,、1234567890.。"):
+                            global_edges.add((j, i))
+                        else:
+                            sub_c = re.sub(r"的?$", "", left_ctx).strip(" ，,、（(")
+                            _add_scoped(j, i, sub_c, "voluntary_subscope")
+                else:
+                    for dst_j in after_mentions:
+                        if dst_j == i:
+                            continue
+                        sub_c = before_vol.strip(" （(，,、")
+                        if not sub_c or re.fullmatch(r"(?:本学区|本校学区|辖区内)?(?:适龄儿童|户籍生|常住户口)", sub_c):
+                            global_edges.add((i, dst_j))
+                        else:
+                            _add_scoped(i, dst_j, sub_c, "voluntary_note_subscope")
+
+            elif not m_vol and _SCOPE_OVERLAY_RE.search(sent_s) and other_schools:
+                for s0, s1, j in mentions:
+                    if j == i:
+                        continue
+                    _link_sym(i, j)
+                    rem = (sent_s[:s0] + " " + sent_s[s1:]).strip(" 1234567890.、，,。")
+                    if re.search(r"以[东西南北]|社区|村", rem):
+                        _add_scoped(j, i, rem, "scope_overlay_subscope")
+
+    for ent, owners in dual_tagged_entities.items():
+        holders = set(owners)
+        pat_ent = re.compile(r"(?<![\u4e00-\u9fa5])" + re.escape(ent) + r"(?![\u4e00-\u9fa5])")
+        for j, ptxt in pos_by_i.items():
+            if pat_ent.search(ptxt):
+                holders.add(j)
+        if 2 <= len(holders) <= 4:
+            hl = sorted(holders)
+            for a_i in range(len(hl)):
+                for b_i in range(a_i + 1, len(hl)):
+                    _link_sym(hl[a_i], hl[b_i])
+                    _add_scoped(hl[a_i], hl[b_i], ent, "dual_entity")
+                    _add_scoped(hl[b_i], hl[a_i], ent, "dual_entity")
+
+    return cozone_pairs, compat, global_edges, scoped_rules
 
 
 # ---------------------------------------------------------------------------
@@ -3164,8 +3432,13 @@ def is_unrestricted_regional_enclosure_clause(raw_clause: str, pos_clause: str) 
         return False
     if re.match(r"^(?:[0-9]{1,2}[.、]\s*)?(?:包括|包含|含)[:：\s]", pos_clause.strip()):
         return False
-    if re.search(r"(?:以[东西南北内]|之[东西南北]|[东西南北][侧面边岸]|两侧)的", road_head):
-        return False
+    for m_de in re.finditer(r"(?:以[东西南北内]|之[东西南北]|[东西南北][侧面边岸]|两侧)的", road_head):
+        tail_de = road_head[m_de.end() :].lstrip()
+        if not re.match(
+            r"^(?:[\u4e00-\u9fa5]{1,12}?(?:街道|镇|乡|新区|园区|片区|辖区)(?:[、，,和与及][\u4e00-\u9fa5]{1,12}?(?:街道|镇|乡|新区|园区|片区|辖区))*)?\s*(?:区域|范围|片区|辖区|地段|常住户口|户籍|适龄)",
+            tail_de,
+        ):
+            return False
     if re.search(r"(?:以[东西南北内]|[东西南北][侧面边岸])\s*[：:]", road_head):
         return False
     if not any(kw in road_head for kw in ("以东", "以西", "以南", "以北", "至", "→", "--", "围", "以内", "范围内的")):

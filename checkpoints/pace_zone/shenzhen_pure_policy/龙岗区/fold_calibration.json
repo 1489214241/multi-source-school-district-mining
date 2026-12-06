@@ -82,18 +82,19 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 1.0,
-      "eta_thresh": -0.4,
-      "rho_excl": 0.8,
-      "w_cnf": 0.46060571875731143,
-      "kappa_card": 1.6,
-      "p_rule_src": 0.5
+      "tau_lik": 1.0097902875882547,
+      "eta_thresh": -0.48874064787614346,
+      "rho_excl": 1.4833875787387332,
+      "w_cnf": 0.5311552139612512,
+      "kappa_card": 1.105560115342912,
+      "p_rule_src": 1.0,
+      "p_open_base_src": 0.912467
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.01851549158295049,
-      0.530253059584361,
-      0.9325681118709284
+      0.0,
+      0.5181468371683057,
+      0.9431385681871842
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
@@ -101,26 +102,26 @@
       "groups": 110.0,
       "single_groups": 8.0,
       "multi_groups": 102.0,
-      "jaccard": 0.792753,
-      "precision": 0.911212,
-      "recall": 0.820783,
-      "exact": 0.645455,
-      "pr_sum": 1.731995,
+      "jaccard": 0.791021,
+      "precision": 0.91303,
+      "recall": 0.815328,
+      "exact": 0.663636,
+      "pr_sum": 1.728359,
       "single_jaccard": 0.708333,
       "single_exact": 0.625,
-      "multi_jaccard": 0.799374
+      "multi_jaccard": 0.797506
     },
     "beam_b": 10,
     "selected_l2_reg": 0.03,
     "learned_weights": [
-      1.0,
-      0.4,
-      0.8,
-      0.46060571875731143,
-      0.530253059584361,
-      0.9325681118709284,
-      1.6,
-      0.01851549158295049
+      1.0097902875882547,
+      0.4935255593749209,
+      1.4833875787387332,
+      0.5311552139612512,
+      0.5181468371683057,
+      0.9431385681871842,
+      1.105560115342912,
+      0.0
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -139,6 +140,7 @@
       "pool_free_multi_units": 8.0,
       "pool_raw_free_multi_rate": 0.030769,
       "pi_dist_free_multi": 0.052014735294117646,
+      "pi_dist_open_extra": 0.052014735294117646,
       "explicit_cozoned_school_pairs": 140.0,
       "policy_explicit_share_ratio": 1.0
     }
@@ -155,18 +157,19 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 1.0,
-      "eta_thresh": -0.4,
-      "rho_excl": 0.8,
-      "w_cnf": 0.46060571875731143,
-      "kappa_card": 1.6,
-      "p_rule_src": 0.5
+      "tau_lik": 1.0097902875882547,
+      "eta_thresh": -0.48874064787614346,
+      "rho_excl": 1.4833875787387332,
+      "w_cnf": 0.5311552139612512,
+      "kappa_card": 1.105560115342912,
+      "p_rule_src": 1.0,
+      "p_open_base_src": 0.912467
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.01851549158295049,
-      0.530253059584361,
-      0.9325681118709284
+      0.0,
+      0.5181468371683057,
+      0.9431385681871842
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
@@ -174,26 +177,26 @@
       "groups": 110.0,
       "single_groups": 8.0,
       "multi_groups": 102.0,
-      "jaccard": 0.792753,
-      "precision": 0.911212,
-      "recall": 0.820783,
-      "exact": 0.645455,
-      "pr_sum": 1.731995,
+      "jaccard": 0.791021,
+      "precision": 0.91303,
+      "recall": 0.815328,
+      "exact": 0.663636,
+      "pr_sum": 1.728359,
       "single_jaccard": 0.708333,
       "single_exact": 0.625,
-      "multi_jaccard": 0.799374
+      "multi_jaccard": 0.797506
     },
     "beam_b": 10,
     "selected_l2_reg": 0.03,
     "learned_weights": [
-      1.0,
-      0.4,
-      0.8,
-      0.46060571875731143,
-      0.530253059584361,
-      0.9325681118709284,
-      1.6,
-      0.01851549158295049
+      1.0097902875882547,
+      0.4935255593749209,
+      1.4833875787387332,
+      0.5311552139612512,
+      0.5181468371683057,
+      0.9431385681871842,
+      1.105560115342912,
+      0.0
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -212,6 +215,7 @@
       "pool_free_multi_units": 8.0,
       "pool_raw_free_multi_rate": 0.030769,
       "pi_dist_free_multi": 0.052014735294117646,
+      "pi_dist_open_extra": 0.052014735294117646,
       "explicit_cozoned_school_pairs": 140.0,
       "policy_explicit_share_ratio": 1.0
     }

@@ -644,7 +644,13 @@ def stratify_public_exclusions(
                 continue
             if (q, si) in cnf_sat and not cnf_sat[(q, si)]:
                 continue
-            if dist_qs is not None and bool(valid_c[si]) and float(dist_qs[q, si]) > rad_lim:
+            if (
+                dist_qs is not None
+                and bool(valid_c[si])
+                and float(dist_qs[q, si]) > rad_lim
+                and (q, si) not in clause_cov_set
+                and float(in_loop[q, si]) <= 0.5
+            ):
                 continue
             if (q, si) not in clause_cov_set and float(in_loop[q, si]) < -0.5 and abs(float(dir_all[q, si])) < 0.5:
                 continue
@@ -678,8 +684,14 @@ def stratify_public_exclusions(
             for si in sorted(to_soften):
                 softened_pairs.append((q, si))
                 pm_new[q, si, 1] = 0.0
+                has_pos_policy_cov = (
+                    float(in_loop[q, si]) > 0.5
+                    or ((q, si) in clause_cov_set)
+                    or float(dnh[q, si]) > 1e-6
+                    or float(cbnh[q, si]) > 1e-6
+                )
                 if pm_new.shape[2] >= 4:
-                    pm_new[q, si, 3] = 1.0
+                    pm_new[q, si, 3] = 0.0 if has_pos_policy_cov else 1.0
 
     out = dict(base)
     out["clause_cov_softened_pairs"] = [
@@ -857,12 +869,14 @@ def compute_district_pool_regime_prior(
     for u in range(n_units):
         us = sorted(np.flatnonzero(pool_mat[u] > 0.5).tolist())
         if len(us) >= 2:
-            if pool_u0 is not None and u < len(pool_u0) and int(pool_u0[u]) >= 0:
+            if pool_u0 is not None and u < len(pool_u0) and 0 <= int(pool_u0[u]) < len(u_pack["exc_sets"]):
                 q_u = int(pool_u0[u])
+                inc_u = set(u_pack["inc_sets"][q_u])
+                exc_u = set(u_pack["exc_sets"][q_u]) - set(us)
                 df = discretionary_extra_schools(
                     us,
-                    set(u_pack["inc_sets"][q_u]),
-                    set(u_pack["exc_sets"][q_u]),
+                    inc_u,
+                    exc_u,
                     u_pack["site_edges_list"][q_u],
                 )
             else:
@@ -873,6 +887,7 @@ def compute_district_pool_regime_prior(
     pi_src = float(src_regime["pi_src_free_multi"])
     m0 = EMP_BAYES_POOL_PSEUDOCOUNT
     pi_dist_free = (free_multi_units + m0 * pi_src) / max(1.0, n_units + m0)
+    pi_dist_clipped = float(np.clip(pi_dist_free, 1e-4, 0.98))
 
     s_len = len(u_pack["school_ids"])
     adj_exp, _, _ = resolve_pack_cozoning_matrices(u_pack)
@@ -883,7 +898,8 @@ def compute_district_pool_regime_prior(
         "pool_units": n_units,
         "pool_free_multi_units": int(free_multi_units),
         "pool_raw_free_multi_rate": round(free_multi_units / max(1, n_units), 6),
-        "pi_dist_free_multi": float(np.clip(pi_dist_free, 1e-4, 0.98)),
+        "pi_dist_free_multi": pi_dist_clipped,
+        "pi_dist_open_extra": pi_dist_clipped,
         "explicit_cozoned_school_pairs": n_exp_pairs,
         "policy_explicit_share_ratio": round(pol_share_ratio, 6),
     }
@@ -946,7 +962,7 @@ def extract_topk_reference_neighborhood(
     ok_votes_k = w_k @ umat_e
     if ok_votes_k.shape[0] != s_len:
         ok_votes_k = u_pack["ok_votes"][q].astype(np.float64)
-    local_k_val = float(np.clip(w_k @ umat_e.sum(axis=1), 1.0, 5.0))
+    local_k_val = float(max(1.0, float(w_k @ umat_e.sum(axis=1))))
 
     d_raw = np.linalg.norm(u_xy[elig] - u_pack["coords"][q], axis=1)
     mean_ref_dist_m = float(w_k @ d_raw)

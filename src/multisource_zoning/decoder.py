@@ -114,6 +114,56 @@ def _prepare_pace_hard_pack_copy(u_pack: dict[str, Any], extra_cozone_pairs: Any
     return out
 
 
+def _enumerate_maximal_cliques_ordered(nodes: Sequence[int], adj_coz: np.ndarray) -> list[list[int]]:
+    """Deterministic pivoted Bron-Kerbosch maximal clique enumeration preserving `nodes` rank order."""
+    n = len(nodes)
+    if n == 0:
+        return []
+    nbr_masks = [0] * n
+    for i in range(n):
+        si = nodes[i]
+        m = 0
+        for j in range(n):
+            if i != j and bool(adj_coz[si, nodes[j]]):
+                m |= 1 << j
+        nbr_masks[i] = m
+
+    cliques: list[list[int]] = []
+
+    def _bk(r_mask: int, p_mask: int, x_mask: int) -> None:
+        if p_mask == 0 and x_mask == 0:
+            if r_mask != 0:
+                cliques.append([nodes[i] for i in range(n) if (r_mask >> i) & 1])
+            return
+        if p_mask == 0:
+            return
+        px = p_mask | x_mask
+        best_u = -1
+        best_deg = -1
+        tmp_px = px
+        while tmp_px:
+            lsb = tmp_px & -tmp_px
+            u = lsb.bit_length() - 1
+            deg = (p_mask & nbr_masks[u]).bit_count()
+            if deg > best_deg:
+                best_deg = deg
+                best_u = u
+            tmp_px ^= lsb
+
+        cand_mask = p_mask & ~nbr_masks[best_u]
+        while cand_mask:
+            lsb = cand_mask & -cand_mask
+            v = lsb.bit_length() - 1
+            nv = nbr_masks[v]
+            _bk(r_mask | lsb, p_mask & nv, x_mask & nv)
+            p_mask ^= lsb
+            x_mask |= lsb
+            cand_mask ^= lsb
+
+    _bk(0, (1 << n) - 1, 0)
+    return cliques
+
+
 def _nominate_clean_candidates(
     ranked: Sequence[int],
     inc: set[int],
@@ -133,12 +183,14 @@ def _nominate_clean_candidates(
         cl_inc = close_set_indices(set(inc), inc, exc, edges)
         if cl_inc:
             prov_sets[cl_inc].add("mandatory_base")
-    for s in ranked[:b_eff]:
+
+    tb = [int(s) for s in ranked if int(s) not in inc and int(s) not in exc][:b_eff]
+    for s in tb:
         cl1 = close_set_indices({s}, inc, exc, edges)
         if cl1:
             prov_sets[cl1].add("top_b_single")
-    for m_k in range(2, min(b_eff + 1, len(ranked) + 1)):
-        cl = close_set_indices(set(ranked[:m_k]), inc, exc, edges)
+    for m_k in range(2, len(tb) + 1):
+        cl = close_set_indices(set(tb[:m_k]), inc, exc, edges)
         if cl:
             prov_sets[cl].add("top_b_prefix")
 
@@ -146,29 +198,33 @@ def _nominate_clean_candidates(
     k_pair = 1
     while (k_pair + 1) * k_pair // 2 <= b_eff:
         k_pair += 1
-    top_p = ranked[: min(k_pair, len(ranked))]
+    top_p = tb[: min(k_pair, len(tb))]
     for i in range(len(top_p)):
         for j in range(i + 1, len(top_p)):
             cl_p2 = close_set_indices({top_p[i], top_p[j]}, inc, exc, edges)
             if cl_p2:
                 prov_sets[cl_p2].add("top_b_pair")
 
-    # Greedy maximal co-zoning cliques + explicit co-zoned pairs inside `ranked[:beam_b]`
-    tb = ranked[:b_eff]
-    for idx_a, sa in enumerate(tb):
-        clique = [sa]
-        for idx_b, sb in enumerate(tb):
-            if idx_b == idx_a or not adj_coz[sa, sb]:
-                continue
-            if idx_a < idx_b:
-                cl_pair_coz = close_set_indices({sa, sb}, inc, exc, edges)
-                if cl_pair_coz:
-                    prov_sets[cl_pair_coz].add("cozone_clique")
-            if all(adj_coz[sb, c] for c in clique):
-                clique.append(sb)
-                cl_c = close_set_indices(set(clique), inc, exc, edges)
+    # Seed-anchored exact maximal co-zoning cliques (Bron-Kerbosch) inside `tb`
+    top_p_set = set(top_p)
+    for clq in _enumerate_maximal_cliques_ordered(tb, adj_coz):
+        if len(clq) >= 2 and (clq[0] in top_p_set):
+            for m_c in range(2, len(clq) + 1):
+                cl_c = close_set_indices(set(clq[:m_c]), inc, exc, edges)
                 if cl_c:
                     prov_sets[cl_c].add("cozone_clique")
+    if inc:
+        tb_inc = [s for s in tb if all(bool(adj_coz[s, a]) for a in inc)]
+        for s_compat in tb_inc:
+            cl_sc = close_set_indices({s_compat}, inc, exc, edges)
+            if cl_sc:
+                prov_sets[cl_sc].add("cozone_clique")
+        for clq_inc in _enumerate_maximal_cliques_ordered(tb_inc, adj_coz):
+            if len(clq_inc) >= 2:
+                for m_c in range(2, len(clq_inc) + 1):
+                    cl_ci = close_set_indices(set(clq_inc[:m_c]), inc, exc, edges)
+                    if cl_ci:
+                        prov_sets[cl_ci].add("cozone_clique")
     return prov_sets
 
 
@@ -192,7 +248,7 @@ def prepare_pace_clean_item(
     rr = u_pack["rule_records"][q]
 
     inc = set(u_pack["inc_sets"][q])
-    exc = set(u_pack["exc_sets"][q])
+    exc = set(u_pack["exc_sets"][q]) - inc
     edges = u_pack["site_edges_list"][q]
 
     open_rule = False
@@ -215,13 +271,29 @@ def prepare_pace_clean_item(
     avail = [s for s in range(s_len) if s not in exc]
     free = [s for s in avail if s not in inc]
     if not avail:
-        ks = [] if pol_mode == "official_release" else [int(np.argmax(logits_q))] if s_len > 0 else []
+        score_fb = np.asarray(precomputed_p_net if precomputed_p_net is not None else logits_q, dtype=np.float64)
+        ks = [] if pol_mode == "official_release" else [int(np.argmax(score_fb))] if s_len > 0 else []
         t_ks = tuple(ks)
-        return {"known": True, "open_rule": open_rule, "known_set": ks, "cand_list": [t_ks], "provenance": {t_ks: ("fallback",)}}
+        return {
+            "known": True,
+            "open_rule": open_rule,
+            "is_fallback": True,
+            "exc_eff": exc,
+            "known_set": ks,
+            "cand_list": [t_ks],
+            "provenance": {t_ks: ("fallback",)},
+        }
     if not free:
         ks = sorted(inc - exc) or [avail[0]]
         t_ks = tuple(ks)
-        return {"known": True, "open_rule": open_rule, "known_set": ks, "cand_list": [t_ks], "provenance": {t_ks: ("mandatory_closed",)}}
+        return {
+            "known": True,
+            "open_rule": open_rule,
+            "exc_eff": exc,
+            "known_set": ks,
+            "cand_list": [t_ks],
+            "provenance": {t_ks: ("mandatory_closed",)},
+        }
 
     adj_use, _, _ = resolve_pack_cozoning_matrices(u_pack)
     unit_mat = u_pack["unit_mat"]
@@ -267,7 +339,7 @@ def prepare_pace_clean_item(
     for s in exc:
         pv[s] = 1e-5
 
-    ranked = sorted(avail, key=lambda s: (-float(pv[s]), s))
+    ranked_free = sorted(free, key=lambda s: (-float(pv[s]), s))
 
     # 4. Unified `B = 10` candidate nomination (or strict frozen-menu evaluation)
     if frozen_menu is not None:
@@ -279,22 +351,37 @@ def prepare_pace_clean_item(
         all_cands = sorted(base_pool | new_pool, key=lambda c: (len(c), c))
         provenance = {c: ("frozen_menu",) for c in all_cands}
     else:
-        prov_sets = _nominate_clean_candidates(ranked, inc, exc, edges, adj_use, hyp_weights.keys(), beam_b=beam_b)
+        prov_sets = _nominate_clean_candidates(ranked_free, inc, exc, edges, adj_use, hyp_weights.keys(), beam_b=beam_b)
         all_cands = sorted(prov_sets.keys(), key=lambda c: (len(c), c))
         provenance = {c: tuple(sorted(prov_sets[c])) for c in all_cands}
 
+    hyp_cov_proj: dict[tuple[int, ...], float] = collections.defaultdict(float)
+    for h_c, w_h in hyp_weights.items():
+        h_cov = tuple(s for s in h_c if bool(cov_mask[s]))
+        if h_cov:
+            hyp_cov_proj[h_cov] += float(w_h)
+
+    p_uncov_0 = 1.0 / max(2, len(avail))
     m_c = len(all_cands)
     cand_mat = np.zeros((m_c, s_len), dtype=np.float64)
     any_uncov = np.zeros(m_c, dtype=np.float64)
     hw_exact = np.zeros(m_c, dtype=np.float64)
+    hw_eff = np.zeros(m_c, dtype=np.float64)
     free_extra_vec = np.zeros(m_c, dtype=np.float64)
-    prox_scale = 0.5 * (1.0 + nu_q)
+    prox_scale = nu_q
 
     for ci, c in enumerate(all_cands):
         c_idx = list(c)
         cand_mat[ci, c_idx] = 1.0
-        any_uncov[ci] = 0.0 if bool(cov_mask[c_idx].all()) else 1.0
+        c_cov = tuple(s for s in c_idx if bool(cov_mask[s]))
+        k_u = len(c_idx) - len(c_cov)
+        any_uncov[ci] = 0.0 if k_u == 0 else 1.0
         hw_exact[ci] = prox_scale * hyp_weights.get(c, 0.0)
+        if k_u == 0:
+            hw_eff[ci] = hw_exact[ci]
+        else:
+            base_proj = hyp_cov_proj.get(c_cov, 0.0) if c_cov else 1.0
+            hw_eff[ci] = prox_scale * base_proj * (p_uncov_0 ** k_u)
         free_extra_vec[ci] = float(discretionary_extra_schools(c, inc, exc, edges))
 
     pol_q = u_pack["pol_mat"][q]
@@ -312,7 +399,10 @@ def prepare_pace_clean_item(
     # 5. Parameter-free Empirical-Bayes local cardinality calibration `(1 - pi_free_q) * sh_lk`
     lo_raw = np.log(pv / (1.0 - pv))
     eta_f = lo_raw[free]
-    tgt_free = max((1.0 / max(1, len(free))) if inc else 1.0, lk_raw - len(inc))
+    n_f = float(len(free))
+    min_tf = (1.0 / max(1.0, n_f)) if inc else 1.0
+    max_tf = max(1e-4, (n_f * n_f) / (n_f + 1.0))
+    tgt_free = float(np.clip(max(min_tf, lk_raw - len(inc)), 1e-4, max_tf))
     sh_lk = solve_shift_for_target_sum(eta_f, tgt_free)
     lo_vec = lo_raw.copy()
     lo_vec[free] = eta_f + (1.0 - pi_free_q) * sh_lk
@@ -324,15 +414,45 @@ def prepare_pace_clean_item(
     ucc = sz_vec[:, None] + sz_vec[None, :] - icc
     j_cc = np.divide(icc, ucc, out=np.zeros_like(icc), where=(ucc > 0))
 
-    sum_lo = cand_mat @ lo_vec
+    pub_dir_q = u_pack.get("_public_directed_edges_by_q", {}).get(int(q))
+    if pub_dir_q:
+        adj_pub_dir: dict[int, set[int]] = collections.defaultdict(set)
+        for a_e, b_e in pub_dir_q:
+            if a_e != b_e and a_e not in exc and b_e not in exc:
+                adj_pub_dir[int(a_e)].add(int(b_e))
+        sum_lo = np.zeros(m_c, dtype=np.float64)
+        eff_sz_vec = np.zeros(m_c, dtype=np.float64)
+        for ci, c in enumerate(all_cands):
+            c_set = set(c)
+            ordered_c = sorted(c, key=lambda s: (-float(lo_vec[s]), s))
+            entailed_c: set[int] = set()
+            lo_acc = 0.0
+            sz_acc = 0.0
+            for s_c in ordered_c:
+                if s_c not in entailed_c:
+                    lo_acc += float(lo_vec[s_c])
+                    sz_acc += 1.0
+                    stack = [s_c]
+                    while stack:
+                        u_n = stack.pop()
+                        for v_n in adj_pub_dir.get(u_n, ()):
+                            if v_n in c_set and v_n not in entailed_c:
+                                entailed_c.add(v_n)
+                                stack.append(v_n)
+            sum_lo[ci] = lo_acc
+            eff_sz_vec[ci] = sz_acc
+            free_extra_vec[ci] = float(max(0.0, sz_acc - max(1.0, float(len(inc & c_set)))))
+    else:
+        sum_lo = cand_mat @ lo_vec
+        eff_sz_vec = sz_vec
+
     sum_sp = cand_mat @ soft_pos
     sum_sn = cand_mat @ soft_neg
-    eps_c = EPS0 * (1.0 + 1.5 * any_uncov)
-    log_ref = np.log((hw_exact + eps_c) / EPS0)
+    log_ref = np.log((hw_eff + EPS0) / EPS0)
 
     phi = np.column_stack([
         sum_lo,                              # 0: marginal log-odds sum (`w_lo`)
-        sz_vec,                              # 1: cardinality inclusion offset (`w_sz = -w_lo * eta_thresh`)
+        eff_sz_vec,                          # 1: cardinality inclusion offset (`w_sz = -w_lo * eta_thresh`)
         -n_excl,                             # 2: co-zoning incompatibility (`w_excl`)
         sat_ok,                              # 3: Kleene-CNF consistency (`w_cnf`)
         sum_sp,                              # 4: soft positive policy (`w_sp`)
@@ -350,6 +470,7 @@ def prepare_pace_clean_item(
         "phi": phi,
         "any_uncov": any_uncov,
         "hw_exact": hw_exact,
+        "hw_eff": hw_eff,
         "sum_lo": sum_lo,
         "sum_soft_pos": sum_sp,
         "sum_soft_neg": sum_sn,
@@ -425,6 +546,86 @@ def decode_pace_clean_item(
     return chosen
 
 
+def _build_marginal_probs(
+    lg_q: np.ndarray,
+    p_ovr_q: np.ndarray | None,
+    exc_iter: Iterable[int],
+    s_pred: set[int],
+    pub_dir_edges: Iterable[tuple[int, int]] | None = None,
+) -> np.ndarray:
+    p_marg = (
+        np.clip(np.asarray(p_ovr_q, dtype=np.float64).copy(), 1e-6, 1.0 - 1e-6)
+        if p_ovr_q is not None
+        else 1.0 / (1.0 + np.exp(-np.clip(np.asarray(lg_q, dtype=np.float64), -30.0, 30.0)))
+    )
+    exc_set = {int(s_ex) for s_ex in exc_iter if 0 <= int(s_ex) < len(p_marg) and int(s_ex) not in s_pred}
+    for s_ex in exc_set:
+        p_marg[s_ex] = 0.0
+    if pub_dir_edges:
+        edge_list = [
+            (int(a), int(b))
+            for a, b in pub_dir_edges
+            if 0 <= int(a) < len(p_marg)
+            and 0 <= int(b) < len(p_marg)
+            and int(a) not in exc_set
+            and int(b) not in exc_set
+        ]
+        changed = True
+        while changed:
+            changed = False
+            for a, b in edge_list:
+                if p_marg[a] > p_marg[b] + 1e-9:
+                    p_marg[b] = p_marg[a]
+                    changed = True
+    return p_marg
+
+
+def _unconditional_bernoulli_expected_jaccard(idxs: list[int], p_marg: np.ndarray) -> float:
+    """Unconditional `E_{Y ~ Bern(p_marg)}[J(S, Y)]` (`J(S, empty) = 0`) for degenerate single-candidate queries."""
+    if not idxs:
+        return 0.0
+    s_set = set(idxs)
+    p_empty = 1.0
+    for j in range(len(p_marg)):
+        pj = float(p_marg[j])
+        if j in s_set or pj > 0.0:
+            p_empty *= 1.0 - float(np.clip(pj, 1e-6, 1.0 - 1e-6))
+    return float(np.clip((1.0 - p_empty) * _exact_bernoulli_expected_jaccard(idxs, p_marg), 0.0, 1.0))
+
+
+def _get_clean_unlocked_conf_view(pk: dict[str, Any]) -> dict[str, Any]:
+    """Build cached unlocked pack view stripping both `rule_known` and rule-derived `inc_sets`."""
+    unlocked_pk = pk.get("_clean_unlocked_conf_view")
+    if unlocked_pk is not None:
+        return unlocked_pk
+    pk.setdefault("_feas_cache", {})
+    pk.setdefault("_obs_tuple_cache", {})
+    by_s = {s: i for i, s in enumerate(pk["school_ids"])}
+    unlocked_pk = {k: v for k, v in pk.items() if k != "_clean_unlocked_conf_view"}
+    new_rr: list[dict[str, Any]] = []
+    new_inc: list[Any] = []
+    for qi, r_it in enumerate(pk["rule_records"]):
+        ks_q = {by_s[s] for s in (r_it.get("rule_school_ids") or ()) if s in by_s}
+        new_rr.append({**r_it, "rule_known": False, "rule_school_ids": []})
+        inc_orig = pk["inc_sets"][qi]
+        if ks_q:
+            upd_inc = set(inc_orig) - ks_q
+            if isinstance(inc_orig, frozenset):
+                new_inc.append(frozenset(upd_inc))
+            elif isinstance(inc_orig, tuple):
+                new_inc.append(tuple(sorted(upd_inc)))
+            elif isinstance(inc_orig, list):
+                new_inc.append(sorted(upd_inc))
+            else:
+                new_inc.append(upd_inc)
+        else:
+            new_inc.append(inc_orig)
+    unlocked_pk["rule_records"] = new_rr
+    unlocked_pk["inc_sets"] = new_inc
+    pk["_clean_unlocked_conf_view"] = unlocked_pk
+    return unlocked_pk
+
+
 def _compute_clean_open_rule_conf(
     pk: dict[str, Any],
     lg_q: np.ndarray,
@@ -440,24 +641,16 @@ def _compute_clean_open_rule_conf(
     if not idxs:
         return 0.0
     s_pred = set(idxs)
-    p_marg = (
-        np.clip(np.asarray(p_ovr_q, dtype=np.float64).copy(), 1e-6, 1.0 - 1e-6)
-        if p_ovr_q is not None
-        else 1.0 / (1.0 + np.exp(-np.clip(np.asarray(lg_q, dtype=np.float64), -30.0, 30.0)))
+    p_marg = _build_marginal_probs(
+        lg_q,
+        p_ovr_q,
+        pk["exc_sets"][q],
+        s_pred,
+        pk.get("_public_directed_edges_by_q", {}).get(int(q)),
     )
-    for s_ex in pk["exc_sets"][q]:
-        if 0 <= int(s_ex) < len(p_marg) and int(s_ex) not in s_pred:
-            p_marg[int(s_ex)] = 1e-6
     ej_marg = _exact_bernoulli_expected_jaccard(idxs, p_marg)
 
-    unlocked_pk = pk.get("_clean_unlocked_conf_view")
-    if unlocked_pk is None:
-        pk.setdefault("_feas_cache", {})
-        pk.setdefault("_obs_tuple_cache", {})
-        unlocked_pk = {k: v for k, v in pk.items() if k != "_clean_unlocked_conf_view"}
-        unlocked_pk["rule_records"] = [{**r_it, "rule_known": False} for r_it in pk["rule_records"]]
-        pk["_clean_unlocked_conf_view"] = unlocked_pk
-
+    unlocked_pk = _get_clean_unlocked_conf_view(pk)
     it_op = prepare_pace_clean_item(
         unlocked_pk,
         lg_q,
@@ -506,6 +699,7 @@ def decode_pace_clean_target(
     else:
         w_vec = _resolve_energy_weight_vector(base_cfg, calibrated.get("disc_cfg"))
     p_rule_src = float(base_cfg.get("p_rule_src", 1.0))
+    p_open_base_src = float(base_cfg["p_open_base_src"]) if "p_open_base_src" in base_cfg else None
     dist_prior_tgt = calibrated["target_pool_regime"]
 
     preds_out: list[list[str]] = []
@@ -528,42 +722,74 @@ def decode_pace_clean_target(
         )
         idxs, conf_v = decode_pace_clean_item(it_t, w_vec, return_confidence=True)
         rr = target_pack["rule_records"][q_i]
-        if return_confidences and it_t.get("open_rule", False) and not it_t["known"]:
-            p_marg = (
-                np.clip(np.asarray(p_ovr_q, dtype=np.float64).copy(), 1e-6, 1.0 - 1e-6)
-                if p_ovr_q is not None
-                else 1.0 / (1.0 + np.exp(-np.clip(np.asarray(tgt_logits[ri], dtype=np.float64), -30.0, 30.0)))
-            )
-            s_pred = set(idxs)
-            for s_ex in it_t.get("exc_eff", target_pack["exc_sets"][q_i]):
-                if 0 <= int(s_ex) < len(p_marg) and int(s_ex) not in s_pred:
-                    p_marg[int(s_ex)] = 1e-6
-            ej_marg = _exact_bernoulli_expected_jaccard(idxs, p_marg)
-            conf_v = float(np.clip(0.5 * float(conf_v) + 0.5 * ej_marg, 0.0, 1.0))
-        elif (
-            return_confidences
-            and it_t["known"]
-            and rr["rule_known"]
-            and rr["rule_school_ids"]
-        ):
-            is_cp = _is_rule_complete_proved(target_pack, q_i, rr)
-            if (not is_cp) or (p_rule_src < 1.0 - 1e-9):
-                ej_open = _compute_clean_open_rule_conf(
-                    target_pack,
-                    tgt_logits[ri],
-                    p_ovr_q,
-                    q_i,
-                    dist_prior_tgt,
-                    idxs,
-                    w_vec=w_vec,
-                    beam_b=b_use,
-                    ref_k=k_use,
-                )
-                conf_v = (
-                    float(np.clip(p_rule_src + (1.0 - p_rule_src) * ej_open, 0.0, 1.0))
-                    if is_cp
-                    else ej_open
-                )
+        is_rk = bool(rr["rule_known"] and rr["rule_school_ids"])
+        if return_confidences:
+            if is_rk:
+                is_cp = _is_rule_complete_proved(target_pack, q_i, rr)
+                if is_cp:
+                    if p_rule_src < 1.0 - 1e-9:
+                        ej_open = _compute_clean_open_rule_conf(
+                            target_pack,
+                            tgt_logits[ri],
+                            p_ovr_q,
+                            q_i,
+                            dist_prior_tgt,
+                            idxs,
+                            w_vec=w_vec,
+                            beam_b=b_use,
+                            ref_k=k_use,
+                        )
+                        conf_v = float(np.clip(p_rule_src + (1.0 - p_rule_src) * ej_open, 0.0, 1.0))
+                    else:
+                        conf_v = 1.0
+                else:
+                    if p_open_base_src is not None:
+                        ej_open = _compute_clean_open_rule_conf(
+                            target_pack,
+                            tgt_logits[ri],
+                            p_ovr_q,
+                            q_i,
+                            dist_prior_tgt,
+                            idxs,
+                            w_vec=w_vec,
+                            beam_b=b_use,
+                            ref_k=k_use,
+                        )
+                        conf_v = float(np.clip(p_open_base_src * float(conf_v) + (1.0 - p_open_base_src) * ej_open, 0.0, 1.0))
+                    elif not it_t["known"]:
+                        p_marg = _build_marginal_probs(
+                            tgt_logits[ri],
+                            p_ovr_q,
+                            it_t.get("exc_eff", target_pack["exc_sets"][q_i]),
+                            set(idxs),
+                            target_pack.get("_public_directed_edges_by_q", {}).get(int(q_i)),
+                        )
+                        ej_marg = _exact_bernoulli_expected_jaccard(idxs, p_marg)
+                        conf_v = float(np.clip(0.5 * float(conf_v) + 0.5 * ej_marg, 0.0, 1.0))
+                    else:
+                        conf_v = _compute_clean_open_rule_conf(
+                            target_pack,
+                            tgt_logits[ri],
+                            p_ovr_q,
+                            q_i,
+                            dist_prior_tgt,
+                            idxs,
+                            w_vec=w_vec,
+                            beam_b=b_use,
+                            ref_k=k_use,
+                        )
+            elif it_t["known"] or len(it_t["cand_list"]) <= 1:
+                if not idxs or it_t.get("is_fallback", False):
+                    conf_v = 0.0
+                else:
+                    p_marg = _build_marginal_probs(
+                        tgt_logits[ri],
+                        p_ovr_q,
+                        it_t.get("exc_eff", target_pack["exc_sets"][q_i]),
+                        set(idxs),
+                        target_pack.get("_public_directed_edges_by_q", {}).get(int(q_i)),
+                    )
+                    conf_v = _unconditional_bernoulli_expected_jaccard(idxs, p_marg)
         if it_t.get("pi_free_q") is not None and not it_t.get("open_rule", False):
             pi_free_vals.append(float(it_t["pi_free_q"]))
         preds_out.append([sch_ids[i] for i in idxs])
@@ -582,30 +808,68 @@ def decode_pace_clean_target(
     return preds_out, inv_audit
 
 
+def _estimate_platt_slope_emp(
+    lo_list: Sequence[np.ndarray],
+    y_list: Sequence[np.ndarray],
+    w_list: Sequence[float] | None = None,
+) -> float:
+    """Estimate sub-additive Empirical-Bayes Platt calibration slope `w_lo_emp in [0.15, 1.00]` on source unknown pairs."""
+    if not lo_list:
+        return 1.0
+    x = np.concatenate(lo_list).astype(np.float64)
+    y = np.concatenate(y_list).astype(np.float64)
+    if len(x) < 10 or float(np.std(x)) < 1e-6:
+        return 1.0
+    if w_list is not None:
+        w = np.concatenate([np.full(len(lo_list[i]), float(w_list[i]), dtype=np.float64) for i in range(len(lo_list))])
+        w /= max(1e-12, float(np.sum(w)))
+    else:
+        w = np.full(len(x), 1.0 / len(x), dtype=np.float64)
+
+    def nll_and_grad(ab: np.ndarray) -> tuple[float, np.ndarray]:
+        a, b = float(ab[0]), float(ab[1])
+        z = np.clip(a * x + b, -30.0, 30.0)
+        p = 1.0 / (1.0 + np.exp(-z))
+        loss = -float(np.dot(w, y * np.log(np.maximum(p, 1e-15)) + (1.0 - y) * np.log(np.maximum(1.0 - p, 1e-15))))
+        loss += 0.5 * 1e-4 * ((a - 1.0) ** 2 + b * b)
+        diff = w * (p - y)
+        ga = float(np.dot(diff, x)) + 1e-4 * (a - 1.0)
+        gb = float(np.sum(diff)) + 1e-4 * b
+        return loss, np.array([ga, gb], dtype=np.float64)
+
+    x0 = np.array([1.0, 0.0], dtype=np.float64)
+    f0, _ = nll_and_grad(x0)
+    res = minimize(nll_and_grad, x0, jac=True, method="L-BFGS-B", bounds=[(0.15, 1.00), (-5.0, 5.0)])
+    if np.all(np.isfinite(res.x)) and np.isfinite(res.fun) and float(res.fun) <= float(f0) + 1e-12:
+        return round(float(res.x[0]), 6)
+    return 1.0
+
+
 def _solve_learned_energy_lbfgs(
     recs: Sequence[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]],
     w_cnf_emp: float,
     l2_reg: float,
     *,
     w_sn_emp: float = 0.0,
+    w_lo_emp: float = 1.0,
     allow_neighbor_ref: bool = True,
 ) -> np.ndarray:
     """Learn 8-D set-energy weight vector `w` continuously via `L-BFGS-B` on source supervision.
 
-    Minimizes hybrid Set Negative Log-Likelihood + Differentiable Expected-Jaccard MBR Risk + L2:
+    Minimizes hybrid Set Negative Log-Likelihood + Differentiable Expected-Jaccard MBR Risk
+    + data-driven candidate-RMS standardized L2 (`th0[0] = w_lo_emp`, `scale[1] = 1/4` exact logistic derivative at 0):
       `th = [w_lo, offset, w_excl, w_cnf, w_sp, w_sn, w_reg, w_ref]`, with `w[1] = w_lo * offset`.
     """
-    th0 = np.array([0.90, 0.25, 2.0, w_cnf_emp, 0.0, w_sn_emp, 0.85, 0.0], dtype=np.float64)
-    reg_mask = np.array([1.0, 1.0, 0.5, 1.2, 1.0, 1.0, 0.8, 0.25], dtype=np.float64)
+    th0 = np.array([float(w_lo_emp), 0.25, 1.5, w_cnf_emp, 0.0, w_sn_emp, 1.0, 0.0], dtype=np.float64)
     bounds = [
-        (0.25, 1.00),                                       # 0: w_lo (sub-unit correlated log-odds scale)
-        (0.00, 0.40),                                       # 1: offset = -eta_thresh (in probability-logit units)
-        (0.80, 4.50),                                       # 2: w_excl (co-zoning incompatibility)
-        (0.00, 1.50),                                       # 3: w_cnf (Kleene-CNF consistency)
-        (0.00, 1.50),                                       # 4: w_sp (soft positive policy)
-        (0.00, 2.50),                                       # 5: w_sn (soft negative policy)
-        (0.35, 1.60),                                       # 6: w_reg (Empirical-Bayes regime log-odds gap)
-        (0.00, 2.00 if allow_neighbor_ref else 0.00),       # 7: w_ref (neighbor set log-likelihood)
+        (0.05, 5.0),                                        # 0: w_lo (log-odds temperature)
+        (0.00, 5.0),                                        # 1: offset = -eta_thresh
+        (0.00, 10.0),                                       # 2: w_excl (co-zoning incompatibility)
+        (0.00, 5.0),                                        # 3: w_cnf (Kleene-CNF consistency)
+        (0.00, 5.0),                                        # 4: w_sp (soft positive policy)
+        (0.00, 5.0),                                        # 5: w_sn (soft negative policy)
+        (0.00, 5.0),                                        # 6: w_reg (Empirical-Bayes regime log-odds gap)
+        (0.00, 5.0 if allow_neighbor_ref else 0.00),        # 7: w_ref (neighbor set log-likelihood)
     ]
     if not recs:
         w_empty = th0.copy()
@@ -630,14 +894,21 @@ def _solve_learned_energy_lbfgs(
         wn[i] = float(w_q)
     wn /= max(1e-9, float(wn.sum()))
 
+    rms = np.zeros(8, dtype=np.float64)
+    for j in range(8):
+        v_list = [float(np.var(phi_b[i, mask_b[i], j])) for i in range(n_r)]
+        rms[j] = math.sqrt(max(0.0, float(np.dot(wn, v_list))))
+    scale = 1.0 / np.maximum(1.0, rms)
+    scale[1] = 0.25  # exact logistic derivative d sigmoid(eta)/d eta |_{eta=0} = 1/4
+
     eps_d = 0.03
     beta_m = 10.0
     ej_w = 0.35
 
     def obj_and_grad(th: np.ndarray) -> tuple[float, np.ndarray]:
-        diff = th - th0
-        val = 0.5 * l2_reg * float(np.sum(reg_mask * diff * diff))
-        grad_th = l2_reg * reg_mask * diff
+        z = (th - th0) / scale
+        val = 0.5 * l2_reg * float(np.sum(z * z))
+        grad_th = l2_reg * z / scale
 
         w_lo, off = float(th[0]), float(th[1])
         w = th.copy()
@@ -674,9 +945,15 @@ def _solve_learned_energy_lbfgs(
         return val, grad_th
 
     th_init = np.array([np.clip(th0[i], bounds[i][0], bounds[i][1]) for i in range(8)], dtype=np.float64)
+    f_init, _ = obj_and_grad(th_init)
     res = minimize(obj_and_grad, th_init, jac=True, method="L-BFGS-B", bounds=bounds)
-    w_hat = res.x.copy()
-    w_hat[1] = res.x[0] * res.x[1]
+    th_opt = (
+        res.x
+        if (np.all(np.isfinite(res.x)) and np.isfinite(res.fun) and float(res.fun) <= float(f_init) + 1e-12)
+        else th_init
+    )
+    w_hat = th_opt.copy()
+    w_hat[1] = th_opt[0] * th_opt[1]
     return w_hat
 
 
@@ -704,7 +981,7 @@ def _estimate_full_unknown_regime_and_iw(
                 continue
             df = discretionary_extra_schools(ys, set(pk["inc_sets"][qi]), set(pk["exc_sets"][qi]), pk["site_edges_list"][qi])
             va_unk_g[f"{sd}::{pk['groups'][qi]}"].append(1.0 if df >= 1 else 0.0)
-        q_all = np.concatenate([tr_idx, va_idx]) if (tr_idx is not None and len(tr_idx) > 0) else va_idx
+        q_all = np.unique(np.concatenate([tr_idx, va_idx]).astype(int)) if (tr_idx is not None and len(tr_idx) > 0) else va_idx
         for q in q_all:
             qi = int(q)
             rr = pk["rule_records"][qi]
@@ -720,6 +997,8 @@ def _estimate_full_unknown_regime_and_iw(
         return None, (1.0, 1.0)
     pi_all = float(np.mean([np.mean(v) for v in all_unk_g.values()]))
     pi_va = float(np.mean([np.mean(v) for v in va_unk_g.values()]))
+    if abs(pi_all - pi_va) < 1e-6:
+        return pi_all, (1.0, 1.0)
     n_va = len(va_unk_g)
     p_va_m = (pi_va * n_va + 1.0) / (n_va + 2.0)
     p_va_s = ((1.0 - pi_va) * n_va + 1.0) / (n_va + 2.0)
@@ -759,19 +1038,85 @@ def calibrate_pace_hard_decoder(
     target_pack = packs_hard[target]
 
     src_regime = dict(compute_source_empirical_regime_stats(packs_src, src_sup_by_sd, sources))
+    has_full_oof = all("cal_idx" in src_sup_by_sd[sd] for sd in sources)
     pi_all_unk, (iw_single, iw_multi) = _estimate_full_unknown_regime_and_iw(packs_src, src_sup_by_sd, sources)
+    if has_full_oof:
+        iw_single, iw_multi = 1.0, 1.0
     if pi_all_unk is not None:
         src_regime["pi_src_free_multi"] = round(pi_all_unk, 6)
+
+    # Full-source (`tr_idx U va_idx`) group-equal-weighted rule reliability & open-rule extra priors
+    cp_by_g: dict[str, list[float]] = collections.defaultdict(list)
+    so_extra_by_g: dict[str, list[float]] = collections.defaultdict(list)
+    so_base_by_g: dict[str, list[float]] = collections.defaultdict(list)
+    for sd in sources:
+        pk = packs_src[sd]
+        sup = src_sup_by_sd[sd]
+        lbl = sup["labels"]
+        scope_set = sup.get("scope_set")
+        by_s_sd = {s: i for i, s in enumerate(pk["school_ids"])}
+        va_idx = sup["va_idx"]
+        tr_idx = sup.get("tr_idx")
+        q_all = (
+            np.unique(np.concatenate([tr_idx, va_idx]).astype(int))
+            if (tr_idx is not None and len(tr_idx) > 0)
+            else np.asarray(va_idx, dtype=int)
+        )
+        for q in q_all:
+            qi = int(q)
+            ys_raw = set(np.flatnonzero(lbl[qi] > 0.5).tolist())
+            ys = (ys_raw & scope_set) if scope_set is not None else ys_raw
+            if not ys:
+                continue
+            rr = pk["rule_records"][qi]
+            if not (rr["rule_known"] and rr["rule_school_ids"]):
+                continue
+            ks_raw = {by_s_sd[s] for s in rr["rule_school_ids"] if s in by_s_sd}
+            if not ks_raw:
+                continue
+            gk = f"{sd}::{pk['groups'][qi]}"
+            inc_q = set(pk["inc_sets"][qi])
+            exc_q = set(pk["exc_sets"][qi])
+            edges_q = pk["site_edges_list"][qi]
+            if _is_rule_complete_proved(pk, qi, rr):
+                ks_cl = set(close_set_indices(ks_raw, inc_q | ks_raw, exc_q - ks_raw, edges_q)) or set(ks_raw)
+                pr_eff = (ks_cl & scope_set) if scope_set is not None else ks_cl
+                cp_by_g[gk].append(1.0 if pr_eff == ys else 0.0)
+            else:
+                inc_so = inc_q | ks_raw
+                exc_so = exc_q - inc_so
+                df_so = discretionary_extra_schools(ys, inc_so, exc_so, edges_q)
+                so_extra_by_g[gk].append(1.0 if df_so >= 1 else 0.0)
+                ks_eff = (ks_raw & scope_set) if scope_set is not None else ks_raw
+                so_base_by_g[gk].append(1.0 if ks_eff <= ys else 0.0)
+
+    n_cp_g = len(cp_by_g)
+    p_rule_src = (
+        float((sum(float(np.mean(v)) for v in cp_by_g.values()) + 1.0) / (n_cp_g + 2.0))
+        if n_cp_g > 0
+        else 1.0
+    )
+    n_so_g = len(so_extra_by_g)
+    if n_so_g > 0:
+        pi_src_open_extra = float(np.mean([np.mean(v) for v in so_extra_by_g.values()]))
+        p_open_base_src: float | None = float(
+            (sum(float(np.mean(v)) for v in so_base_by_g.values()) + 1.0) / (n_so_g + 2.0)
+        )
+    else:
+        pi_src_open_extra = 0.25 * float(src_regime["pi_src_free_multi"])
+        p_open_base_src = None
+    src_regime["pi_src_open_extra"] = round(pi_src_open_extra, 6)
+    if p_open_base_src is not None:
+        src_regime["p_open_base_src"] = round(p_open_base_src, 6)
+
     dist_priors_src = {sd: compute_district_pool_regime_prior(packs_src[sd], src_regime) for sd in sources}
     dist_prior_tgt = compute_district_pool_regime_prior(target_pack, src_regime)
 
-    all_recs: list[tuple[dict[str, Any], set[int], str, set[int] | None, str, int, tuple[float, dict[str, Any], np.ndarray | None, bool] | None]] = []
-    eval_by_group: dict[str, list[tuple[dict[str, Any], set[int], set[int] | None, tuple[float, dict[str, Any], np.ndarray | None, bool] | None, float]]] = collections.defaultdict(list)
+    all_recs: list[tuple[dict[str, Any], set[int], str, set[int] | None, str, int, Any]] = []
+    eval_by_group: dict[str, list[tuple[dict[str, Any], set[int], set[int] | None, Any, float]]] = collections.defaultdict(list)
     train_by_group: dict[str, list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]]] = collections.defaultdict(list)
     all_train: list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]] = []
 
-    cp_va_tot = 0
-    cp_va_exact = 0
     sat_pos_hit = 0
     sat_pos_tot = 0
     sat_neg_hit = 0
@@ -780,19 +1125,24 @@ def calibrate_pace_hard_decoder(
     sn_pos_tot = 0
     sn_neg_hit = 0
     sn_neg_tot = 0
+    platt_lo: list[np.ndarray] = []
+    platt_y: list[np.ndarray] = []
+    platt_w: list[float] = []
 
     for sd in sources:
         pk = packs_src[sd]
         sup = src_sup_by_sd[sd]
         dp = dist_priors_src[sd]
-        va_idx = sup["va_idx"]
+        eval_idx = sup["cal_idx"] if "cal_idx" in sup else sup["va_idx"]
         mlg = sup["mean_lg"]
         mp_ovr = sup.get("mean_p")
         scope_set = sup.get("scope_set")
+        n_sch_sd = len(pk["school_ids"])
 
         g_cnt: collections.Counter[str] = collections.Counter()
         sd_tmp = []
-        for ri, q in enumerate(va_idx):
+        sd_platt: list[tuple[np.ndarray, np.ndarray, str, int]] = []
+        for ri, q in enumerate(eval_idx):
             q_i = int(q)
             ys_raw = set(np.flatnonzero(sup["labels"][q_i] > 0.5).tolist())
             ys = (ys_raw & scope_set) if scope_set is not None else ys_raw
@@ -813,52 +1163,60 @@ def calibrate_pace_hard_decoder(
                 precomputed_p_net=p_ovr_q,
             )
             rr = pk["rule_records"][q_i]
-            open_cache: tuple[float, dict[str, Any], np.ndarray | None, bool] | None = None
-            if it["known"] and rr["rule_known"] and rr["rule_school_ids"]:
+            is_rk = bool(rr["rule_known"] and rr["rule_school_ids"])
+            if not is_rk:
+                inc_u = set(pk["inc_sets"][q_i])
+                exc_u = set(pk["exc_sets"][q_i]) - inc_u
+                avail_u = [s for s in range(n_sch_sd) if s not in exc_u and (scope_set is None or s in scope_set)]
+                if len(avail_u) >= 2:
+                    if p_ovr_q is not None:
+                        pv_a = np.clip(np.asarray(p_ovr_q, dtype=np.float64)[avail_u], 1e-5, 1.0 - 1e-5)
+                        lo_a = np.log(pv_a / (1.0 - pv_a))
+                    else:
+                        lo_a = np.clip(np.asarray(mlg[ri], dtype=np.float64)[avail_u], -30.0, 30.0)
+                    y_a = np.array([1.0 if s in ys else 0.0 for s in avail_u], dtype=np.float64)
+                    sd_platt.append((lo_a, y_a, gk, len(avail_u)))
+            conf_cache: Any = None
+            if is_rk:
                 is_cp = _is_rule_complete_proved(pk, q_i, rr)
-                idxs_k = list(it["known_set"])
-                s_pred = set(idxs_k)
-                if is_cp:
-                    pr_eff = (s_pred & scope_set) if scope_set is not None else s_pred
-                    cp_va_tot += 1
-                    if pr_eff == ys:
-                        cp_va_exact += 1
-                p_marg = (
-                    np.clip(np.asarray(p_ovr_q, dtype=np.float64).copy(), 1e-6, 1.0 - 1e-6)
-                    if p_ovr_q is not None
-                    else 1.0 / (1.0 + np.exp(-np.clip(np.asarray(mlg[ri], dtype=np.float64), -30.0, 30.0)))
-                )
-                for s_ex in pk["exc_sets"][q_i]:
-                    if 0 <= int(s_ex) < len(p_marg) and int(s_ex) not in s_pred:
-                        p_marg[int(s_ex)] = 1e-6
-                ej_marg = _exact_bernoulli_expected_jaccard(idxs_k, p_marg)
-                unlocked_pk = pk.get("_clean_unlocked_conf_view")
-                if unlocked_pk is None:
-                    pk.setdefault("_feas_cache", {})
-                    pk.setdefault("_obs_tuple_cache", {})
-                    unlocked_pk = {k: v for k, v in pk.items() if k != "_clean_unlocked_conf_view"}
-                    unlocked_pk["rule_records"] = [{**r_it, "rule_known": False} for r_it in pk["rule_records"]]
-                    pk["_clean_unlocked_conf_view"] = unlocked_pk
+                unlocked_pk = _get_clean_unlocked_conf_view(pk)
                 it_op = prepare_pace_clean_item(
                     unlocked_pk, mlg[ri], q_i, dp, beam_b=beam_b, ref_k=ref_k, precomputed_p_net=p_ovr_q
                 )
-                j_vec = (
-                    np.array(
-                        [len(s_pred & set(c)) / max(1, len(s_pred | set(c))) for c in it_op["cand_list"]],
-                        dtype=np.float64,
+                if is_cp:
+                    idxs_k = list(it["known_set"])
+                    s_pred = set(idxs_k)
+                    p_marg = _build_marginal_probs(mlg[ri], p_ovr_q, pk["exc_sets"][q_i], s_pred)
+                    ej_marg = _exact_bernoulli_expected_jaccard(idxs_k, p_marg)
+                    j_vec = (
+                        np.array(
+                            [len(s_pred & set(c)) / max(1, len(s_pred | set(c))) for c in it_op["cand_list"]],
+                            dtype=np.float64,
+                        )
+                        if (not it_op["known"] and it_op["cand_list"])
+                        else None
                     )
-                    if (not it_op["known"] and it_op["cand_list"])
-                    else None
-                )
-                open_cache = (ej_marg, it_op, j_vec, is_cp)
-            elif not it["known"] and it.get("open_rule", False):
-                p_marg_o = (
-                    np.clip(np.asarray(p_ovr_q, dtype=np.float64).copy(), 1e-6, 1.0 - 1e-6)
-                    if p_ovr_q is not None
-                    else 1.0 / (1.0 + np.exp(-np.clip(np.asarray(mlg[ri], dtype=np.float64), -30.0, 30.0)))
-                )
-                open_cache = (p_marg_o, it.get("exc_eff", set(pk["exc_sets"][q_i])), None, False)
-            elif not it["known"]:
+                    conf_cache = ("cp", ej_marg, it_op, j_vec)
+                else:
+                    conf_cache = (
+                        "so",
+                        mlg[ri],
+                        p_ovr_q,
+                        set(pk["exc_sets"][q_i]),
+                        it.get("exc_eff", set(pk["exc_sets"][q_i])),
+                        it_op,
+                    )
+            elif it["known"] or len(it["cand_list"]) <= 1:
+                idxs_d = list(it["known_set"]) if it["known"] else (list(it["cand_list"][0]) if it["cand_list"] else [])
+                if not idxs_d or it.get("is_fallback", False):
+                    conf_deg = 0.0
+                else:
+                    p_marg_d = _build_marginal_probs(
+                        mlg[ri], p_ovr_q, it.get("exc_eff", pk["exc_sets"][q_i]), set(idxs_d)
+                    )
+                    conf_deg = _unconditional_bernoulli_expected_jaccard(idxs_d, p_marg_d)
+                conf_cache = ("deg", conf_deg)
+            else:
                 if np.any(it["sat_ok"] > 0.0):
                     for ci, c in enumerate(it["cand_list"]):
                         c_eff = (set(c) & scope_set) if scope_set is not None else set(c)
@@ -883,12 +1241,17 @@ def calibrate_pace_hard_decoder(
                             sn_neg_tot += 1
                             if has_sn:
                                 sn_neg_hit += 1
-            sd_tmp.append((it, ys, gk, scope_set, ri, open_cache, iw_q))
-            all_recs.append((it, ys, gk, scope_set, sd, ri, open_cache))
+            sd_tmp.append((it, ys, gk, scope_set, ri, conf_cache, iw_q))
+            all_recs.append((it, ys, gk, scope_set, sd, ri, conf_cache))
 
-        for it, ys, gk, scope_set, _, open_cache, iw_q in sd_tmp:
+        for lo_a, y_a, gk_p, len_av in sd_platt:
+            platt_lo.append(lo_a)
+            platt_y.append(y_a)
+            platt_w.append(1.0 / max(1, g_cnt[gk_p] * len_av))
+
+        for it, ys, gk, scope_set, _, conf_cache, iw_q in sd_tmp:
             w_q = iw_q / g_cnt[gk]
-            eval_by_group[gk].append((it, ys, scope_set, open_cache, iw_q))
+            eval_by_group[gk].append((it, ys, scope_set, conf_cache, iw_q))
             if not it["known"] and not it.get("open_rule", False) and len(it["cand_list"]) > 1:
                 j_gold = np.array(
                     [
@@ -910,14 +1273,15 @@ def calibrate_pace_hard_decoder(
                     train_by_group[gk].append(rec_t)
                     all_train.append(rec_t)
 
-    p_rule_src = float((cp_va_exact + 1.0) / (cp_va_tot + 2.0))
+    w_lo_emp = _estimate_platt_slope_emp(platt_lo, platt_y, platt_w)
+    src_regime["w_lo_emp"] = w_lo_emp
     p_sat_pos = (sat_pos_hit + 1.0) / (sat_pos_tot + 2.0)
     p_sat_neg = (sat_neg_hit + 1.0) / (sat_neg_tot + 2.0)
-    w_cnf_emp = round(float(np.clip(math.log(p_sat_pos / max(p_sat_neg, 1e-12)), 0.0, 1.0)), 6)
+    w_cnf_emp = round(float(np.clip(math.log(p_sat_pos / max(p_sat_neg, 1e-12)), 0.0, 1.50)), 6)
     if (sn_pos_tot + sn_neg_tot) > 0:
         p_sn_pos = (sn_pos_hit + 1.0) / (sn_pos_tot + 2.0)
         p_sn_neg = (sn_neg_hit + 1.0) / (sn_neg_tot + 2.0)
-        w_sn_emp = round(float(np.clip(math.log(p_sn_neg / max(p_sn_pos, 1e-12)), 0.0, 1.50)), 6)
+        w_sn_emp = round(float(np.clip(math.log(p_sn_neg / max(p_sn_pos, 1e-12)), 0.0, 2.00)), 6)
     else:
         w_sn_emp = 0.0
 
@@ -933,28 +1297,54 @@ def calibrate_pace_hard_decoder(
         for gk in gks_val:
             vals = []
             iw_g = 1.0
-            for it, ys, scope_set, open_cache, iw_q in eval_by_group[gk]:
+            for it, ys, scope_set, conf_cache, iw_q in eval_by_group[gk]:
                 iw_g = iw_q
                 pr_list, conf_ej = decode_pace_clean_item(it, w_vec, return_confidence=True)
-                if open_cache is not None:
-                    ej_marg, it_op, j_vec, is_cp = open_cache
-                    if isinstance(ej_marg, np.ndarray):
-                        p_m = ej_marg.copy()
-                        s_pr = set(pr_list)
-                        for s_ex in it_op:
-                            if 0 <= int(s_ex) < len(p_m) and int(s_ex) not in s_pr:
-                                p_m[int(s_ex)] = 1e-6
-                        ej_m = _exact_bernoulli_expected_jaccard(pr_list, p_m)
-                        conf_ej = float(np.clip(0.5 * float(conf_ej) + 0.5 * ej_m, 0.0, 1.0))
-                    else:
-                        if j_vec is None:
-                            ej_op = ej_marg
+                if conf_cache is not None:
+                    kind = conf_cache[0]
+                    if kind == "deg":
+                        conf_ej = float(conf_cache[1])
+                    elif kind == "cp":
+                        _, ej_marg, it_op, j_vec = conf_cache
+                        if p_rule_src >= 1.0 - 1e-9:
+                            conf_ej = 1.0
                         else:
-                            sop = it_op["phi"] @ w_vec
-                            sop -= float(np.max(sop))
-                            pp = np.exp(sop) / float(np.sum(np.exp(sop)))
-                            ej_op = float(np.clip(0.5 * float(j_vec @ pp) + 0.5 * ej_marg, 0.0, 1.0))
-                        conf_ej = float(np.clip(p_rule_src + (1.0 - p_rule_src) * ej_op, 0.0, 1.0)) if is_cp else ej_op
+                            if j_vec is None:
+                                ej_op = ej_marg
+                            else:
+                                sop = it_op["phi"] @ w_vec
+                                sop -= float(np.max(sop))
+                                pp = np.exp(sop)
+                                pp /= float(np.sum(pp))
+                                ej_op = float(np.clip(0.5 * float(j_vec @ pp) + 0.5 * ej_marg, 0.0, 1.0))
+                            conf_ej = float(np.clip(p_rule_src + (1.0 - p_rule_src) * ej_op, 0.0, 1.0))
+                    elif kind == "so":
+                        _, lg_so, povr_so, exc_u, exc_locked, it_op = conf_cache
+                        s_pr = set(pr_list)
+                        if p_open_base_src is not None or it["known"]:
+                            p_m_u = _build_marginal_probs(lg_so, povr_so, exc_u, s_pr)
+                            ej_m_u = _exact_bernoulli_expected_jaccard(pr_list, p_m_u)
+                            if not it_op["known"] and it_op["cand_list"]:
+                                sop = it_op["phi"] @ w_vec
+                                sop -= float(np.max(sop))
+                                pp = np.exp(sop)
+                                pp /= float(np.sum(pp))
+                                jv = np.array(
+                                    [len(s_pr & set(c)) / max(1, len(s_pr | set(c))) for c in it_op["cand_list"]],
+                                    dtype=np.float64,
+                                )
+                                ej_op = float(np.clip(0.5 * float(jv @ pp) + 0.5 * ej_m_u, 0.0, 1.0))
+                            else:
+                                ej_op = ej_m_u
+                            conf_ej = (
+                                float(np.clip(p_open_base_src * float(conf_ej) + (1.0 - p_open_base_src) * ej_op, 0.0, 1.0))
+                                if p_open_base_src is not None
+                                else ej_op
+                            )
+                        else:
+                            p_m_l = _build_marginal_probs(lg_so, povr_so, exc_locked, s_pr)
+                            ej_m_l = _exact_bernoulli_expected_jaccard(pr_list, p_m_l)
+                            conf_ej = float(np.clip(0.5 * float(conf_ej) + 0.5 * ej_m_l, 0.0, 1.0))
                 pr = set(pr_list)
                 pr = (pr & scope_set) if scope_set is not None else pr
                 aj = (len(pr & ys) / len(pr | ys)) if pr else 0.0
@@ -976,7 +1366,12 @@ def calibrate_pace_hard_decoder(
                 val_set = set(folds_g[fi])
                 tr_sub = [r for gk in sorted_gks if gk not in val_set for r in train_by_group[gk]]
                 w_cv = _solve_learned_energy_lbfgs(
-                    tr_sub, w_cnf_emp, l2_reg=l2_c, w_sn_emp=w_sn_emp, allow_neighbor_ref=allow_neighbor_ref
+                    tr_sub,
+                    w_cnf_emp,
+                    l2_reg=l2_c,
+                    w_sn_emp=w_sn_emp,
+                    w_lo_emp=w_lo_emp,
+                    allow_neighbor_ref=allow_neighbor_ref,
                 )
                 mj, mex, mbr = eval_group_subset(w_cv, folds_g[fi])
                 j_cv.append(mj)
@@ -989,16 +1384,29 @@ def calibrate_pace_hard_decoder(
                 best_l2 = l2_c
 
     w_hat = _solve_learned_energy_lbfgs(
-        all_train, w_cnf_emp, l2_reg=best_l2, w_sn_emp=w_sn_emp, allow_neighbor_ref=allow_neighbor_ref
+        all_train,
+        w_cnf_emp,
+        l2_reg=best_l2,
+        w_sn_emp=w_sn_emp,
+        w_lo_emp=w_lo_emp,
+        allow_neighbor_ref=allow_neighbor_ref,
     )
 
+    eval_sup_for_metrics = {
+        sd: (
+            {**src_sup_by_sd[sd], "va_idx": src_sup_by_sd[sd]["cal_idx"]}
+            if "cal_idx" in src_sup_by_sd[sd]
+            else src_sup_by_sd[sd]
+        )
+        for sd in sources
+    }
     preds_src: dict[tuple[str, int], set[int]] = {
-        (sd, ri): set() for sd in sources for ri in range(len(src_sup_by_sd[sd]["va_idx"]))
+        (sd, ri): set() for sd in sources for ri in range(len(eval_sup_for_metrics[sd]["va_idx"]))
     }
     for it, _, _, _, sd, ri, _ in all_recs:
         preds_src[(sd, ri)] = set(decode_pace_clean_item(it, w_hat))
 
-    final_src_metrics = DEC._score_pred_map_on_sources(packs_src, src_sup_by_sd, sources, preds_src)
+    final_src_metrics = DEC._score_pred_map_on_sources(packs_src, eval_sup_for_metrics, sources, preds_src)
 
     w_lo = float(w_hat[0])
     eta_th = -float(w_hat[1]) / max(w_lo, 1e-9)
@@ -1010,6 +1418,8 @@ def calibrate_pace_hard_decoder(
         "kappa_card": float(w_hat[6]),
         "p_rule_src": round(p_rule_src, 6),
     }
+    if p_open_base_src is not None:
+        base_cfg_eq["p_open_base_src"] = round(p_open_base_src, 6)
     disc_cfg_eq: tuple[str, float, float, float] = (
         "LearnedEnergy",
         float(w_hat[7]),
@@ -1142,10 +1552,10 @@ class ConstrainedExpectedJaccardDecoder:
                     fs_eff = (
                         FeasibleSpace(
                             include=tuple(sorted(inc_u)),
-                            exclude=tuple(sorted(set(fs_u.exclude) - inc_u)),
+                            exclude=tuple(sorted(set(fs_u.exclude) - inc_u - us)),
                             shared_edges=fs_u.shared_edges,
                         )
-                        if inc_u != set(fs_u.include)
+                        if inc_u != set(fs_u.include) or (set(fs_u.exclude) & us)
                         else fs_u
                     )
                     df = fs_eff.discretionary_extra(us)
@@ -1167,11 +1577,27 @@ class ConstrainedExpectedJaccardDecoder:
         return bool(d.policy_cnf.feasible(obs_t, s_fset))
 
     def _prepare_open_menu_ir(
-        self, d: DistrictEvidenceIR, q: int, prob_q: np.ndarray, pi_dist: float
+        self,
+        d: DistrictEvidenceIR,
+        q: int,
+        prob_q: np.ndarray,
+        pi_dist: float,
+        *,
+        unlock_rule_schools: bool = False,
     ) -> tuple[list[tuple[int, ...]], np.ndarray, np.ndarray, np.ndarray]:
-        fs = d.feasible_spaces[q]
+        fs_raw = d.feasible_spaces[q]
+        if unlock_rule_schools and fs_raw.rule_schools and (set(fs_raw.include) & set(fs_raw.rule_schools)):
+            fs = FeasibleSpace(
+                include=tuple(sorted(set(fs_raw.include) - set(fs_raw.rule_schools))),
+                exclude=fs_raw.exclude,
+                shared_edges=fs_raw.shared_edges,
+            )
+        else:
+            fs = fs_raw
         s_len = len(d.school_ids)
-        exc, inc = set(fs.exclude), set(fs.include)
+        exc = set(fs.exclude)
+        inc = set(fs.include)
+        exc = exc - inc
         avail = [s for s in range(s_len) if s not in exc]
         p_net = np.clip(prob_q.astype(np.float64), 1e-5, 1.0 - 1e-5)
         if not avail:
@@ -1208,6 +1634,8 @@ class ConstrainedExpectedJaccardDecoder:
         elig_u = np.flatnonzero(uw_q > 1e-6)
         for ui in elig_u:
             raw_u = set(np.flatnonzero(d.ref_labels[ui] > 0.5).tolist())
+            if not raw_u:
+                continue
             cl_u = fs.close(raw_u)
             if cl_u and (not self.hard_cnf or self._is_cnf_feasible(d, q, cl_u)):
                 hyp_weights[cl_u] += float(uw_q[ui])
@@ -1224,7 +1652,7 @@ class ConstrainedExpectedJaccardDecoder:
                 axis=1,
             )
             nu_q = float(np.exp(-float(wk_norm @ d_qu) / REF_KERNEL_SCALE_M))
-            lk_raw = float(np.clip(wk_norm @ (d.ref_labels[elig_u] > 0.5).sum(axis=1), 1.0, 5.0))
+            lk_raw = float(max(1.0, float(wk_norm @ (d.ref_labels[elig_u] > 0.5).sum(axis=1))))
         else:
             nu_q = 0.0
             lk_raw = 1.0
@@ -1233,10 +1661,12 @@ class ConstrainedExpectedJaccardDecoder:
         pi_free_q = float(np.clip((nu_q * loc_multi + pi_dist) / (nu_q + 1.0), 1e-4, 0.98))
         logit_pi_free_gap = math.log(pi_free_q / (1.0 - pi_free_q)) - LOGIT_PI_NEUTRAL
 
+        free = [s for s in avail if s not in inc]
         ranked = sorted(avail, key=lambda s: (-float(p_blend[s]), s))
+        ranked_free = sorted(free, key=lambda s: (-float(p_blend[s]), s))
         raw_menu = set(
             _nominate_clean_candidates(
-                ranked, inc, exc, fs.shared_edges, d.adj_cozoning, hyp_weights.keys(), beam_b=self.beam_b
+                ranked_free, inc, exc, fs.shared_edges, d.adj_cozoning, hyp_weights.keys(), beam_b=self.beam_b
             ).keys()
         )
 
@@ -1262,18 +1692,31 @@ class ConstrainedExpectedJaccardDecoder:
         if not cands:
             return [], np.zeros((0, 8), dtype=np.float64), np.zeros((0, 0), dtype=np.float64), p_net
 
+        hyp_cov_proj: dict[tuple[int, ...], float] = collections.defaultdict(float)
+        for h_c, w_h in hyp_weights.items():
+            h_cov = tuple(s for s in h_c if bool(cov_mask[s]))
+            if h_cov:
+                hyp_cov_proj[h_cov] += float(w_h)
+
+        p_uncov_0 = 1.0 / max(2, len(avail))
         m_c = len(cands)
         cand_mat = np.zeros((m_c, s_len), dtype=np.float64)
-        hw_vec = np.zeros(m_c, dtype=np.float64)
+        hw_eff = np.zeros(m_c, dtype=np.float64)
         free_extra = np.zeros(m_c, dtype=np.float64)
         any_uncov = np.zeros(m_c, dtype=np.float64)
-        prox_scale = 0.5 * (1.0 + nu_q)
+        prox_scale = nu_q
         for i_c, c in enumerate(cands):
             c_l = list(c)
             cand_mat[i_c, c_l] = 1.0
-            hw_vec[i_c] = prox_scale * hyp_weights.get(c, 0.0)
+            c_cov = tuple(s for s in c_l if bool(cov_mask[s]))
+            k_u = len(c_l) - len(c_cov)
+            any_uncov[i_c] = 0.0 if k_u == 0 else 1.0
+            if k_u == 0:
+                hw_eff[i_c] = prox_scale * hyp_weights.get(c, 0.0)
+            else:
+                base_proj = hyp_cov_proj.get(c_cov, 0.0) if c_cov else 1.0
+                hw_eff[i_c] = prox_scale * base_proj * (p_uncov_0 ** k_u)
             free_extra[i_c] = float(fs.discretionary_extra(c))
-            any_uncov[i_c] = 1.0 if not bool(cov_mask[c_l].all()) else 0.0
 
         if d.policy_cnf is not None and d.site_obs_facts is not None:
             sat_ok = np.array([1.0 if self._is_cnf_feasible(d, q, c) else 0.0 for c in cands], dtype=np.float64)
@@ -1282,20 +1725,21 @@ class ConstrainedExpectedJaccardDecoder:
         else:
             sat_ok = np.zeros(m_c, dtype=np.float64)
 
-        free = [s for s in avail if s not in inc]
         lo_raw = np.log(p_blend / (1.0 - p_blend))
         lo_vec = lo_raw.copy()
         if free:
             eta_f = lo_raw[free]
-            tgt_free = max((1.0 / max(1, len(free))) if inc else 1.0, lk_raw - len(inc))
+            n_f = float(len(free))
+            min_tf = (1.0 / max(1.0, n_f)) if inc else 1.0
+            max_tf = max(1e-4, (n_f * n_f) / (n_f + 1.0))
+            tgt_free = float(np.clip(max(min_tf, lk_raw - len(inc)), 1e-4, max_tf))
             sh_lk = solve_shift_for_target_sum(eta_f, tgt_free)
             lo_vec[free] = eta_f + (1.0 - pi_free_q) * sh_lk
 
         sz_vec = cand_mat.sum(axis=1)
         excl_pairs = (~d.adj_cozoning).astype(np.float64)
         n_excl = 0.5 * np.sum((cand_mat @ excl_pairs) * cand_mat, axis=1)
-        eps_c = self.eps_ref * (1.0 + 1.5 * any_uncov)
-        log_ref = np.log((hw_vec + eps_c) / self.eps_ref)
+        log_ref = np.log((hw_eff + self.eps_ref) / self.eps_ref)
 
         phi = np.column_stack([
             cand_mat @ lo_vec,
@@ -1313,9 +1757,17 @@ class ConstrainedExpectedJaccardDecoder:
         return cands, phi, j_cc, p_net
 
     def _score_open_menu_ir(
-        self, d: DistrictEvidenceIR, q: int, prob_q: np.ndarray, pi_dist: float
+        self,
+        d: DistrictEvidenceIR,
+        q: int,
+        prob_q: np.ndarray,
+        pi_dist: float,
+        *,
+        unlock_rule_schools: bool = False,
     ) -> tuple[list[tuple[int, ...]], np.ndarray, np.ndarray, np.ndarray]:
-        cands, phi, j_cc, p_net = self._prepare_open_menu_ir(d, q, prob_q, pi_dist)
+        cands, phi, j_cc, p_net = self._prepare_open_menu_ir(
+            d, q, prob_q, pi_dist, unlock_rule_schools=unlock_rule_schools
+        )
         if not cands:
             return [], np.zeros(0, dtype=np.float64), j_cc, p_net
         w_vec = np.array(
@@ -1365,9 +1817,9 @@ class ConstrainedExpectedJaccardDecoder:
                 return chosen_rk, 1.0, 1.0
             p_rk = np.clip(prob_q.astype(np.float64), 1e-6, 1.0 - 1e-6)
             for s_ex in exc - set(chosen_rk):
-                p_rk[s_ex] = 1e-6
+                p_rk[s_ex] = 0.0
             ej_marg = _exact_bernoulli_expected_jaccard(chosen_rk, p_rk)
-            cands_op, post_op, _, _ = self._score_open_menu_ir(d, q, prob_q, pi_dist)
+            cands_op, post_op, _, _ = self._score_open_menu_ir(d, q, prob_q, pi_dist, unlock_rule_schools=True)
             if cands_op:
                 s_pred = set(chosen_rk)
                 j_vec = np.array(
@@ -1391,12 +1843,18 @@ class ConstrainedExpectedJaccardDecoder:
 
         cands, post_p, j_cc, p_net = self._score_open_menu_ir(d, q, prob_q, pi_dist)
         if not cands:
-            top1 = max(avail, key=lambda s: (-float(p_net[s]), -s))
+            top1 = max(avail, key=lambda s: (float(p_net[s]), -s))
             return [top1], float(p_net[top1]), float(p_net[top1])
 
         exp_j = j_cc @ post_p
         best_i = int(np.argmax(exp_j))
         chosen = list(cands[best_i])
+        if len(cands) <= 1:
+            p_deg = p_net.copy()
+            for s_ex in exc - set(chosen):
+                p_deg[s_ex] = 0.0
+            conf_deg = _unconditional_bernoulli_expected_jaccard(chosen, p_deg)
+            return chosen, conf_deg, float(np.mean([p_net[s] for s in chosen]))
         return chosen, float(exp_j[best_i]), float(np.mean([p_net[s] for s in chosen]))
 
     def calibrate(
@@ -1410,13 +1868,17 @@ class ConstrainedExpectedJaccardDecoder:
         src_priors = [self.estimate_district_pool_prior(d) for d in source_districts]
         self.alpha_sp = 0.0
 
-        cp_tot, cp_ex = 0, 0
+        cp_by_g: dict[str, list[float]] = collections.defaultdict(list)
         sat_pos_hit, sat_pos_tot = 0, 0
         sat_neg_hit, sat_neg_tot = 0, 0
         train_recs: list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]] = []
+        platt_lo_ir: list[np.ndarray] = []
+        platt_y_ir: list[np.ndarray] = []
+        platt_w_ir: list[float] = []
 
         for i_d, (d, out, dp) in enumerate(zip(source_districts, source_outputs, src_priors)):
             assert d.labels is not None
+            n_sch_ir = len(d.school_ids)
             q_iter = (
                 [int(x) for x in val_indices[i_d]]
                 if (val_indices is not None and len(val_indices[i_d]) > 0)
@@ -1442,10 +1904,17 @@ class ConstrainedExpectedJaccardDecoder:
                             shared_edges=fs.shared_edges,
                         )
                         cur = set(fs_k.close(ks)) or ks
-                        cp_tot += 1
-                        if cur == ys:
-                            cp_ex += 1
+                        cp_by_g[gk].append(1.0 if cur == ys else 0.0)
                 else:
+                    exc_ir = set(fs.exclude) - set(fs.include)
+                    avail_ir = [s for s in range(n_sch_ir) if s not in exc_ir]
+                    if len(avail_ir) >= 2:
+                        pv_ir = np.clip(out.probs[q][avail_ir].astype(np.float64), 1e-5, 1.0 - 1e-5)
+                        lo_ir = np.log(pv_ir / (1.0 - pv_ir))
+                        y_ir = np.array([1.0 if s in ys else 0.0 for s in avail_ir], dtype=np.float64)
+                        platt_lo_ir.append(lo_ir)
+                        platt_y_ir.append(y_ir)
+                        platt_w_ir.append(1.0 / max(1, g_cnt[gk] * len(avail_ir)))
                     cands_q, phi_q, j_cc_q, _ = self._prepare_open_menu_ir(d, q, out.probs[q], dp)
                     if d.policy_cnf is not None and d.site_obs_facts is not None and len(cands_q) > 0:
                         if np.any(phi_q[:, 3] > 0.0):
@@ -1469,12 +1938,20 @@ class ConstrainedExpectedJaccardDecoder:
                                 q_tgt = q_raw / float(np.sum(q_raw))
                             train_recs.append((phi_q, j_cc_q, j_gold, q_tgt, 1.0 / g_cnt[gk]))
 
-        self.p_rule_src = float((cp_ex + 1.0) / (cp_tot + 2.0)) if cp_tot > 0 else 1.0
+        w_lo_emp_ir = _estimate_platt_slope_emp(platt_lo_ir, platt_y_ir, platt_w_ir)
+        n_cp_g = len(cp_by_g)
+        self.p_rule_src = (
+            float((sum(float(np.mean(v)) for v in cp_by_g.values()) + 1.0) / (n_cp_g + 2.0))
+            if n_cp_g > 0
+            else 1.0
+        )
         p_sat_pos = (sat_pos_hit + 1.0) / (sat_pos_tot + 2.0)
         p_sat_neg = (sat_neg_hit + 1.0) / (sat_neg_tot + 2.0)
-        w_cnf_emp = round(float(np.clip(math.log(p_sat_pos / max(p_sat_neg, 1e-12)), 0.0, 1.0)), 6)
+        w_cnf_emp = round(float(np.clip(math.log(p_sat_pos / max(p_sat_neg, 1e-12)), 0.0, 1.50)), 6)
 
-        w_hat = _solve_learned_energy_lbfgs(train_recs, w_cnf_emp, l2_reg=0.10, allow_neighbor_ref=True)
+        w_hat = _solve_learned_energy_lbfgs(
+            train_recs, w_cnf_emp, l2_reg=0.10, w_lo_emp=w_lo_emp_ir, allow_neighbor_ref=True
+        )
         self.tau_lik = float(w_hat[0])
         self.eta_thresh = -float(w_hat[1]) / max(self.tau_lik, 1e-9)
         self.rho_excl = float(w_hat[2])

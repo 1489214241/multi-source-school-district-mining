@@ -82,18 +82,19 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 1.0,
-      "eta_thresh": -0.4,
-      "rho_excl": 2.1447458627879197,
-      "w_cnf": 0.10521374964605322,
-      "kappa_card": 0.9217440330811311,
-      "p_rule_src": 0.5
+      "tau_lik": 1.0140086314252994,
+      "eta_thresh": -0.3801675698040544,
+      "rho_excl": 1.5043477507414884,
+      "w_cnf": 0.11051091368436033,
+      "kappa_card": 1.012633745988257,
+      "p_rule_src": 1.0,
+      "p_open_base_src": 0.939314
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.2077585263333175,
-      0.09130052985687595,
-      1.5120735304276351
+      0.1505876459511568,
+      0.16362660811406096,
+      1.8751916268475173
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
@@ -101,26 +102,26 @@
       "groups": 198.0,
       "single_groups": 103.0,
       "multi_groups": 95.0,
-      "jaccard": 0.942971,
-      "precision": 0.961279,
-      "recall": 0.974172,
-      "exact": 0.873737,
-      "pr_sum": 1.935452,
-      "single_jaccard": 0.953074,
-      "single_exact": 0.92233,
-      "multi_jaccard": 0.932018
+      "jaccard": 0.938237,
+      "precision": 0.95686,
+      "recall": 0.972152,
+      "exact": 0.868687,
+      "pr_sum": 1.929012,
+      "single_jaccard": 0.94822,
+      "single_exact": 0.912621,
+      "multi_jaccard": 0.927412
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.1,
+    "selected_l2_reg": 0.03,
     "learned_weights": [
-      1.0,
-      0.4,
-      2.1447458627879197,
-      0.10521374964605322,
-      0.09130052985687595,
-      1.5120735304276351,
-      0.9217440330811311,
-      0.2077585263333175
+      1.0140086314252994,
+      0.3854931971692912,
+      1.5043477507414884,
+      0.11051091368436033,
+      0.16362660811406096,
+      1.8751916268475173,
+      1.012633745988257,
+      0.1505876459511568
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -139,6 +140,7 @@
       "pool_free_multi_units": 0.0,
       "pool_raw_free_multi_rate": 0.0,
       "pi_dist_free_multi": 0.07788793548387096,
+      "pi_dist_open_extra": 0.07788793548387096,
       "explicit_cozoned_school_pairs": 85.0,
       "policy_explicit_share_ratio": 1.0
     }
@@ -155,18 +157,19 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 1.0,
-      "eta_thresh": -0.4,
-      "rho_excl": 2.1447458627879197,
-      "w_cnf": 0.10521374964605322,
-      "kappa_card": 0.9217440330811311,
-      "p_rule_src": 0.5
+      "tau_lik": 1.0140086314252994,
+      "eta_thresh": -0.3801675698040544,
+      "rho_excl": 1.5043477507414884,
+      "w_cnf": 0.11051091368436033,
+      "kappa_card": 1.012633745988257,
+      "p_rule_src": 1.0,
+      "p_open_base_src": 0.939314
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.2077585263333175,
-      0.09130052985687595,
-      1.5120735304276351
+      0.1505876459511568,
+      0.16362660811406096,
+      1.8751916268475173
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
@@ -174,26 +177,26 @@
       "groups": 198.0,
       "single_groups": 103.0,
       "multi_groups": 95.0,
-      "jaccard": 0.942971,
-      "precision": 0.961279,
-      "recall": 0.974172,
-      "exact": 0.873737,
-      "pr_sum": 1.935452,
-      "single_jaccard": 0.953074,
-      "single_exact": 0.92233,
-      "multi_jaccard": 0.932018
+      "jaccard": 0.938237,
+      "precision": 0.95686,
+      "recall": 0.972152,
+      "exact": 0.868687,
+      "pr_sum": 1.929012,
+      "single_jaccard": 0.94822,
+      "single_exact": 0.912621,
+      "multi_jaccard": 0.927412
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.1,
+    "selected_l2_reg": 0.03,
     "learned_weights": [
-      1.0,
-      0.4,
-      2.1447458627879197,
-      0.10521374964605322,
-      0.09130052985687595,
-      1.5120735304276351,
-      0.9217440330811311,
-      0.2077585263333175
+      1.0140086314252994,
+      0.3854931971692912,
+      1.5043477507414884,
+      0.11051091368436033,
+      0.16362660811406096,
+      1.8751916268475173,
+      1.012633745988257,
+      0.1505876459511568
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -212,6 +215,7 @@
       "pool_free_multi_units": 0.0,
       "pool_raw_free_multi_rate": 0.0,
       "pi_dist_free_multi": 0.07788793548387096,
+      "pi_dist_open_extra": 0.07788793548387096,
       "explicit_cozoned_school_pairs": 85.0,
       "policy_explicit_share_ratio": 1.0
     }

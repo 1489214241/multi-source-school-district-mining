@@ -65,18 +65,28 @@ from .geo_network_zoning import (
     extract_geotopo14_features,
 )
 from .policy_clause_parser import (
+    _BARE_ROAD_SUFFIX_TUP,
+    _clean_stem_token,
+    _extract_single_clause_roads_and_dirs,
+    _get_ways_by_name,
+    _specs_have_compatible_overlap,
     canonicalize_zh_numerals,
     compile_district_scoped_naming_priors,
     extract_policy_dividers_clean,
+    extract_public_cozoning_directives,
     extract_public_cozoning_pairs,
     extract_school_roads_dirs_and_polygons,
     extract_school_subzone_dir_groups,
+    is_q_spec_strictly_covered,
+    parse_policy_clause_specs,
+    parse_site_scoped_specs,
     split_positive_and_exclusion_clauses,
 )
 from .policy_road_resolver import (
     LOCAL_NEIGHBOR_RADIUS_M,
     ROAD_SETBACK_TOL_M,
     load_raw_osm_aliases,
+    resolve_named_line,
 )
 from .reference_distance import REF_K
 from .set_tabm import (
@@ -945,17 +955,125 @@ def attach_public_cozone_to_packs(
     packs_map: dict[str, dict[str, Any]],
     bundles_by_d: dict[str, dict[str, Any]],
 ) -> dict[str, int]:
-    """Reconcile exact public named exclusions and attach public co-zoning school pairs (`_public_cozone_pairs`)."""
+    """Reconcile exact public named exclusions and attach public co-zoning pairs & directed implication edges."""
     reconciled_counts = reconcile_packs_with_bundles(packs_map, bundles_by_d)
     for d, bnd in bundles_by_d.items():
-        if d in packs_map and "cozone_pairs" in bnd:
-            packs_map[d]["_public_cozone_pairs"] = set(tuple(p) for p in bnd["cozone_pairs"])
-        if d in packs_map and packs_map[d].get("clause_cov_softened_pairs") and "elig_s" in bnd:
-            elig_upd = np.asarray(bnd["elig_s"], dtype=bool).copy()
-            for q_c, s_c in packs_map[d]["clause_cov_softened_pairs"]:
-                if 0 <= int(q_c) < elig_upd.shape[0] and 0 <= int(s_c) < elig_upd.shape[1]:
-                    elig_upd[int(q_c), int(s_c)] = True
-            bnd["elig_s"] = elig_upd
+        if d not in packs_map:
+            continue
+        pk_d = packs_map[d]
+        if "cozone_pairs" in bnd:
+            pk_d["_public_cozone_pairs"] = set(tuple(p) for p in bnd["cozone_pairs"])
+
+        pub_edges = list(bnd.get("public_site_edges") or ())
+        extra_lifted: list[tuple[int, int]] = []
+        if pub_edges:
+            sch_ids = [str(s) for s in pk_d["school_ids"]]
+            nq_d = len(pk_d["exc_sets"])
+            ns_d = len(sch_ids)
+            dm = pk_d.get("decision_manifest")
+            hard_neg_set = {(int(q), int(s)) for q, s in (bnd.get("verified_neg_exc_pairs") or ())}
+
+            def _dm_excl_sids(q_idx: int) -> set[str]:
+                if dm is None or not isinstance(dm, dict):
+                    return set()
+                forb_q = np.asarray(dm["forbidden"][q_idx], dtype=bool) if "forbidden" in dm else None
+                m_excl: set[str] = set()
+                if "checked_policy" in dm:
+                    sid_q = dm["site_ids"][q_idx]
+                    pkt = dm["checked_policy"]
+                    facts = pkt["sites"].get(sid_q, {})
+                    m_edges = [*pkt["shared"], *facts.get("shared", ())]
+                    m_excl = set(facts.get("exclude", ()))
+                    if forb_q is not None:
+                        m_excl |= {sch_ids[i] for i in np.flatnonzero(forb_q)}
+                    while True:
+                        add_e = {a_s for a_s, b_s in m_edges if b_s in m_excl} - m_excl
+                        if not add_e:
+                            break
+                        m_excl.update(add_e)
+                elif forb_q is not None:
+                    m_excl = {sch_ids[i] for i in np.flatnonzero(forb_q)}
+                return m_excl
+
+            new_exc = list(pk_d["exc_sets"])
+            new_edges = list(pk_d["site_edges_list"])
+            pub_dir_by_q: dict[int, set[tuple[int, int]]] = collections.defaultdict(
+                set,
+                {int(qk): set(vs) for qk, vs in (pk_d.get("_public_directed_edges_by_q") or {}).items()},
+            )
+            pm_arr = np.asarray(pk_d["pol_mat"]).copy() if "pol_mat" in pk_d else None
+            exc_changed = False
+            edges_changed = False
+
+            by_q_pub: dict[int, list[tuple[int, int]]] = collections.defaultdict(list)
+            for q_e, src_e, dst_e in pub_edges:
+                qi, si_a, si_b = int(q_e), int(src_e), int(dst_e)
+                if 0 <= qi < nq_d and 0 <= si_a < ns_d and 0 <= si_b < ns_d and si_a != si_b:
+                    by_q_pub[qi].append((si_a, si_b))
+
+            for qi, e_list in sorted(by_q_pub.items()):
+                m_excl_q = _dm_excl_sids(qi)
+                exc_q = set(new_exc[qi])
+                cur_e = list(new_edges[qi])
+                cur_e_set = {(int(a), int(b)) for a, b in cur_e}
+                q_exc_mod = False
+                q_edg_mod = False
+                for si_a, si_b in e_list:
+                    if sch_ids[si_b] in m_excl_q or (qi, si_b) in hard_neg_set:
+                        continue
+                    if si_b in exc_q:
+                        exc_q.remove(si_b)
+                        q_exc_mod = True
+                        extra_lifted.append((qi, si_b))
+                        if pm_arr is not None:
+                            pm_arr[qi, si_b, 1] = 0.0
+                            if pm_arr.shape[2] >= 4:
+                                pm_arr[qi, si_b, 3] = 0.0
+                    if (si_a, si_b) not in cur_e_set:
+                        cur_e.append((si_a, si_b))
+                        cur_e_set.add((si_a, si_b))
+                        q_edg_mod = True
+                    pub_dir_by_q[qi].add((si_a, si_b))
+
+                if q_exc_mod:
+                    orig_c = new_exc[qi]
+                    new_exc[qi] = (
+                        frozenset(exc_q)
+                        if isinstance(orig_c, frozenset)
+                        else tuple(sorted(exc_q))
+                        if isinstance(orig_c, tuple)
+                        else sorted(exc_q)
+                    )
+                    exc_changed = True
+                if q_edg_mod:
+                    orig_e = new_edges[qi]
+                    new_edges[qi] = tuple(cur_e) if isinstance(orig_e, tuple) else cur_e
+                    edges_changed = True
+
+            if exc_changed:
+                pk_d["exc_sets"] = new_exc
+                if pm_arr is not None:
+                    pk_d["pol_mat"] = pm_arr
+            if edges_changed:
+                pk_d["site_edges_list"] = new_edges
+            if pub_dir_by_q:
+                pk_d["_public_directed_edges_by_q"] = {qk: sorted(vs) for qk, vs in pub_dir_by_q.items()}
+            if exc_changed or edges_changed:
+                for ck in ("_feas_cache", "_obs_tuple_cache", "_nb_cache", "_clean_unlocked_conf_view", "_unlocked_conf_view"):
+                    pk_d.pop(ck, None)
+
+        if "elig_s" in bnd:
+            lift_pairs = (
+                list(pk_d.get("clause_cov_softened_pairs") or ())
+                + list(bnd.get("verified_pos_lift_pairs") or ())
+                + extra_lifted
+            )
+            if lift_pairs:
+                elig_upd = np.asarray(bnd["elig_s"], dtype=bool).copy()
+                for q_c, s_c in lift_pairs:
+                    if 0 <= int(q_c) < elig_upd.shape[0] and 0 <= int(s_c) < elig_upd.shape[1]:
+                        elig_upd[int(q_c), int(s_c)] = True
+                bnd["elig_s"] = elig_upd
     return reconciled_counts
 
 
@@ -1220,6 +1338,9 @@ def compile_pace_city_bundles(
             include_map_scope_text=include_map_scope_text,
             out_raw_clauses=s_raw_clause_lists,
         )
+        cozone_pairs, cozone_compat, global_dir_edges, scoped_dir_rules = extract_public_cozoning_directives(
+            school_ids, enriched_policy_csv, schools_csv, d
+        )
         for si, sid in enumerate(school_ids):
             p_rows = policy_csv.get(sid, [])
             pos_parts, exc_parts = [], []
@@ -1257,6 +1378,16 @@ def compile_pace_city_bundles(
             for grp_r in dir_grps:
                 for nm, _, _ in grp_r:
                     all_needed_rnames.add(nm)
+
+        if global_dir_edges:
+            for src_i, dst_j in sorted(global_dir_edges):
+                if s_polygons[src_i] and not s_polygons[dst_j]:
+                    s_polygons[dst_j] = list(s_polygons[src_i])
+                if s_dir_groups[src_i] and not s_dir_groups[dst_j]:
+                    s_dir_groups[dst_j] = list(s_dir_groups[src_i])
+                    for grp_r in s_dir_groups[dst_j]:
+                        for nm, _, _ in grp_r:
+                            all_needed_rnames.add(nm)
 
         road_delta_cache: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
         for nm in sorted(all_needed_rnames):
@@ -1363,6 +1494,19 @@ def compile_pace_city_bundles(
                         np.max(np.where(any_arr, mm_arr, -1e9), axis=0),
                         np.max(mm_arr, axis=0),
                     ).astype(np.float32)
+
+                if polys_si and len(dgroups) == 1 and len(dgroups[0]) >= 6 and np.any(inside):
+                    ax_sg_cnts = collections.Counter((int(ax), int(sg)) for _, ax, sg in dgroups[0])
+                    if (
+                        sum(1 for c_v in ax_sg_cnts.values() if c_v >= 2) >= 3
+                        and float(np.mean(dir_all_sat[inside, si] < 0.0)) > 0.50
+                    ):
+                        d_bnd = np.asarray(shapely.distance(pts_geom[inside], shapely.boundary(u_poly)), dtype=np.float64)
+                        dir_all_sat[inside, si] = 1.0
+                        dir_local_sat[inside, si] = np.maximum(dir_local_sat[inside, si], 0.90).astype(np.float32)
+                        dir_min_margin[inside, si] = np.maximum(
+                            dir_min_margin[inside, si], np.tanh(d_bnd / float(REF_KERNEL_SCALE_M)).astype(np.float32)
+                        )
 
         dir_rival_gap = _rival_gap(dir_local_sat.astype(np.float64), elig_s)
 
@@ -1578,7 +1722,158 @@ def compile_pace_city_bundles(
             idf_pol_pos = np.zeros((nq, ns), dtype=np.float32)
             osm_corridor = np.zeros((nq, ns), dtype=np.float32)
 
-        cozone_pairs, cozone_compat = extract_public_cozoning_pairs(school_ids, enriched_policy_csv, schools_csv, d)
+        public_site_edges: set[tuple[int, int, int]] = set()
+        if (global_dir_edges or scoped_dir_rules) and nq > 0:
+            neg_exc_fast = {(int(q), int(s)) for q, s in verified_neg_exc_pairs}
+            pos_lift_fast = {(int(q), int(s)) for q, s in verified_pos_lift_pairs}
+            clause_cov_fast = {(int(q), int(s)) for q, s in verified_clause_cov_pairs}
+            sa_ok = same_admin > 0.5
+
+            for src_i, dst_j in sorted(global_dir_edges):
+                for qi in range(nq):
+                    if not (bool(sa_ok[qi, src_i]) and bool(sa_ok[qi, dst_j])):
+                        continue
+                    if (
+                        (qi, dst_j) in neg_exc_fast
+                        or float(direct_net_hit[qi, dst_j]) < -0.5
+                        or float(core_or_block_net_hit[qi, dst_j]) < -0.5
+                    ):
+                        continue
+                    public_site_edges.add((qi, src_i, dst_j))
+                    if (
+                        float(in_cited_loop[qi, src_i]) > 0.5
+                        or (qi, src_i) in clause_cov_fast
+                        or (qi, src_i) in pos_lift_fast
+                        or float(direct_net_hit[qi, src_i]) > 0.5
+                    ):
+                        if (qi, dst_j) not in clause_cov_fast:
+                            clause_cov_fast.add((qi, dst_j))
+                            verified_clause_cov_pairs.append((qi, dst_j))
+                        if (qi, src_i) in pos_lift_fast and (qi, dst_j) not in pos_lift_fast:
+                            pos_lift_fast.add((qi, dst_j))
+                            verified_pos_lift_pairs.append((qi, dst_j))
+
+            if scoped_dir_rules:
+                ways_by_nm_d = _get_ways_by_name(ways)
+                brand_prefs_d = scoped_res["brand_prefixes"]
+                q_parsed_cache = [
+                    parse_site_scoped_specs(
+                        site_own_names_list[qi],
+                        fallback_group_name=site_fallback_groups[qi],
+                        brand_prefixes=brand_prefs_d,
+                        dynamic_stops=dynamic_stops,
+                    )
+                    for qi in range(nq)
+                ]
+                q_blk_stems_cache: list[set[str]] = []
+                for qi in range(nq):
+                    bs_q: set[str] = set()
+                    for b_raw in site_block_lists[qi]:
+                        bc = _clean_stem_token(b_raw, dynamic_stops)
+                        if len(bc) >= 2 and bc not in dynamic_stops:
+                            bs_q.add(bc)
+                            if not bc.endswith(("社区", "街道", "村", "片区")):
+                                bs_q.add(bc + "社区")
+                                bs_q.add(bc + "村")
+                    q_blk_stems_cache.append(bs_q)
+
+                for sr in scoped_dir_rules:
+                    src_i, dst_j = int(sr["src"]), int(sr["dst"])
+                    sub_c = str(sr["sub_clause"])
+                    c_pt_s = shapely.Point(camp_xy[src_i]) if bool(valid_c[src_i]) else None
+                    _, dr_sub, _ = _extract_single_clause_roads_and_dirs(
+                        sub_c,
+                        named_geoms,
+                        ways_by_name=ways_by_nm_d,
+                        campus_pt=c_pt_s,
+                        alias_to_main=alias_to_main,
+                    )
+                    dir_mask: np.ndarray | None = None
+                    if dr_sub:
+                        dir_mask = np.ones(nq, dtype=bool)
+                        ref_pt_s = c_pt_s if c_pt_s is not None else shapely.Point(xy.mean(axis=0))
+                        for rnm, ax, sg in dr_sub:
+                            ext_key = f"{rnm}@scoped_ext"
+                            if ext_key in road_delta_cache:
+                                dx_s, dy_s, dist_s = road_delta_cache[ext_key]
+                            else:
+                                try:
+                                    lg_s, _ = resolve_named_line([rnm], True, ways, ref_pt_s, alias_to_main)
+                                except ValueError:
+                                    lg_s = named_geoms[rnm]
+                                sl_s = shapely.shortest_line(pts_geom, lg_s)
+                                ca_s = shapely.get_coordinates(sl_s).reshape(nq, 2, 2)
+                                dx_s = ca_s[:, 0, 0] - ca_s[:, 1, 0]
+                                dy_s = ca_s[:, 0, 1] - ca_s[:, 1, 1]
+                                dist_s = np.hypot(dx_s, dy_s)
+                                road_delta_cache[ext_key] = (dx_s, dy_s, dist_s)
+                            delta_s = dx_s if int(ax) == 0 else dy_s
+                            dir_mask &= (dist_s <= float(LOCAL_NEIGHBOR_RADIUS_M)) & (
+                                int(sg) * delta_s >= -float(ROAD_SETBACK_TOL_M)
+                            )
+
+                    sub_specs = parse_policy_clause_specs(
+                        sub_c,
+                        is_exclusion=False,
+                        brand_prefixes=brand_prefs_d,
+                        dynamic_stops=dynamic_stops,
+                    )
+                    non_road_specs = [
+                        sp for sp in sub_specs if any(not st.endswith(_BARE_ROAD_SUFFIX_TUP) for st in sp.stems)
+                    ]
+                    lex_mask: np.ndarray | None = None
+                    if non_road_specs:
+                        target_stems = {
+                            st for sp in non_road_specs for st in sp.stems if not st.endswith(_BARE_ROAD_SUFFIX_TUP)
+                        }
+                        lex_mask = np.zeros(nq, dtype=bool)
+                        for qi in range(nq):
+                            q_sps_i, is_br_i = q_parsed_cache[qi]
+                            hit_own = bool(
+                                q_sps_i
+                                and not is_br_i
+                                and (
+                                    all(is_q_spec_strictly_covered(qsp, non_road_specs, is_bare_road_q=False) for qsp in q_sps_i)
+                                    or any(
+                                        _specs_have_compatible_overlap(qsp, psp)
+                                        and any(not st.endswith(_BARE_ROAD_SUFFIX_TUP) for st in (qsp.stems & psp.stems))
+                                        for qsp in q_sps_i
+                                        for psp in non_road_specs
+                                    )
+                                )
+                            )
+                            hit_blk = bool(target_stems & q_blk_stems_cache[qi])
+                            if hit_own or hit_blk:
+                                lex_mask[qi] = True
+
+                    if dir_mask is not None and lex_mask is not None:
+                        q_hit = dir_mask & lex_mask
+                    elif dir_mask is not None:
+                        q_hit = dir_mask
+                    elif lex_mask is not None:
+                        q_hit = lex_mask
+                    else:
+                        q_hit = np.zeros(nq, dtype=bool)
+
+                    for qi in np.flatnonzero(q_hit):
+                        qi_i = int(qi)
+                        if not (bool(sa_ok[qi_i, src_i]) and bool(sa_ok[qi_i, dst_j])):
+                            continue
+                        if (
+                            (qi_i, dst_j) in neg_exc_fast
+                            or float(direct_net_hit[qi_i, dst_j]) < -0.5
+                            or float(core_or_block_net_hit[qi_i, dst_j]) < -0.5
+                        ):
+                            continue
+                        public_site_edges.add((qi_i, src_i, dst_j))
+                        if (qi_i, dst_j) not in clause_cov_fast:
+                            clause_cov_fast.add((qi_i, dst_j))
+                            verified_clause_cov_pairs.append((qi_i, dst_j))
+                        if lex_mask is not None and bool(lex_mask[qi_i]):
+                            core_or_block_net_hit[qi_i, dst_j] = max(float(core_or_block_net_hit[qi_i, dst_j]), 1.0)
+                            if (qi_i, dst_j) not in pos_lift_fast:
+                                pos_lift_fast.add((qi_i, dst_j))
+                                verified_pos_lift_pairs.append((qi_i, dst_j))
 
         pk_rec = reconcile_public_named_exclusions(
             pk,
@@ -1721,6 +2016,7 @@ def compile_pace_city_bundles(
             "m_reach": m_reach_full,
             "n_anc_eff": n_anc_eff,
             "cozone_pairs": sorted(list(cozone_pairs)),
+            "public_site_edges": sorted(public_site_edges),
             "verified_pos_lift_pairs": sorted(set((int(q), int(s)) for q, s in verified_pos_lift_pairs)),
             "verified_neg_exc_pairs": sorted(set((int(q), int(s)) for q, s in verified_neg_exc_pairs)),
             "verified_clause_cov_pairs": sorted(set((int(q), int(s)) for q, s in verified_clause_cov_pairs)),
@@ -1786,6 +2082,7 @@ def save_pace_city_bundles_cache(
 
     for d, bnd in bundles.items():
         coz_arr = np.asarray(bnd["cozone_pairs"], dtype=np.int32).reshape(-1, 2)
+        pub_edges_arr = np.asarray(bnd.get("public_site_edges", ()), dtype=np.int32).reshape(-1, 3)
         pos_lift_arr = np.asarray(bnd.get("verified_pos_lift_pairs", ()), dtype=np.int32).reshape(-1, 2)
         neg_exc_arr = np.asarray(bnd.get("verified_neg_exc_pairs", ()), dtype=np.int32).reshape(-1, 2)
         clause_cov_arr = np.asarray(bnd.get("verified_clause_cov_pairs", ()), dtype=np.int32).reshape(-1, 2)
@@ -1799,6 +2096,7 @@ def save_pace_city_bundles_cache(
                 m_reach=bnd["m_reach"],
                 n_anc_eff=bnd["n_anc_eff"],
                 cozone_pairs=coz_arr,
+                public_site_edges=pub_edges_arr,
                 verified_pos_lift_pairs=pos_lift_arr,
                 verified_neg_exc_pairs=neg_exc_arr,
                 verified_clause_cov_pairs=clause_cov_arr,
@@ -1831,6 +2129,11 @@ def load_pace_city_bundles_cache(
         with np.load(npz_path, allow_pickle=False) as z:
             coz_arr = z["cozone_pairs"]
             coz_list = [(int(a), int(b)) for a, b in coz_arr.tolist()]
+            pub_edges_list = (
+                [(int(q), int(a), int(b)) for q, a, b in z["public_site_edges"].tolist()]
+                if "public_site_edges" in z
+                else []
+            )
             pos_lift_list = (
                 [(int(a), int(b)) for a, b in z["verified_pos_lift_pairs"].tolist()]
                 if "verified_pos_lift_pairs" in z
@@ -1854,6 +2157,7 @@ def load_pace_city_bundles_cache(
                 "m_reach": z["m_reach"].astype(np.float32),
                 "n_anc_eff": z["n_anc_eff"].astype(np.float32),
                 "cozone_pairs": coz_list,
+                "public_site_edges": pub_edges_list,
                 "verified_pos_lift_pairs": pos_lift_list,
                 "verified_neg_exc_pairs": neg_exc_list,
                 "verified_clause_cov_pairs": clause_cov_list,
@@ -3087,6 +3391,16 @@ def calibrate_pace_scorer_on_sources(
             va_lg[sd] = (p_va * dense_va_nat + (1.0 - p_va) * af_va).astype(np.float32)
             va_at[sd] = None
 
+        oof_lg: dict[str, np.ndarray] | None = None
+        if oof_margins is not None:
+            oof_lg = {}
+            for sd in sources:
+                p_oof_sd = np.clip(psi_full[sd].astype(np.float64), 0.0, 1.0)[:, None]
+                oof_lg[sd] = (
+                    p_oof_sd * oof_margins["oof_geo"][sd].astype(np.float64)
+                    + (1.0 - p_oof_sd) * oof_margins["oof_af"][sd].astype(np.float64)
+                ).astype(np.float32)
+
         tgt_lg = fused_full_raw[target][tgt_queries]
         tgt_at = None
 
@@ -3100,6 +3414,7 @@ def calibrate_pace_scorer_on_sources(
             "psi_tgt": psi_full[target][tgt_queries],
             "va_lg": va_lg,
             "va_at": va_at,
+            "oof_lg": oof_lg,
             "tgt_lg": tgt_lg,
             "tgt_at": tgt_at,
         }
@@ -3170,6 +3485,19 @@ def calibrate_pace_scorer_on_sources(
         va_lg[sd] = ((1.0 - w_hole_va) * lg_va_nat + w_hole_va * lg_va_hol).astype(np.float32)
         va_at[sd] = (eff_sync_ref["va_at"][sd] * p_va).astype(np.float32)
 
+    oof_lg = None
+    if oof_margins is not None and "oof_ref" in oof_margins:
+        oof_lg = {}
+        for sd in sources:
+            p_oof_sd = np.clip(psi_full[sd].astype(np.float64), 0.0, 1.0)[:, None]
+            dense_oof = (
+                (1.0 - best_beta) * oof_margins["oof_ref"][sd].astype(np.float64)
+                + best_beta * oof_margins["oof_geo"][sd].astype(np.float64)
+            )
+            oof_lg[sd] = (
+                p_oof_sd * dense_oof + (1.0 - p_oof_sd) * oof_margins["oof_af"][sd].astype(np.float64)
+            ).astype(np.float32)
+
     tgt_lg = fused_full_raw[target][tgt_queries]
     p_tgt = np.clip(psi_full[target][tgt_queries], 0.0, 1.0)[:, None]
     tgt_at = (eff_sync_ref["full_at"][target][tgt_queries] * p_tgt).astype(np.float32)
@@ -3185,6 +3513,7 @@ def calibrate_pace_scorer_on_sources(
         "psi_tgt": psi_full[target][tgt_queries],
         "va_lg": va_lg,
         "va_at": va_at,
+        "oof_lg": oof_lg,
         "tgt_lg": tgt_lg,
         "tgt_at": tgt_at,
     }
@@ -3201,6 +3530,8 @@ def build_void_pruned_pack_copy(u_pack: dict[str, Any], psi_vec: np.ndarray | No
     out["_obs_tuple_cache"] = u_pack["_obs_tuple_cache"]
     if "_public_cozone_pairs" in u_pack:
         out["_public_cozone_pairs"] = u_pack["_public_cozone_pairs"]
+    if "_public_directed_edges_by_q" in u_pack:
+        out["_public_directed_edges_by_q"] = u_pack["_public_directed_edges_by_q"]
 
     xy = np.asarray(u_pack["coords"], dtype=np.float64)
     u_xy = np.asarray(u_pack["unit_xy"], dtype=np.float64)
@@ -3268,13 +3599,22 @@ def calibrate_pace_g1_decoder(
     va_at: dict[str, np.ndarray | None],
     *,
     extra_cozone_by_d: dict[str, Any] | None = None,
+    oof_lg: dict[str, np.ndarray] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Streamlined Module-03 calibration on locked `hard` policy channel (`(1.0, 0.0)` two-tier anchor pool)."""
     ph_map = g1_pair_or_ph[1] if isinstance(g1_pair_or_ph, tuple) and len(g1_pair_or_ph) == 2 else g1_pair_or_ph
     pruned_ph = {d: build_void_pruned_pack_copy(ph_map[d], psi_full[d]) for d in ph_map}
+    sup_attached = attach_source_val_preds(src_sup, sources, va_lg, va_at)
+    if oof_lg is not None:
+        for sd in sources:
+            sup_sd = sup_attached[sd]
+            cal_idx = np.sort(np.unique(np.concatenate([sup_sd["tr_idx"], sup_sd["va_idx"]]).astype(int)))
+            sup_sd["cal_idx"] = cal_idx
+            sup_sd["mean_lg"] = oof_lg[sd][cal_idx]
+            sup_sd["mean_at"] = None
     return calibrate_pace_hard_decoder(
         pruned_ph,
-        attach_source_val_preds(src_sup, sources, va_lg, va_at),
+        sup_attached,
         sources,
         target,
         extra_cozone_by_d=extra_cozone_by_d,

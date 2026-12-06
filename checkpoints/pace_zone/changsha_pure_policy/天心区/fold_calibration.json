@@ -82,16 +82,16 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.9014118240165545,
-      "eta_thresh": -0.24434864341529974,
-      "rho_excl": 2.0000572597249198,
+      "tau_lik": 0.9641159165620705,
+      "eta_thresh": -0.24968607785346836,
+      "rho_excl": 1.5000000070624253,
       "w_cnf": 0.0,
-      "kappa_card": 0.8609401894055343,
-      "p_rule_src": 0.964286
+      "kappa_card": 1.0000184834377803,
+      "p_rule_src": 0.952411
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.06412459329485798,
+      0.030126505135885242,
       0.0,
       0.0
     ],
@@ -101,26 +101,26 @@
       "groups": 363.0,
       "single_groups": 362.0,
       "multi_groups": 1.0,
-      "jaccard": 0.873967,
-      "precision": 0.875344,
-      "recall": 0.873967,
-      "exact": 0.87259,
-      "pr_sum": 1.749311,
-      "single_jaccard": 0.875,
-      "single_exact": 0.875,
+      "jaccard": 0.871212,
+      "precision": 0.87259,
+      "recall": 0.871212,
+      "exact": 0.869835,
+      "pr_sum": 1.743802,
+      "single_jaccard": 0.872238,
+      "single_exact": 0.872238,
       "multi_jaccard": 0.5
     },
     "beam_b": 10,
     "selected_l2_reg": 0.3,
     "learned_weights": [
-      0.9014118240165545,
-      0.220258756356956,
-      2.0000572597249198,
+      0.9641159165620705,
+      0.24072632180248515,
+      1.5000000070624253,
       0.0,
       0.0,
       0.0,
-      0.8609401894055343,
-      0.06412459329485798
+      1.0000184834377803,
+      0.030126505135885242
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -139,6 +139,7 @@
       "pool_free_multi_units": 0.0,
       "pool_raw_free_multi_rate": 0.0,
       "pi_dist_free_multi": 0.0001,
+      "pi_dist_open_extra": 0.0001,
       "explicit_cozoned_school_pairs": 0.0,
       "policy_explicit_share_ratio": 0.0
     }
@@ -155,16 +156,16 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.9014118240165545,
-      "eta_thresh": -0.24434864341529974,
-      "rho_excl": 2.0000572597249198,
+      "tau_lik": 0.9641159165620705,
+      "eta_thresh": -0.24968607785346836,
+      "rho_excl": 1.5000000070624253,
       "w_cnf": 0.0,
-      "kappa_card": 0.8609401894055343,
-      "p_rule_src": 0.964286
+      "kappa_card": 1.0000184834377803,
+      "p_rule_src": 0.952411
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.06412459329485798,
+      0.030126505135885242,
       0.0,
       0.0
     ],
@@ -174,26 +175,26 @@
       "groups": 363.0,
       "single_groups": 362.0,
       "multi_groups": 1.0,
-      "jaccard": 0.873967,
-      "precision": 0.875344,
-      "recall": 0.873967,
-      "exact": 0.87259,
-      "pr_sum": 1.749311,
-      "single_jaccard": 0.875,
-      "single_exact": 0.875,
+      "jaccard": 0.871212,
+      "precision": 0.87259,
+      "recall": 0.871212,
+      "exact": 0.869835,
+      "pr_sum": 1.743802,
+      "single_jaccard": 0.872238,
+      "single_exact": 0.872238,
       "multi_jaccard": 0.5
     },
     "beam_b": 10,
     "selected_l2_reg": 0.3,
     "learned_weights": [
-      0.9014118240165545,
-      0.220258756356956,
-      2.0000572597249198,
+      0.9641159165620705,
+      0.24072632180248515,
+      1.5000000070624253,
       0.0,
       0.0,
       0.0,
-      0.8609401894055343,
-      0.06412459329485798
+      1.0000184834377803,
+      0.030126505135885242
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -212,6 +213,7 @@
       "pool_free_multi_units": 0.0,
       "pool_raw_free_multi_rate": 0.0,
       "pi_dist_free_multi": 0.0001,
+      "pi_dist_open_extra": 0.0001,
       "explicit_cozoned_school_pairs": 0.0,
       "policy_explicit_share_ratio": 0.0
     }

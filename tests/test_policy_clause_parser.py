@@ -471,3 +471,38 @@ def test_branch_5b_tightened_scope_overlap_stems_and_campus_guards() -> None:
     )
     assert polys_dup == []
 
+
+def test_unrestricted_regional_suffix_and_directed_cozoning_directives() -> None:
+    from multisource_zoning.policy_clause_parser import (
+        extract_public_cozoning_directives,
+        is_unrestricted_regional_enclosure_clause,
+    )
+
+    c_reg = "东路以西—南街以北—北街以南—西路以东的中心街道区域内的常住户口"
+    assert is_unrestricted_regional_enclosure_clause(c_reg, c_reg) is True
+    c_est = "东路以西、南街以北的阳光花园小区"
+    assert is_unrestricted_regional_enclosure_clause(c_est, c_est) is False
+
+    sids = ["s0", "s1", "s2", "s3", "s4"]
+    schools_csv = {
+        "s0": {"school_id": "s0", "name": "实验区晨光小学（本部）", "district": "实验区", "city": "测试市"},
+        "s1": {"school_id": "s1", "name": "实验区柳桥学校", "district": "实验区", "city": "测试市"},
+        "s2": {"school_id": "s2", "name": "实验区林学院附属小学（本部）", "district": "实验区", "city": "测试市"},
+        "s3": {"school_id": "s3", "name": "实验区新街第四小学", "district": "实验区", "city": "测试市"},
+        "s4": {"school_id": "s4", "name": "实验区长山小学", "district": "实验区", "city": "测试市"},
+    }
+    policy_csv = {
+        "s0": [{"text": "东路以西→南街以北区域内的常住户口（除柳桥学校外，非本市户籍可调剂）。"}],
+        "s1": [{"text": "东路以西→南街以北区域（晨光小学东校区学区）户籍生可根据意愿选择柳桥学校。大罗村、潘山社区的林学院附小学区户籍生，可根据意愿选择柳桥学校。"}],
+        "s2": [{"text": "北溪以北，西路以东区域内的常住户口。"}],
+        "s3": [{"text": "新和社区（新和人家、新丽名苑）（双）、盛东村"}],
+        "s4": [{"text": "新和人家、新丽名苑、长山村"}],
+    }
+    pairs, compat, g_edges, s_rules = extract_public_cozoning_directives(sids, policy_csv, schools_csv, "实验区")
+    assert (0, 1) in g_edges and (1, 0) not in g_edges
+    assert compat[0, 1] == 1.0 and compat[3, 4] == 1.0 and (3, 4) in pairs
+    assert any(r["src"] == 2 and r["dst"] == 1 and "潘山社区" in r["sub_clause"] for r in s_rules)
+    dual_ents = {r["sub_clause"] for r in s_rules if r["kind"] == "dual_entity"}
+    assert dual_ents == {"新和人家", "新丽名苑"}
+
+
