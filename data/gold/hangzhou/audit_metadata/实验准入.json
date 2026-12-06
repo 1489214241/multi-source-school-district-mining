@@ -1,0 +1,31 @@
+{
+  "ready": true,
+  "experiment_data_ready": true,
+  "gold_ready": true,
+  "basis": {
+    "schema": "hangzhou_current_official_map_acceptance_v1",
+    "date": "2026-10-24",
+    "user_instruction": "官网底图就当作最新的就行。",
+    "official_map_source": "https://rxyj.hzedu.gov.cn/",
+    "archived_snapshot_date": "2026-10-24",
+    "map_recency_basis": "user_accepted_current_official_map_as_latest",
+    "official_current_map_accepted_as_latest": true,
+    "independent_annual_alignment_required_for_use": false,
+    "experiment_data_ready": true,
+    "gold_rule": "168所官网原生学区面（含31所自交面修复）+ 拱墅区24所核验合格人工面 + 临安区10所核验合格人工/配准重画面 + 萧山区29所核验合格人工/配准重画面（10份原批验收+15份权威寻源补画+4份远郊补齐）+ 四区2026官网户籍生对口小区库/政策点名直补 + <=35m单侧无争议贴边纯住宅修复，法定双学区全部保留，并按名单排除重汽嘉泽苑背景误叠与金珺澜庭二区路沿擦边。",
+    "school_scope": "拱墅、萧山、富阳、临安共232/236所已知归属学校（富阳44/44校覆盖434/437=99.31%、拱墅58/58校覆盖1243/1261=98.57%、临安39/43校覆盖746/757=98.55%、萧山91/91校覆盖1139/1204=94.60%）；合计3562/3659（97.35%）个Gold坐标组。",
+    "source_difference_handling": "年度文件与平台文字差异继续作为来源审计记录，不阻止使用官网地图Gold，不修改地图或点位。",
+    "verification_semantics": "采纳官网现图为最新是用户明确指定的数据版本口径，不将其写成已独立证实每校年度图文一致。",
+    "gongshu_manual24_merged_date": "2026-12-05",
+    "gongshu_qlqh_roster_patched_date": "2026-12-05",
+    "gongshu_tangrunfu_patched_date": "2026-12-05",
+    "linan_manual10_merged_date": "2026-12-06",
+    "xiaoshan_manual29_merged_date": "2026-12-06"
+  },
+  "school_count": 232,
+  "gold_coordinate_groups": 3562,
+  "source_consistency_audit": "政策与地图来源审计.json",
+  "unknown_school_relations_remain_unknown": true,
+  "training_test_split_created": false,
+  "model_experiment_run": false
+}

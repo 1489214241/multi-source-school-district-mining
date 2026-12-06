@@ -1,0 +1,182 @@
+{
+  "profile": "tabular-data-package",
+  "name": "multisource-school-zoning-hangzhou-public-catalog",
+  "title": "杭州市四区（拱墅、萧山、富阳、临安）公开小区、学校与招生政策统一标准表",
+  "version": "3.1.0",
+  "resources": [
+    {
+      "name": "sites",
+      "path": "sites.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "district",
+            "type": "string"
+          },
+          {
+            "name": "site_id",
+            "type": "string"
+          },
+          {
+            "name": "row_index",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "group_id",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "epsg",
+            "type": "integer"
+          },
+          {
+            "name": "administrative_district",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "district",
+          "site_id"
+        ]
+      },
+      "rows": 3659,
+      "bytes": 540357,
+      "hash": "sha256:989591058f02f67e59fddf5ba6765d10aeb5f38bbb65edb141b6da0bd41d5870"
+    },
+    {
+      "name": "schools",
+      "path": "schools.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "district",
+            "type": "string"
+          },
+          {
+            "name": "school_id",
+            "type": "string"
+          },
+          {
+            "name": "column_index",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "epsg",
+            "type": "integer"
+          }
+        ],
+        "primaryKey": [
+          "district",
+          "school_id"
+        ]
+      },
+      "rows": 240,
+      "bytes": 29077,
+      "hash": "sha256:8a57849fe455074a293f91fda4921b64394e79dec45c941b9d08819b03ed63a5"
+    },
+    {
+      "name": "policy",
+      "path": "policy.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "district",
+            "type": "string"
+          },
+          {
+            "name": "school_id",
+            "type": "string"
+          },
+          {
+            "name": "entry",
+            "type": "integer"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "district",
+          "school_id",
+          "entry"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "district",
+              "school_id"
+            ],
+            "reference": {
+              "resource": "schools",
+              "fields": [
+                "district",
+                "school_id"
+              ]
+            }
+          }
+        ]
+      },
+      "rows": 240,
+      "bytes": 76100,
+      "hash": "sha256:862bfd22d3ea66113dac8dda9527bdce53c9df6bca19a1eebc6560ad63a4fb71"
+    }
+  ]
+}

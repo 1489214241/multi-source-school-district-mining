@@ -1,0 +1,3806 @@
+{
+  "type": "FeatureCollection",
+  "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133000967001",
+        "school_name": "杭州市文澜小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133000967001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000967001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:45:59.889658+00:00",
+          "http_status": 200,
+          "sha256": "da6506f0ef0b97d2260c833ea886df696745df5fbd22f1def15ccff67d466ebb"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.137267,
+              30.332366
+            ],
+            [
+              120.137264,
+              30.340905
+            ],
+            [
+              120.138695,
+              30.340927
+            ],
+            [
+              120.140342,
+              30.340642
+            ],
+            [
+              120.141773,
+              30.340152
+            ],
+            [
+              120.142023,
+              30.34039
+            ],
+            [
+              120.142542,
+              30.34043
+            ],
+            [
+              120.143651,
+              30.340497
+            ],
+            [
+              120.147836,
+              30.340465
+            ],
+            [
+              120.147656,
+              30.342425
+            ],
+            [
+              120.147136,
+              30.344627
+            ],
+            [
+              120.148173,
+              30.344709
+            ],
+            [
+              120.14955,
+              30.344797
+            ],
+            [
+              120.155433,
+              30.344814
+            ],
+            [
+              120.176645,
+              30.334659
+            ],
+            [
+              120.172232,
+              30.329119
+            ],
+            [
+              120.168037,
+              30.323344
+            ],
+            [
+              120.163665,
+              30.318145
+            ],
+            [
+              120.159962,
+              30.322468
+            ],
+            [
+              120.156457,
+              30.32565
+            ],
+            [
+              120.149322,
+              30.325096
+            ],
+            [
+              120.148357,
+              30.33234
+            ],
+            [
+              120.145442,
+              30.332551
+            ],
+            [
+              120.137267,
+              30.332366
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133000968001",
+        "school_name": "杭州市长阳小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133000968001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000968001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:45:59.933964+00:00",
+          "http_status": 200,
+          "sha256": "3cea5107e4bd5bad46b4947ac908bfe29eb65d58f5e9eec823c0a742ea6ee5f7"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.094344,
+              30.32308
+            ],
+            [
+              120.093532,
+              30.324607
+            ],
+            [
+              120.093605,
+              30.325572
+            ],
+            [
+              120.093713,
+              30.326505
+            ],
+            [
+              120.093244,
+              30.326389
+            ],
+            [
+              120.092341,
+              30.325938
+            ],
+            [
+              120.090681,
+              30.327201
+            ],
+            [
+              120.090176,
+              30.328301
+            ],
+            [
+              120.089742,
+              30.329619
+            ],
+            [
+              120.088948,
+              30.33046
+            ],
+            [
+              120.088226,
+              30.33038
+            ],
+            [
+              120.086908,
+              30.333085
+            ],
+            [
+              120.090103,
+              30.334957
+            ],
+            [
+              120.091728,
+              30.333275
+            ],
+            [
+              120.094074,
+              30.334634
+            ],
+            [
+              120.09624,
+              30.328906
+            ],
+            [
+              120.098586,
+              30.324408
+            ],
+            [
+              120.096041,
+              30.323642
+            ],
+            [
+              120.095229,
+              30.32336
+            ],
+            [
+              120.094759,
+              30.323244
+            ],
+            [
+              120.094344,
+              30.32308
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133001359001",
+        "school_name": "杭州市育才京杭小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133001359001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001359001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:00.362547+00:00",
+          "http_status": 200,
+          "sha256": "54d4798f84dd3298d51d294c358b300362fe605037a99002c5e7bc9efeb8ae15"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.133674,
+              30.306939
+            ],
+            [
+              120.135181,
+              30.31014
+            ],
+            [
+              120.136043,
+              30.314018
+            ],
+            [
+              120.138263,
+              30.313832
+            ],
+            [
+              120.137898,
+              30.306094
+            ],
+            [
+              120.140972,
+              30.302962
+            ],
+            [
+              120.135636,
+              30.299418
+            ],
+            [
+              120.129943,
+              30.30325
+            ],
+            [
+              120.133674,
+              30.306939
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133001673001",
+        "school_name": "杭州市文澜实验学校",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133001673001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133001673001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:00.792611+00:00",
+          "http_status": 200,
+          "sha256": "5d5554436d7ad2ce893f30587c0a732c40fc9bf889c9b6b04941787f4b67d214"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.112932,
+              30.324291
+            ],
+            [
+              120.118039,
+              30.320277
+            ],
+            [
+              120.130023,
+              30.312216
+            ],
+            [
+              120.131817,
+              30.314292
+            ],
+            [
+              120.138621,
+              30.313947
+            ],
+            [
+              120.139288,
+              30.323919
+            ],
+            [
+              120.136622,
+              30.332061
+            ],
+            [
+              120.129027,
+              30.331411
+            ],
+            [
+              120.123574,
+              30.329446
+            ],
+            [
+              120.112932,
+              30.324291
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133002058001",
+        "school_name": "杭州育才登云小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133002058001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002058001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:00.549589+00:00",
+          "http_status": 200,
+          "sha256": "693754ebd954fa0b3d6d8bdcd2432c868963bc48cb7048e6970a8d63dfa017ee"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.125176,
+              30.306537
+            ],
+            [
+              120.118633,
+              30.300164
+            ],
+            [
+              120.118309,
+              30.299166
+            ],
+            [
+              120.112552,
+              30.298756
+            ],
+            [
+              120.109635,
+              30.297938
+            ],
+            [
+              120.105815,
+              30.297514
+            ],
+            [
+              120.105529,
+              30.300137
+            ],
+            [
+              120.10762,
+              30.300392
+            ],
+            [
+              120.114681,
+              30.30395
+            ],
+            [
+              120.116589,
+              30.305533
+            ],
+            [
+              120.120655,
+              30.309736
+            ],
+            [
+              120.125176,
+              30.306537
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133002325001",
+        "school_name": "杭州市长寿桥岳帅小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133002325001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002325001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:00.801547+00:00",
+          "http_status": 200,
+          "sha256": "8752228c9246284b6590b43ac4e3bbfa396b118a17450afe430c8a0f9af12ed1"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.178604,
+              30.302114
+            ],
+            [
+              120.183709,
+              30.30334
+            ],
+            [
+              120.184068,
+              30.302528
+            ],
+            [
+              120.184948,
+              30.30176
+            ],
+            [
+              120.185433,
+              30.30051
+            ],
+            [
+              120.185413,
+              30.29934
+            ],
+            [
+              120.184709,
+              30.296319
+            ],
+            [
+              120.184276,
+              30.295572
+            ],
+            [
+              120.182566,
+              30.293364
+            ],
+            [
+              120.180715,
+              30.293663
+            ],
+            [
+              120.182227,
+              30.295906
+            ],
+            [
+              120.180739,
+              30.300041
+            ],
+            [
+              120.179625,
+              30.299683
+            ],
+            [
+              120.178908,
+              30.300883
+            ],
+            [
+              120.178604,
+              30.302114
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133002395001",
+        "school_name": "杭州市桃源小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133002395001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002395001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:00.756156+00:00",
+          "http_status": 200,
+          "sha256": "a77a0fca7758a66d809cd40e5ae682b3842a2942feac318fe11cd99f486deef3"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.175169,
+              30.335596
+            ],
+            [
+              120.173517,
+              30.339826
+            ],
+            [
+              120.172349,
+              30.342712
+            ],
+            [
+              120.170202,
+              30.343952
+            ],
+            [
+              120.173121,
+              30.348571
+            ],
+            [
+              120.17434,
+              30.349778
+            ],
+            [
+              120.177224,
+              30.350495
+            ],
+            [
+              120.175374,
+              30.3517
+            ],
+            [
+              120.173816,
+              30.353093
+            ],
+            [
+              120.166038,
+              30.352849
+            ],
+            [
+              120.155517,
+              30.351203
+            ],
+            [
+              120.156807,
+              30.348516
+            ],
+            [
+              120.158472,
+              30.346052
+            ],
+            [
+              120.160675,
+              30.343829
+            ],
+            [
+              120.162967,
+              30.341995
+            ],
+            [
+              120.175169,
+              30.335596
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133002541001",
+        "school_name": "杭州市长寿桥小学（长寿校区）",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133002541001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002541001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:00.859147+00:00",
+          "http_status": 200,
+          "sha256": "1edd5c9759e2b3f82c50c8890e587c7bb011b060889f00f4b2d6b1d53770cb4d"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.163612,
+              30.270272
+            ],
+            [
+              120.163397,
+              30.270242
+            ],
+            [
+              120.163532,
+              30.265971
+            ],
+            [
+              120.162243,
+              30.265909
+            ],
+            [
+              120.160717,
+              30.265729
+            ],
+            [
+              120.160807,
+              30.26538
+            ],
+            [
+              120.161022,
+              30.264744
+            ],
+            [
+              120.161291,
+              30.263633
+            ],
+            [
+              120.157386,
+              30.262905
+            ],
+            [
+              120.158641,
+              30.258249
+            ],
+            [
+              120.165155,
+              30.258317
+            ],
+            [
+              120.171556,
+              30.258023
+            ],
+            [
+              120.170741,
+              30.269763
+            ],
+            [
+              120.16752,
+              30.269933
+            ],
+            [
+              120.163612,
+              30.270272
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133002577001",
+        "school_name": "杭州市朝晖实验小学（一校区）",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133002577001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002577001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:01.018683+00:00",
+          "http_status": 200,
+          "sha256": "e6ed8d6e9afd8b8af82628ba9d847632be050870f45dde84ee21b6d0b63bc913"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.16201,
+              30.274732
+            ],
+            [
+              120.161295,
+              30.276779
+            ],
+            [
+              120.160724,
+              30.280076
+            ],
+            [
+              120.165557,
+              30.281082
+            ],
+            [
+              120.160978,
+              30.286661
+            ],
+            [
+              120.159406,
+              30.289069
+            ],
+            [
+              120.158335,
+              30.29139
+            ],
+            [
+              120.159211,
+              30.291732
+            ],
+            [
+              120.159569,
+              30.291473
+            ],
+            [
+              120.161932,
+              30.292197
+            ],
+            [
+              120.169248,
+              30.281515
+            ],
+            [
+              120.170643,
+              30.274822
+            ],
+            [
+              120.16201,
+              30.274732
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133002592001",
+        "school_name": "杭州市江心岛小学（北校区）",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133002592001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133002592001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:01.301984+00:00",
+          "http_status": 200,
+          "sha256": "e81a1b93c1c7e73f84a10456512b234a84753c2303be7d8f230d5a5226ce8de0"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.158254,
+              30.291427
+            ],
+            [
+              120.15362,
+              30.289738
+            ],
+            [
+              120.155791,
+              30.286799
+            ],
+            [
+              120.160439,
+              30.283136
+            ],
+            [
+              120.159079,
+              30.282989
+            ],
+            [
+              120.155057,
+              30.286661
+            ],
+            [
+              120.153146,
+              30.289011
+            ],
+            [
+              120.152734,
+              30.288723
+            ],
+            [
+              120.152751,
+              30.287304
+            ],
+            [
+              120.153465,
+              30.285883
+            ],
+            [
+              120.154573,
+              30.284625
+            ],
+            [
+              120.155842,
+              30.283556
+            ],
+            [
+              120.155788,
+              30.282822
+            ],
+            [
+              120.15899,
+              30.282769
+            ],
+            [
+              120.159079,
+              30.282973
+            ],
+            [
+              120.160439,
+              30.283121
+            ],
+            [
+              120.160822,
+              30.280211
+            ],
+            [
+              120.165584,
+              30.280935
+            ],
+            [
+              120.159504,
+              30.28861
+            ],
+            [
+              120.157965,
+              30.287882
+            ],
+            [
+              120.157501,
+              30.289184
+            ],
+            [
+              120.159129,
+              30.289477
+            ],
+            [
+              120.158254,
+              30.291427
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133003254001",
+        "school_name": "杭州市祥符小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133003254001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003254001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:01.953651+00:00",
+          "http_status": 200,
+          "sha256": "cb0089b869bf295554e3bf1bfaa429f29d2994656dee045c27fa3e0502812b6f"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.096447,
+              30.323428
+            ],
+            [
+              120.096447,
+              30.323428
+            ],
+            [
+              120.098683,
+              30.319219
+            ],
+            [
+              120.098683,
+              30.319219
+            ],
+            [
+              120.10092,
+              30.320032
+            ],
+            [
+              120.10092,
+              30.320032
+            ],
+            [
+              120.104717,
+              30.321286
+            ],
+            [
+              120.104717,
+              30.321286
+            ],
+            [
+              120.107772,
+              30.322316
+            ],
+            [
+              120.107772,
+              30.322316
+            ],
+            [
+              120.107259,
+              30.324254
+            ],
+            [
+              120.107259,
+              30.324254
+            ],
+            [
+              120.106683,
+              30.326552
+            ],
+            [
+              120.106683,
+              30.326552
+            ],
+            [
+              120.106233,
+              30.327813
+            ],
+            [
+              120.106233,
+              30.327813
+            ],
+            [
+              120.10278,
+              30.326496
+            ],
+            [
+              120.10278,
+              30.326496
+            ],
+            [
+              120.098396,
+              30.324431
+            ],
+            [
+              120.098396,
+              30.324431
+            ],
+            [
+              120.096294,
+              30.323766
+            ],
+            [
+              120.096294,
+              30.323766
+            ],
+            [
+              120.096348,
+              30.323601
+            ],
+            [
+              120.096348,
+              30.323601
+            ],
+            [
+              120.096447,
+              30.323428
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133003402001",
+        "school_name": "杭州市文晖实验小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133003402001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003402001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:02.110787+00:00",
+          "http_status": 200,
+          "sha256": "1d02ac7ed9dce97780ba1515108f67f9b7c83862e5015067d98ccefdb356bb13"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.106799,
+              30.292201
+            ],
+            [
+              120.105948,
+              30.29756
+            ],
+            [
+              120.110075,
+              30.297951
+            ],
+            [
+              120.112573,
+              30.298698
+            ],
+            [
+              120.115111,
+              30.298886
+            ],
+            [
+              120.11833,
+              30.299109
+            ],
+            [
+              120.118438,
+              30.300013
+            ],
+            [
+              120.119266,
+              30.300823
+            ],
+            [
+              120.120938,
+              30.302476
+            ],
+            [
+              120.123486,
+              30.300782
+            ],
+            [
+              120.128039,
+              30.296799
+            ],
+            [
+              120.125957,
+              30.294976
+            ],
+            [
+              120.124646,
+              30.294065
+            ],
+            [
+              120.123372,
+              30.293717
+            ],
+            [
+              120.120875,
+              30.29326
+            ],
+            [
+              120.11746,
+              30.292499
+            ],
+            [
+              120.113665,
+              30.292266
+            ],
+            [
+              120.110136,
+              30.292013
+            ],
+            [
+              120.106799,
+              30.292201
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133003403001",
+        "school_name": "杭州市文润小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133003403001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003403001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:02.347291+00:00",
+          "http_status": 200,
+          "sha256": "4ec8bb4876aac73183320e58b99abb4b6d10328685969c43b80742fffe9678bb"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.135673,
+              30.347786
+            ],
+            [
+              120.135673,
+              30.347786
+            ],
+            [
+              120.13702,
+              30.341386
+            ],
+            [
+              120.141959,
+              30.34025
+            ],
+            [
+              120.147825,
+              30.340513
+            ],
+            [
+              120.147251,
+              30.344522
+            ],
+            [
+              120.156585,
+              30.344696
+            ],
+            [
+              120.159233,
+              30.34334
+            ],
+            [
+              120.160128,
+              30.342856
+            ],
+            [
+              120.160629,
+              30.343487
+            ],
+            [
+              120.15934,
+              30.344619
+            ],
+            [
+              120.155292,
+              30.35106
+            ],
+            [
+              120.146139,
+              30.348848
+            ],
+            [
+              120.135673,
+              30.347786
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133003415001",
+        "school_name": "杭州市和苑实验小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133003415001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003415001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:02.433944+00:00",
+          "http_status": 200,
+          "sha256": "b6763d92a82c59f92d9e4950652e303d88f013a05504eddbe87a52b4ffe4b720"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.102651,
+              30.306898
+            ],
+            [
+              120.104238,
+              30.307655
+            ],
+            [
+              120.104364,
+              30.307669
+            ],
+            [
+              120.105678,
+              30.304829
+            ],
+            [
+              120.105655,
+              30.300307
+            ],
+            [
+              120.102193,
+              30.3002
+            ],
+            [
+              120.102485,
+              30.30354
+            ],
+            [
+              120.102866,
+              30.305258
+            ],
+            [
+              120.102651,
+              30.306898
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004146001",
+        "school_name": "杭州市建新小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004146001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004146001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:02.399021+00:00",
+          "http_status": 200,
+          "sha256": "e3313b1e44893e7757741e081c39d5041dfd6876ba14f1e5954f51e099c17f0b"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.145671,
+              30.287553
+            ],
+            [
+              120.147841,
+              30.284092
+            ],
+            [
+              120.149422,
+              30.281931
+            ],
+            [
+              120.150029,
+              30.280898
+            ],
+            [
+              120.153257,
+              30.282019
+            ],
+            [
+              120.153534,
+              30.282344
+            ],
+            [
+              120.154992,
+              30.282839
+            ],
+            [
+              120.155815,
+              30.282877
+            ],
+            [
+              120.155905,
+              30.283573
+            ],
+            [
+              120.154797,
+              30.284449
+            ],
+            [
+              120.153474,
+              30.285844
+            ],
+            [
+              120.152769,
+              30.287312
+            ],
+            [
+              120.152815,
+              30.288615
+            ],
+            [
+              120.153432,
+              30.288908
+            ],
+            [
+              120.153236,
+              30.289621
+            ],
+            [
+              120.149337,
+              30.28798
+            ],
+            [
+              120.148675,
+              30.28757
+            ],
+            [
+              120.148434,
+              30.287917
+            ],
+            [
+              120.148094,
+              30.287887
+            ],
+            [
+              120.147781,
+              30.287733
+            ],
+            [
+              120.147718,
+              30.287264
+            ],
+            [
+              120.146591,
+              30.287024
+            ],
+            [
+              120.14627,
+              30.287681
+            ],
+            [
+              120.145671,
+              30.287553
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004242001",
+        "school_name": "杭州市外语实验小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004242001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004242001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:02.626658+00:00",
+          "http_status": 200,
+          "sha256": "a8c95220b5315132762c4461337b1b74efd9a7fd43f25543bf9d65d15436f0cb"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.155322,
+              30.311553
+            ],
+            [
+              120.157145,
+              30.309855
+            ],
+            [
+              120.156912,
+              30.308946
+            ],
+            [
+              120.157179,
+              30.308031
+            ],
+            [
+              120.15809,
+              30.306815
+            ],
+            [
+              120.160414,
+              30.304468
+            ],
+            [
+              120.155779,
+              30.302206
+            ],
+            [
+              120.154367,
+              30.303864
+            ],
+            [
+              120.154386,
+              30.304581
+            ],
+            [
+              120.1543,
+              30.308603
+            ],
+            [
+              120.154086,
+              30.309051
+            ],
+            [
+              120.153175,
+              30.310141
+            ],
+            [
+              120.153909,
+              30.310638
+            ],
+            [
+              120.155322,
+              30.311553
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004282001",
+        "school_name": "杭州市人民小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004282001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004282001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:02.603757+00:00",
+          "http_status": 200,
+          "sha256": "dc8e221042e0788dc23034a4d31d8df8f5438735133761fb606f2a1b5140dc6b"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.139797,
+              30.324178
+            ],
+            [
+              120.140082,
+              30.320785
+            ],
+            [
+              120.139183,
+              30.313755
+            ],
+            [
+              120.14716,
+              30.313459
+            ],
+            [
+              120.145735,
+              30.3245
+            ],
+            [
+              120.139797,
+              30.324178
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004284001",
+        "school_name": "杭州市德胜小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004284001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004284001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:03.106811+00:00",
+          "http_status": 200,
+          "sha256": "dba4f12dc65fc8ba9efbffeb805a42d55ee756217272c0ebf1de3549fcf072a5"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.153936,
+              30.301221
+            ],
+            [
+              120.160485,
+              30.304407
+            ],
+            [
+              120.162756,
+              30.302088
+            ],
+            [
+              120.164866,
+              30.299545
+            ],
+            [
+              120.165866,
+              30.297157
+            ],
+            [
+              120.166043,
+              30.295256
+            ],
+            [
+              120.165667,
+              30.295267
+            ],
+            [
+              120.165328,
+              30.296074
+            ],
+            [
+              120.16479,
+              30.295864
+            ],
+            [
+              120.164969,
+              30.295367
+            ],
+            [
+              120.164199,
+              30.295092
+            ],
+            [
+              120.163627,
+              30.296222
+            ],
+            [
+              120.162212,
+              30.295671
+            ],
+            [
+              120.163159,
+              30.293486
+            ],
+            [
+              120.16314,
+              30.292862
+            ],
+            [
+              120.162048,
+              30.292487
+            ],
+            [
+              120.160118,
+              30.295154
+            ],
+            [
+              120.153936,
+              30.301221
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004287001",
+        "school_name": "杭州市大关苑第一小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004287001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004287001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:03.096283+00:00",
+          "http_status": 200,
+          "sha256": "e27c6b3b200048aad05dfa5eccf677539c7205ca85342492dc75fed61b8ecdb8"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.153277,
+              30.303727
+            ],
+            [
+              120.152463,
+              30.303384
+            ],
+            [
+              120.152096,
+              30.303018
+            ],
+            [
+              120.148496,
+              30.306443
+            ],
+            [
+              120.147969,
+              30.307228
+            ],
+            [
+              120.147658,
+              30.30875
+            ],
+            [
+              120.147543,
+              30.310323
+            ],
+            [
+              120.14726,
+              30.313498
+            ],
+            [
+              120.151756,
+              30.313092
+            ],
+            [
+              120.154018,
+              30.312386
+            ],
+            [
+              120.155108,
+              30.311564
+            ],
+            [
+              120.153166,
+              30.31018
+            ],
+            [
+              120.154229,
+              30.308812
+            ],
+            [
+              120.154403,
+              30.303896
+            ],
+            [
+              120.153277,
+              30.303727
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004293001",
+        "school_name": "杭州市大关中学附属小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004293001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004293001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:07.216537+00:00",
+          "http_status": 200,
+          "sha256": "9093abc45653fbb05720bfcedbe85ca1a2a2c4b7cfce537810a6ead9195aca07"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.140919,
+              30.302805
+            ],
+            [
+              120.144205,
+              30.298497
+            ],
+            [
+              120.14667,
+              30.294799
+            ],
+            [
+              120.141178,
+              30.293999
+            ],
+            [
+              120.140571,
+              30.295049
+            ],
+            [
+              120.138243,
+              30.293702
+            ],
+            [
+              120.136113,
+              30.293187
+            ],
+            [
+              120.134716,
+              30.293246
+            ],
+            [
+              120.133645,
+              30.296772
+            ],
+            [
+              120.1356,
+              30.299464
+            ],
+            [
+              120.140919,
+              30.302805
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004298001",
+        "school_name": "杭州市望宸未来实验小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004298001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004298001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:03.168439+00:00",
+          "http_status": 200,
+          "sha256": "d359153aed11127b49321be4884ef296e477738eb513c7db6e9d909396c86ef0"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.204286,
+              30.359477
+            ],
+            [
+              120.20003,
+              30.357183
+            ],
+            [
+              120.198911,
+              30.357232
+            ],
+            [
+              120.197324,
+              30.357973
+            ],
+            [
+              120.19599,
+              30.356808
+            ],
+            [
+              120.194874,
+              30.355671
+            ],
+            [
+              120.194262,
+              30.354433
+            ],
+            [
+              120.195203,
+              30.350588
+            ],
+            [
+              120.196284,
+              30.351041
+            ],
+            [
+              120.197259,
+              30.349905
+            ],
+            [
+              120.198882,
+              30.350846
+            ],
+            [
+              120.202309,
+              30.351661
+            ],
+            [
+              120.204978,
+              30.353172
+            ],
+            [
+              120.207395,
+              30.355215
+            ],
+            [
+              120.2136,
+              30.359148
+            ],
+            [
+              120.214429,
+              30.360441
+            ],
+            [
+              120.215836,
+              30.361942
+            ],
+            [
+              120.213704,
+              30.363352
+            ],
+            [
+              120.210204,
+              30.362452
+            ],
+            [
+              120.20793,
+              30.361061
+            ],
+            [
+              120.204825,
+              30.361991
+            ],
+            [
+              120.204465,
+              30.361187
+            ],
+            [
+              120.20544,
+              30.360484
+            ],
+            [
+              120.20573,
+              30.359607
+            ],
+            [
+              120.204286,
+              30.359477
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004299002",
+        "school_name": "杭州市拱宸桥小学（永庆校区）",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004299002.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004299002&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:03.275066+00:00",
+          "http_status": 200,
+          "sha256": "199a1b6d827d6bb7e32a3b7a3c96583d9c761af67ec03e91ef48180fae5860f4"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.148357,
+              30.332372
+            ],
+            [
+              120.137732,
+              30.33203
+            ],
+            [
+              120.140075,
+              30.324181
+            ],
+            [
+              120.149286,
+              30.325002
+            ],
+            [
+              120.148357,
+              30.332372
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:3133000787001",
+        "school_name": "杭州市育才大城北学校",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_3133000787001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=3133000787001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:03.664199+00:00",
+          "http_status": 200,
+          "sha256": "080cc3ba7f577ec1b5124c70cb8066062929d0e4221064bd371f71317fb65d27"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.157258,
+              30.362777
+            ],
+            [
+              120.163557,
+              30.362676
+            ],
+            [
+              120.166924,
+              30.361972
+            ],
+            [
+              120.169001,
+              30.363553
+            ],
+            [
+              120.170218,
+              30.36478
+            ],
+            [
+              120.17176,
+              30.364917
+            ],
+            [
+              120.171368,
+              30.362329
+            ],
+            [
+              120.169541,
+              30.361128
+            ],
+            [
+              120.166317,
+              30.359909
+            ],
+            [
+              120.162952,
+              30.359334
+            ],
+            [
+              120.157977,
+              30.359191
+            ],
+            [
+              120.157156,
+              30.357962
+            ],
+            [
+              120.156585,
+              30.35655
+            ],
+            [
+              120.156517,
+              30.352467
+            ],
+            [
+              120.160739,
+              30.353084
+            ],
+            [
+              120.160774,
+              30.353147
+            ],
+            [
+              120.161025,
+              30.352653
+            ],
+            [
+              120.16167,
+              30.352663
+            ],
+            [
+              120.161688,
+              30.352242
+            ],
+            [
+              120.153192,
+              30.350755
+            ],
+            [
+              120.148652,
+              30.349361
+            ],
+            [
+              120.142358,
+              30.348186
+            ],
+            [
+              120.135952,
+              30.347617
+            ],
+            [
+              120.132757,
+              30.356112
+            ],
+            [
+              120.13125,
+              30.358121
+            ],
+            [
+              120.130495,
+              30.360263
+            ],
+            [
+              120.130356,
+              30.364545
+            ],
+            [
+              120.140394,
+              30.362515
+            ],
+            [
+              120.145618,
+              30.361625
+            ],
+            [
+              120.148265,
+              30.361208
+            ],
+            [
+              120.152842,
+              30.361777
+            ],
+            [
+              120.157258,
+              30.362777
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:3133000886001",
+        "school_name": "浙大城市学院附属学校",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_3133000886001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=3133000886001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:03.814606+00:00",
+          "http_status": 200,
+          "sha256": "5acc8a7ae7ecb0086a0e608cb9636cefa34f6446368fa41e8323aa23418f5d3c"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.145889,
+              30.324704
+            ],
+            [
+              120.153274,
+              30.32542
+            ],
+            [
+              120.1566,
+              30.325543
+            ],
+            [
+              120.159676,
+              30.322541
+            ],
+            [
+              120.163664,
+              30.317552
+            ],
+            [
+              120.15736,
+              30.309905
+            ],
+            [
+              120.155412,
+              30.311585
+            ],
+            [
+              120.152731,
+              30.312939
+            ],
+            [
+              120.147152,
+              30.313488
+            ],
+            [
+              120.146477,
+              30.319571
+            ],
+            [
+              120.145889,
+              30.324704
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:3133002443001",
+        "school_name": "杭州市安吉路实验学校（安吉校部）",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_3133002443001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=3133002443001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:03.878070+00:00",
+          "http_status": 200,
+          "sha256": "0ad2831320691996cf11e58722b7890f6ec42ed6d657a923ae27e19fa096b54d"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.154505,
+              30.272693
+            ],
+            [
+              120.157475,
+              30.26311
+            ],
+            [
+              120.161277,
+              30.263641
+            ],
+            [
+              120.160977,
+              30.264708
+            ],
+            [
+              120.160681,
+              30.265748
+            ],
+            [
+              120.161366,
+              30.265864
+            ],
+            [
+              120.162216,
+              30.265987
+            ],
+            [
+              120.162225,
+              30.266162
+            ],
+            [
+              120.163594,
+              30.266295
+            ],
+            [
+              120.163379,
+              30.270253
+            ],
+            [
+              120.157438,
+              30.270625
+            ],
+            [
+              120.156437,
+              30.272791
+            ],
+            [
+              120.154505,
+              30.272693
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:3133002447001",
+        "school_name": "杭州市大成实验学校",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_3133002447001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=3133002447001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:03.997084+00:00",
+          "http_status": 200,
+          "sha256": "0a4496baef8c24ff74954e61080b3db6b7dbafc77fd337e147fdce02ec516b37"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.188091,
+              30.304359
+            ],
+            [
+              120.190504,
+              30.304307
+            ],
+            [
+              120.191944,
+              30.303793
+            ],
+            [
+              120.192664,
+              30.30288
+            ],
+            [
+              120.193023,
+              30.301816
+            ],
+            [
+              120.191579,
+              30.298339
+            ],
+            [
+              120.190101,
+              30.297543
+            ],
+            [
+              120.187219,
+              30.296943
+            ],
+            [
+              120.188377,
+              30.302299
+            ],
+            [
+              120.188091,
+              30.304359
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:3133002549001",
+        "school_name": "杭州市景成实验学校",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_3133002549001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=3133002549001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:04.034674+00:00",
+          "http_status": 200,
+          "sha256": "b1cbb1545c8e0b47dc7fe6a735e5f48ed6cf7f5ac12e36be92c773840a3b8d06"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.170331,
+              30.326469
+            ],
+            [
+              120.186596,
+              30.347217
+            ],
+            [
+              120.191709,
+              30.347671
+            ],
+            [
+              120.191967,
+              30.339099
+            ],
+            [
+              120.193518,
+              30.335123
+            ],
+            [
+              120.193447,
+              30.330667
+            ],
+            [
+              120.172806,
+              30.325772
+            ],
+            [
+              120.170331,
+              30.326469
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:L000000502001",
+        "school_name": "杭州大关小学教育集团学院路校区",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": false,
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_L000000502001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=L000000502001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:04.135828+00:00",
+          "http_status": 200,
+          "sha256": "476d39d34d3edf0df8efdae9d64ca73d17c423c05d9993bc3869361d52a4e050"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.132768,
+              30.301202
+            ],
+            [
+              120.131522,
+              30.300081
+            ],
+            [
+              120.129826,
+              30.298442
+            ],
+            [
+              120.128059,
+              30.296868
+            ],
+            [
+              120.126946,
+              30.295761
+            ],
+            [
+              120.125797,
+              30.294584
+            ],
+            [
+              120.126505,
+              30.294604
+            ],
+            [
+              120.127196,
+              30.294655
+            ],
+            [
+              120.127922,
+              30.294699
+            ],
+            [
+              120.128613,
+              30.294674
+            ],
+            [
+              120.129831,
+              30.294482
+            ],
+            [
+              120.130441,
+              30.294347
+            ],
+            [
+              120.131059,
+              30.294096
+            ],
+            [
+              120.13216,
+              30.293679
+            ],
+            [
+              120.133324,
+              30.293381
+            ],
+            [
+              120.134596,
+              30.293287
+            ],
+            [
+              120.133899,
+              30.295025
+            ],
+            [
+              120.133649,
+              30.295872
+            ],
+            [
+              120.133488,
+              30.296306
+            ],
+            [
+              120.133435,
+              30.296703
+            ],
+            [
+              120.134009,
+              30.297631
+            ],
+            [
+              120.135318,
+              30.29948
+            ],
+            [
+              120.132768,
+              30.301202
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004168001",
+        "school_name": "杭州市半山实验小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004168001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004168001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:02.397521+00:00",
+          "http_status": 200,
+          "sha256": "7af273b8c4585ea6c1182b681fb445f5e1ad5d1f44edb712cd91c79fb0069c92"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.17543200000001,
+                30.352088999999985
+              ],
+              [
+                120.17482099999998,
+                30.353487999999995
+              ],
+              [
+                120.17482184235206,
+                30.353502084968696
+              ],
+              [
+                120.17545,
+                30.352074
+              ],
+              [
+                120.17586711210272,
+                30.351336379134214
+              ],
+              [
+                120.17543200000001,
+                30.352088999999985
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.17691,
+                30.363871000000007
+              ],
+              [
+                120.175513,
+                30.360687999999993
+              ],
+              [
+                120.175068,
+                30.35761799999999
+              ],
+              [
+                120.17482184235206,
+                30.353502084968696
+              ],
+              [
+                120.17482099999998,
+                30.353504000000008
+              ],
+              [
+                120.17505,
+                30.357617000000012
+              ],
+              [
+                120.175442,
+                30.360625
+              ],
+              [
+                120.17691,
+                30.363871000000007
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.17899300000002,
+                30.364062
+              ],
+              [
+                120.17691,
+                30.363871000000007
+              ],
+              [
+                120.17787700000001,
+                30.366272000000013
+              ],
+              [
+                120.17809200000002,
+                30.367518
+              ],
+              [
+                120.1781266428549,
+                30.367514406967963
+              ],
+              [
+                120.17787700000001,
+                30.36620899999999
+              ],
+              [
+                120.185141,
+                30.363549999999986
+              ],
+              [
+                120.186078,
+                30.36223700000001
+              ],
+              [
+                120.17899300000002,
+                30.364062
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.184058,
+                30.36723100000001
+              ],
+              [
+                120.183231,
+                30.366985000000007
+              ],
+              [
+                120.1781266428549,
+                30.367514406967963
+              ],
+              [
+                120.17853570711897,
+                30.36965340644425
+              ],
+              [
+                120.178485,
+                30.369107
+              ],
+              [
+                120.18143199999999,
+                30.368732999999995
+              ],
+              [
+                120.184058,
+                30.36723100000001
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.17984408278875,
+                30.37231126772573
+              ],
+              [
+                120.178628,
+                30.370136
+              ],
+              [
+                120.17853570711897,
+                30.36965340644425
+              ],
+              [
+                120.17859199999998,
+                30.370260000000005
+              ],
+              [
+                120.17984408278875,
+                30.37231126772573
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.180422,
+                30.373345000000015
+              ],
+              [
+                120.18048372826901,
+                30.37335917234153
+              ],
+              [
+                120.17984408278875,
+                30.37231126772573
+              ],
+              [
+                120.180422,
+                30.373345000000015
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.18797600000002,
+                30.37219200000001
+              ],
+              [
+                120.185205,
+                30.37199200000001
+              ],
+              [
+                120.184414,
+                30.372120000000006
+              ],
+              [
+                120.183658,
+                30.372279
+              ],
+              [
+                120.18262601252907,
+                30.373852682191252
+              ],
+              [
+                120.18669859802566,
+                30.374928422660492
+              ],
+              [
+                120.186678,
+                30.374910999999997
+              ],
+              [
+                120.187615,
+                30.374250000000004
+              ],
+              [
+                120.18797600000002,
+                30.37219200000001
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.18261400000002,
+                30.37387100000001
+              ],
+              [
+                120.18262601252907,
+                30.373852682191252
+              ],
+              [
+                120.18257800000002,
+                30.373840000000012
+              ],
+              [
+                120.18048372826901,
+                30.37335917234153
+              ],
+              [
+                120.180494,
+                30.37337600000001
+              ],
+              [
+                120.18261400000002,
+                30.37387100000001
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.18440100000001,
+                30.347167000000013
+              ],
+              [
+                120.18332300000002,
+                30.346048999999997
+              ],
+              [
+                120.179297,
+                30.34711400000001
+              ],
+              [
+                120.177104,
+                30.349072999999994
+              ],
+              [
+                120.176672,
+                30.349913000000008
+              ],
+              [
+                120.17586711210272,
+                30.351336379134214
+              ],
+              [
+                120.17669,
+                30.349913000000008
+              ],
+              [
+                120.178628,
+                30.351678000000014
+              ],
+              [
+                120.180676,
+                30.351413999999988
+              ],
+              [
+                120.180712,
+                30.352207999999997
+              ],
+              [
+                120.18206,
+                30.352205999999992
+              ],
+              [
+                120.18353300000001,
+                30.353059000000005
+              ],
+              [
+                120.186591,
+                30.352855999999992
+              ],
+              [
+                120.186718,
+                30.352341000000013
+              ],
+              [
+                120.187095,
+                30.352526000000008
+              ],
+              [
+                120.18785100000001,
+                30.352770000000007
+              ],
+              [
+                120.18770600000002,
+                30.353549999999988
+              ],
+              [
+                120.18911,
+                30.35383399999999
+              ],
+              [
+                120.18954099999999,
+                30.354952000000008
+              ],
+              [
+                120.19080199999999,
+                30.355281999999992
+              ],
+              [
+                120.19139700000001,
+                30.35418600000001
+              ],
+              [
+                120.19200999999998,
+                30.353914
+              ],
+              [
+                120.192876,
+                30.352470999999994
+              ],
+              [
+                120.193724,
+                30.3519
+              ],
+              [
+                120.19511300000002,
+                30.350574
+              ],
+              [
+                120.19552800000001,
+                30.349914000000012
+              ],
+              [
+                120.195763,
+                30.349599000000012
+              ],
+              [
+                120.195997,
+                30.349330999999996
+              ],
+              [
+                120.19278999999999,
+                30.34834400000001
+              ],
+              [
+                120.189439,
+                30.348409999999994
+              ],
+              [
+                120.186272,
+                30.347686000000007
+              ],
+              [
+                120.18440100000001,
+                30.347167000000013
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.18669859802566,
+                30.374928422660492
+              ],
+              [
+                120.189305,
+                30.377133000000004
+              ],
+              [
+                120.191428,
+                30.380851
+              ],
+              [
+                120.19143167213913,
+                30.380848615381367
+              ],
+              [
+                120.191428,
+                30.380819
+              ],
+              [
+                120.189305,
+                30.377008999999997
+              ],
+              [
+                120.18675,
+                30.374941999999994
+              ],
+              [
+                120.18669859802566,
+                30.374928422660492
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.19362700000002,
+                30.379423000000003
+              ],
+              [
+                120.19143167213913,
+                30.380848615381367
+              ],
+              [
+                120.191644,
+                30.382560999999992
+              ],
+              [
+                120.19166838742524,
+                30.38260450227318
+              ],
+              [
+                120.19449200000001,
+                30.380347000000018
+              ],
+              [
+                120.19362700000002,
+                30.379423000000003
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.19391300000001,
+                30.386833000000014
+              ],
+              [
+                120.19200479236363,
+                30.387661495256236
+              ],
+              [
+                120.194021,
+                30.38680099999999
+              ],
+              [
+                120.19166838742524,
+                30.38260450227318
+              ],
+              [
+                120.191644,
+                30.382623999999986
+              ],
+              [
+                120.19391300000001,
+                30.386833000000014
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.19105700000001,
+                30.388066000000006
+              ],
+              [
+                120.19106024925073,
+                30.38807158926984
+              ],
+              [
+                120.19200479236363,
+                30.387661495256236
+              ],
+              [
+                120.19105700000001,
+                30.388066000000006
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.19153428621568,
+                30.38890508705528
+              ],
+              [
+                120.191543,
+                30.388902
+              ],
+              [
+                120.19106024925073,
+                30.38807158926984
+              ],
+              [
+                120.19105700000001,
+                30.388073000000006
+              ],
+              [
+                120.19153428621568,
+                30.38890508705528
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.19153428621568,
+                30.38890508705528
+              ],
+              [
+                120.18955300000002,
+                30.38960699999999
+              ],
+              [
+                120.190129,
+                30.390575000000002
+              ],
+              [
+                120.192074,
+                30.389845999999995
+              ],
+              [
+                120.19153428621568,
+                30.38890508705528
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133004238001",
+        "school_name": "杭州市小河小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133004238001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133004238001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:02.544069+00:00",
+          "http_status": 200,
+          "sha256": "163d2f2e7d2e828989790514bf66f0a47b2dff3c22a43f53fc0ab7216bffe3a7"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.12685500000002,
+                30.308406000000005
+              ],
+              [
+                120.12738,
+                30.308023999999996
+              ],
+              [
+                120.12690400000001,
+                30.307467000000006
+              ],
+              [
+                120.126662,
+                30.307648999999987
+              ],
+              [
+                120.12686800000002,
+                30.30788799999999
+              ],
+              [
+                120.12658599999999,
+                30.308112000000012
+              ],
+              [
+                120.12743900000001,
+                30.309116000000014
+              ],
+              [
+                120.12744215006994,
+                30.309112585712857
+              ],
+              [
+                120.12685500000002,
+                30.308406000000005
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.13187999999998,
+                30.314452999999997
+              ],
+              [
+                120.13590899999998,
+                30.314133000000005
+              ],
+              [
+                120.13539200000001,
+                30.31152999999999
+              ],
+              [
+                120.134616,
+                30.308981999999993
+              ],
+              [
+                120.13353900000001,
+                30.30680500000001
+              ],
+              [
+                120.12991600000001,
+                30.30327299999999
+              ],
+              [
+                120.126368,
+                30.305709000000004
+              ],
+              [
+                120.12909599999999,
+                30.307319999999986
+              ],
+              [
+                120.12744215006994,
+                30.309112585712857
+              ],
+              [
+                120.13187999999998,
+                30.314452999999997
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133000973001",
+        "school_name": "杭州市文津小学",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133000973001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133000973001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:00.258109+00:00",
+          "http_status": 200,
+          "sha256": "223645e42bbd32b611b468f9c1653ccc67ec2687f16e2dbf9a5527ab8566ffec"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.12701438560343,
+                30.297052169594167
+              ],
+              [
+                120.127014,
+                30.297051999999994
+              ],
+              [
+                120.12701438580653,
+                30.297052251846036
+              ],
+              [
+                120.12701497132042,
+                30.297289384788304
+              ],
+              [
+                120.12715626275543,
+                30.29714486596591
+              ],
+              [
+                120.127158,
+                30.297146000000012
+              ],
+              [
+                120.12715694490281,
+                30.297144168236382
+              ],
+              [
+                120.12717697620683,
+                30.29712367935874
+              ],
+              [
+                120.12713434283212,
+                30.297104928571766
+              ],
+              [
+                120.127014,
+                30.29689599999999
+              ],
+              [
+                120.12701438560343,
+                30.297052169594167
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.126692,
+                30.297579999999996
+              ],
+              [
+                120.125366,
+                30.298726
+              ],
+              [
+                120.124039,
+                30.300155
+              ],
+              [
+                120.123107,
+                30.30093099999999
+              ],
+              [
+                120.123035,
+                30.300867999999994
+              ],
+              [
+                120.12231699999998,
+                30.30145899999999
+              ],
+              [
+                120.12081,
+                30.302455000000013
+              ],
+              [
+                120.125068,
+                30.306521000000007
+              ],
+              [
+                120.13279,
+                30.301283999999985
+              ],
+              [
+                120.13071,
+                30.29959299999999
+              ],
+              [
+                120.127624,
+                30.29680599999999
+              ],
+              [
+                120.12733699999998,
+                30.296959999999988
+              ],
+              [
+                120.12717697620683,
+                30.29712367935874
+              ],
+              [
+                120.12723,
+                30.29714699999999
+              ],
+              [
+                120.127158,
+                30.297177000000005
+              ],
+              [
+                120.1270149991809,
+                30.29730066826648
+              ],
+              [
+                120.12701497132042,
+                30.297289384788304
+              ],
+              [
+                120.12694341964402,
+                30.297362570771096
+              ],
+              [
+                120.126692,
+                30.297579999999996
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:2133003273001",
+        "school_name": "杭州市运河湾实验学校",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_2133003273001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=2133003273001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:02.127676+00:00",
+          "http_status": 200,
+          "sha256": "7e1a3842ce1e4c70fb42b3d6b8709cacfc09c791f256a139587c1b2979f01d3d"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                120.13655100000001,
+                30.332434000000003
+              ],
+              [
+                120.132109,
+                30.332251999999997
+              ],
+              [
+                120.132109,
+                30.332313999999986
+              ],
+              [
+                120.13655100000001,
+                30.332434000000003
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                120.132109,
+                30.332782000000005
+              ],
+              [
+                120.13225200000001,
+                30.33340700000001
+              ],
+              [
+                120.132001,
+                30.333995999999996
+              ],
+              [
+                120.132001,
+                30.334805999999993
+              ],
+              [
+                120.131679,
+                30.335675999999996
+              ],
+              [
+                120.131356,
+                30.33679399999999
+              ],
+              [
+                120.130818,
+                30.33800399999999
+              ],
+              [
+                120.12992,
+                30.340082999999993
+              ],
+              [
+                120.129239,
+                30.341292000000017
+              ],
+              [
+                120.12884399999999,
+                30.34237999999999
+              ],
+              [
+                120.129059,
+                30.342537000000004
+              ],
+              [
+                120.12941699999999,
+                30.342353000000013
+              ],
+              [
+                120.129418,
+                30.341668000000002
+              ],
+              [
+                120.12966899999999,
+                30.34123399999999
+              ],
+              [
+                120.13020700000001,
+                30.340957999999993
+              ],
+              [
+                120.130995,
+                30.34090400000001
+              ],
+              [
+                120.13242899999999,
+                30.340295999999995
+              ],
+              [
+                120.133253,
+                30.340056000000015
+              ],
+              [
+                120.134937,
+                30.340047000000002
+              ],
+              [
+                120.13665500000002,
+                30.340008
+              ],
+              [
+                120.136763,
+                30.33882600000001
+              ],
+              [
+                120.1368,
+                30.337673000000006
+              ],
+              [
+                120.13651400000002,
+                30.335799
+              ],
+              [
+                120.136658,
+                30.332528999999997
+              ],
+              [
+                120.132109,
+                30.332313999999986
+              ],
+              [
+                120.132109,
+                30.332782000000005
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "school_id": "hz:330105:3133000704001",
+        "school_name": "浙江省杭州第十四中学附属学校",
+        "district": "拱墅区",
+        "coordinate_interpretation": "GCJ02_as_current_AMap_input",
+        "original_coordinate_system_individually_verified": true,
+        "self_intersection_fill_rule": "nonzero",
+        "adoption_status": "adopted_official_native_boundary",
+        "source": {
+          "path": "杭州市/四区实验准备_20261024/sources/official_api/detail_330105_3133000704001.json",
+          "url": "https://rxyj.hzedu.gov.cn/hzjyAppServer/api/AppSchoolInfo/getSchoolInfo?year=2026&schoolName=3133000704001&source=undefined",
+          "method": "GET",
+          "request_body": null,
+          "retrieved_at": "2026-10-23T16:46:03.592347+00:00",
+          "http_status": 200,
+          "sha256": "78e99c147f02bb13d9d4d80e6eaaab35a60ca78711cc900b460745a418fb0f30"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.1327301694222,
+              30.3645079107783
+            ],
+            [
+              120.13189700000001,
+              30.364619000000015
+            ],
+            [
+              120.132112,
+              30.36468399999999
+            ],
+            [
+              120.1323126693259,
+              30.364657283006913
+            ],
+            [
+              120.13189700000001,
+              30.364806000000016
+            ],
+            [
+              120.13189700000001,
+              30.364681000000004
+            ],
+            [
+              120.129747,
+              30.364472999999997
+            ],
+            [
+              120.12943500000002,
+              30.36746
+            ],
+            [
+              120.12885500000002,
+              30.374682000000007
+            ],
+            [
+              120.129569,
+              30.380171000000008
+            ],
+            [
+              120.13112800000002,
+              30.380450999999994
+            ],
+            [
+              120.131557,
+              30.381762999999992
+            ],
+            [
+              120.132668,
+              30.38177599999999
+            ],
+            [
+              120.13313400000001,
+              30.380752999999995
+            ],
+            [
+              120.134334,
+              30.380285
+            ],
+            [
+              120.135982,
+              30.38012099999999
+            ],
+            [
+              120.13762899999999,
+              30.380113999999985
+            ],
+            [
+              120.137915,
+              30.37940099999999
+            ],
+            [
+              120.13924,
+              30.379360000000005
+            ],
+            [
+              120.13915100000001,
+              30.377661000000007
+            ],
+            [
+              120.13768399999998,
+              30.377513000000008
+            ],
+            [
+              120.137972,
+              30.375275000000013
+            ],
+            [
+              120.14076299999999,
+              30.375038999999994
+            ],
+            [
+              120.14486,
+              30.374721999999988
+            ],
+            [
+              120.146066,
+              30.376115
+            ],
+            [
+              120.146002,
+              30.377265999999995
+            ],
+            [
+              120.14742299999999,
+              30.378351999999992
+            ],
+            [
+              120.148352,
+              30.379397
+            ],
+            [
+              120.14899600000001,
+              30.37997
+            ],
+            [
+              120.14963900000001,
+              30.380418999999996
+            ],
+            [
+              120.15217800000002,
+              30.380559999999992
+            ],
+            [
+              120.15318,
+              30.38023600000001
+            ],
+            [
+              120.153252,
+              30.379427999999997
+            ],
+            [
+              120.15303800000001,
+              30.377461000000004
+            ],
+            [
+              120.153183,
+              30.374722999999992
+            ],
+            [
+              120.154221,
+              30.374617000000004
+            ],
+            [
+              120.158173,
+              30.374999999999993
+            ],
+            [
+              120.15817400000002,
+              30.373645000000003
+            ],
+            [
+              120.16129699999999,
+              30.371998999999985
+            ],
+            [
+              120.16094299999999,
+              30.368162000000005
+            ],
+            [
+              120.16090700000001,
+              30.36806700000001
+            ],
+            [
+              120.16343100000002,
+              30.367545000000007
+            ],
+            [
+              120.170984,
+              30.36565499999999
+            ],
+            [
+              120.169909,
+              30.364928999999993
+            ],
+            [
+              120.16914800000002,
+              30.364096000000007
+            ],
+            [
+              120.167681,
+              30.362303999999995
+            ],
+            [
+              120.16683000000002,
+              30.361874
+            ],
+            [
+              120.16581800000002,
+              30.362095000000007
+            ],
+            [
+              120.164421,
+              30.362418999999992
+            ],
+            [
+              120.164103,
+              30.362228
+            ],
+            [
+              120.164103,
+              30.362725999999984
+            ],
+            [
+              120.16388800000001,
+              30.362598999999992
+            ],
+            [
+              120.16345899999999,
+              30.362468000000007
+            ],
+            [
+              120.16345899999999,
+              30.36253
+            ],
+            [
+              120.16238399999999,
+              30.362763000000005
+            ],
+            [
+              120.16224099999998,
+              30.362760999999995
+            ],
+            [
+              120.16245599999999,
+              30.362888999999992
+            ],
+            [
+              120.160881,
+              30.362989000000006
+            ],
+            [
+              120.160881,
+              30.362865
+            ],
+            [
+              120.15959199999999,
+              30.363030999999996
+            ],
+            [
+              120.159521,
+              30.362718000000005
+            ],
+            [
+              120.15945000000002,
+              30.362779000000018
+            ],
+            [
+              120.15666399999999,
+              30.362372999999987
+            ],
+            [
+              120.15544799999999,
+              30.362351000000004
+            ],
+            [
+              120.15251100000002,
+              30.361720000000002
+            ],
+            [
+              120.148046,
+              30.360996999999994
+            ],
+            [
+              120.14092200000002,
+              30.36237900000001
+            ],
+            [
+              120.14049299999999,
+              30.362248000000005
+            ],
+            [
+              120.14099400000002,
+              30.36244300000001
+            ],
+            [
+              120.138918,
+              30.362596000000003
+            ],
+            [
+              120.135981,
+              30.363611
+            ],
+            [
+              120.134334,
+              30.36421200000001
+            ],
+            [
+              120.13419037488164,
+              30.364241426275772
+            ],
+            [
+              120.13526500000002,
+              30.36360100000001
+            ],
+            [
+              120.1327301694222,
+              30.3645079107783
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

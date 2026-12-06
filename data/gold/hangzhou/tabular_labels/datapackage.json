@@ -1,0 +1,81 @@
+{
+  "profile": "tabular-data-package",
+  "name": "multisource-school-zoning-hangzhou-gold-labels",
+  "title": "杭州市四区（拱墅、萧山、富阳、临安）官方与人工核验学区归属真值标准表",
+  "version": "3.1.0",
+  "resources": [
+    {
+      "name": "label_status",
+      "path": "label_status.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "district",
+            "type": "string"
+          },
+          {
+            "name": "site_id",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "district",
+          "site_id"
+        ]
+      },
+      "rows": 3659,
+      "bytes": 186739,
+      "hash": "sha256:a8fa87ac8ff91941fb5e80a52ee584069bcb4acd0ada14e849894da5616a0eff"
+    },
+    {
+      "name": "labels",
+      "path": "labels.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "district",
+            "type": "string"
+          },
+          {
+            "name": "site_id",
+            "type": "string"
+          },
+          {
+            "name": "school_id",
+            "type": "string"
+          },
+          {
+            "name": "school_district",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "district",
+          "site_id",
+          "school_id"
+        ]
+      },
+      "rows": 4002,
+      "bytes": 312216,
+      "hash": "sha256:a5b2da6e9713f7d2b1a0767d1ab1fd28fc35f5539d8a503c12e4daf8f9f37f82"
+    }
+  ]
+}
