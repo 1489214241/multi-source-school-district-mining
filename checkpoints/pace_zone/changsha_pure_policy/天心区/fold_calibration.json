@@ -1,5 +1,5 @@
 {
-  "schema": "pace_zone_fold_calibration_v3",
+  "schema": "pace_zone_fold_calibration_v4",
   "view_id": "changsha_pure_policy",
   "target": "天心区",
   "sources": [
@@ -19,26 +19,6 @@
   ],
   "nthread": 8,
   "branches": {
-    "sync_ref": [
-      {
-        "seed": 2026112201,
-        "best_iteration": 320,
-        "ubj_file": "sync_ref_seed2026112201.ubj",
-        "ubj_sha256": "6a11fdd14a83b98aac58614c6edc21df642cb7e20a5b6ea31386f1f367b23b82"
-      },
-      {
-        "seed": 2026112202,
-        "best_iteration": 320,
-        "ubj_file": "sync_ref_seed2026112202.ubj",
-        "ubj_sha256": "00857eab0d2b94ed65a12b219e427f3dbd5555cdff80e673fecb89dbb5f1301d"
-      },
-      {
-        "seed": 2026112203,
-        "best_iteration": 320,
-        "ubj_file": "sync_ref_seed2026112203.ubj",
-        "ubj_sha256": "1926e677b851952a9db4ce97259e16374ee20bbf46dd0953faa588b9b4065ef3"
-      }
-    ],
     "sync_geo": [
       {
         "seed": 2026112201,
@@ -81,14 +61,12 @@
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.060894,
-    "beta_geo": 0.2,
+    "tau0": 0.081315,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
   "qpsi_scorer_calibration": {
-    "tau0": 0.060894,
-    "beta_geo": 0.2,
+    "tau0": 0.081315,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
@@ -104,16 +82,16 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.9174992665439197,
-      "eta_thresh": -0.24364468045231125,
-      "rho_excl": 2.000640276187729,
+      "tau_lik": 0.9014118240165545,
+      "eta_thresh": -0.24434864341529974,
+      "rho_excl": 2.0000572597249198,
       "w_cnf": 0.0,
-      "kappa_card": 0.8623071372912212,
+      "kappa_card": 0.8609401894055343,
       "p_rule_src": 0.964286
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.008870892219072541,
+      0.06412459329485798,
       0.0,
       0.0
     ],
@@ -123,26 +101,26 @@
       "groups": 363.0,
       "single_groups": 362.0,
       "multi_groups": 1.0,
-      "jaccard": 0.862948,
-      "precision": 0.864325,
-      "recall": 0.862948,
-      "exact": 0.86157,
-      "pr_sum": 1.727273,
-      "single_jaccard": 0.86395,
-      "single_exact": 0.86395,
+      "jaccard": 0.873967,
+      "precision": 0.875344,
+      "recall": 0.873967,
+      "exact": 0.87259,
+      "pr_sum": 1.749311,
+      "single_jaccard": 0.875,
+      "single_exact": 0.875,
       "multi_jaccard": 0.5
     },
     "beam_b": 10,
     "selected_l2_reg": 0.3,
     "learned_weights": [
-      0.9174992665439197,
-      0.22354381561232325,
-      2.000640276187729,
+      0.9014118240165545,
+      0.220258756356956,
+      2.0000572597249198,
       0.0,
       0.0,
       0.0,
-      0.8623071372912212,
-      0.008870892219072541
+      0.8609401894055343,
+      0.06412459329485798
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -177,16 +155,16 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.9174992665439197,
-      "eta_thresh": -0.24364468045231125,
-      "rho_excl": 2.000640276187729,
+      "tau_lik": 0.9014118240165545,
+      "eta_thresh": -0.24434864341529974,
+      "rho_excl": 2.0000572597249198,
       "w_cnf": 0.0,
-      "kappa_card": 0.8623071372912212,
+      "kappa_card": 0.8609401894055343,
       "p_rule_src": 0.964286
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.008870892219072541,
+      0.06412459329485798,
       0.0,
       0.0
     ],
@@ -196,26 +174,26 @@
       "groups": 363.0,
       "single_groups": 362.0,
       "multi_groups": 1.0,
-      "jaccard": 0.862948,
-      "precision": 0.864325,
-      "recall": 0.862948,
-      "exact": 0.86157,
-      "pr_sum": 1.727273,
-      "single_jaccard": 0.86395,
-      "single_exact": 0.86395,
+      "jaccard": 0.873967,
+      "precision": 0.875344,
+      "recall": 0.873967,
+      "exact": 0.87259,
+      "pr_sum": 1.749311,
+      "single_jaccard": 0.875,
+      "single_exact": 0.875,
       "multi_jaccard": 0.5
     },
     "beam_b": 10,
     "selected_l2_reg": 0.3,
     "learned_weights": [
-      0.9174992665439197,
-      0.22354381561232325,
-      2.000640276187729,
+      0.9014118240165545,
+      0.220258756356956,
+      2.0000572597249198,
       0.0,
       0.0,
       0.0,
-      0.8623071372912212,
-      0.008870892219072541
+      0.8609401894055343,
+      0.06412459329485798
     ],
     "learned_feature_names": [
       "sum_lo",

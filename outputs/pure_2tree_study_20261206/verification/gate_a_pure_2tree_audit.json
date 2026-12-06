@@ -1,0 +1,84 @@
+{
+  "schema": "pure_2tree_gate_a_audit_v1",
+  "audited_utc": "2026-12-06T06:00:34Z",
+  "PASSED": true,
+  "passed": true,
+  "issues": [],
+  "checkpoints_audit": {
+    "ckpt_dir": "F:\\多源学区挖掘\\outputs\\pure_2tree_study_20261206\\checkpoints",
+    "manifest_sha256": "fa46b80ffa42b6461928633b2a3dc0add7c59503ade87791c71ab4f0d59c98d3",
+    "ubj_booster_count": 48,
+    "sync_geo_boosters": 24,
+    "af_geo_boosters": 24,
+    "sync_ref_boosters": 0,
+    "zero_sync_ref_boosters": true,
+    "fold_calibrations_verified": 8,
+    "v7_checkpoint_hash_comparison": {
+      "pure_2tree_seeds": [
+        2026112201,
+        2026112202,
+        2026112203
+      ],
+      "v7_pace_zone_seeds": [
+        2026112201,
+        2026112202,
+        2026112203
+      ],
+      "same_seed_rel_paths_checked": 48,
+      "same_seed_sha256_exact_matches": 48,
+      "note": "48/48 bit-identical .ubj boosters vs v7 checkpoints/pace_zone"
+    }
+  },
+  "stage1_retrain_audit": {
+    "stage1_dir": "F:\\多源学区挖掘\\outputs\\pure_2tree_study_20261206\\stage1_blind",
+    "mode": "retrain",
+    "seal_sha256": "da5366e2725429eadaca2f3e3899f1ea6476e81b6476fc07bcab5227a2545b7d",
+    "opened_files_checked": 163,
+    "supervision_files_opened_count": 8,
+    "opened_supervision_folds_checked": 8,
+    "heldout_target_supervision_reads": 0,
+    "gold_or_geojson_reads": 0,
+    "sealed_v7_ckpt_reads": 0,
+    "arms_verified": [
+      "Pure2Tree_XGB",
+      "TwoTree_SyncRef_AF",
+      "SingleTree_SyncGeoOnly",
+      "SingleTree_AnchorFreeOnly",
+      "TwoTree_FixedHalf"
+    ],
+    "total_public_rows": 5978,
+    "policy_violations_total": 0,
+    "empty_predictions_total": 0,
+    "elapsed_sec": 2282.0
+  },
+  "stage1_reload_audit": {
+    "stage1_dir": "F:\\多源学区挖掘\\outputs\\pure_2tree_study_20261206\\stage1_reload_check",
+    "mode": "reload",
+    "seal_sha256": "e2d3faea0d227bca933fae602d1fcb6a67002e7c8c1ace6f2254e78971a556ff",
+    "opened_files_checked": 117,
+    "supervision_files_opened_count": 0,
+    "opened_supervision_folds_checked": 0,
+    "heldout_target_supervision_reads": 0,
+    "gold_or_geojson_reads": 0,
+    "sealed_v7_ckpt_reads": 0,
+    "arms_verified": [
+      "Pure2Tree_XGB"
+    ],
+    "total_public_rows": 5978,
+    "policy_violations_total": 0,
+    "empty_predictions_total": 0,
+    "elapsed_sec": 96.81
+  },
+  "reload_bit_exact_replay": {
+    "arm": "Pure2Tree_XGB",
+    "rows_compared": 5978,
+    "prediction_exact_matches": 5978,
+    "prediction_match_rate_pct": 100.0,
+    "confidence_exact_matches": 5978,
+    "confidence_match_rate_pct": 100.0,
+    "max_abs_confidence_diff": 0.0,
+    "psi_exact_matches": 5978,
+    "max_abs_psi_diff": 0.0,
+    "bit_exact_100pct": true
+  }
+}

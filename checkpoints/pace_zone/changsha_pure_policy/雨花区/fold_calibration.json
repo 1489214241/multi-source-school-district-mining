@@ -1,5 +1,5 @@
 {
-  "schema": "pace_zone_fold_calibration_v3",
+  "schema": "pace_zone_fold_calibration_v4",
   "view_id": "changsha_pure_policy",
   "target": "雨花区",
   "sources": [
@@ -19,26 +19,6 @@
   ],
   "nthread": 8,
   "branches": {
-    "sync_ref": [
-      {
-        "seed": 2026112201,
-        "best_iteration": 280,
-        "ubj_file": "sync_ref_seed2026112201.ubj",
-        "ubj_sha256": "d5363c87299de895f51405db26328f20d5991e71a440bf4a597d474a737bbb95"
-      },
-      {
-        "seed": 2026112202,
-        "best_iteration": 320,
-        "ubj_file": "sync_ref_seed2026112202.ubj",
-        "ubj_sha256": "376b4253db17e79b1667315b49984ee6454a7aa385183be95d5270cfe761c9b4"
-      },
-      {
-        "seed": 2026112203,
-        "best_iteration": 320,
-        "ubj_file": "sync_ref_seed2026112203.ubj",
-        "ubj_sha256": "ff00a0c9423cdf078766a071a6ca4451e25e382c791b7da7d6a150c06847b46e"
-      }
-    ],
     "sync_geo": [
       {
         "seed": 2026112201,
@@ -81,14 +61,12 @@
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.062855,
-    "beta_geo": 0.2,
+    "tau0": 0.08403,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
   "qpsi_scorer_calibration": {
-    "tau0": 0.062855,
-    "beta_geo": 0.2,
+    "tau0": 0.08403,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
@@ -104,16 +82,16 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.8850596238334849,
-      "eta_thresh": -0.24994813583898787,
-      "rho_excl": 2.0001131980634104,
+      "tau_lik": 0.9111629835913583,
+      "eta_thresh": -0.24997221093550726,
+      "rho_excl": 2.0000576261825023,
       "w_cnf": 0.0,
-      "kappa_card": 0.8505918188333293,
+      "kappa_card": 0.8502790481060694,
       "p_rule_src": 0.97619
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.31390492250751956,
+      0.1293093173926854,
       0.0,
       0.0
     ],
@@ -123,26 +101,26 @@
       "groups": 271.0,
       "single_groups": 271.0,
       "multi_groups": 0.0,
-      "jaccard": 0.937269,
-      "precision": 0.937269,
-      "recall": 0.937269,
-      "exact": 0.937269,
-      "pr_sum": 1.874539,
-      "single_jaccard": 0.937269,
-      "single_exact": 0.937269,
+      "jaccard": 0.939114,
+      "precision": 0.939114,
+      "recall": 0.939114,
+      "exact": 0.939114,
+      "pr_sum": 1.878229,
+      "single_jaccard": 0.939114,
+      "single_exact": 0.939114,
       "multi_jaccard": null
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.1,
+    "selected_l2_reg": 0.3,
     "learned_weights": [
-      0.8850596238334849,
-      0.2212190030835354,
-      2.0001131980634104,
+      0.9111629835913583,
+      0.22776542553092516,
+      2.0000576261825023,
       0.0,
       0.0,
       0.0,
-      0.8505918188333293,
-      0.31390492250751956
+      0.8502790481060694,
+      0.1293093173926854
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -177,16 +155,16 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.8850596238334849,
-      "eta_thresh": -0.24994813583898787,
-      "rho_excl": 2.0001131980634104,
+      "tau_lik": 0.9111629835913583,
+      "eta_thresh": -0.24997221093550726,
+      "rho_excl": 2.0000576261825023,
       "w_cnf": 0.0,
-      "kappa_card": 0.8505918188333293,
+      "kappa_card": 0.8502790481060694,
       "p_rule_src": 0.97619
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.31390492250751956,
+      0.1293093173926854,
       0.0,
       0.0
     ],
@@ -196,26 +174,26 @@
       "groups": 271.0,
       "single_groups": 271.0,
       "multi_groups": 0.0,
-      "jaccard": 0.937269,
-      "precision": 0.937269,
-      "recall": 0.937269,
-      "exact": 0.937269,
-      "pr_sum": 1.874539,
-      "single_jaccard": 0.937269,
-      "single_exact": 0.937269,
+      "jaccard": 0.939114,
+      "precision": 0.939114,
+      "recall": 0.939114,
+      "exact": 0.939114,
+      "pr_sum": 1.878229,
+      "single_jaccard": 0.939114,
+      "single_exact": 0.939114,
       "multi_jaccard": null
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.1,
+    "selected_l2_reg": 0.3,
     "learned_weights": [
-      0.8850596238334849,
-      0.2212190030835354,
-      2.0001131980634104,
+      0.9111629835913583,
+      0.22776542553092516,
+      2.0000576261825023,
       0.0,
       0.0,
       0.0,
-      0.8505918188333293,
-      0.31390492250751956
+      0.8502790481060694,
+      0.1293093173926854
     ],
     "learned_feature_names": [
       "sum_lo",

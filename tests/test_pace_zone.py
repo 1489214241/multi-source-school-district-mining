@@ -320,17 +320,18 @@ def test_open_rule_not_complete_proved_gets_non_unit_confidence() -> None:
 
 
 def test_sealed_pace_zone_vfinal_ledger_and_checkpoints() -> None:
-    """Sealed two-city (Shenzhen 2,045g + Changsha 3,762g = 5,807g) ledger, Gate-A and 72 `.ubj` manifest."""
+    """Sealed two-city (Shenzhen 2,045g + Changsha 3,762g = 5,807g) ledger, Gate-A and 48 `.ubj` Pure 2-Tree manifest."""
     import hashlib
 
     ckpt_root = REPO_ROOT / "checkpoints" / "pace_zone"
     ckpt_man_p = ckpt_root / "manifest.json"
     assert ckpt_man_p.is_file(), f"Missing PACE-Zone checkpoint manifest: {ckpt_man_p}"
     ckpt_man = read_json(ckpt_man_p)
-    assert ckpt_man["ubj_booster_count"] == 72  # 2 views x 4 districts x 3 branches x 3 seeds
+    assert ckpt_man["ubj_booster_count"] == 48  # 2 views x 4 districts x 2 branches (`sync_geo`, `af_geo`) x 3 seeds
     assert ckpt_man["nthread"] == 8
     ubj_entries = {k: v for k, v in ckpt_man["files_sha256"].items() if k.endswith(".ubj")}
-    assert len(ubj_entries) == 72
+    assert len(ubj_entries) == 48
+    assert not any("sync_ref" in k for k in ubj_entries)
     for rel, sha in sorted(ubj_entries.items())[:6]:
         fp = ckpt_root / rel
         if not fp.is_file():
@@ -340,15 +341,19 @@ def test_sealed_pace_zone_vfinal_ledger_and_checkpoints() -> None:
     verif_dir = REPO_ROOT / "outputs" / "pace_zone_final_20261203" / "verification"
     ledger_p = verif_dir / "pace_zone_final_ledger.json"
     gate_p = verif_dir / "gate_a_audit.json"
+    gate_p2 = verif_dir / "gate_a_pace_zone_audit.json"
     assert ledger_p.is_file(), f"Missing PACE-Zone ledger: {ledger_p}"
     assert gate_p.is_file(), f"Missing PACE-Zone Gate-A audit: {gate_p}"
+    assert gate_p2.is_file(), f"Missing PACE-Zone Gate-A audit: {gate_p2}"
 
     gate_a = read_json(gate_p)
-    assert gate_a["passed"] is True
+    assert gate_a["passed"] is True and gate_a["PASSED"] is True
     assert gate_a["issues"] == []
     assert gate_a["zero_policy_violations"] is True
+    assert gate_a["zero_sync_ref_boosters"] is True
+    assert gate_a["zero_beta_geo_in_calibrations"] is True
     assert gate_a["total_rows_verified"] == 5978
-    assert gate_a["ubj_boosters_verified"] == 72
+    assert gate_a["ubj_boosters_verified"] == 48
     expected_sup_folds = 0 if gate_a["stage1_mode"] == "reload" else 8
     assert gate_a["opened_supervision_folds_checked"] == expected_sup_folds
 
@@ -359,8 +364,8 @@ def test_sealed_pace_zone_vfinal_ledger_and_checkpoints() -> None:
         assert arms["PACEZone_XGB"]["groups"] == expected_groups, scope
     m_all = met["Pooled_SZ_CS_5807g"]["PACEZone_XGB"]
     assert m_all["groups"] == 5807
-    assert m_all["jaccard_pct"] >= 86.00
-    assert m_all["exact_full_groups"] >= 4750
+    assert m_all["jaccard_pct"] >= 86.70
+    assert m_all["exact_full_groups"] >= 4780
     assert met["Pooled_SZ_CS_5807g"]["MGeo_Plus_Mod3"]["jaccard_pct"] >= 81.80
     assert met["Shenzhen_2045g"]["PACEZone_XGB"]["groups"] == 2045
     assert met["Shenzhen_2045g"]["PACEZone_XGB"]["exact_full_groups"] >= 1430
@@ -391,8 +396,8 @@ def test_sealed_pace_zone_vfinal_ledger_and_checkpoints() -> None:
             fold_cnt += 1
             assert f_rec["selected_alpha_prop"] == 0.0
             assert 0.02 <= float(f_rec["selected_tau0"]) <= 0.50
-            assert 0.0 <= float(f_rec["selected_beta_geo"]) <= 1.0
-            assert 0.0 <= float(f_rec["selected_tau_s"]) <= 3.50
+            assert "selected_beta_geo" not in f_rec and "beta_geo" not in f_rec
+            assert float(f_rec.get("selected_tau_s", 0.0)) == 0.0
             cal_d = f_rec["calibrated_decoders"]["PACEZone_XGB"]
             assert cal_d["decoder_version"] == "v9_learned_energy"
             assert cal_d["chosen_policy_channel"] == "hard"
@@ -517,19 +522,20 @@ def test_continuous_context_gate_analytic_grad_and_af_booster_zero_splits() -> N
     elig = np.ones((12, 6), dtype=bool)
     elig[:, 5] = False
     rw = rng.uniform(0.5, 1.0, size=12).astype(np.float64)
-    _, grad_an = _set_nce_and_bce_loss_grad(lg, y, elig, rw)
-    eps = 1e-6
-    grad_fd = np.zeros_like(lg)
-    for r in range(12):
-        for c in range(6):
-            lp = lg.copy()
-            lm = lg.copy()
-            lp[r, c] += eps
-            lm[r, c] -= eps
-            fp, _ = _set_nce_and_bce_loss_grad(lp, y, elig, rw)
-            fm, _ = _set_nce_and_bce_loss_grad(lm, y, elig, rw)
-            grad_fd[r, c] = (fp - fm) / (2.0 * eps)
-    np.testing.assert_allclose(grad_an, grad_fd, rtol=1e-5, atol=1e-6)
+    for w_nce_val in (0.0, 0.35):
+        _, grad_an = _set_nce_and_bce_loss_grad(lg, y, elig, rw, w_nce=w_nce_val)
+        eps = 1e-6
+        grad_fd = np.zeros_like(lg)
+        for r in range(12):
+            for c in range(6):
+                lp = lg.copy()
+                lm = lg.copy()
+                lp[r, c] += eps
+                lm[r, c] -= eps
+                fp, _ = _set_nce_and_bce_loss_grad(lp, y, elig, rw, w_nce=w_nce_val)
+                fm, _ = _set_nce_and_bce_loss_grad(lm, y, elig, rw, w_nce=w_nce_val)
+                grad_fd[r, c] = (fp - fm) / (2.0 * eps)
+        np.testing.assert_allclose(grad_an, grad_fd, rtol=1e-5, atol=1e-6)
 
     # 3. Verify continuous L-BFGS-B gate determinism, `tau_s > 0` for 0-anchor routing, and M2->M3 censoring alignment
     packs_h = {
@@ -571,25 +577,38 @@ def test_continuous_context_gate_analytic_grad_and_af_booster_zero_splits() -> N
     l_af[8:, 1] = 1.8
     l_hol = np.full((16, 4), -2.0, dtype=np.float32)
 
-    oof = {"oof_ref": {"S0": l_ref}, "oof_geo": {"S0": l_geo}, "oof_af": {"S0": l_af}, "oof_hole_ref": {"S0": l_hol}, "oof_hole_geo": {"S0": l_hol}}
-    g1 = fit_continuous_context_gate_lbfgs(
+    oof_pure = {"oof_geo": {"S0": l_geo}, "oof_af": {"S0": l_af}, "oof_hole_geo": {"S0": l_hol}}
+    g_pure_1 = fit_continuous_context_gate_lbfgs(
         ["S0"], packs_h, bundles, src_sup,
-        oof["oof_ref"], oof["oof_geo"], oof["oof_af"], oof["oof_hole_ref"], oof["oof_hole_geo"],
-        use_all_sup=True, allow_candidate_gating=True,
+        None, oof_pure["oof_geo"], oof_pure["oof_af"], None, oof_pure["oof_hole_geo"],
+        use_all_sup=True, allow_candidate_gating=False,
     )
-    g2 = fit_continuous_context_gate_lbfgs(
+    g_pure_2 = fit_continuous_context_gate_lbfgs(
         ["S0"], packs_h, bundles, src_sup,
-        oof["oof_ref"], oof["oof_geo"], oof["oof_af"], oof["oof_hole_ref"], oof["oof_hole_geo"],
-        use_all_sup=True, allow_candidate_gating=True,
+        None, oof_pure["oof_geo"], oof_pure["oof_af"], None, oof_pure["oof_hole_geo"],
+        use_all_sup=True, allow_candidate_gating=False,
     )
-    assert g1 == g2
-    assert g1["tau_s"] > 0.0
+    assert g_pure_1 == g_pure_2
+    assert "beta_geo" not in g_pure_1 and g_pure_1["tau_s"] == 0.0
 
-    res_ref = {"full_lg": {"S0": l_ref, "T0": np.zeros((2, 4), dtype=np.float32)}, "va_lg": {"S0": l_ref[12:]}, "va_hole_lg": {"S0": l_hol[12:]}, "va_at": {"S0": np.ones((4, 3), dtype=np.float32)}, "full_at": {"T0": np.ones((2, 3), dtype=np.float32)}}
-    res_geo = {"full_lg": {"S0": l_geo, "T0": np.zeros((2, 4), dtype=np.float32)}, "va_lg": {"S0": l_geo[12:]}, "va_hole_lg": {"S0": l_hol[12:]}}
+    g_pure_cand = fit_continuous_context_gate_lbfgs(
+        ["S0"], packs_h, bundles, src_sup,
+        None, oof_pure["oof_geo"], oof_pure["oof_af"], None, oof_pure["oof_hole_geo"],
+        use_all_sup=True, allow_candidate_gating=True,
+    )
+    assert "beta_geo" not in g_pure_cand and g_pure_cand["tau_s"] > 0.0
+
+    res_geo = {
+        "full_lg": {"S0": l_geo, "T0": np.zeros((2, 4), dtype=np.float32)},
+        "va_lg": {"S0": l_geo[12:]},
+        "va_hole_lg": {"S0": l_hol[12:]},
+        "va_at": {"S0": np.ones((4, 3), dtype=np.float32)},
+        "full_at": {"T0": np.ones((2, 3), dtype=np.float32)},
+    }
     res_af = {"full_lg": {"S0": l_af, "T0": np.array([[3.0, -2.0, -2.0, -2.0], [-2.0, 2.5, -2.0, -2.0]], dtype=np.float32)}, "va_lg": {"S0": l_af[12:]}}
-    m2_q = calibrate_pace_scorer_on_sources(["S0"], "T0", np.array([0, 1]), packs_h, bundles, src_sup, res_ref, res_geo, res_af, allow_candidate_gating=False, oof_margins=oof)
-    assert m2_q["tau_s"] == 0.0
+    m2_q = calibrate_pace_scorer_on_sources(["S0"], "T0", np.array([0, 1]), packs_h, bundles, src_sup, res_geo, res_af, allow_candidate_gating=False, oof_margins=oof_pure)
+    assert "beta_geo" not in m2_q and m2_q["tau_s"] == 0.0
+    assert m2_q["tgt_at"] is None and all(v is None for v in m2_q["va_at"].values())
 
     # 4. Verify all 24 sealed `af_geo_seed*.ubj` boosters have strictly 0 splits on anchor & derived columns
     reg = load_registry()

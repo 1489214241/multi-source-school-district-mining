@@ -98,3 +98,23 @@ Thumbs.db
 !/outputs/submission_sz_cs/
 /outputs/submission_sz_cs/*
 !/outputs/submission_sz_cs/reproduction_check.json
+
+# Verification reports linked from the finalized v8 method specification.
+!/outputs/pure_2tree_study_20261206/
+/outputs/pure_2tree_study_20261206/*
+!/outputs/pure_2tree_study_20261206/verification/
+/outputs/pure_2tree_study_20261206/verification/*
+!/outputs/pure_2tree_study_20261206/verification/纯两棵树完整闭环实验报告.md
+!/outputs/pure_2tree_study_20261206/verification/gate_a_pure_2tree_audit.json
+!/outputs/pure_2tree_minimal_20261206/
+/outputs/pure_2tree_minimal_20261206/*
+!/outputs/pure_2tree_minimal_20261206/verification/
+/outputs/pure_2tree_minimal_20261206/verification/*
+!/outputs/pure_2tree_minimal_20261206/verification/四刀全砍极简纯两棵树核验报告.md
+!/outputs/pure_2tree_minimal_20261206/verification/gate_a_minimal_audit.json
+!/outputs/pure_2tree_ctx_study_20261206/
+/outputs/pure_2tree_ctx_study_20261206/*
+!/outputs/pure_2tree_ctx_study_20261206/verification/
+/outputs/pure_2tree_ctx_study_20261206/verification/*
+!/outputs/pure_2tree_ctx_study_20261206/verification/街区道路有效率两棵树实验报告.md
+!/outputs/pure_2tree_ctx_study_20261206/verification/gate_a_ctx_audit.json

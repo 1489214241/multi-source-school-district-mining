@@ -1,14 +1,18 @@
 {
-  "schema": "pace_zone_gate_a_audit_v4_sz_cs",
-  "audited_utc": "2026-12-05T14:29:40Z",
+  "schema": "pace_zone_gate_a_audit_v5_pure_2tree_sz_cs",
+  "audited_utc": "2026-12-06T11:42:51Z",
+  "PASSED": true,
   "passed": true,
   "issues": [],
   "stage1_mode": "reload",
-  "stage1_seal_sha256": "4fc909fcabcc9b6adad6413f9a345b3c6014cae686091513733c70297af5cb46",
-  "opened_files_checked": 141,
+  "stage1_seal_sha256": "ed9b01fc2f436d23d45631032fc62096875975d87e5923f0d0e659461f115c03",
+  "opened_files_checked": 117,
   "opened_supervision_folds_checked": 0,
-  "ubj_boosters_verified": 72,
+  "ubj_boosters_verified": 48,
+  "sync_ref_boosters_found": 0,
+  "zero_sync_ref_boosters": true,
+  "zero_beta_geo_in_calibrations": true,
   "total_rows_verified": 5978,
   "zero_policy_violations": true,
-  "stage1_elapsed_sec": 116.86
+  "stage1_elapsed_sec": 149.75
 }

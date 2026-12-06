@@ -1,13 +1,15 @@
 """Stage-1 Gold-Blind 8-Fold Runner for `PACE-Zone` vFinal (`run_pace_zone_stage1.py`).
 
 Executes the finalized `PACE-Zone` (Policy-Anchored Competition and Expected-Jaccard Decoding)
-three-module framework across Shenzhen & Changsha (8 districts x 3 branches x 3 seeds = 72 `.ubj` boosters)
-strictly under `audit_guard.py` input-whitelist & fold-supervision isolation protection:
-  1. `PACEZone_XGB` (Primary vFinal Framework):
+three-module Pure 2-Tree framework across Shenzhen & Changsha (`8` districts x `2` branches x `3` seeds =
+`48` `.ubj` boosters, single learned scalar `tau0`, zero `sync_ref`, zero `beta_geo`) strictly under
+`audit_guard.py` input-whitelist & fold-supervision isolation protection:
+  1. `PACEZone_XGB` (Primary vFinal Pure 2-Tree Framework):
      - Module 01: Symbolic policy rules (`include`/`exclude`/public co-zoning/soft Kleene-CNF) + fixed
        two-tier policy anchor pool `(1.0, 0.0)` + clean clause/road-loop parser + corridor reachability.
      - Module 02: `comp8` rival competition + 100% synchronized 30% school-censoring 3-seed `XGBoost`
-       (`nthread=8` deterministic `.ubj`) + anchor-coverage gating + clean `NoDiff` (`alpha_prop=0.0`).
+       (`sync_geo` + `af_geo`, `nthread=8` deterministic `.ubj`) + 1-scalar continuous `L-BFGS-B`
+       reachability gate `tau0` (`psi_q = 1 - exp(-m_reach / tau0)`) + clean `NoDiff` (`alpha_prop=0.0`).
      - Module 03: neighbor set co-occurrence posterior + locked `hard` policy channel + zero-declaration
        `AutoRegime` prior + Expected-Jaccard decoding & Bayes Expected-Jaccard confidence certificate `c_hat_q`.
   2. `PACEZone_XGB_QueryPsi` (Query-Only `psi_q` Gating Control):
@@ -16,7 +18,7 @@ strictly under `audit_guard.py` input-whitelist & fold-supervision isolation pro
 Usage:
   1. Fast deterministic `.ubj` checkpoint reload (zero `source_supervision` reads, `0.0` float drift):
      python -B -X utf8 -u scripts/run_pace_zone_stage1.py --mode reload
-  2. Full 8-fold x 3-branch x 3-seed retraining from scratch (`72` `.ubj` files saved):
+  2. Full 8-fold x 2-branch x 3-seed retraining from scratch (`48` `.ubj` files saved):
      python -B -X utf8 -u scripts/run_pace_zone_stage1.py --mode retrain --overwrite-checkpoints
 """
 from __future__ import annotations
@@ -55,16 +57,16 @@ from multisource_zoning.audit_guard import (  # noqa: E402
 )
 
 DEFAULT_CKPT_ROOT = (REPO_ROOT / "checkpoints" / "pace_zone").resolve()
-BRANCH_NAMES: tuple[str, ...] = ("sync_ref", "sync_geo", "af_geo")
+BRANCH_NAMES: tuple[str, ...] = ("sync_geo", "af_geo")
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run Gold-blind Stage-1 PACE-Zone vFinal inference.")
+    parser = argparse.ArgumentParser(description="Run Gold-blind Stage-1 PACE-Zone vFinal Pure 2-Tree inference.")
     parser.add_argument(
         "--mode",
         choices=("reload", "retrain"),
         default="reload",
-        help="`reload` (default): deterministic bit-exact replay from `checkpoints/pace_zone/`; `retrain`: full 72-booster training.",
+        help="`reload` (default): deterministic bit-exact replay from `checkpoints/pace_zone/`; `retrain`: full 48-booster training.",
     )
     parser.add_argument(
         "--ckpt-dir",
@@ -91,7 +93,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--refresh-calibration",
         action="store_true",
-        help="Recompute `n_anc_eff`, `fold_calibration.json`, and `manifest.json` from the `.ubj` boosters.",
+        help="Recompute `fold_calibration.json` and `manifest.json` from the 48 `.ubj` boosters.",
     )
     return parser.parse_args(argv)
 
@@ -129,7 +131,6 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
 from multisource_zoning.pace_zone import (  # noqa: E402
-    _compute_effective_school_anchor_counts,
     attach_public_cozone_to_packs,
     calibrate_pace_g1_decoder,
     calibrate_pace_scorer_on_sources,
@@ -190,8 +191,13 @@ def _view_input_sha(view_cfg: dict[str, Any], view_ckpt_dir: Path) -> str:
     compiled = REPO_ROOT / view_cfg["compiled_dir"]
     public = view_ckpt_dir / "public_bundles"
     paths = [Path(__file__), _SRC_DIR / "multisource_zoning" / "registry.json", public / "ref_col_meta.json"]
-    paths.extend(sorted(Path(m.__file__) for name, m in sys.modules.items()
-                        if name.startswith("multisource_zoning.") and getattr(m, "__file__", "").endswith(".py")))
+    paths.extend(
+        sorted(
+            Path(m.__file__)
+            for name, m in sys.modules.items()
+            if name.startswith("multisource_zoning.") and getattr(m, "__file__", "").endswith(".py")
+        )
+    )
     if view_cfg.get("policy_cnf_path"):
         paths.append(REPO_ROOT / view_cfg["policy_cnf_path"])
     for district in view_cfg["districts"]:
@@ -214,11 +220,24 @@ def _read_fold_cache(path: Path, inputs: dict, checkpoints: dict) -> dict | None
         doc = read_json(path)
     except (UnicodeDecodeError, json.JSONDecodeError):
         return None  # An interrupted write is an unfinished fold.
-    if (not isinstance(doc, dict) or doc.get("schema") != "pace_zone_fold_v4"
-            or doc.get("inputs") != inputs or doc.get("checkpoints") != checkpoints):
+    if (
+        not isinstance(doc, dict)
+        or doc.get("schema") != "pace_zone_fold_v4"
+        or doc.get("inputs") != inputs
+        or doc.get("checkpoints") != checkpoints
+    ):
         return None
     result = doc.get("result")
     return result if isinstance(result, dict) and _json_sha(result) == doc.get("result_sha256") else None
+
+
+def _prune_stale_fold_ubjs(fold_ckpt_dir: Path, seeds: list[int]) -> None:
+    if not fold_ckpt_dir.is_dir():
+        return
+    valid_names = {f"{b}_seed{int(s)}.ubj" for b in BRANCH_NAMES for s in seeds}
+    for ubj_p in fold_ckpt_dir.glob("*.ubj"):
+        if ubj_p.name not in valid_names:
+            ubj_p.unlink()
 
 
 def run_view(
@@ -241,7 +260,7 @@ def run_view(
     pred_path = stage1_out / "predictions" / f"predictions_{view_id}.json"
 
     set_audit_stage("public_inputs", None, active_view=view_id)
-    print(f"\n=== [PACE-Zone vFinal Stage-1 `{mode}`] Loading `{view_id}` (device={DEVICE}) ===", flush=True)
+    print(f"\n=== [PACE-Zone vFinal Pure 2-Tree Stage-1 `{mode}`] Loading `{view_id}` (device={DEVICE}) ===", flush=True)
     compiled = load_compiled_city_view(view_cfg, registry)
     districts = [str(d) for d in compiled["districts"]]
     packs_h = compiled["u_hard_g1"]
@@ -320,14 +339,22 @@ def run_view(
         if mode != "reload":
             src_sup = load_three_source_supervision(compiled, view_cfg, sources, target, fingerprint=True)
             src_sup_sha_map = {sd: src_sup[sd]["source_sha256"] for sd in sources}
-        cache_inputs = {"mode": mode, "view": view_id, "target": target, "arms": list(PACE_ARMS),
-                        "public_and_code_sha256": view_sha, "sources": src_sup_sha_map}
+        cache_inputs = {
+            "mode": mode,
+            "view": view_id,
+            "target": target,
+            "arms": list(PACE_ARMS),
+            "public_and_code_sha256": view_sha,
+            "sources": src_sup_sha_map,
+        }
         checkpoint_shas = {}
         if mode == "reload" or (resume and f_ckpt.is_file()):
             checkpoint_shas = _fold_checkpoints(ckpt_root, view_id, target, seeds)
-        if mode == "reload" and (not checkpoint_shas or manifest_expected is None or any(
-            manifest_expected.get(key) != sha for key, sha in checkpoint_shas.items()
-        )):
+        if mode == "reload" and (
+            not checkpoint_shas
+            or manifest_expected is None
+            or any(manifest_expected.get(key) != sha for key, sha in checkpoint_shas.items())
+        ):
             raise ValueError(f"Missing or mismatched sealed checkpoints for {view_id}/{target}")
         cached = _read_fold_cache(f_ckpt, cache_inputs, checkpoint_shas) if resume else None
         if cached is not None:
@@ -337,29 +364,31 @@ def run_view(
             set_audit_stage("infer_target", target=target, active_view=view_id)
             print(f"  [Resume {view_id} -> {target}] {len(cached['rows'])} verified rows", flush=True)
             continue
+
         pk_tgt_h = packs_h[target]
         tgt_queries = pk_tgt_h["target_candidate_queries"]
         orig_man = pk_tgt_h.get("decision_manifest")
         fold_ckpt_dir = view_ckpt_dir / target
 
         if mode == "reload":
-            # Pure checkpoint reload: ZERO `source_supervision/*.npz` opens!
+            # Pure 2-Tree checkpoint reload: ZERO `source_supervision/*.npz` opens, ZERO `sync_ref`, ZERO `beta_geo`!
             set_audit_stage("infer_target", target=target, active_view=view_id)
             fcal_path = fold_ckpt_dir / "fold_calibration.json"
             fcal_doc = read_json(fcal_path)
             src_sup_sha_map = dict(fcal_doc.get("source_supervision_sha256", {}))
 
-            xb_tgt, at_tgt_full = precomputed_base[target]
+            xb_tgt, _ = precomputed_base[target]
             xg_tgt = np.concatenate(
-                [xb_tgt, bundles_by_d[target]["geo_prior24"], bundles_by_d[target]["geotopo14_clean"]], axis=-1
+                [xb_tgt, bundles_by_d[target]["geo_prior24"], bundles_by_d[target]["geotopo14_clean"]],
+                axis=-1,
             )
-            lg_ref_tgt = predict_pace_target_branch_3seeds(fcal_doc["branches"]["sync_ref"], xb_tgt, fold_ckpt_dir)
             lg_geo_tgt = predict_pace_target_branch_3seeds(fcal_doc["branches"]["sync_geo"], xg_tgt, fold_ckpt_dir)
-            lg_af_tgt = predict_pace_target_branch_3seeds(fcal_doc["branches"]["af_geo"], precomputed_af[target], fold_ckpt_dir)
+            lg_af_tgt = predict_pace_target_branch_3seeds(
+                fcal_doc["branches"]["af_geo"], precomputed_af[target], fold_ckpt_dir
+            )
 
             def _build_m2_tgt(sc_cfg: dict[str, Any]) -> dict[str, Any]:
                 t0_v = float(sc_cfg["tau0"])
-                bg_v = float(sc_cfg["beta_geo"])
                 ts_v = float(sc_cfg.get("tau_s", 0.0))
                 p_cand_d, _ = compute_candidate_aware_psi(
                     bundles_by_d[target]["m_reach"],
@@ -370,19 +399,15 @@ def run_view(
                     ts_v,
                     same_admin=bundles_by_d[target]["geo_prior24"][:, :, 9],
                 )
-                dense_t = (1.0 - bg_v) * lg_ref_tgt + bg_v * lg_geo_tgt
-                fused_t = (p_cand_d[:, None] * dense_t + (1.0 - p_cand_d[:, None]) * lg_af_tgt).astype(np.float32)
-                p_tgt_q = np.clip(p_cand_d[tgt_queries], 0.0, 1.0)[:, None]
-                at_t = (at_tgt_full[tgt_queries] * p_tgt_q).astype(np.float32)
+                fused_t = (p_cand_d[:, None] * lg_geo_tgt + (1.0 - p_cand_d[:, None]) * lg_af_tgt).astype(np.float32)
                 return {
                     "tau0": t0_v,
-                    "beta_geo": bg_v,
                     "tau_s": ts_v,
                     "alpha_prop": 0.0,
                     "psi_tgt_full": p_cand_d,
                     "psi_tgt": p_cand_d[tgt_queries],
                     "tgt_lg": fused_t[tgt_queries],
-                    "tgt_at": at_t,
+                    "tgt_at": None,
                 }
 
             m2_primary = _build_m2_tgt(fcal_doc["scorer_calibration"])
@@ -402,61 +427,101 @@ def run_view(
                     ph_10[target], m2_qpsi["psi_tgt_full"], extra_coz[target]
                 )
         else:
+            _prune_stale_fold_ubjs(fold_ckpt_dir, seeds)
             if mode == "refresh_calibration":
                 fcal_path = fold_ckpt_dir / "fold_calibration.json"
                 fcal_doc = read_json(fcal_path)
-                res_sync_ref = reload_pace_sync_ref_xgb_3seeds(
-                    fcal_doc["branches"]["sync_ref"], sources, target, packs_h, neural_u,
-                    bundles_by_d, src_sup, fold_ckpt_dir, DEVICE,
-                    use_geoprior_and_geotopo=False, precomputed_base=precomputed_base,
-                )
                 res_sync_geo = reload_pace_sync_ref_xgb_3seeds(
-                    fcal_doc["branches"]["sync_geo"], sources, target, packs_h, neural_u,
-                    bundles_by_d, src_sup, fold_ckpt_dir, DEVICE,
-                    use_geoprior_and_geotopo=True, precomputed_base=precomputed_base,
+                    fcal_doc["branches"]["sync_geo"],
+                    sources,
+                    target,
+                    packs_h,
+                    neural_u,
+                    bundles_by_d,
+                    src_sup,
+                    fold_ckpt_dir,
+                    DEVICE,
+                    use_geoprior_and_geotopo=True,
+                    precomputed_base=precomputed_base,
                 )
                 res_af_geo = reload_pace_anchor_free_xgb_3seeds(
-                    fcal_doc["branches"]["af_geo"], sources, target, packs_h, neural_u,
-                    bundles_by_d, src_sup, fold_ckpt_dir, DEVICE,
+                    fcal_doc["branches"]["af_geo"],
+                    sources,
+                    target,
+                    packs_h,
+                    neural_u,
+                    bundles_by_d,
+                    src_sup,
+                    fold_ckpt_dir,
+                    DEVICE,
                     precomputed_af=precomputed_af,
                 )
-                for sm in (*res_sync_ref["seed_metas"], *res_sync_geo["seed_metas"], *res_af_geo["seed_metas"]):
+                for sm in (*res_sync_geo["seed_metas"], *res_af_geo["seed_metas"]):
                     ckpt_sha_out[f"{view_id}/{target}/{sm['ubj_file']}"] = str(sm["ubj_sha256"])
             else:
-                res_sync_ref = fit_pace_sync_ref_xgb_3seeds(
-                    seeds, sources, target, packs_h, neural_u, bundles_by_d, src_sup, DEVICE,
-                    use_geoprior_and_geotopo=False, precomputed_base=precomputed_base,
-                    ckpt_fold_dir=fold_ckpt_dir,
-                )
                 res_sync_geo = fit_pace_sync_ref_xgb_3seeds(
-                    seeds, sources, target, packs_h, neural_u, bundles_by_d, src_sup, DEVICE,
-                    use_geoprior_and_geotopo=True, precomputed_base=precomputed_base,
+                    seeds,
+                    sources,
+                    target,
+                    packs_h,
+                    neural_u,
+                    bundles_by_d,
+                    src_sup,
+                    DEVICE,
+                    use_geoprior_and_geotopo=True,
+                    precomputed_base=precomputed_base,
                     ckpt_fold_dir=fold_ckpt_dir,
                 )
                 res_af_geo = fit_pace_anchor_free_xgb_3seeds(
-                    seeds, sources, target, packs_h, neural_u, bundles_by_d, src_sup, DEVICE,
+                    seeds,
+                    sources,
+                    target,
+                    packs_h,
+                    neural_u,
+                    bundles_by_d,
+                    src_sup,
+                    DEVICE,
                     precomputed_af=precomputed_af,
                     ckpt_fold_dir=fold_ckpt_dir,
                 )
-                for sm in (*res_sync_ref["seed_metas"], *res_sync_geo["seed_metas"], *res_af_geo["seed_metas"]):
+                for sm in (*res_sync_geo["seed_metas"], *res_af_geo["seed_metas"]):
                     ckpt_sha_out[f"{view_id}/{target}/{sm['ubj_file']}"] = str(sm["ubj_sha256"])
 
             oof_margins = compute_source_loso_oof_margins(
-                seeds[0], sources, packs_h, neural_u, bundles_by_d, src_sup, DEVICE,
-                precomputed_base=precomputed_base, precomputed_af=precomputed_af, loso_cache=loso_cache,
+                seeds[0],
+                sources,
+                packs_h,
+                neural_u,
+                bundles_by_d,
+                src_sup,
+                DEVICE,
+                precomputed_base=precomputed_base,
+                precomputed_af=precomputed_af,
+                loso_cache=loso_cache,
             )
 
-            # Primary vFinal PACE-Zone (`NoDiff`, locked `hard` decoder)
+            # Primary vFinal Pure 2-Tree PACE-Zone (`NoDiff`, locked `hard` decoder, zero `sync_ref`, zero `beta_geo`)
             m2_primary = calibrate_pace_scorer_on_sources(
-                sources, target, tgt_queries, packs_h, bundles_by_d, src_sup,
-                res_sync_ref, res_sync_geo, res_af_geo,
+                sources,
+                target,
+                tgt_queries,
+                packs_h,
+                bundles_by_d,
+                src_sup,
+                res_sync_geo,
+                res_af_geo,
                 allow_candidate_gating=True,
                 enable_block_diffusion=False,
                 oof_margins=oof_margins,
             )
             tpk_primary, cal_primary = calibrate_pace_g1_decoder(
-                ph_10, m2_primary["psi_full"], src_sup, sources, target,
-                m2_primary["va_lg"], m2_primary["va_at"],
+                ph_10,
+                m2_primary["psi_full"],
+                src_sup,
+                sources,
+                target,
+                m2_primary["va_lg"],
+                m2_primary["va_at"],
                 extra_cozone_by_d=extra_coz,
             )
 
@@ -466,21 +531,32 @@ def run_view(
                 tpk_qpsi, cal_qpsi = tpk_primary, cal_primary
             else:
                 m2_qpsi = calibrate_pace_scorer_on_sources(
-                    sources, target, tgt_queries, packs_h, bundles_by_d, src_sup,
-                    res_sync_ref, res_sync_geo, res_af_geo,
+                    sources,
+                    target,
+                    tgt_queries,
+                    packs_h,
+                    bundles_by_d,
+                    src_sup,
+                    res_sync_geo,
+                    res_af_geo,
                     allow_candidate_gating=False,
                     enable_block_diffusion=False,
                     oof_margins=oof_margins,
                 )
                 tpk_qpsi, cal_qpsi = calibrate_pace_g1_decoder(
-                    ph_10, m2_qpsi["psi_full"], src_sup, sources, target,
-                    m2_qpsi["va_lg"], m2_qpsi["va_at"],
+                    ph_10,
+                    m2_qpsi["psi_full"],
+                    src_sup,
+                    sources,
+                    target,
+                    m2_qpsi["va_lg"],
+                    m2_qpsi["va_at"],
                     extra_cozone_by_d=extra_coz,
                 )
             del oof_margins
 
             fcal_doc = {
-                "schema": "pace_zone_fold_calibration_v3",
+                "schema": "pace_zone_fold_calibration_v4",
                 "view_id": view_id,
                 "target": target,
                 "sources": sources,
@@ -488,19 +564,16 @@ def run_view(
                 "seeds": seeds,
                 "nthread": 8,
                 "branches": {
-                    "sync_ref": res_sync_ref["seed_metas"],
                     "sync_geo": res_sync_geo["seed_metas"],
                     "af_geo": res_af_geo["seed_metas"],
                 },
                 "scorer_calibration": {
                     "tau0": m2_primary["tau0"],
-                    "beta_geo": m2_primary["beta_geo"],
                     "tau_s": float(m2_primary.get("tau_s", 0.0)),
                     "alpha_prop": 0.0,
                 },
                 "qpsi_scorer_calibration": {
                     "tau0": m2_qpsi["tau0"],
-                    "beta_geo": m2_qpsi["beta_geo"],
                     "tau_s": 0.0,
                     "alpha_prop": 0.0,
                 },
@@ -510,18 +583,30 @@ def run_view(
             fcal_path = fold_ckpt_dir / "fold_calibration.json"
             write_stage1_json(fcal_path, fcal_doc, ckpt_root)
             ckpt_sha_out[f"{view_id}/{target}/fold_calibration.json"] = sha256_file(fcal_path)
-            del res_sync_ref, res_sync_geo, res_af_geo, src_sup
+            del res_sync_geo, res_af_geo, src_sup
 
         # Switch to `infer_target` BEFORE decoding held-out target
         set_audit_stage("infer_target", target=target, active_view=view_id)
 
         pr_pri, aud_pri, conf_pri = decode_pace_target(
-            tpk_primary, cal_primary, tgt_queries, m2_primary["tgt_lg"], m2_primary["tgt_at"],
-            arm_label="PACEZone_XGB", orig_manifest=orig_man, return_confidences=True,
+            tpk_primary,
+            cal_primary,
+            tgt_queries,
+            m2_primary["tgt_lg"],
+            m2_primary["tgt_at"],
+            arm_label="PACEZone_XGB",
+            orig_manifest=orig_man,
+            return_confidences=True,
         )
         pr_qpsi, aud_qpsi, conf_qpsi = decode_pace_target(
-            tpk_qpsi, cal_qpsi, tgt_queries, m2_qpsi["tgt_lg"], m2_qpsi["tgt_at"],
-            arm_label="PACEZone_XGB_QueryPsi", orig_manifest=orig_man, return_confidences=True,
+            tpk_qpsi,
+            cal_qpsi,
+            tgt_queries,
+            m2_qpsi["tgt_lg"],
+            m2_qpsi["tgt_at"],
+            arm_label="PACEZone_XGB_QueryPsi",
+            orig_manifest=orig_man,
+            return_confidences=True,
         )
         assert aud_pri["policy_violations"] == 0 and aud_pri["empty_predictions"] == 0
         assert aud_qpsi["policy_violations"] == 0 and aud_qpsi["empty_predictions"] == 0
@@ -532,7 +617,6 @@ def run_view(
             "source_supervision_sha256": src_sup_sha_map,
             "n_target_queries": int(len(tgt_queries)),
             "selected_tau0": m2_primary["tau0"],
-            "selected_beta_geo": m2_primary["beta_geo"],
             "selected_tau_s": float(m2_primary.get("tau_s", 0.0)),
             "selected_alpha_prop": 0.0,
             "nodiff_alpha_prop": 0.0,
@@ -575,22 +659,27 @@ def run_view(
         result = {"fold_audit": fold_audits[target], "rows": fold_rows}
         write_stage1_json(
             f_ckpt,
-            {"schema": "pace_zone_fold_v4", "inputs": cache_inputs, "checkpoints": checkpoint_shas,
-             "result_sha256": _json_sha(result), "result": result},
+            {
+                "schema": "pace_zone_fold_v4",
+                "inputs": cache_inputs,
+                "checkpoints": checkpoint_shas,
+                "result_sha256": _json_sha(result),
+                "result": result,
+            },
             stage1_out,
         )
         all_rows_out.extend(fold_rows)
 
         print(
             f"  [{view_id} -> {target}] n={len(tgt_queries)} | "
-            f"tau0={m2_primary['tau0']}, beta_geo={m2_primary['beta_geo']}, "
-            f"tau_s={float(m2_primary.get('tau_s', 0.0))}, tau_rc={cal_primary.get('tau_rc')} | ({fold_audits[target]['elapsed_sec']}s)",
+            f"tau0={m2_primary['tau0']}, tau_s={float(m2_primary.get('tau_s', 0.0))}, "
+            f"tau_rc={cal_primary.get('tau_rc')} | ({fold_audits[target]['elapsed_sec']}s)",
             flush=True,
         )
         gc.collect()
 
     out_doc = {
-        "schema": "pace_zone_final_stage1_v3",
+        "schema": "pace_zone_final_stage1_v4",
         "mode": mode,
         "view_id": view_id,
         "city_key": city_key,
@@ -626,6 +715,7 @@ def main(argv: list[str] | None = None) -> None:
     mode = "refresh_calibration" if args.mode == "reload" and args.refresh_calibration else str(args.mode)
     reg = load_registry()
     exp_ubj = expected_ubj_booster_count(reg)
+    assert exp_ubj == 48, f"Expected 48 UBJ boosters for Pure 2-Tree PACE-Zone, got {exp_ubj}"
     set_audit_stage("public_inputs", None, active_view="catalog")
 
     manifest_expected: dict[str, str] | None = None
@@ -664,12 +754,17 @@ def main(argv: list[str] | None = None) -> None:
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     if mode != "reload":
-        ubj_cnt = sum(1 for k in ckpt_sha_out if k.endswith(".ubj"))
+        ubj_keys = [k for k in ckpt_sha_out if k.endswith(".ubj")]
+        ubj_cnt = len(ubj_keys)
         assert ubj_cnt == exp_ubj, f"Expected {exp_ubj} saved .ubj files, got {ubj_cnt}"
+        assert all(not Path(k).name.startswith("sync_ref") for k in ubj_keys), (
+            "Forbidden `sync_ref` booster found in Pure 2-Tree PACE-Zone checkpoints!"
+        )
         ckpt_manifest = {
-            "schema": "pace_zone_checkpoints_manifest_v3",
+            "schema": "pace_zone_checkpoints_manifest_v4",
             "created_utc": now_utc,
             "nthread": 8,
+            "branches": list(BRANCH_NAMES),
             "seeds": [int(s) for s in reg["seeds"]],
             "ubj_booster_count": ubj_cnt,
             "total_tracked_files": len(ckpt_sha_out),
@@ -691,7 +786,7 @@ def main(argv: list[str] | None = None) -> None:
     write_stage1_json(audit_path, opened_doc, stage1_out)
 
     seal_doc = {
-        "schema": "pace_zone_stage1_seal_v3",
+        "schema": "pace_zone_stage1_seal_v4",
         "created_utc": now_utc,
         "mode": mode,
         "script_sha256": sha256_file(Path(__file__)),
@@ -702,7 +797,7 @@ def main(argv: list[str] | None = None) -> None:
         "views": view_summaries,
     }
     write_stage1_json(stage1_out / "seal_stage1.json", seal_doc, stage1_out)
-    print(f"\n[DONE] Sealed PACE-Zone vFinal Stage-1 (`{mode}`) in {seal_doc['elapsed_sec']}s -> {stage1_out}", flush=True)
+    print(f"\n[DONE] Sealed PACE-Zone vFinal Pure 2-Tree Stage-1 (`{mode}`) in {seal_doc['elapsed_sec']}s -> {stage1_out}", flush=True)
 
 
 if __name__ == "__main__":

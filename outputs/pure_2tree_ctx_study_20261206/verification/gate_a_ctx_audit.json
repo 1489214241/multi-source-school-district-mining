@@ -1,0 +1,74 @@
+{
+  "schema": "pure_2tree_ctx_gate_a_audit_v1",
+  "audited_utc": "2026-12-06T07:52:31Z",
+  "PASSED": true,
+  "passed": true,
+  "issues": [],
+  "checkpoints_audit": {
+    "ckpt_dir": "F:\\多源学区挖掘\\outputs\\pure_2tree_ctx_study_20261206\\checkpoints",
+    "manifest_sha256": "cedd5923608c7375f7fa8c66487809be5e01a00d3b958edc7a2d45d01a1894c7",
+    "ubj_booster_count": 48,
+    "dense_ctx6_boosters": 24,
+    "dense_branch_prefixes": [
+      "sync_geo_ctx6"
+    ],
+    "af_geo_boosters": 24,
+    "sync_ref_boosters": 0,
+    "zero_sync_ref_boosters": true,
+    "fold_calibrations_verified": 8,
+    "af_geo_v7_hash_comparison": {
+      "af_geo_rel_paths_checked": 24,
+      "af_geo_sha256_exact_matches": 24
+    }
+  },
+  "stage1_retrain_audit": {
+    "stage1_dir": "F:\\多源学区挖掘\\outputs\\pure_2tree_ctx_study_20261206\\stage1_blind",
+    "mode": "retrain",
+    "seal_sha256": "68c576180315d18fbf023bb8bdbf0d6720ce67833211e35c6d955c57512505aa",
+    "opened_files_checked": 171,
+    "supervision_files_opened_count": 8,
+    "opened_supervision_folds_checked": 8,
+    "heldout_target_supervision_reads": 0,
+    "gold_or_geojson_reads": 0,
+    "external_ckpt_or_study_reads": 0,
+    "arms_verified": [
+      "Pure2Tree_Ctx6_XGB",
+      "Pure2Tree_MicroOnly_XGB",
+      "Pure2Tree_RoadStrictOnly_XGB"
+    ],
+    "total_public_rows": 5978,
+    "policy_violations_total": 0,
+    "empty_predictions_total": 0,
+    "elapsed_sec": 3162.27
+  },
+  "stage1_reload_audit": {
+    "stage1_dir": "F:\\多源学区挖掘\\outputs\\pure_2tree_ctx_study_20261206\\stage1_reload_check",
+    "mode": "reload",
+    "seal_sha256": "bf33ad6a218d2ae17caee1fadb42dff7908c9267b50c5b44446264ff3ef0c80e",
+    "opened_files_checked": 125,
+    "supervision_files_opened_count": 0,
+    "opened_supervision_folds_checked": 0,
+    "heldout_target_supervision_reads": 0,
+    "gold_or_geojson_reads": 0,
+    "external_ckpt_or_study_reads": 0,
+    "arms_verified": [
+      "Pure2Tree_Ctx6_XGB"
+    ],
+    "total_public_rows": 5978,
+    "policy_violations_total": 0,
+    "empty_predictions_total": 0,
+    "elapsed_sec": 83.98
+  },
+  "reload_bit_exact_replay": {
+    "arm": "Pure2Tree_Ctx6_XGB",
+    "rows_compared": 5978,
+    "prediction_exact_matches": 5978,
+    "prediction_match_rate_pct": 100.0,
+    "confidence_exact_matches": 5978,
+    "confidence_match_rate_pct": 100.0,
+    "max_abs_confidence_diff": 0.0,
+    "psi_exact_matches": 5978,
+    "max_abs_psi_diff": 0.0,
+    "bit_exact_100pct": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "pure_2tree_minimal_gate_a_v1",
+  "audited_utc": "2026-12-06T11:06:35Z",
+  "passed": true,
+  "issues": [],
+  "opened_files_checked": 122,
+  "sync_ref_files_read": 0,
+  "policy_violations": 0,
+  "empty_predictions": 0,
+  "stage1_elapsed_sec": 746.3
+}

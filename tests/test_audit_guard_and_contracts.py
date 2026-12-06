@@ -1,7 +1,7 @@
 """Contract tests for `audit_guard`, `registry.json`, checkpoint presence, and tabular catalog counts.
 
 Final scope: pure two-city Shenzhen + Changsha cohort (8 districts, 5,978 public sites, 532 schools,
-882 policy rows, 72 sealed `.ubj` PACE-Zone boosters, 5,807 scored Gold groups).
+882 policy rows, 48 sealed `.ubj` PACE-Zone Pure 2-Tree boosters, 5,807 scored Gold groups).
 """
 from __future__ import annotations
 
@@ -43,10 +43,11 @@ def test_registry_checkpoints_and_catalog_contracts() -> None:
                 ckpt_count += 1
     assert ckpt_count == 24  # 2 views x 4 districts x 3 seeds (legacy SetTabM baseline weights)
 
-    # 72 = 2 views x 4 districts x 3 branches x 3 seeds sealed PACE-Zone XGBoost boosters
+    # 48 = 2 views x 4 districts x 2 branches (`sync_geo`, `af_geo`) x 3 seeds sealed PACE-Zone boosters
     pace_root = root / reg["pace_checkpoints_dir"]
     ubj = sorted(pace_root.rglob("*.ubj"))
-    assert len(ubj) == 72, f"expected 72 sealed .ubj boosters, got {len(ubj)}"
+    assert len(ubj) == 48, f"expected 48 sealed .ubj boosters, got {len(ubj)}"
+    assert not any("sync_ref" in p.name for p in ubj), "Pure 2-Tree checkpoints must contain 0 sync_ref boosters"
     assert not (root / "checkpoints" / "hangzhou").exists()
     assert not (pace_root / "hangzhou_pure_policy").exists()
 

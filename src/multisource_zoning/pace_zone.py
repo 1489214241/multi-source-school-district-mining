@@ -8,13 +8,14 @@ Streamlined vFinal architecture (zero Gold leakage, zero city-specific switches,
       consistency potential) + fixed two-tier policy anchor pool (`(1.0, 0.0)` hard channel, no 6-grid
       search) + clean parenthetical exclusion & road-loop parser (`policy_clause_parser.py`) + purified
       road/waterway corridor reachability (`m_reach`) and public co-zoning partner support.
-  - Module 02 (Candidate Competition & Candidate-Aware Censoring-Robust Tree Scoring):
+  - Module 02 (Candidate Competition & Censoring-Robust Minimal Pure 2-Tree Scoring):
       `comp8` leave-one-out rival dominance operator + 100% synchronized 30% school-censoring 3-seed
-      `XGBoost` experts (`SyncRef`, `SyncRef+Geo`, and `AnchorFree+Geo`, deterministic `nthread=8` `.ubj`)
-      + continuous `L-BFGS-B` context gate `(tau0, beta_geo, tau_s)` trained on cross-source OOF &
-      spatial-hole OOF margins (`psi_{q,s} = psi_q * phi_s` projected onto `AnchorFree+Geo`'s sharp
-      candidate distribution, cleanly routing `0`-anchor road-enclosure schools to `AnchorFree+Geo`)
-      + query-adaptive spatial-hole censoring alignment into Module 03 (`NoDiff`, `alpha_prop=0.0`).
+      `XGBoost` experts (`SyncRef+Geo` and `AnchorFree+Geo`, `48` deterministic `nthread=8` `.ubj`
+      boosters across 8 folds, zero `SyncRef`, zero `beta_geo`) + continuous 1-scalar `L-BFGS-B`
+      reachability gate `tau0` (`psi_q = 1 - exp(-m_reach / tau0)`) trained on cross-source LOSO OOF
+      margins via pure weighted BCE + L2 regularization (`hole_weight=0.0`, `w_nce=0.0`), passing fused
+      school logits `lg = psi_q * lg_sync_geo + (1 - psi_q) * lg_af_geo` directly into Module 03
+      (`NoDiff`, `alpha_prop=0.0`, zero spatial-hole handoff blend, zero neighbor attention handoff).
   - Module 03 (Constrained Expected-Jaccard Set Decoding & Risk Certificate):
       `1800 m` (`3 * REF_KERNEL_SCALE_M`) physical far-reference horizon + set-level neighbor co-occurrence
       posterior + locked `hard` policy channel + zero-declaration `AutoRegime` empirical-Bayes cardinality
@@ -1990,12 +1991,9 @@ def _build_sync_eval_features(
     *,
     use_geoprior_and_geotopo: bool,
     precomputed_base: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
-) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray], dict[str, np.ndarray]]:
+    include_hole: bool = False,
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray], dict[str, np.ndarray] | None]:
     all_ds = [*sources, target]
-    va_tasks = {
-        sd: build_gpu_task(neural_u[sd], src_sup[sd]["va_idx"], device, scope_mask=src_sup[sd]["scope_mask"])
-        for sd in sources
-    }
     full_x: dict[str, np.ndarray] = {}
     full_at: dict[str, np.ndarray] = {}
     for d in all_ds:
@@ -2010,6 +2008,13 @@ def _build_sync_eval_features(
         full_x[d] = xb
         full_at[d] = at
 
+    if not include_hole:
+        return full_x, full_at, None
+
+    va_tasks = {
+        sd: build_gpu_task(neural_u[sd], src_sup[sd]["va_idx"], device, scope_mask=src_sup[sd]["scope_mask"])
+        for sd in sources
+    }
     va_hole_x: dict[str, np.ndarray] = {}
     for sd in sources:
         va_idx = src_sup[sd]["va_idx"]
@@ -2036,6 +2041,7 @@ def fit_pace_sync_ref_xgb_3seeds(
     use_geoprior_and_geotopo: bool,
     precomputed_base: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
     ckpt_fold_dir: Path | None = None,
+    include_hole: bool = False,
 ) -> dict[str, Any]:
     all_ds = [*sources, target]
     branch_prefix = "sync_geo" if use_geoprior_and_geotopo else "sync_ref"
@@ -2050,6 +2056,7 @@ def fit_pace_sync_ref_xgb_3seeds(
         sources, target, packs_h, neural_u, bundles_by_d, src_sup, device,
         use_geoprior_and_geotopo=use_geoprior_and_geotopo,
         precomputed_base=precomputed_base,
+        include_hole=include_hole,
     )
 
     clean_x_list, clean_y_list, clean_w_list = [], [], []
@@ -2106,12 +2113,12 @@ def fit_pace_sync_ref_xgb_3seeds(
             full_x, va_hole_x, (120, 180, 240, 280, 320),
             save_ubj_path=ubj_p,
         )
-        assert vh is not None
         seed_metas.append(smeta)
         for d in all_ds:
             full_lgs_seeds[d].append(fp[d])
-        for sd in sources:
-            vh_lgs_seeds[sd].append(vh[sd])
+        if vh is not None:
+            for sd in sources:
+                vh_lgs_seeds[sd].append(vh[sd])
         del x_rows, y_rows, w_rows
 
     del tr_tasks, full_x, va_hole_x
@@ -2120,7 +2127,11 @@ def fit_pace_sync_ref_xgb_3seeds(
     gc.collect()
 
     flg = {d: np.mean(full_lgs_seeds[d], axis=0).astype(np.float32) for d in all_ds}
-    vlg = {sd: np.mean(vh_lgs_seeds[sd], axis=0).astype(np.float32) for sd in sources}
+    vlg = (
+        {sd: np.mean(vh_lgs_seeds[sd], axis=0).astype(np.float32) for sd in sources}
+        if include_hole
+        else None
+    )
     return {
         "full_lg": flg,
         "full_at": full_at,
@@ -2144,6 +2155,7 @@ def reload_pace_sync_ref_xgb_3seeds(
     *,
     use_geoprior_and_geotopo: bool,
     precomputed_base: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
+    include_hole: bool = False,
 ) -> dict[str, Any]:
     if xgb is None:
         raise ImportError("PACE-Zone tree scorer requires `xgboost` (`pip install -e .`).")
@@ -2152,6 +2164,7 @@ def reload_pace_sync_ref_xgb_3seeds(
         sources, target, packs_h, neural_u, bundles_by_d, src_sup, device,
         use_geoprior_and_geotopo=use_geoprior_and_geotopo,
         precomputed_base=precomputed_base,
+        include_hole=include_hole,
     )
     full_lgs_seeds: dict[str, list[np.ndarray]] = {d: [] for d in all_ds}
     vh_lgs_seeds: dict[str, list[np.ndarray]] = {sd: [] for sd in sources}
@@ -2165,17 +2178,21 @@ def reload_pace_sync_ref_xgb_3seeds(
         fp, vh = _predict_booster_margins(
             bst, int(smeta["best_iteration"]), sources, all_ds, src_sup, full_x, va_hole_x
         )
-        assert vh is not None
         for d in all_ds:
             full_lgs_seeds[d].append(fp[d])
-        for sd in sources:
-            vh_lgs_seeds[sd].append(vh[sd])
+        if vh is not None:
+            for sd in sources:
+                vh_lgs_seeds[sd].append(vh[sd])
         del bst
 
     del full_x, va_hole_x
     gc.collect()
     flg = {d: np.mean(full_lgs_seeds[d], axis=0).astype(np.float32) for d in all_ds}
-    vlg = {sd: np.mean(vh_lgs_seeds[sd], axis=0).astype(np.float32) for sd in sources}
+    vlg = (
+        {sd: np.mean(vh_lgs_seeds[sd], axis=0).astype(np.float32) for sd in sources}
+        if include_hole
+        else None
+    )
     return {
         "full_lg": flg,
         "full_at": full_at,
@@ -2355,16 +2372,18 @@ def _set_nce_and_bce_loss_grad(
     elig_scope: np.ndarray,
     row_w: np.ndarray,
     *,
-    w_nce: float = 0.35,
+    w_nce: float = 0.0,
     pos_weight: float = PACE_POS_WEIGHT,
 ) -> tuple[float, np.ndarray]:
-    """Vectorized weighted BCE + Non-Cannibalizing Multi-Positive SoftCE loss & exact gradient wrt `lg`."""
+    """Vectorized weighted BCE (+ optional Multi-Positive SoftCE when `w_nce > 0`) loss & exact gradient wrt `lg`."""
     mask_f = elig_scope.astype(np.float64)
     p = _sigmoid_f64(lg)
     w_elem = np.where(y > 0.5, pos_weight, 1.0) * mask_f
     bce_elem = np.where(y > 0.5, _log1pexp_f64(-lg), _log1pexp_f64(lg)) * w_elem
     row_bce = bce_elem.sum(axis=1) / 4.5
     grad_bce = (p - y) * w_elem * (row_w[:, None] / 4.5)
+    if w_nce <= 0.0:
+        return float(np.sum(row_w * row_bce)), grad_bce
 
     pos_mask = (y > 0.5) & elig_scope
     neg_mask = (y <= 0.5) & elig_scope
@@ -2401,8 +2420,14 @@ def compute_source_loso_oof_margins(
     precomputed_base: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
     precomputed_af: dict[str, np.ndarray] | None = None,
     loso_cache: dict[Any, Any] | None = None,
+    include_sync_ref: bool = False,
+    include_hole: bool = False,
 ) -> dict[str, dict[str, np.ndarray]]:
-    """Compute cross-district 1-seed Leave-One-Source-Out OOF & spatial-hole OOF margins strictly within `sources`."""
+    """Compute cross-district 1-seed Leave-One-Source-Out OOF margins strictly within `sources`.
+
+    Defaults to Minimal Pure 2-Tree mode (`include_sync_ref=False`, `include_hole=False`), fitting ONLY
+    `sync_geo` and `af_geo` sub-boosters on clean cross-source LOSO views.
+    """
     if xgb is None:
         raise ImportError("PACE-Zone tree scorer requires `xgboost` (`pip install -e .`).")
     if len(sources) < 2:
@@ -2427,7 +2452,8 @@ def compute_source_loso_oof_margins(
             ft_b = build_gpu_task(neural_u[sd], np.arange(nq_d), device)
             xb, _ = extract_sync_ref_competitive_features(ft_b, bundles_by_d[sd]["ref_col_meta"], device)
             del ft_b
-        clean_ref[sd] = xb
+        if include_sync_ref:
+            clean_ref[sd] = xb
         clean_geo[sd] = np.concatenate([xb, bundles_by_d[sd]["geo_prior24"], bundles_by_d[sd]["geotopo14_clean"]], axis=-1)
 
         if precomputed_af is not None and sd in precomputed_af:
@@ -2439,15 +2465,19 @@ def compute_source_loso_oof_margins(
             )
             clean_af[sd] = np.concatenate([x_af, bundles_by_d[sd]["geotopo14_clean"][:, :, :8]], axis=-1).astype(np.float32)
 
-        hk = ("hole_x", sd)
-        if hk not in cache:
-            ft_h = build_gpu_task(neural_u[sd], np.arange(nq_d), device, scope_mask=src_sup[sd]["scope_mask"])
-            xh = extract_spatial_hole_ref_features(ft_h, bundles_by_d[sd]["ref_col_meta"], device)
-            del ft_h
-            gt_h = bundles_by_d[sd]["geotopo14_clean"].copy()
-            gt_h[:, :, 8:] = 0.0
-            cache[hk] = (xh, np.concatenate([xh, bundles_by_d[sd]["geo_prior24"], gt_h], axis=-1))
-        hole_ref[sd], hole_geo[sd] = cache[hk]
+        if include_hole:
+            hk = ("hole_x", sd)
+            if hk not in cache:
+                ft_h = build_gpu_task(neural_u[sd], np.arange(nq_d), device, scope_mask=src_sup[sd]["scope_mask"])
+                xh = extract_spatial_hole_ref_features(ft_h, bundles_by_d[sd]["ref_col_meta"], device)
+                del ft_h
+                gt_h = bundles_by_d[sd]["geotopo14_clean"].copy()
+                gt_h[:, :, 8:] = 0.0
+                cache[hk] = (xh, np.concatenate([xh, bundles_by_d[sd]["geo_prior24"], gt_h], axis=-1))
+            xh_cached, xh_geo_cached = cache[hk]
+            if include_sync_ref:
+                hole_ref[sd] = xh_cached
+            hole_geo[sd] = xh_geo_cached
 
         ck = ("cens_tr", sd, seed_i)
         if ck not in cache:
@@ -2471,7 +2501,10 @@ def compute_source_loso_oof_margins(
                 gt_c = bundles_by_d[sd]["geotopo14_clean"][tr_idx].copy()
                 gt_c[:, drop_mask_s, 8:] = 0.0
             cache[ck] = (xb_c, np.concatenate([xb_c, bundles_by_d[sd]["geo_prior24"][tr_idx], gt_c], axis=-1))
-        cens_ref[sd], cens_geo[sd] = cache[ck]
+        xc_cached, xc_geo_cached = cache[ck]
+        if include_sync_ref:
+            cens_ref[sd] = xc_cached
+        cens_geo[sd] = xc_geo_cached
 
     def _fit_or_get_sub_ubj(
         branch_name: str,
@@ -2574,25 +2607,32 @@ def compute_source_loso_oof_margins(
 
     for s_hold in sources:
         sub_srcs = [s for s in sources if s != s_hold]
-        ubj_r, it_r = _fit_or_get_sub_ubj("sync_ref", sub_srcs, clean_ref, cens_ref, (120, 180, 240, 280, 320))
-        oof_ref[s_hold] = _pred_hold(ubj_r, it_r, clean_ref[s_hold])
-        oof_hole_ref[s_hold] = _pred_hold(ubj_r, it_r, hole_ref[s_hold])
+        if include_sync_ref:
+            ubj_r, it_r = _fit_or_get_sub_ubj("sync_ref", sub_srcs, clean_ref, cens_ref, (120, 180, 240, 280, 320))
+            oof_ref[s_hold] = _pred_hold(ubj_r, it_r, clean_ref[s_hold])
+            if include_hole:
+                oof_hole_ref[s_hold] = _pred_hold(ubj_r, it_r, hole_ref[s_hold])
 
         ubj_g, it_g = _fit_or_get_sub_ubj("sync_geo", sub_srcs, clean_geo, cens_geo, (120, 180, 240, 280, 320))
         oof_geo[s_hold] = _pred_hold(ubj_g, it_g, clean_geo[s_hold])
-        oof_hole_geo[s_hold] = _pred_hold(ubj_g, it_g, hole_geo[s_hold])
+        if include_hole:
+            oof_hole_geo[s_hold] = _pred_hold(ubj_g, it_g, hole_geo[s_hold])
 
         ubj_a, it_a = _fit_or_get_sub_ubj("af_geo", sub_srcs, clean_af, None, (100, 160, 220, 270, 320))
         oof_af[s_hold] = _pred_hold(ubj_a, it_a, clean_af[s_hold])
 
     gc.collect()
-    return {
-        "oof_ref": oof_ref,
-        "oof_hole_ref": oof_hole_ref,
+    out_oof: dict[str, dict[str, np.ndarray]] = {
         "oof_geo": oof_geo,
-        "oof_hole_geo": oof_hole_geo,
         "oof_af": oof_af,
     }
+    if include_hole:
+        out_oof["oof_hole_geo"] = oof_hole_geo
+    if include_sync_ref:
+        out_oof["oof_ref"] = oof_ref
+        if include_hole:
+            out_oof["oof_hole_ref"] = oof_hole_ref
+    return out_oof
 
 
 def fit_continuous_context_gate_lbfgs(
@@ -2600,18 +2640,23 @@ def fit_continuous_context_gate_lbfgs(
     packs_h: dict[str, dict[str, Any]],
     bundles_by_d: dict[str, dict[str, Any]],
     src_sup: dict[str, dict[str, Any]],
-    ref_lg_by_sd: dict[str, np.ndarray],
+    ref_lg_by_sd: dict[str, np.ndarray] | None,
     geo_lg_by_sd: dict[str, np.ndarray],
     af_lg_by_sd: dict[str, np.ndarray],
-    hole_ref_lg_by_sd: dict[str, np.ndarray],
-    hole_geo_lg_by_sd: dict[str, np.ndarray],
+    hole_ref_lg_by_sd: dict[str, np.ndarray] | None = None,
+    hole_geo_lg_by_sd: dict[str, np.ndarray] | None = None,
     *,
     use_all_sup: bool = True,
     allow_candidate_gating: bool = False,
-    hole_weight: float = 0.50,
+    hole_weight: float = 0.0,
+    w_nce: float = 0.0,
     l2_reg: float = 0.15,
 ) -> dict[str, float]:
-    """Learn continuous `(tau0, beta_geo, tau_s)` context gate via bounded `L-BFGS-B` with exact analytic gradients."""
+    """Learn continuous Minimal Pure 2-Tree reachability gate `tau0` (pure weighted BCE + L2,
+    `hole_weight=0.0`, `w_nce=0.0`, zero `beta_geo`) via bounded `L-BFGS-B` with exact analytic gradients.
+    """
+    is_pure_2tree = ref_lg_by_sd is None
+    eff_hole_w = float(hole_weight) if hole_geo_lg_by_sd is not None else 0.0
     m_hole_bnd = math.exp(-(SPATIAL_HOLE_RADIUS_KM * 1000.0) / float(REF_KERNEL_SCALE_M))
     blocks: list[dict[str, Any]] = []
     tot_w = 0.0
@@ -2625,7 +2670,7 @@ def fit_continuous_context_gate_lbfgs(
             row_sel = q_pool
         else:
             q_pool = sup["va_idx"]
-            row_sel = np.arange(len(q_pool), dtype=int) if ref_lg_by_sd[sd].shape[0] == len(q_pool) else q_pool
+            row_sel = np.arange(len(q_pool), dtype=int) if geo_lg_by_sd[sd].shape[0] == len(q_pool) else q_pool
 
         rk = np.array([bool(r["rule_known"] and r["rule_school_ids"]) for r in pk["rule_records"]])
         keep_mask = np.array([
@@ -2639,7 +2684,7 @@ def fit_continuous_context_gate_lbfgs(
         unk_rows = row_sel[keep_mask].astype(int)
         g_cnt = collections.Counter(str(pk["groups"][int(q)]) for q in unk_q)
         rw = np.array([1.0 / g_cnt[str(pk["groups"][int(q)])] for q in unk_q], dtype=np.float64)
-        tot_w += float(rw.sum()) * (1.0 + float(hole_weight))
+        tot_w += float(rw.sum()) * (1.0 + eff_hole_w)
 
         elig = bnd["elig_s"][unk_q] & sup["scope_mask"][None, :]
         for ri, q in enumerate(unk_q):
@@ -2651,29 +2696,184 @@ def fit_continuous_context_gate_lbfgs(
         y_u = (sup["labels"][unk_q] > 0.5).astype(np.float64)
         m_nat = np.clip(bnd["m_reach"][unk_q].astype(np.float64), 0.0, 1e6)
         m_hol = np.minimum(m_nat, m_hole_bnd)
-        n_anc = np.maximum(bnd["n_anc_eff"].astype(np.float64), 0.0)
-        in_dist = bnd["geo_prior24"][unk_q, :, 9] > 0.5
-
-        elig_in = elig & in_dist
-        eff_elig_af = np.where(elig_in.any(axis=1, keepdims=True), elig_in, elig)
         af_sub = af_lg_by_sd[sd][unk_rows].astype(np.float64)
-        w_af = _softmax_over_elig(af_sub, eff_elig_af, temp=CAND_SOFTMAX_TEMP)
 
-        blocks.append({
+        blk_item: dict[str, Any] = {
             "y": y_u,
             "elig": elig,
             "rw": rw,
             "m_nat": m_nat,
             "m_hol": m_hol,
-            "n_anc": n_anc,
-            "in_dist": in_dist,
-            "w_af": w_af,
-            "ref_nat": ref_lg_by_sd[sd][unk_rows].astype(np.float64),
             "geo_nat": geo_lg_by_sd[sd][unk_rows].astype(np.float64),
             "af": af_sub,
-            "ref_hol": hole_ref_lg_by_sd[sd][unk_rows].astype(np.float64),
-            "geo_hol": hole_geo_lg_by_sd[sd][unk_rows].astype(np.float64),
-        })
+            "geo_hol": (
+                hole_geo_lg_by_sd[sd][unk_rows].astype(np.float64)
+                if eff_hole_w > 0.0 and hole_geo_lg_by_sd is not None
+                else None
+            ),
+        }
+        if allow_candidate_gating or not is_pure_2tree:
+            n_anc = np.maximum(bnd["n_anc_eff"].astype(np.float64), 0.0)
+            in_dist = bnd["geo_prior24"][unk_q, :, 9] > 0.5
+            elig_in = elig & in_dist
+            eff_elig_af = np.where(elig_in.any(axis=1, keepdims=True), elig_in, elig)
+            blk_item["n_anc"] = n_anc
+            blk_item["in_dist"] = in_dist
+            blk_item["w_af"] = _softmax_over_elig(af_sub, eff_elig_af, temp=CAND_SOFTMAX_TEMP)
+        if not is_pure_2tree:
+            assert ref_lg_by_sd is not None
+            blk_item["ref_nat"] = ref_lg_by_sd[sd][unk_rows].astype(np.float64)
+            blk_item["ref_hol"] = (
+                hole_ref_lg_by_sd[sd][unk_rows].astype(np.float64)
+                if eff_hole_w > 0.0 and hole_ref_lg_by_sd is not None
+                else None
+            )
+        blocks.append(blk_item)
+
+    if is_pure_2tree:
+        if not blocks or tot_w <= 1e-9:
+            return {
+                "tau0": 0.08,
+                "tau_s": 0.20 if allow_candidate_gating else 0.0,
+            }
+
+        if not allow_candidate_gating:
+            # Exact 1-scalar Minimal Pure 2-Tree `tau0` reduction
+            u0_1d = np.array([math.log(0.08)], dtype=np.float64)
+            reg_w_1d = np.array([0.25], dtype=np.float64)
+            bounds_1d = [(math.log(0.025), math.log(0.45))]
+
+            def _pure_loss_grad_1d(
+                tau0: float,
+                m_vec: np.ndarray,
+                elig: np.ndarray,
+                y: np.ndarray,
+                rw_eff: np.ndarray,
+                l_geo: np.ndarray,
+                l_af: np.ndarray,
+            ) -> tuple[float, float]:
+                ratio_m = m_vec / tau0
+                exp_m = np.exp(-np.minimum(ratio_m, 60.0))
+                psi_q = 1.0 - exp_m
+                dpsi_du0 = np.where(ratio_m < 60.0, -ratio_m * exp_m, 0.0)
+                lg = psi_q[:, None] * l_geo + (1.0 - psi_q[:, None]) * l_af
+                loss_b, g_lg = _set_nce_and_bce_loss_grad(lg, y, elig, rw_eff, w_nce=w_nce)
+                g_gate = np.sum(g_lg * (l_geo - l_af), axis=1)
+                return loss_b, float(np.sum(g_gate * dpsi_du0))
+
+            def obj_and_grad_1d(u: np.ndarray) -> tuple[float, np.ndarray]:
+                diff = u - u0_1d
+                val = 0.5 * l2_reg * float(np.sum(reg_w_1d * diff * diff))
+                grad = l2_reg * reg_w_1d * diff
+                tau0 = math.exp(float(u[0]))
+                data_val, g_u0 = 0.0, 0.0
+                for blk in blocks:
+                    ln, du0_n = _pure_loss_grad_1d(
+                        tau0, blk["m_nat"], blk["elig"], blk["y"], blk["rw"], blk["geo_nat"], blk["af"]
+                    )
+                    data_val += ln
+                    g_u0 += du0_n
+                    if eff_hole_w > 0.0 and blk["geo_hol"] is not None:
+                        lh, du0_h = _pure_loss_grad_1d(
+                            tau0, blk["m_hol"], blk["elig"], blk["y"], blk["rw"] * eff_hole_w, blk["geo_hol"], blk["af"]
+                        )
+                        data_val += lh
+                        g_u0 += du0_h
+                val += data_val / tot_w
+                grad[0] += g_u0 / tot_w
+                return val, grad
+
+            res_1d = minimize(
+                obj_and_grad_1d,
+                u0_1d,
+                jac=True,
+                method="L-BFGS-B",
+                bounds=bounds_1d,
+                options={"maxiter": 80, "ftol": 1e-10},
+            )
+            return {
+                "tau0": round(float(math.exp(float(res_1d.x[0]))), 6),
+                "tau_s": 0.0,
+            }
+
+        # Pure 2-Tree with optional `tau_s` candidate gating (no `beta_geo`)
+        u0_2d = np.array([math.log(0.08), 0.25], dtype=np.float64)
+        reg_w_2d = np.array([0.25, 0.15], dtype=np.float64)
+        bounds_2d = [(math.log(0.025), math.log(0.45)), (1e-3, 0.60)]
+
+        def _pure_loss_grad_2d(
+            tau0: float,
+            tau_s: float,
+            m_vec: np.ndarray,
+            n_anc: np.ndarray,
+            in_dist: np.ndarray,
+            w_af: np.ndarray,
+            elig: np.ndarray,
+            y: np.ndarray,
+            rw_eff: np.ndarray,
+            l_geo: np.ndarray,
+            l_af: np.ndarray,
+        ) -> tuple[float, float, float]:
+            ratio_m = m_vec / tau0
+            exp_m = np.exp(-np.minimum(ratio_m, 60.0))
+            psi_q = 1.0 - exp_m
+            dpsi_du0 = np.where(ratio_m < 60.0, -ratio_m * exp_m, 0.0)
+            ratio_s = n_anc / tau_s
+            exp_s = np.exp(-np.minimum(ratio_s, 60.0))
+            phi_s = (1.0 - exp_s)[None, :]
+            dphi_dts = np.where(ratio_s < 60.0, -(ratio_s / tau_s) * exp_s, 0.0)[None, :]
+            phi_qs = np.where(in_dist, phi_s, 1.0)
+            dphi_qs_dts = np.where(in_dist, dphi_dts, 0.0)
+            c_q = np.sum(w_af * phi_qs, axis=1)
+            dc_dts = np.sum(w_af * dphi_qs_dts, axis=1)
+            gate_q = psi_q * c_q
+            dgate_du0 = dpsi_du0 * c_q
+            dgate_dts = psi_q * dc_dts
+            lg = gate_q[:, None] * l_geo + (1.0 - gate_q[:, None]) * l_af
+            loss_b, g_lg = _set_nce_and_bce_loss_grad(lg, y, elig, rw_eff, w_nce=w_nce)
+            g_gate = np.sum(g_lg * (l_geo - l_af), axis=1)
+            return loss_b, float(np.sum(g_gate * dgate_du0)), float(np.sum(g_gate * dgate_dts))
+
+        def obj_and_grad_2d(u: np.ndarray) -> tuple[float, np.ndarray]:
+            diff = u - u0_2d
+            val = 0.5 * l2_reg * float(np.sum(reg_w_2d * diff * diff))
+            grad = l2_reg * reg_w_2d * diff
+            tau0 = math.exp(float(u[0]))
+            tau_s = float(u[1])
+            data_val, g_u0, g_ts = 0.0, 0.0, 0.0
+            for blk in blocks:
+                ln, du0_n, dts_n = _pure_loss_grad_2d(
+                    tau0, tau_s, blk["m_nat"], blk["n_anc"], blk["in_dist"], blk["w_af"],
+                    blk["elig"], blk["y"], blk["rw"], blk["geo_nat"], blk["af"],
+                )
+                data_val += ln
+                g_u0 += du0_n
+                g_ts += dts_n
+                if eff_hole_w > 0.0 and blk["geo_hol"] is not None:
+                    lh, du0_h, dts_h = _pure_loss_grad_2d(
+                        tau0, tau_s, blk["m_hol"], blk["n_anc"], blk["in_dist"], blk["w_af"],
+                        blk["elig"], blk["y"], blk["rw"] * eff_hole_w, blk["geo_hol"], blk["af"],
+                    )
+                    data_val += lh
+                    g_u0 += du0_h
+                    g_ts += dts_h
+            val += data_val / tot_w
+            grad[0] += g_u0 / tot_w
+            grad[1] += g_ts / tot_w
+            return val, grad
+
+        res_2d = minimize(
+            obj_and_grad_2d,
+            u0_2d,
+            jac=True,
+            method="L-BFGS-B",
+            bounds=bounds_2d,
+            options={"maxiter": 80, "ftol": 1e-10},
+        )
+        return {
+            "tau0": round(float(math.exp(float(res_2d.x[0]))), 6),
+            "tau_s": round(float(res_2d.x[1]), 6),
+        }
 
     if not blocks or tot_w <= 1e-9:
         return {
@@ -2729,7 +2929,7 @@ def fit_continuous_context_gate_lbfgs(
 
         dense = (1.0 - beta) * l_ref + beta * l_geo
         lg = gate_q[:, None] * dense + (1.0 - gate_q[:, None]) * l_af
-        loss_b, g_lg = _set_nce_and_bce_loss_grad(lg, y, elig, rw_eff)
+        loss_b, g_lg = _set_nce_and_bce_loss_grad(lg, y, elig, rw_eff, w_nce=w_nce)
 
         g_gate = np.sum(g_lg * (dense - l_af), axis=1)
         du0 = float(np.sum(g_gate * dgate_du0))
@@ -2757,10 +2957,10 @@ def fit_continuous_context_gate_lbfgs(
             g_u0 += du0_n
             g_beta += db_n
             g_ts += dts_n
-            if hole_weight > 0.0:
+            if eff_hole_w > 0.0 and blk["ref_hol"] is not None and blk["geo_hol"] is not None:
                 lh, du0_h, db_h, dts_h = _block_loss_and_grad(
                     tau0, beta, tau_s, blk["m_hol"], blk["n_anc"], blk["in_dist"], blk["w_af"],
-                    blk["elig"], blk["y"], blk["rw"] * hole_weight, blk["ref_hol"], blk["geo_hol"], blk["af"],
+                    blk["elig"], blk["y"], blk["rw"] * eff_hole_w, blk["ref_hol"], blk["geo_hol"], blk["af"],
                 )
                 data_val += lh
                 g_u0 += du0_h
@@ -2792,19 +2992,120 @@ def calibrate_pace_scorer_on_sources(
     packs_h: dict[str, dict[str, Any]],
     bundles_by_d: dict[str, dict[str, Any]],
     src_sup: dict[str, dict[str, Any]],
-    res_sync_ref: dict[str, Any],
-    res_sync_geo: dict[str, Any],
-    res_af_geo: dict[str, Any],
+    res_sync_ref_or_geo: dict[str, Any] | None = None,
+    res_sync_geo: dict[str, Any] | None = None,
+    res_af_geo: dict[str, Any] | None = None,
     *,
+    res_sync_ref: dict[str, Any] | None = None,
     allow_candidate_gating: bool = True,
     enable_block_diffusion: bool = False,
     oof_margins: dict[str, dict[str, np.ndarray]] | None = None,
 ) -> dict[str, Any]:
-    """Continuous `L-BFGS-B` source calibration of query reachability gate `(tau0, beta_geo)` (`NoDiff`, `tau_s = 0.0`) & censoring-aligned M2->M3 handoff."""
+    """Continuous `L-BFGS-B` source calibration of Minimal Pure 2-Tree query reachability gate `tau0`
+    (`hole_weight=0.0`, `w_nce=0.0`, `tau_s=0.0`, zero `sync_ref`, zero `beta_geo`, zero attention handoff).
+    """
     _ = (allow_candidate_gating, enable_block_diffusion)
+    if res_af_geo is None and res_sync_ref_or_geo is not None and res_sync_geo is not None:
+        # Pure 2-Tree 2-branch positional call: `(..., res_sync_geo, res_af_geo, ...)`
+        eff_sync_ref = res_sync_ref
+        eff_sync_geo = res_sync_ref_or_geo
+        eff_af_geo = res_sync_geo
+    else:
+        eff_sync_ref = res_sync_ref if res_sync_ref is not None else res_sync_ref_or_geo
+        eff_sync_geo = res_sync_geo
+        eff_af_geo = res_af_geo
+
+    if eff_sync_geo is None or eff_af_geo is None:
+        raise ValueError("`calibrate_pace_scorer_on_sources` requires `res_sync_geo` and `res_af_geo`.")
+
     all_ds = [*sources, target]
 
-    if oof_margins is not None:
+    if eff_sync_ref is None:
+        if oof_margins is not None:
+            gate_cfg = fit_continuous_context_gate_lbfgs(
+                sources,
+                packs_h,
+                bundles_by_d,
+                src_sup,
+                None,
+                oof_margins["oof_geo"],
+                oof_margins["oof_af"],
+                None,
+                None,
+                use_all_sup=True,
+                allow_candidate_gating=False,
+                hole_weight=0.0,
+                w_nce=0.0,
+            )
+        else:
+            gate_cfg = fit_continuous_context_gate_lbfgs(
+                sources,
+                packs_h,
+                bundles_by_d,
+                src_sup,
+                None,
+                eff_sync_geo["va_lg"],
+                eff_af_geo["va_lg"],
+                None,
+                None,
+                use_all_sup=False,
+                allow_candidate_gating=False,
+                hole_weight=0.0,
+                w_nce=0.0,
+            )
+
+        best_tau0 = float(gate_cfg["tau0"])
+        best_tau_s = 0.0
+
+        psi_full: dict[str, np.ndarray] = {}
+        psi_qs_full: dict[str, np.ndarray] = {}
+        fused_full_raw: dict[str, np.ndarray] = {}
+        for d in all_ds:
+            p_cand_d, p_qs_d = compute_candidate_aware_psi(
+                bundles_by_d[d]["m_reach"],
+                best_tau0,
+                eff_af_geo["full_lg"][d],
+                bundles_by_d[d]["elig_s"],
+                bundles_by_d[d]["n_anc_eff"],
+                best_tau_s,
+                same_admin=bundles_by_d[d]["geo_prior24"][:, :, 9],
+            )
+            psi_full[d] = p_cand_d
+            psi_qs_full[d] = p_qs_d
+            pd = p_cand_d[:, None]
+            fused_full_raw[d] = (
+                pd * eff_sync_geo["full_lg"][d] + (1.0 - pd) * eff_af_geo["full_lg"][d]
+            ).astype(np.float32)
+
+        va_lg: dict[str, np.ndarray] = {}
+        va_at: dict[str, np.ndarray | None] = {}
+        for sd in sources:
+            va_idx = src_sup[sd]["va_idx"]
+            p_va = np.clip(psi_full[sd][va_idx].astype(np.float64), 0.0, 1.0)[:, None]
+            dense_va_nat = eff_sync_geo["va_lg"][sd].astype(np.float64)
+            af_va = eff_af_geo["va_lg"][sd].astype(np.float64)
+            va_lg[sd] = (p_va * dense_va_nat + (1.0 - p_va) * af_va).astype(np.float32)
+            va_at[sd] = None
+
+        tgt_lg = fused_full_raw[target][tgt_queries]
+        tgt_at = None
+
+        return {
+            "tau0": best_tau0,
+            "tau_s": best_tau_s,
+            "alpha_prop": 0.0,
+            "psi_full": psi_full,
+            "psi_qs_full": psi_qs_full,
+            "psi_va": {sd: psi_full[sd][src_sup[sd]["va_idx"]] for sd in sources},
+            "psi_tgt": psi_full[target][tgt_queries],
+            "va_lg": va_lg,
+            "va_at": va_at,
+            "tgt_lg": tgt_lg,
+            "tgt_at": tgt_at,
+        }
+
+    # Legacy 3-branch path (when `eff_sync_ref` is explicitly provided)
+    if oof_margins is not None and "oof_ref" in oof_margins and "oof_hole_ref" in oof_margins:
         gate_cfg = fit_continuous_context_gate_lbfgs(
             sources,
             packs_h,
@@ -2824,11 +3125,11 @@ def calibrate_pace_scorer_on_sources(
             packs_h,
             bundles_by_d,
             src_sup,
-            res_sync_ref["va_lg"],
-            res_sync_geo["va_lg"],
-            res_af_geo["va_lg"],
-            res_sync_ref["va_hole_lg"],
-            res_sync_geo["va_hole_lg"],
+            eff_sync_ref["va_lg"],
+            eff_sync_geo["va_lg"],
+            eff_af_geo["va_lg"],
+            eff_sync_ref["va_hole_lg"],
+            eff_sync_geo["va_hole_lg"],
             use_all_sup=False,
             allow_candidate_gating=False,
         )
@@ -2837,14 +3138,14 @@ def calibrate_pace_scorer_on_sources(
     best_beta = float(gate_cfg["beta_geo"])
     best_tau_s = 0.0
 
-    psi_full: dict[str, np.ndarray] = {}
-    psi_qs_full: dict[str, np.ndarray] = {}
-    fused_full_raw: dict[str, np.ndarray] = {}
+    psi_full = {}
+    psi_qs_full = {}
+    fused_full_raw = {}
     for d in all_ds:
         p_cand_d, p_qs_d = compute_candidate_aware_psi(
             bundles_by_d[d]["m_reach"],
             best_tau0,
-            res_af_geo["full_lg"][d],
+            eff_af_geo["full_lg"][d],
             bundles_by_d[d]["elig_s"],
             bundles_by_d[d]["n_anc_eff"],
             best_tau_s,
@@ -2852,27 +3153,26 @@ def calibrate_pace_scorer_on_sources(
         )
         psi_full[d] = p_cand_d
         psi_qs_full[d] = p_qs_d
-        dense_d = (1.0 - best_beta) * res_sync_ref["full_lg"][d] + best_beta * res_sync_geo["full_lg"][d]
+        dense_d = (1.0 - best_beta) * eff_sync_ref["full_lg"][d] + best_beta * eff_sync_geo["full_lg"][d]
         pd = p_cand_d[:, None]
-        fused_full_raw[d] = (pd * dense_d + (1.0 - pd) * res_af_geo["full_lg"][d]).astype(np.float32)
+        fused_full_raw[d] = (pd * dense_d + (1.0 - pd) * eff_af_geo["full_lg"][d]).astype(np.float32)
 
-    # Zero-constant query-adaptive spatial-hole expectation alignment on source `va_idx` for Module-03 calibration
     va_lg, va_at = {}, {}
     for sd in sources:
         va_idx = src_sup[sd]["va_idx"]
         p_va = np.clip(psi_full[sd][va_idx].astype(np.float64), 0.0, 1.0)[:, None]
-        dense_va_nat = (1.0 - best_beta) * res_sync_ref["va_lg"][sd].astype(np.float64) + best_beta * res_sync_geo["va_lg"][sd].astype(np.float64)
-        dense_va_hol = (1.0 - best_beta) * res_sync_ref["va_hole_lg"][sd].astype(np.float64) + best_beta * res_sync_geo["va_hole_lg"][sd].astype(np.float64)
-        af_va = res_af_geo["va_lg"][sd].astype(np.float64)
+        dense_va_nat = (1.0 - best_beta) * eff_sync_ref["va_lg"][sd].astype(np.float64) + best_beta * eff_sync_geo["va_lg"][sd].astype(np.float64)
+        dense_va_hol = (1.0 - best_beta) * eff_sync_ref["va_hole_lg"][sd].astype(np.float64) + best_beta * eff_sync_geo["va_hole_lg"][sd].astype(np.float64)
+        af_va = eff_af_geo["va_lg"][sd].astype(np.float64)
         lg_va_nat = p_va * dense_va_nat + (1.0 - p_va) * af_va
         lg_va_hol = p_va * dense_va_hol + (1.0 - p_va) * af_va
         w_hole_va = 1.0 - p_va
         va_lg[sd] = ((1.0 - w_hole_va) * lg_va_nat + w_hole_va * lg_va_hol).astype(np.float32)
-        va_at[sd] = (res_sync_ref["va_at"][sd] * p_va).astype(np.float32)
+        va_at[sd] = (eff_sync_ref["va_at"][sd] * p_va).astype(np.float32)
 
     tgt_lg = fused_full_raw[target][tgt_queries]
     p_tgt = np.clip(psi_full[target][tgt_queries], 0.0, 1.0)[:, None]
-    tgt_at = (res_sync_ref["full_at"][target][tgt_queries] * p_tgt).astype(np.float32)
+    tgt_at = (eff_sync_ref["full_at"][target][tgt_queries] * p_tgt).astype(np.float32)
 
     return {
         "tau0": best_tau0,
@@ -2965,7 +3265,7 @@ def calibrate_pace_g1_decoder(
     sources: list[str],
     target: str,
     va_lg: dict[str, np.ndarray],
-    va_at: dict[str, np.ndarray],
+    va_at: dict[str, np.ndarray | None],
     *,
     extra_cozone_by_d: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:

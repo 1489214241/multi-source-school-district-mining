@@ -3,8 +3,8 @@ title: "PACE-Zone: Policy-Anchored Competition and Expected-Jaccard Decoding for
 repository-code: "https://github.com/1489214241/multi-source-school-district-mining"
 message: "If you use this software or benchmark in your research, please cite it using the metadata below."
 type: software
-version: "pace-zone-v7-sz-cs-5807"
-date-released: "2026-12-05"
+version: "pace-zone-v8-sz-cs-5807"
+date-released: "2026-12-06"
 license: MIT
 authors:
   - name: "Multi-Source School Attendance Zone Inference Authors"

@@ -1,5 +1,5 @@
 {
-  "schema": "pace_zone_fold_calibration_v3",
+  "schema": "pace_zone_fold_calibration_v4",
   "view_id": "changsha_pure_policy",
   "target": "芙蓉区",
   "sources": [
@@ -19,26 +19,6 @@
   ],
   "nthread": 8,
   "branches": {
-    "sync_ref": [
-      {
-        "seed": 2026112201,
-        "best_iteration": 320,
-        "ubj_file": "sync_ref_seed2026112201.ubj",
-        "ubj_sha256": "1355806af0d070c23e3ee8b50fbe0564d267174f4673604b13aee4f6886c9d0c"
-      },
-      {
-        "seed": 2026112202,
-        "best_iteration": 320,
-        "ubj_file": "sync_ref_seed2026112202.ubj",
-        "ubj_sha256": "513530d48cafa9abea8024fc5bbb847ba2f065eec1bdaa5800887591f73468ac"
-      },
-      {
-        "seed": 2026112203,
-        "best_iteration": 280,
-        "ubj_file": "sync_ref_seed2026112203.ubj",
-        "ubj_sha256": "ea453afc5fc13fdda71f287b871fd60766da416809adbf8e96e394994dcb7331"
-      }
-    ],
     "sync_geo": [
       {
         "seed": 2026112201,
@@ -81,14 +61,12 @@
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.059957,
-    "beta_geo": 0.2,
+    "tau0": 0.081422,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
   "qpsi_scorer_calibration": {
-    "tau0": 0.059957,
-    "beta_geo": 0.2,
+    "tau0": 0.081422,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
@@ -104,11 +82,11 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.854045655315564,
-      "eta_thresh": -0.204236530642973,
-      "rho_excl": 2.0090708619328708,
+      "tau_lik": 0.88698320466964,
+      "eta_thresh": -0.2329956533780324,
+      "rho_excl": 2.001631830210251,
       "w_cnf": 0.0,
-      "kappa_card": 0.9506898924043924,
+      "kappa_card": 0.8840466808701627,
       "p_rule_src": 0.96875
     },
     "disc_cfg": [
@@ -123,25 +101,25 @@
       "groups": 369.0,
       "single_groups": 368.0,
       "multi_groups": 1.0,
-      "jaccard": 0.838076,
-      "precision": 0.839431,
-      "recall": 0.838076,
-      "exact": 0.836721,
-      "pr_sum": 1.677507,
-      "single_jaccard": 0.838995,
-      "single_exact": 0.838995,
+      "jaccard": 0.865176,
+      "precision": 0.866531,
+      "recall": 0.865176,
+      "exact": 0.863821,
+      "pr_sum": 1.731707,
+      "single_jaccard": 0.866168,
+      "single_exact": 0.866168,
       "multi_jaccard": 0.5
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.03,
+    "selected_l2_reg": 0.1,
     "learned_weights": [
-      0.854045655315564,
-      0.17442732165235514,
-      2.0090708619328708,
+      0.88698320466964,
+      0.20666323130734382,
+      2.001631830210251,
       0.0,
       0.0,
       0.0,
-      0.9506898924043924,
+      0.8840466808701627,
       0.0
     ],
     "learned_feature_names": [
@@ -177,11 +155,11 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.854045655315564,
-      "eta_thresh": -0.204236530642973,
-      "rho_excl": 2.0090708619328708,
+      "tau_lik": 0.88698320466964,
+      "eta_thresh": -0.2329956533780324,
+      "rho_excl": 2.001631830210251,
       "w_cnf": 0.0,
-      "kappa_card": 0.9506898924043924,
+      "kappa_card": 0.8840466808701627,
       "p_rule_src": 0.96875
     },
     "disc_cfg": [
@@ -196,25 +174,25 @@
       "groups": 369.0,
       "single_groups": 368.0,
       "multi_groups": 1.0,
-      "jaccard": 0.838076,
-      "precision": 0.839431,
-      "recall": 0.838076,
-      "exact": 0.836721,
-      "pr_sum": 1.677507,
-      "single_jaccard": 0.838995,
-      "single_exact": 0.838995,
+      "jaccard": 0.865176,
+      "precision": 0.866531,
+      "recall": 0.865176,
+      "exact": 0.863821,
+      "pr_sum": 1.731707,
+      "single_jaccard": 0.866168,
+      "single_exact": 0.866168,
       "multi_jaccard": 0.5
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.03,
+    "selected_l2_reg": 0.1,
     "learned_weights": [
-      0.854045655315564,
-      0.17442732165235514,
-      2.0090708619328708,
+      0.88698320466964,
+      0.20666323130734382,
+      2.001631830210251,
       0.0,
       0.0,
       0.0,
-      0.9506898924043924,
+      0.8840466808701627,
       0.0
     ],
     "learned_feature_names": [

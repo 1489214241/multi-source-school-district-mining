@@ -4,15 +4,15 @@ Which elementary schools serve a given site? **PACE-Zone** predicts a set of sch
 
 The benchmark covers four districts in Shenzhen (龙华, 龙岗, 光明, 坪山) and four in Changsha (天心, 芙蓉, 雨花, 开福). Each fold holds out one district and trains on the other three in that city. Of 5,978 public input sites, 5,909 have verified school assignments across **5,807 groups** (2,045 in Shenzhen and 3,762 in Changsha).
 
-**PACE-Zone v7** achieves **86.68% group Jaccard** and **4.20% Jaccard AURC**. Exact-set accuracy averages **82.56%** when each group contributes its fraction of correctly predicted sites. All sites were correct in **4,790 of 5,807 groups (82.49%)**. Every prediction was nonempty and satisfied the encoded hard constraints. [Evaluation report](outputs/pace_zone_final_20261203/verification/PACE_Zone定型版评测报告.md) · [中文说明与 Windows 入门](README.zh-CN.md)
+**PACE-Zone v8** achieves **86.82% group Jaccard** (`86.12%` two-city macro Jaccard) and **4.18% Jaccard AURC**. Exact-set accuracy averages **82.56%** when each group contributes its fraction of correctly predicted sites. All sites were correct in **4,790 of 5,807 groups (82.49%)**. Every prediction was nonempty and satisfied the encoded hard constraints. [Evaluation report](outputs/pace_zone_final_20261203/verification/PACE_Zone定型版评测报告.md) · [中文说明与 Windows 入门](README.zh-CN.md)
 
-The policy parser checks housing phases, named subareas and street-number ranges. It records an explicit match (+1), an explicit exclusion (−1), or insufficient evidence (0). Three XGBoost branches score candidate schools using policy and geographic evidence. A set decoder trained on the three source districts combines the scores and verified rules into a list of schools. [Method figure](docs/figures/fig1_pace_zone_sz_cs_en.pdf)
+The policy parser checks housing phases, named subareas and street-number ranges. It records an explicit match (+1), an explicit exclusion (−1), or insufficient evidence (0). Two XGBoost branches (`SyncRef+Geo` and `AnchorFree+Geo`), gated by a single continuously learned reachability parameter `tau0` (with zero `SyncRef` branch and zero `beta_geo`), score candidate schools using policy and geographic evidence. A set decoder trained on the three source districts combines the scores and verified rules into a list of schools. [Method figure](docs/figures/fig1_pace_zone_sz_cs_en.pdf)
 
-The paper supplement includes the 72 weights, compiled inputs, sealed predictions and scoring code. The verification record lists the archive SHA-256 and the results of a replay from the extracted ZIP. [Download the verified ZIP](https://github.com/1489214241/multi-source-school-district-mining/releases/download/pace-zone-v7-sz-cs-5807/PACE-Zone_SZ-CS_5807.zip) · [Verification record](outputs/submission_sz_cs/reproduction_check.json)
+The repository includes the finalized **48 Pure 2-Tree `.ubj` boosters**, compiled inputs, sealed v8 predictions, and Gate-A verification record; the archived v7 (72-booster) paper supplement ZIP and its SHA-256 replay record remain available for historical provenance. [Gate-A audit](outputs/pace_zone_final_20261203/verification/gate_a_pace_zone_audit.json) · [Archived v7 ZIP](https://github.com/1489214241/multi-source-school-district-mining/releases/download/pace-zone-v7-sz-cs-5807/PACE-Zone_SZ-CS_5807.zip) · [Archived v7 verification record](outputs/submission_sz_cs/reproduction_check.json)
 
 ## Clone and run
 
-Use Git and Python 3.12. The clone includes the two-city data, compiled model inputs, evaluation labels, sealed PACE-Zone predictions, **72 deterministic PACE-Zone `.ubj` boosters** (`checkpoints/pace_zone/`, 2 cities x 4 folds x 3 branches x 3 seeds), and 24 historical Set-TabM baseline checkpoints. The core workflow runs from the repository root.
+Use Git and Python 3.12. The clone includes the two-city data, compiled model inputs, evaluation labels, sealed PACE-Zone predictions, **48 deterministic PACE-Zone `.ubj` boosters** (`checkpoints/pace_zone/`, 2 cities x 4 folds x 2 branches x 3 seeds, zero `sync_ref`, zero `beta_geo`), and 24 historical Set-TabM baseline checkpoints. The core workflow runs from the repository root.
 
 ```sh
 git clone https://github.com/1489214241/multi-source-school-district-mining.git
@@ -59,14 +59,14 @@ To score the sealed predictions directly, run Stage 2. It checks the per-fold ac
 python -B -X utf8 scripts/run_pace_zone_stage2.py --output-dir outputs/local-replay
 ```
 
-To replay Stage 1 deterministically from the 72 checked-in `.ubj` boosters (`--mode reload`, default, about 100 seconds across all 8 folds, with `0` site differences, `0.0` confidence drift, and `0` reads of `source_supervision/*.npz`), or to retrain all 72 boosters from scratch (`--mode retrain`, fixed `nthread=8`, about 35 minutes), point `--stage1-out` (and `--ckpt-dir` for retraining) at fresh directories. Retraining into the default `checkpoints/pace_zone` requires the explicit `--overwrite-checkpoints` flag.
+To replay Stage 1 deterministically from the 48 checked-in `.ubj` boosters (`--mode reload`, default, about 108 seconds across all 8 folds, with `0` site differences, `0.0` confidence drift, and `0` reads of `source_supervision/*.npz`), or to retrain all 48 boosters from scratch (`--mode retrain`, fixed `nthread=8`, about 25 minutes), point `--stage1-out` (and `--ckpt-dir` for retraining) at fresh directories. Retraining into the default `checkpoints/pace_zone` requires the explicit `--overwrite-checkpoints` flag.
 
 ```sh
 python -B -X utf8 -u scripts/run_pace_zone_stage1.py --mode reload --stage1-out outputs/my-pace-run/stage1_blind
 python -B -X utf8 -u scripts/run_pace_zone_stage1.py --mode retrain --ckpt-dir outputs/my-pace-run/ckpt --stage1-out outputs/my-pace-run/stage1_retrain
 ```
 
-**Checkpoint replay.** Reloading the 72 published boosters reproduces the retrained v7 predictions and confidence values for both arms on all 5,978 public sites. [Verification record](outputs/submission_sz_cs/reproduction_check.json)
+**Checkpoint replay.** Reloading the 48 published boosters reproduces the retrained v8 predictions and confidence values bit-for-bit for both arms on all 5,978 public sites. [Gate-A audit](outputs/pace_zone_final_20261203/verification/gate_a_pace_zone_audit.json)
 
 **Baseline provenance.** `B0`–`B3` (`scripts/run_stage1_blind.py`) were re-run on the synchronized source supervision, and `B2_BarrierLabelProp` now uses real road/water barrier distances. `SASetTree`, `Fair_XGBoost`, and `GBeST` are archived predictions sealed before the Shenzhen label repair of 2026-12-02. They are marked `[Gen1-OldSup]` in the report. [Set-TabM report](outputs/verification/评测报告.md) · [SA-SetTree report](outputs/custom_tree_study_20261130/verification/魔改集合树实验报告.md)
 

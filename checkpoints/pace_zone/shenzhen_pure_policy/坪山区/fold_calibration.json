@@ -1,5 +1,5 @@
 {
-  "schema": "pace_zone_fold_calibration_v3",
+  "schema": "pace_zone_fold_calibration_v4",
   "view_id": "shenzhen_pure_policy",
   "target": "坪山区",
   "sources": [
@@ -19,26 +19,6 @@
   ],
   "nthread": 8,
   "branches": {
-    "sync_ref": [
-      {
-        "seed": 2026112201,
-        "best_iteration": 280,
-        "ubj_file": "sync_ref_seed2026112201.ubj",
-        "ubj_sha256": "f5e6926d6fdb3e7f5c9fb40ea96a8e2e7170a6bda58518a877066597b80a9ac7"
-      },
-      {
-        "seed": 2026112202,
-        "best_iteration": 320,
-        "ubj_file": "sync_ref_seed2026112202.ubj",
-        "ubj_sha256": "f52ab44d312aea05107ee215938e5529060c74618a6652275a2093b9474c2171"
-      },
-      {
-        "seed": 2026112203,
-        "best_iteration": 280,
-        "ubj_file": "sync_ref_seed2026112203.ubj",
-        "ubj_sha256": "0bfbf0c530a21c77de8d95157eeae1d9c9568a92460e98689008bd6337d00944"
-      }
-    ],
     "sync_geo": [
       {
         "seed": 2026112201,
@@ -81,14 +61,12 @@
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.050481,
-    "beta_geo": 0.274551,
+    "tau0": 0.080684,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
   "qpsi_scorer_calibration": {
-    "tau0": 0.050481,
-    "beta_geo": 0.274551,
+    "tau0": 0.080684,
     "tau_s": 0.0,
     "alpha_prop": 0.0
   },
@@ -106,16 +84,16 @@
     "base_cfg": {
       "tau_lik": 1.0,
       "eta_thresh": -0.4,
-      "rho_excl": 1.2139088721598985,
-      "w_cnf": 0.23747103577756842,
-      "kappa_card": 1.1732637564359572,
+      "rho_excl": 1.4911916720846639,
+      "w_cnf": 0.2508675211388032,
+      "kappa_card": 1.1177338618966335,
       "p_rule_src": 0.5
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.15843116422657577,
-      0.38885407748587597,
-      1.437566199283332
+      0.16183719944323538,
+      0.31385629937228415,
+      1.4398990504536233
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
@@ -123,26 +101,26 @@
       "groups": 268.0,
       "single_groups": 111.0,
       "multi_groups": 157.0,
-      "jaccard": 0.845636,
-      "precision": 0.929104,
-      "recall": 0.8855,
-      "exact": 0.697761,
-      "pr_sum": 1.814604,
-      "single_jaccard": 0.932432,
+      "jaccard": 0.855442,
+      "precision": 0.928172,
+      "recall": 0.887614,
+      "exact": 0.742537,
+      "pr_sum": 1.815786,
+      "single_jaccard": 0.926426,
       "single_exact": 0.891892,
-      "multi_jaccard": 0.784271
+      "multi_jaccard": 0.805255
     },
     "beam_b": 10,
     "selected_l2_reg": 0.1,
     "learned_weights": [
       1.0,
       0.4,
-      1.2139088721598985,
-      0.23747103577756842,
-      0.38885407748587597,
-      1.437566199283332,
-      1.1732637564359572,
-      0.15843116422657577
+      1.4911916720846639,
+      0.2508675211388032,
+      0.31385629937228415,
+      1.4398990504536233,
+      1.1177338618966335,
+      0.16183719944323538
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -179,16 +157,16 @@
     "base_cfg": {
       "tau_lik": 1.0,
       "eta_thresh": -0.4,
-      "rho_excl": 1.2139088721598985,
-      "w_cnf": 0.23747103577756842,
-      "kappa_card": 1.1732637564359572,
+      "rho_excl": 1.4911916720846639,
+      "w_cnf": 0.2508675211388032,
+      "kappa_card": 1.1177338618966335,
       "p_rule_src": 0.5
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.15843116422657577,
-      0.38885407748587597,
-      1.437566199283332
+      0.16183719944323538,
+      0.31385629937228415,
+      1.4398990504536233
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
@@ -196,26 +174,26 @@
       "groups": 268.0,
       "single_groups": 111.0,
       "multi_groups": 157.0,
-      "jaccard": 0.845636,
-      "precision": 0.929104,
-      "recall": 0.8855,
-      "exact": 0.697761,
-      "pr_sum": 1.814604,
-      "single_jaccard": 0.932432,
+      "jaccard": 0.855442,
+      "precision": 0.928172,
+      "recall": 0.887614,
+      "exact": 0.742537,
+      "pr_sum": 1.815786,
+      "single_jaccard": 0.926426,
       "single_exact": 0.891892,
-      "multi_jaccard": 0.784271
+      "multi_jaccard": 0.805255
     },
     "beam_b": 10,
     "selected_l2_reg": 0.1,
     "learned_weights": [
       1.0,
       0.4,
-      1.2139088721598985,
-      0.23747103577756842,
-      0.38885407748587597,
-      1.437566199283332,
-      1.1732637564359572,
-      0.15843116422657577
+      1.4911916720846639,
+      0.2508675211388032,
+      0.31385629937228415,
+      1.4398990504536233,
+      1.1177338618966335,
+      0.16183719944323538
     ],
     "learned_feature_names": [
       "sum_lo",

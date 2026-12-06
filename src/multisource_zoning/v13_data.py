@@ -185,7 +185,7 @@ def attach_source_val_preds(
     src_sup: dict[str, dict[str, Any]],
     sources: list[str],
     va_lg: dict[str, np.ndarray],
-    va_at: dict[str, np.ndarray],
+    va_at: dict[str, np.ndarray | None],
 ) -> dict[str, dict[str, Any]]:
     """Attach source validation `mean_lg` and `mean_at` arrays onto fold supervision dicts."""
     out: dict[str, dict[str, Any]] = {}
