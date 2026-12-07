@@ -102,6 +102,7 @@ from .set_tabm import (
 )
 from .spatial_barrier import (
     VALID_DIVIDER_SUFFIX,
+    build_purified_barrier_network,
     compute_pairwise_corridor_impedance,
     load_district_policy_texts,
     recover_exact_campus_xy_from_pack,
@@ -1768,8 +1769,9 @@ def compile_pace_city_bundles(
             ]
             if active_cpts:
                 c_xy_arr = np.array([[cp_r["x"], cp_r["y"]] for cp_r in active_cpts], dtype=np.float64)
+                bnet_d = build_purified_barrier_network(ways, geotopo_bundle.get("pol_counts"))
                 _, deff_qc, _, _ = compute_pairwise_corridor_impedance(
-                    xy, c_xy_arr, geotopo_bundle["bnet"], max_check_m=1800.0
+                    xy, c_xy_arr, bnet_d, max_check_m=1800.0
                 )
                 for qi in range(nq):
                     if bool(np.any(in_cited_loop[qi] > 0.5)):
