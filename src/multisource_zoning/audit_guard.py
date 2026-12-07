@@ -58,7 +58,7 @@ def _load_registry_topology() -> tuple[frozenset[str], dict[str, tuple[str, str,
     try:
         reg = json.loads((PACKAGE_DIR / "registry.json").read_text(encoding="utf-8-sig"))
     except Exception:
-        return frozenset({"shenzhen", "changsha"}), {}
+        return frozenset({"shenzhen", "changsha", "hangzhou"}), {}
     cities: set[str] = set()
     dist_map: dict[str, tuple[str, str, tuple[str, ...]]] = {}
     for v in reg.get("views", ()):
@@ -68,6 +68,11 @@ def _load_registry_topology() -> tuple[frozenset[str], dict[str, tuple[str, str,
         cities.add(ck)
         for d in ds:
             dist_map[d] = (ck, vid, ds)
+    if "hangzhou" not in cities and (REPO_ROOT / "data" / "hangzhou" / "raw").is_dir():
+        hz_ds = ("拱墅区", "萧山区", "富阳区", "临安区")
+        cities.add("hangzhou")
+        for d in hz_ds:
+            dist_map.setdefault(d, ("hangzhou", "hangzhou_pure_policy", hz_ds))
     return frozenset(cities), dist_map
 
 
@@ -369,7 +374,7 @@ def install_blind_audit_hook(
                 len(parts) >= 3
                 and parts[0] == "data"
                 and parts[1] in _ALLOWED_CITIES
-                and parts[2] in {"raw", "compiled_v13"}
+                and parts[2] in {"raw", "compiled_v13", "tabular_catalog"}
             )
         )
         if not (in_active_stage1_or_write or in_active_ckpt or in_static_whitelist):

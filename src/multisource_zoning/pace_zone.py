@@ -26,6 +26,7 @@ from __future__ import annotations
 import collections
 import csv
 import gc
+import gzip
 import hashlib
 import json
 import math
@@ -40,10 +41,12 @@ for _thr_k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_thr_k, "8")
 
 import numpy as np
+from pyproj import Transformer
 from scipy.optimize import minimize
 from scipy.sparse import csr_matrix
 from scipy.spatial.distance import cdist
 import shapely
+from shapely.geometry import shape
 import torch
 
 try:
@@ -99,6 +102,7 @@ from .set_tabm import (
 )
 from .spatial_barrier import (
     VALID_DIVIDER_SUFFIX,
+    compute_pairwise_corridor_impedance,
     load_district_policy_texts,
     recover_exact_campus_xy_from_pack,
 )
@@ -1077,6 +1081,68 @@ def attach_public_cozone_to_packs(
     return reconciled_counts
 
 
+def _load_city_public_admin_and_comm_layers(
+    raw_city_dir: Path,
+    districts: list[str],
+    epsg: int | None,
+) -> tuple[dict[str, shapely.Geometry], dict[str, dict[str, shapely.Geometry]], dict[str, list[dict[str, Any]]]]:
+    """Load optional `admin_boundaries.json.gz` (projected to `epsg`) and `community_points.json`."""
+    adm6_polys: dict[str, shapely.Geometry] = {}
+    adm8_by_dist: dict[str, dict[str, shapely.Geometry]] = collections.defaultdict(dict)
+    comm_pts_by_dist: dict[str, list[dict[str, Any]]] = {}
+
+    to_utm = Transformer.from_crs(4326, int(epsg), always_xy=True) if epsg is not None else None
+    adm_path = raw_city_dir / "map" / "admin_boundaries.json.gz"
+    if adm_path.is_file() and to_utm is not None:
+        with gzip.open(adm_path, "rt", encoding="utf-8-sig") as gz:
+            adm_doc = json.load(gz)
+        adm8_raw: list[tuple[str, shapely.Geometry]] = []
+        for feat in adm_doc.get("features", ()):
+            props = feat.get("properties") or {}
+            lv = str(props.get("admin_level") or "").strip()
+            nm = str(props.get("name") or "").strip()
+            if not nm or lv not in ("6", "8"):
+                continue
+            g_utm = shapely.transform(shape(feat["geometry"]), to_utm.transform, interleaved=False)
+            if lv == "6":
+                for d in districts:
+                    d_sh = re.sub(r"[区县市]$", "", d)
+                    if nm == d or (len(d_sh) >= 2 and nm.startswith(d_sh)):
+                        adm6_polys[d] = g_utm
+            elif lv == "8":
+                adm8_raw.append((nm, g_utm))
+        for d, dp in adm6_polys.items():
+            for nm, g_utm in adm8_raw:
+                if shapely.contains(dp, shapely.point_on_surface(g_utm)):
+                    adm8_by_dist[d][nm] = g_utm
+
+    cp_path = raw_city_dir / "map" / "community_points.json"
+    if cp_path.is_file():
+        cp_doc = read_json(cp_path)
+        if isinstance(cp_doc, dict):
+            for d in districts:
+                d_sec = cp_doc.get(d)
+                if not isinstance(d_sec, dict):
+                    continue
+                pts_d: list[dict[str, Any]] = []
+                for pt_rec in d_sec.get("points") or ():
+                    pnames = [str(pn).strip() for pn in (pt_rec.get("policy_names") or ()) if str(pn).strip()]
+                    if not pnames:
+                        continue
+                    if pt_rec.get("x") is not None and pt_rec.get("y") is not None:
+                        px, py = float(pt_rec["x"]), float(pt_rec["y"])
+                    elif pt_rec.get("coordinates_wgs84") and to_utm is not None:
+                        wlon, wlat = pt_rec["coordinates_wgs84"]
+                        px, py = to_utm.transform(float(wlon), float(wlat))
+                    else:
+                        continue
+                    pts_d.append({"x": float(px), "y": float(py), "policy_names": pnames})
+                if pts_d:
+                    comm_pts_by_dist[d] = pts_d
+
+    return adm6_polys, adm8_by_dist, comm_pts_by_dist
+
+
 def compile_pace_city_bundles(
     repo_root: Path,
     view_cfg: dict[str, Any],
@@ -1109,6 +1175,20 @@ def compile_pace_city_bundles(
     schools_csv = catalogs["schools_csv"]
     sites_csv = catalogs["sites_csv"]
     policy_csv = catalogs["policy_csv"]
+
+    city_epsg: int | None = None
+    for s_row in schools_csv.values():
+        if s_row.get("district") in set(districts) and s_row.get("epsg"):
+            city_epsg = int(s_row["epsg"])
+            break
+    if city_epsg is None:
+        for sr_v in raw_schools_by_id.values():
+            if sr_v.get("epsg"):
+                city_epsg = int(sr_v["epsg"])
+                break
+    adm6_polys, adm8_by_dist, comm_pts_by_dist = _load_city_public_admin_and_comm_layers(
+        raw_city_dir, districts, city_epsg
+    )
 
     # Build city-wide public corpus strictly from whitelisted Stage-1 files for dot-brand (`·`/`•`) discovery
     city_brand_corpus: list[str] = []
@@ -1341,6 +1421,14 @@ def compile_pace_city_bundles(
         cozone_pairs, cozone_compat, global_dir_edges, scoped_dir_rules = extract_public_cozoning_directives(
             school_ids, enriched_policy_csv, schools_csv, d
         )
+        has_precompiled_comm_ref = bool(
+            "has_same_comm_ref" in pk_hard_anc
+            and len(pk_hard_anc["has_same_comm_ref"]) > 0
+            and float(np.max(np.asarray(pk_hard_anc["has_same_comm_ref"], dtype=np.float64))) > 1e-6
+        )
+        all_dist_camp_pts = (
+            shapely.points(camp_xy[valid_c]) if (not has_precompiled_comm_ref and nc > 0) else None
+        )
         for si, sid in enumerate(school_ids):
             p_rows = policy_csv.get(sid, [])
             pos_parts, exc_parts = [], []
@@ -1363,6 +1451,10 @@ def compile_pace_city_bundles(
                 campus_xy=camp_xy[si] if (in_dist_si and valid_c[si]) else None,
                 valid_campus=bool(in_dist_si and valid_c[si]),
                 alias_to_main=alias_to_main,
+                district_name=d if (in_dist_si and not has_precompiled_comm_ref) else None,
+                admin_district_poly=adm6_polys.get(d) if (in_dist_si and not has_precompiled_comm_ref) else None,
+                admin_town_polys=adm8_by_dist.get(d) if (in_dist_si and not has_precompiled_comm_ref) else None,
+                all_district_campus_pts=all_dist_camp_pts if in_dist_si else None,
             )
             dir_grps = extract_school_subzone_dir_groups(
                 pos_parts,
@@ -1537,6 +1629,10 @@ def compile_pace_city_bundles(
                     all_blocks_raw.append(canonicalize_zh_numerals(str(b[ak])))
 
         geo_place_sources: list[str] = [*rname_list, *all_blocks_raw]
+        if not has_precompiled_comm_ref and d in comm_pts_by_dist:
+            for cp_rec in comm_pts_by_dist[d]:
+                for pn_c in cp_rec["policy_names"]:
+                    geo_place_sources.append(canonicalize_zh_numerals(pn_c))
         for pos_s in s_pos_raw:
             for m_gp in GEO_PLACE_PAT.finditer(pos_s):
                 geo_place_sources.append(m_gp.group(1))
@@ -1662,6 +1758,29 @@ def compile_pace_city_bundles(
             rd_toks = _tokenize_geo_lexical(q_near_roads[qi], dynamic_stops)
             q_geo_toks.append(nm_geo_only | blk_toks | rd_toks)
             q_road_only_toks.append(rd_toks)
+
+        # Attach barrier-aware local community/village proxy tokens (`community_points.json`) on non-polygon sites
+        if not has_precompiled_comm_ref and d in comm_pts_by_dist and nq > 0:
+            active_cpts = [
+                cp_r
+                for cp_r in comm_pts_by_dist[d]
+                if any(any(pn in p_raw for p_raw in s_pos_raw) for pn in cp_r["policy_names"])
+            ]
+            if active_cpts:
+                c_xy_arr = np.array([[cp_r["x"], cp_r["y"]] for cp_r in active_cpts], dtype=np.float64)
+                _, deff_qc, _, _ = compute_pairwise_corridor_impedance(
+                    xy, c_xy_arr, geotopo_bundle["bnet"], max_check_m=1800.0
+                )
+                for qi in range(nq):
+                    if bool(np.any(in_cited_loop[qi] > 0.5)):
+                        continue
+                    ci_best = int(np.argmin(deff_qc[qi]))
+                    if float(deff_qc[qi, ci_best]) <= 750.0:
+                        cp_pns = [canonicalize_zh_numerals(pn) for pn in active_cpts[ci_best]["policy_names"]]
+                        site_block_lists[qi].extend(cp_pns)
+                        cp_toks = _tokenize_geo_lexical(cp_pns, dynamic_stops) & verified_geo_stems
+                        if cp_toks:
+                            q_geo_toks[qi] = q_geo_toks[qi] | cp_toks
 
         scoped_res = compile_district_scoped_naming_priors(
             site_own_names_list,

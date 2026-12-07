@@ -506,3 +506,69 @@ def test_unrestricted_regional_suffix_and_directed_cozoning_directives() -> None
     assert dual_ents == {"新和人家", "新丽名苑"}
 
 
+def test_admin_boundary_closed_polygons_and_hangzhou_map_layers() -> None:
+    import pickle
+    from multisource_zoning.audit_guard import REPO_ROOT
+    from multisource_zoning.mgeo_inputs import PublicMap
+    from multisource_zoning.pace_zone import _load_city_public_admin_and_comm_layers
+
+    # 1. Synthetic 2-wall + district boundary closure & whole-town monopoly polygon
+    dist_box = shapely.box(0.0, 0.0, 2000.0, 2000.0)
+    town_box = shapely.box(2200.0, 0.0, 4200.0, 2000.0)
+    ways_syn = [
+        {"wid": 1, "cls": "major", "name": "南界路", "xy": np.array([[0.0, 1200.0], [2000.0, 1200.0]]), "tunnel": False, "bridge": False},
+        {"wid": 2, "cls": "major", "name": "东界路", "xy": np.array([[800.0, 0.0], [800.0, 2000.0]]), "tunnel": False, "bridge": False},
+    ]
+    ng_syn = {w["name"]: shapely.LineString(w["xy"]) for w in ways_syn}
+    camp_nw = np.array([400.0, 1600.0])
+    camp_tw = np.array([3200.0, 1000.0])
+    all_camps = shapely.points(np.vstack([camp_nw, camp_tw]))
+
+    _, _, polys_2w = extract_school_roads_dirs_and_polygons(
+        "南界路以北，东界路以西实验区域内适龄儿童。",
+        ng_syn,
+        ways=ways_syn,
+        campus_xy=camp_nw,
+        valid_campus=True,
+        district_name="实验区",
+        admin_district_poly=dist_box,
+        admin_town_polys={"东溪镇": town_box},
+        all_district_campus_pts=all_camps,
+    )
+    assert len(polys_2w) == 1
+    assert shapely.contains(polys_2w[0], shapely.Point(200.0, 1800.0))
+    assert not shapely.contains(polys_2w[0], shapely.Point(1500.0, 500.0))
+
+    _, _, polys_tw = extract_school_roads_dirs_and_polygons(
+        "东溪镇所辖各行政村及企事业单位。",
+        ng_syn,
+        ways=ways_syn,
+        campus_xy=camp_tw,
+        valid_campus=True,
+        district_name="实验区",
+        admin_district_poly=dist_box,
+        admin_town_polys={"东溪镇": town_box},
+        all_district_campus_pts=all_camps,
+    )
+    assert len(polys_tw) == 1 and abs(float(polys_tw[0].area) - 4.0e6) < 10.0
+
+    # 2. Verify Hangzhou map layers parity with Shenzhen when `data/hangzhou/raw/map` is present
+    hz_map = REPO_ROOT / "data" / "hangzhou" / "raw" / "map"
+    if hz_map.is_dir():
+        for fn in ("osm_lines.pkl", "roads_osm.json", "admin_boundaries.json.gz", "community_points.json"):
+            assert (hz_map / fn).is_file(), f"Missing Hangzhou map layer: {fn}"
+        with open(hz_map / "osm_lines.pkl", "rb") as f:
+            hz_osm = pickle.load(f)
+        assert {"wid", "cls", "name", "xy", "tunnel", "bridge"} <= set(hz_osm[0].keys())
+        assert sum(1 for r in hz_osm if r["tunnel"]) > 500
+        assert sum(1 for r in hz_osm if r["bridge"]) > 1000
+        pm_hz = PublicMap("hangzhou", 32651)
+        assert len(pm_hz.areas) >= 82
+        hz_ds = ["拱墅区", "萧山区", "富阳区", "临安区"]
+        adm6, adm8, cpts = _load_city_public_admin_and_comm_layers(REPO_ROOT / "data" / "hangzhou" / "raw", hz_ds, 32651)
+        assert set(adm6.keys()) == set(hz_ds)
+        assert sum(len(v) for v in adm8.values()) == 82
+        assert all(len(cpts.get(d, ())) >= 50 for d in hz_ds)
+
+
+

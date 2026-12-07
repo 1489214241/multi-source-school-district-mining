@@ -902,6 +902,25 @@ def _extract_single_clause_roads_and_dirs(
     return cited_set, dir_rules, raw_cands
 
 
+def _extend_line_endpoints_m(line_geom: shapely.Geometry, ext_m: float = 900.0) -> shapely.Geometry:
+    """Extend free endpoints of LineString parts by `ext_m` meters along their terminal chord tangents."""
+    parts = [p for p in shapely.get_parts(line_geom) if p.geom_type == "LineString" and len(p.coords) >= 2]
+    if not parts:
+        return line_geom
+    out: list[shapely.Geometry] = []
+    for ln in parts:
+        c = np.asarray(ln.coords, dtype=np.float64)
+        for idx0, idx1, at_start in ((0, min(len(c) - 1, 3), True), (len(c) - 1, max(0, len(c) - 4), False)):
+            v = c[idx0] - c[idx1]
+            nrm = float(np.linalg.norm(v))
+            if nrm > 1.0:
+                u = v / nrm
+                new_pt = c[idx0] + u * ext_m
+                c = np.vstack([new_pt, c]) if at_start else np.vstack([c, new_pt])
+        out.append(shapely.LineString(c))
+    return shapely.unary_union(out) if len(out) > 1 else out[0]
+
+
 def extract_school_roads_dirs_and_polygons(
     pos_text: str,
     named_geoms: dict[str, shapely.Geometry],
@@ -910,9 +929,13 @@ def extract_school_roads_dirs_and_polygons(
     campus_xy: np.ndarray | None = None,
     valid_campus: bool = False,
     alias_to_main: dict[str, set[str]] | None = None,
+    district_name: str | None = None,
+    admin_district_poly: shapely.Geometry | None = None,
+    admin_town_polys: dict[str, shapely.Geometry] | None = None,
+    all_district_campus_pts: shapely.Geometry | np.ndarray | None = None,
 ) -> tuple[list[str], list[tuple[str, int, int]], list[Polygon]]:
     """Extract `(cited_roads, dir_rules, polygons)` from positive school policy text without mutating `named_geoms`."""
-    if not pos_text or (not named_geoms and not ways):
+    if not pos_text or (not named_geoms and not ways and not admin_town_polys):
         return [], [], []
 
     pos_only, _ = split_positive_and_exclusion_clauses(pos_text)
@@ -1041,6 +1064,80 @@ def extract_school_roads_dirs_and_polygons(
                 if containing:
                     polygons.append(min(containing, key=lambda p: float(shapely.area(p))))
                     break
+
+    # 5C. Admin-boundary-closed 2/3-wall regional polygons (`admin_boundaries.json.gz`: `<2..3 roads> + <区/街道/镇>区域内`)
+    if not polygons and campus_pt is not None and ways is not None and (admin_district_poly is not None or admin_town_polys):
+        town_map = admin_town_polys or {}
+        d_short = re.sub(r"[区县市]$", "", str(district_name or ""))
+        for br in raw_branches:
+            if not is_general_regional_branch(br) or "部分" in br or any(k in br for k in ("村", "社区")):
+                continue
+            if not re.search(r"(?:区域|范围|片区|辖区)内?", br):
+                continue
+            _, br_dirs, _ = _extract_single_clause_roads_and_dirs(
+                br, work_geoms, ways_by_name=ways_by_name, campus_pt=campus_pt, alias_to_main=alias_to_main
+            )
+            if not (2 <= len(br_dirs) <= 3):
+                continue
+            matched_adm: list[shapely.Geometry] = []
+            for tnm, tg in town_map.items():
+                t_stem = re.sub(r"(?:街道|镇|乡)$", "", tnm)
+                if tnm in br or (
+                    len(t_stem) >= 2
+                    and re.search(rf"{re.escape(t_stem)}[，,、]?(?:[\u4e00-\u9fa5]{{2,4}})?(?:街道|镇|乡)", br)
+                ):
+                    matched_adm.append(tg)
+            if not matched_adm and admin_district_poly is not None and len(d_short) >= 2:
+                if (district_name and district_name in br) or f"{d_short}区域" in br or f"{d_short}范围" in br:
+                    matched_adm.append(admin_district_poly)
+            if not matched_adm:
+                continue
+            p_adm = shapely.unary_union(matched_adm) if len(matched_adm) > 1 else matched_adm[0]
+            if not shapely.covers(shapely.buffer(p_adm, 120.0), campus_pt):
+                continue
+            rlines: list[shapely.Geometry] = []
+            r_orig: list[shapely.Geometry] = []
+            for rnm, _, _ in br_dirs:
+                try:
+                    lg, _ = resolve_named_line([rnm], True, ways, campus_pt, alias_to_main)
+                except ValueError:
+                    lg = work_geoms.get(rnm)
+                if lg is not None:
+                    r_orig.append(lg)
+                    rlines.append(_extend_line_endpoints_m(lg, 900.0))
+            if len(rlines) != len(br_dirs):
+                continue
+            noded = shapely.unary_union([shapely.boundary(p_adm), *rlines])
+            faces = [
+                f
+                for f in shapely.get_parts(shapely.polygonize([noded]))
+                if isinstance(f, Polygon)
+                and MIN_ENCLOSED_AREA_M2 <= float(f.area) <= 3.5e7
+                and float(shapely.area(shapely.intersection(f, p_adm))) >= 0.95 * float(f.area)
+                and shapely.covers(shapely.buffer(f, 80.0), campus_pt)
+                and all(float(shapely.distance(f, lg0)) <= 80.0 for lg0 in r_orig)
+            ]
+            if faces:
+                best_f = min(faces, key=lambda p: float(p.area))
+                if float(shapely.area(shapely.buffer(best_f, -MIN_BLOCK_EROSION_M))) >= MIN_ENCLOSED_AREA_M2:
+                    polygons.append(best_f)
+
+    # 5D. Whole-town monopoly school polygon (`admin_level=8`: `<镇/乡/街道>(?:所辖各行政村|辖区|范围内的户籍生)`)
+    if not polygons and not dir_rules and campus_pt is not None and admin_town_polys and all_district_campus_pts is not None:
+        m_tw = re.match(
+            r"^(?:学校所在教育服务区范围[:：]?|本校教育服务区范围[:：]?|教育服务区范围[:：]?)?"
+            r"[\u4e00-\u9fa5]{0,8}?([\u4e00-\u9fa5]{2,6}(?:镇|乡|街道))(?:所辖各行政村|辖区|范围内的户籍生)[^；。]*$",
+            pos_only.strip(),
+        )
+        if m_tw and "除外" not in pos_only and "不含" not in pos_only and "部分" not in pos_only:
+            tnm = m_tw.group(1)
+            if tnm in admin_town_polys:
+                tg = admin_town_polys[tnm]
+                n_sch_in_tw = int(np.sum(shapely.contains(shapely.buffer(tg, 100.0), all_district_campus_pts)))
+                if n_sch_in_tw == 1 and shapely.contains(shapely.buffer(tg, 200.0), campus_pt):
+                    for part_p in shapely.get_parts(tg):
+                        if isinstance(part_p, Polygon) and float(part_p.area) >= MIN_ENCLOSED_AREA_M2:
+                            polygons.append(part_p)
 
     return cited_sorted, dir_rules, polygons
 
