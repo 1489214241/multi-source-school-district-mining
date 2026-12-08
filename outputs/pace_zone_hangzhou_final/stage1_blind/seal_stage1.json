@@ -1,0 +1,22 @@
+{
+  "schema": "pace_zone_stage1_seal_v5_single_tree",
+  "architecture": "pure_single_tree_sync_geo",
+  "created_utc": "2026-12-08T07:48:31Z",
+  "mode": "reload",
+  "script_sha256": "beccc54a5fe6577d096266003ee8a21cfde1c769954fa478ea174a8ddfb5531d",
+  "checkpoints_manifest_sha256": "0f2809ed6b74a31b2e29fda1473d166ebd6fd01baadf371fa531168fec1e4013",
+  "opened_files_audit_sha256": "ed14ef6ab3806652386902e829558898fd0a22d89b2a26c698b026745a641008",
+  "arms": [
+    "PACEZone_XGB"
+  ],
+  "elapsed_sec": 13.67,
+  "views": [
+    {
+      "view_id": "hangzhou_pure_policy",
+      "pred_file": "predictions/predictions_hangzhou_pure_policy.json",
+      "pred_sha256": "a43ee45c0938c87fb28dbbd07b4281345dac5bd05b0885d320931df8925e5a2b",
+      "n_rows": 3659,
+      "elapsed_sec": 13.61
+    }
+  ]
+}

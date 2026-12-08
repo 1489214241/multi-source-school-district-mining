@@ -1,0 +1,39 @@
+{
+  "schema": "pace_zone_checkpoints_manifest_v5_single_tree",
+  "architecture": "pure_single_tree_sync_geo",
+  "created_utc": "2026-12-08T05:13:13Z",
+  "nthread": 8,
+  "branches": [
+    "sync_geo"
+  ],
+  "seeds": [
+    2026112201,
+    2026112202,
+    2026112203
+  ],
+  "ubj_booster_count": 12,
+  "total_tracked_files": 21,
+  "files_sha256": {
+    "hangzhou_pure_policy/public_bundles/ref_col_meta.json": "a85ac181880694bf6c54a52e8836a8d1cb23e22d112ed52a90b78783f758073e",
+    "hangzhou_pure_policy/public_bundles/临安区.npz": "256747285d4400c353ba7c750c9b0ff4527cb51a473b99ed2ab5ecf598b832c6",
+    "hangzhou_pure_policy/public_bundles/富阳区.npz": "55a570e66f6dacd91f9667b8af1566b12b14debf63d0c9ed09834e253a7b6524",
+    "hangzhou_pure_policy/public_bundles/拱墅区.npz": "d53c68e1cfef597676ab89789ebad99ec7a14431d5da6cac64912d65107acdcd",
+    "hangzhou_pure_policy/public_bundles/萧山区.npz": "6ea8019bf49be4684bd74c89886aed069beef5bfe5735b3c63bab706bf57af68",
+    "hangzhou_pure_policy/临安区/fold_calibration.json": "ac8a4bd1ad8f02c225c41e0c9473057018407046dc694717f1c6d98139afeb28",
+    "hangzhou_pure_policy/临安区/sync_geo_seed2026112201.ubj": "8d70ae6d48402e61de702e86a1203e364f085c3383285a70f8f345daf9fe87a7",
+    "hangzhou_pure_policy/临安区/sync_geo_seed2026112202.ubj": "4939e486091378fd3efe929dbef4fa792604fb00f277ab8ae2d67491879b347b",
+    "hangzhou_pure_policy/临安区/sync_geo_seed2026112203.ubj": "d97c8a09b8f2d4a23dfdf19d0ec7d4cbda81d4222f726e58fc18b7861ea6f5a7",
+    "hangzhou_pure_policy/富阳区/fold_calibration.json": "797d239405fc854eeefb11462d2e818d919ffb88a7dd5b5837edb9c6409e6c6e",
+    "hangzhou_pure_policy/富阳区/sync_geo_seed2026112201.ubj": "a57e54bd79a27d5e447a99549edd6bc206a76db8e58357cccdb1e20421b0e47d",
+    "hangzhou_pure_policy/富阳区/sync_geo_seed2026112202.ubj": "48a988a559c046496a5b005672be25855b890677d7c5486fad0ec2f4596d17f9",
+    "hangzhou_pure_policy/富阳区/sync_geo_seed2026112203.ubj": "3165e279787937396783f77fa08156a47e9b27216d954ddded3a9bdde74f92c9",
+    "hangzhou_pure_policy/拱墅区/fold_calibration.json": "a3209afba3969692a867ad77c627d1d3163896b2031cb2cbd91117b7b5adfd7d",
+    "hangzhou_pure_policy/拱墅区/sync_geo_seed2026112201.ubj": "0c4447104b2515a9b445d659c60c4f66cf5d0d6555da43cb0d2af31111e28109",
+    "hangzhou_pure_policy/拱墅区/sync_geo_seed2026112202.ubj": "76bab4a1fe3b3cd5433afddcbae688393f5186c120871738d95e407aa446e608",
+    "hangzhou_pure_policy/拱墅区/sync_geo_seed2026112203.ubj": "a02b21df44f21d25451cf3905ad6fef3e3dc8448a69393e5d9ba2f2f039393eb",
+    "hangzhou_pure_policy/萧山区/fold_calibration.json": "4f17317cde91c7cefb4c0938c4e5f2808c0f4d60f95595da95a0303c42432555",
+    "hangzhou_pure_policy/萧山区/sync_geo_seed2026112201.ubj": "c73aa948c4d7624bab88d6d9f72e31f27f5b449bd641e3e55afc7b4704004091",
+    "hangzhou_pure_policy/萧山区/sync_geo_seed2026112202.ubj": "7a8af4e0f6fc56423ad66ef5284d133e048549ca8fef7e475874201411055f1a",
+    "hangzhou_pure_policy/萧山区/sync_geo_seed2026112203.ubj": "1271c647b3efa2471942e8df09186c5ed09ee58fa51ce44b4abd93d8422e1b3f"
+  }
+}

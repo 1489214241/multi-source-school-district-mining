@@ -1,0 +1,124 @@
+{
+  "schema": "pace_zone_fold_calibration_v5_single_tree",
+  "architecture": "pure_single_tree_sync_geo",
+  "view_id": "hangzhou_pure_policy",
+  "target": "富阳区",
+  "sources": [
+    "拱墅区",
+    "萧山区",
+    "临安区"
+  ],
+  "source_supervision_sha256": {
+    "拱墅区": "de9fb7c768258be432a0409118f8da19895f2ea1a764677883beae33d3763eb0",
+    "萧山区": "31c97a0c1adc41599f3349b16e83198a5c579cb4463bda1d1e04cc3a530c2350",
+    "临安区": "aa6d9f66ee2bcd6e3e044a094ec9f7e14658bc4a51e48838f5f0b573ca7df68f"
+  },
+  "purged_cross_district_source_rows": {},
+  "seeds": [
+    2026112201,
+    2026112202,
+    2026112203
+  ],
+  "nthread": 8,
+  "branches": {
+    "sync_geo": [
+      {
+        "seed": 2026112201,
+        "best_iteration": 320,
+        "ubj_file": "sync_geo_seed2026112201.ubj",
+        "ubj_sha256": "a57e54bd79a27d5e447a99549edd6bc206a76db8e58357cccdb1e20421b0e47d"
+      },
+      {
+        "seed": 2026112202,
+        "best_iteration": 320,
+        "ubj_file": "sync_geo_seed2026112202.ubj",
+        "ubj_sha256": "48a988a559c046496a5b005672be25855b890677d7c5486fad0ec2f4596d17f9"
+      },
+      {
+        "seed": 2026112203,
+        "best_iteration": 320,
+        "ubj_file": "sync_geo_seed2026112203.ubj",
+        "ubj_sha256": "3165e279787937396783f77fa08156a47e9b27216d954ddded3a9bdde74f92c9"
+      }
+    ]
+  },
+  "scorer_calibration": {
+    "architecture": "pure_single_tree_sync_geo",
+    "alpha_prop": 0.0
+  },
+  "decoder_calibration": {
+    "decoder_version": "v9_learned_energy",
+    "declared_city_regime": "auto_zero_decl",
+    "ablation_regime": null,
+    "chosen_policy_channel": "hard",
+    "selected_pubref_weights": [
+      1.0,
+      0.0
+    ],
+    "ref_k": 16,
+    "alpha_sp": 0.0,
+    "base_cfg": {
+      "tau_lik": 0.7463377396673933,
+      "eta_thresh": -0.17499670217062438,
+      "rho_excl": 1.2635218253205205,
+      "w_cnf": 0.0,
+      "kappa_card": 0.1758320350694768,
+      "p_rule_src": 0.944444
+    },
+    "disc_cfg": [
+      "LearnedEnergy",
+      0.0013661048947413244,
+      0.0008964144304155066,
+      0.2830365597325653
+    ],
+    "tau_rc": null,
+    "comm_prior_weight": 0.0,
+    "source_val_metrics": {
+      "groups": 3127.0,
+      "single_groups": 2704.0,
+      "multi_groups": 423.0,
+      "jaccard": 0.876079,
+      "precision": 0.897506,
+      "recall": 0.888072,
+      "exact": 0.84362,
+      "pr_sum": 1.785577,
+      "single_jaccard": 0.890841,
+      "single_exact": 0.878328,
+      "multi_jaccard": 0.781718
+    },
+    "beam_b": 10,
+    "selected_l2_reg": 0.03,
+    "learned_weights": [
+      0.7463377396673933,
+      0.1306066431472718,
+      1.2635218253205205,
+      0.0,
+      0.0008964144304155066,
+      0.2830365597325653,
+      0.1758320350694768,
+      0.0013661048947413244
+    ],
+    "learned_feature_names": [
+      "sum_lo",
+      "sz_vec",
+      "neg_n_excl",
+      "sat_ok",
+      "sum_soft_pos",
+      "neg_sum_soft_neg",
+      "regime_prior",
+      "log_ref"
+    ],
+    "theta": null,
+    "cozoning_prop_cfg": null,
+    "target_pool_regime": {
+      "pool_units": 22.0,
+      "pool_free_multi_units": 0.0,
+      "pool_raw_free_multi_rate": 0.0,
+      "pi_dist_free_multi": 0.224736,
+      "pi_dist_open_extra": 0.224736,
+      "pool_underrep": 0.898944,
+      "explicit_cozoned_school_pairs": 1.0,
+      "policy_explicit_share_ratio": 0.022727
+    }
+  }
+}

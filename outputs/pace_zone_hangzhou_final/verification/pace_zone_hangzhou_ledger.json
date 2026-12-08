@@ -1,0 +1,1768 @@
+{
+  "schema": "pace_zone_hangzhou_3561g_ledger_v4",
+  "scored_utc": "2026-12-08T07:49:16Z",
+  "framework_name": "PACE-Zone vFinal (Hangzhou Four-District Pure-Policy Benchmark: 3,561g / 3,562r)",
+  "gate_a": {
+    "schema": "pace_zone_gate_a_audit_v6_single_tree",
+    "architecture": "pure_single_tree_sync_geo",
+    "audited_utc": "2026-12-08T07:48:40Z",
+    "PASSED": true,
+    "passed": true,
+    "issues": [],
+    "stage1_mode": "reload",
+    "stage1_seal_sha256": "490c59f54085959346f5504cd037443a85bab62ab0b6ae30a4947e3f7046c9f2",
+    "opened_files_checked": 87,
+    "opened_supervision_folds_checked": 0,
+    "ubj_boosters_verified": 12,
+    "sync_ref_boosters_found": 0,
+    "af_geo_boosters_found": 0,
+    "zero_sync_ref_boosters": true,
+    "zero_af_geo_boosters": true,
+    "zero_beta_geo_in_calibrations": true,
+    "zero_gate_tau0_in_calibrations": true,
+    "total_rows_verified": 3659,
+    "zero_policy_violations": true,
+    "stage1_elapsed_sec": 13.67
+  },
+  "fold_audits": {
+    "拱墅区": {
+      "mode": "reload",
+      "architecture": "pure_single_tree_sync_geo",
+      "sources": [
+        "萧山区",
+        "富阳区",
+        "临安区"
+      ],
+      "source_supervision_sha256": {
+        "萧山区": "31c97a0c1adc41599f3349b16e83198a5c579cb4463bda1d1e04cc3a530c2350",
+        "富阳区": "9cdac79165b7762b0a225bb259d1599cef8c53d108660f6f8f278bd89cad297c",
+        "临安区": "aa6d9f66ee2bcd6e3e044a094ec9f7e14658bc4a51e48838f5f0b573ca7df68f"
+      },
+      "purged_cross_district_source_rows": {},
+      "n_target_queries": 1261,
+      "selected_alpha_prop": 0.0,
+      "nodiff_alpha_prop": 0.0,
+      "arm_audits": {
+        "PACEZone_XGB": {
+          "queries": 1261,
+          "empty_predictions": 0,
+          "policy_violations": 0,
+          "multischool_predictions": 188,
+          "multischool_rate": 0.149088,
+          "rule_known_queries": 423,
+          "reconciled_named_exclusions": 0,
+          "softened_exclusions": 784,
+          "mean_unknown_pi_free_q": 0.178614
+        }
+      },
+      "calibrated_decoders": {
+        "PACEZone_XGB": {
+          "decoder_version": "v9_learned_energy",
+          "declared_city_regime": "auto_zero_decl",
+          "ablation_regime": null,
+          "chosen_policy_channel": "hard",
+          "selected_pubref_weights": [
+            1.0,
+            0.0
+          ],
+          "ref_k": 16,
+          "alpha_sp": 0.0,
+          "base_cfg": {
+            "tau_lik": 0.7724447376615151,
+            "eta_thresh": -0.11842361056126673,
+            "rho_excl": 1.3122791800578095,
+            "w_cnf": 0.0,
+            "kappa_card": 0.514929906105085,
+            "p_rule_src": 0.915873
+          },
+          "disc_cfg": [
+            "LearnedEnergy",
+            0.06289762268949182,
+            0.0,
+            0.9702596379872613
+          ],
+          "tau_rc": null,
+          "comm_prior_weight": 0.0,
+          "source_val_metrics": {
+            "groups": 2318.0,
+            "single_groups": 2142.0,
+            "multi_groups": 176.0,
+            "jaccard": 0.839157,
+            "precision": 0.858571,
+            "recall": 0.852028,
+            "exact": 0.807593,
+            "pr_sum": 1.710598,
+            "single_jaccard": 0.851152,
+            "single_exact": 0.837535,
+            "multi_jaccard": 0.693182
+          },
+          "beam_b": 10,
+          "selected_l2_reg": 0.03,
+          "learned_weights": [
+            0.7724447376615151,
+            0.09147569479292711,
+            1.3122791800578095,
+            0.0,
+            0.0,
+            0.9702596379872613,
+            0.514929906105085,
+            0.06289762268949182
+          ],
+          "learned_feature_names": [
+            "sum_lo",
+            "sz_vec",
+            "neg_n_excl",
+            "sat_ok",
+            "sum_soft_pos",
+            "neg_sum_soft_neg",
+            "regime_prior",
+            "log_ref"
+          ]
+        }
+      },
+      "elapsed_sec": 2.84
+    },
+    "萧山区": {
+      "mode": "reload",
+      "architecture": "pure_single_tree_sync_geo",
+      "sources": [
+        "拱墅区",
+        "富阳区",
+        "临安区"
+      ],
+      "source_supervision_sha256": {
+        "拱墅区": "de9fb7c768258be432a0409118f8da19895f2ea1a764677883beae33d3763eb0",
+        "富阳区": "9cdac79165b7762b0a225bb259d1599cef8c53d108660f6f8f278bd89cad297c",
+        "临安区": "aa6d9f66ee2bcd6e3e044a094ec9f7e14658bc4a51e48838f5f0b573ca7df68f"
+      },
+      "purged_cross_district_source_rows": {},
+      "n_target_queries": 1204,
+      "selected_alpha_prop": 0.0,
+      "nodiff_alpha_prop": 0.0,
+      "arm_audits": {
+        "PACEZone_XGB": {
+          "queries": 1204,
+          "empty_predictions": 0,
+          "policy_violations": 0,
+          "multischool_predictions": 54,
+          "multischool_rate": 0.04485,
+          "rule_known_queries": 451,
+          "reconciled_named_exclusions": 0,
+          "softened_exclusions": 0,
+          "mean_unknown_pi_free_q": 0.25
+        }
+      },
+      "calibrated_decoders": {
+        "PACEZone_XGB": {
+          "decoder_version": "v9_learned_energy",
+          "declared_city_regime": "auto_zero_decl",
+          "ablation_regime": null,
+          "chosen_policy_channel": "hard",
+          "selected_pubref_weights": [
+            1.0,
+            0.0
+          ],
+          "ref_k": 16,
+          "alpha_sp": 0.0,
+          "base_cfg": {
+            "tau_lik": 0.7285335478069169,
+            "eta_thresh": -0.13271634128215554,
+            "rho_excl": 1.4125004708330422,
+            "w_cnf": 0.0,
+            "kappa_card": 0.0,
+            "p_rule_src": 0.96563
+          },
+          "disc_cfg": [
+            "LearnedEnergy",
+            0.0,
+            0.0,
+            0.03482507361803616
+          ],
+          "tau_rc": null,
+          "comm_prior_weight": 0.0,
+          "source_val_metrics": {
+            "groups": 2422.0,
+            "single_groups": 2060.0,
+            "multi_groups": 362.0,
+            "jaccard": 0.865125,
+            "precision": 0.886045,
+            "recall": 0.879301,
+            "exact": 0.829893,
+            "pr_sum": 1.765345,
+            "single_jaccard": 0.879369,
+            "single_exact": 0.863107,
+            "multi_jaccard": 0.78407
+          },
+          "beam_b": 10,
+          "selected_l2_reg": 0.03,
+          "learned_weights": [
+            0.7285335478069169,
+            0.09668830696624237,
+            1.4125004708330422,
+            0.0,
+            0.0,
+            0.03482507361803616,
+            0.0,
+            0.0
+          ],
+          "learned_feature_names": [
+            "sum_lo",
+            "sz_vec",
+            "neg_n_excl",
+            "sat_ok",
+            "sum_soft_pos",
+            "neg_sum_soft_neg",
+            "regime_prior",
+            "log_ref"
+          ]
+        }
+      },
+      "elapsed_sec": 3.36
+    },
+    "富阳区": {
+      "mode": "reload",
+      "architecture": "pure_single_tree_sync_geo",
+      "sources": [
+        "拱墅区",
+        "萧山区",
+        "临安区"
+      ],
+      "source_supervision_sha256": {
+        "拱墅区": "de9fb7c768258be432a0409118f8da19895f2ea1a764677883beae33d3763eb0",
+        "萧山区": "31c97a0c1adc41599f3349b16e83198a5c579cb4463bda1d1e04cc3a530c2350",
+        "临安区": "aa6d9f66ee2bcd6e3e044a094ec9f7e14658bc4a51e48838f5f0b573ca7df68f"
+      },
+      "purged_cross_district_source_rows": {},
+      "n_target_queries": 437,
+      "selected_alpha_prop": 0.0,
+      "nodiff_alpha_prop": 0.0,
+      "arm_audits": {
+        "PACEZone_XGB": {
+          "queries": 437,
+          "empty_predictions": 0,
+          "policy_violations": 0,
+          "multischool_predictions": 41,
+          "multischool_rate": 0.093822,
+          "rule_known_queries": 22,
+          "reconciled_named_exclusions": 0,
+          "softened_exclusions": 0,
+          "mean_unknown_pi_free_q": 0.222805
+        }
+      },
+      "calibrated_decoders": {
+        "PACEZone_XGB": {
+          "decoder_version": "v9_learned_energy",
+          "declared_city_regime": "auto_zero_decl",
+          "ablation_regime": null,
+          "chosen_policy_channel": "hard",
+          "selected_pubref_weights": [
+            1.0,
+            0.0
+          ],
+          "ref_k": 16,
+          "alpha_sp": 0.0,
+          "base_cfg": {
+            "tau_lik": 0.7463377396673933,
+            "eta_thresh": -0.17499670217062438,
+            "rho_excl": 1.2635218253205205,
+            "w_cnf": 0.0,
+            "kappa_card": 0.1758320350694768,
+            "p_rule_src": 0.944444
+          },
+          "disc_cfg": [
+            "LearnedEnergy",
+            0.0013661048947413244,
+            0.0008964144304155066,
+            0.2830365597325653
+          ],
+          "tau_rc": null,
+          "comm_prior_weight": 0.0,
+          "source_val_metrics": {
+            "groups": 3127.0,
+            "single_groups": 2704.0,
+            "multi_groups": 423.0,
+            "jaccard": 0.876079,
+            "precision": 0.897506,
+            "recall": 0.888072,
+            "exact": 0.84362,
+            "pr_sum": 1.785577,
+            "single_jaccard": 0.890841,
+            "single_exact": 0.878328,
+            "multi_jaccard": 0.781718
+          },
+          "beam_b": 10,
+          "selected_l2_reg": 0.03,
+          "learned_weights": [
+            0.7463377396673933,
+            0.1306066431472718,
+            1.2635218253205205,
+            0.0,
+            0.0008964144304155066,
+            0.2830365597325653,
+            0.1758320350694768,
+            0.0013661048947413244
+          ],
+          "learned_feature_names": [
+            "sum_lo",
+            "sz_vec",
+            "neg_n_excl",
+            "sat_ok",
+            "sum_soft_pos",
+            "neg_sum_soft_neg",
+            "regime_prior",
+            "log_ref"
+          ]
+        }
+      },
+      "elapsed_sec": 0.67
+    },
+    "临安区": {
+      "mode": "reload",
+      "architecture": "pure_single_tree_sync_geo",
+      "sources": [
+        "拱墅区",
+        "萧山区",
+        "富阳区"
+      ],
+      "source_supervision_sha256": {
+        "拱墅区": "de9fb7c768258be432a0409118f8da19895f2ea1a764677883beae33d3763eb0",
+        "萧山区": "31c97a0c1adc41599f3349b16e83198a5c579cb4463bda1d1e04cc3a530c2350",
+        "富阳区": "9cdac79165b7762b0a225bb259d1599cef8c53d108660f6f8f278bd89cad297c"
+      },
+      "purged_cross_district_source_rows": {},
+      "n_target_queries": 757,
+      "selected_alpha_prop": 0.0,
+      "nodiff_alpha_prop": 0.0,
+      "arm_audits": {
+        "PACEZone_XGB": {
+          "queries": 757,
+          "empty_predictions": 0,
+          "policy_violations": 0,
+          "multischool_predictions": 100,
+          "multischool_rate": 0.1321,
+          "rule_known_queries": 172,
+          "reconciled_named_exclusions": 0,
+          "softened_exclusions": 386,
+          "mean_unknown_pi_free_q": 0.219695
+        }
+      },
+      "calibrated_decoders": {
+        "PACEZone_XGB": {
+          "decoder_version": "v9_learned_energy",
+          "declared_city_regime": "auto_zero_decl",
+          "ablation_regime": null,
+          "chosen_policy_channel": "hard",
+          "selected_pubref_weights": [
+            1.0,
+            0.0
+          ],
+          "ref_k": 16,
+          "alpha_sp": 0.0,
+          "base_cfg": {
+            "tau_lik": 0.7166370459669985,
+            "eta_thresh": -0.20613622036435938,
+            "rho_excl": 1.1596153580930508,
+            "w_cnf": 0.0,
+            "kappa_card": 0.16376376074689178,
+            "p_rule_src": 0.939704
+          },
+          "disc_cfg": [
+            "LearnedEnergy",
+            0.0,
+            0.0005083484432759145,
+            0.6517486655288447
+          ],
+          "tau_rc": null,
+          "comm_prior_weight": 0.0,
+          "source_val_metrics": {
+            "groups": 2816.0,
+            "single_groups": 2475.0,
+            "multi_groups": 341.0,
+            "jaccard": 0.869259,
+            "precision": 0.894117,
+            "recall": 0.882221,
+            "exact": 0.832031,
+            "pr_sum": 1.776338,
+            "single_jaccard": 0.887407,
+            "single_exact": 0.873131,
+            "multi_jaccard": 0.737537
+          },
+          "beam_b": 10,
+          "selected_l2_reg": 0.1,
+          "learned_weights": [
+            0.7166370459669985,
+            0.14772485202871674,
+            1.1596153580930508,
+            0.0,
+            0.0005083484432759145,
+            0.6517486655288447,
+            0.16376376074689178,
+            0.0
+          ],
+          "learned_feature_names": [
+            "sum_lo",
+            "sz_vec",
+            "neg_n_excl",
+            "sat_ok",
+            "sum_soft_pos",
+            "neg_sum_soft_neg",
+            "regime_prior",
+            "log_ref"
+          ]
+        }
+      },
+      "elapsed_sec": 1.19
+    }
+  },
+  "metrics": {
+    "Hangzhou_3561g": {
+      "PACEZone_XGB": {
+        "records": 3562,
+        "groups": 3561,
+        "exact_full_groups": 2986,
+        "exact_full_group_pct": 83.8529,
+        "multischool_pred_records": 375,
+        "jaccard_pct": 87.204,
+        "f1_pct": 88.3338,
+        "set_f1_pct": 88.3338,
+        "precision_pct": 89.3054,
+        "recall_pct": 88.5004,
+        "exact_pct": 83.8529,
+        "rational_jaccard": "9316/10683",
+        "rational_f1": "94367/106830",
+        "rational_exact": "2986/3561"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 3562,
+        "groups": 3561,
+        "exact_full_groups": 2993,
+        "exact_full_group_pct": 84.0494,
+        "multischool_pred_records": 358,
+        "jaccard_pct": 87.0916,
+        "f1_pct": 88.1176,
+        "set_f1_pct": 88.1176,
+        "precision_pct": 89.0995,
+        "recall_pct": 88.1915,
+        "exact_pct": 84.0494,
+        "rational_jaccard": "9304/10683",
+        "rational_f1": "47068/53415",
+        "rational_exact": "2993/3561"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 3562,
+        "groups": 3561,
+        "exact_full_groups": 2986,
+        "exact_full_group_pct": 83.8529,
+        "multischool_pred_records": 366,
+        "jaccard_pct": 87.2789,
+        "f1_pct": 88.4377,
+        "set_f1_pct": 88.4377,
+        "precision_pct": 89.3429,
+        "recall_pct": 88.697,
+        "exact_pct": 83.8529,
+        "rational_jaccard": "1036/1187",
+        "rational_f1": "47239/53415",
+        "rational_exact": "2986/3561"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 3562,
+        "groups": 3561,
+        "exact_full_groups": 2737,
+        "exact_full_group_pct": 76.8604,
+        "multischool_pred_records": 196,
+        "jaccard_pct": 83.1321,
+        "f1_pct": 85.2233,
+        "set_f1_pct": 85.2233,
+        "precision_pct": 87.7656,
+        "recall_pct": 84.7889,
+        "exact_pct": 76.8604,
+        "rational_jaccard": "8881/10683",
+        "rational_f1": "5058/5935",
+        "rational_exact": "2737/3561"
+      }
+    },
+    "Hangzhou_Unknown": {
+      "PACEZone_XGB": {
+        "records": 2513,
+        "groups": 2512,
+        "exact_full_groups": 1998,
+        "exact_full_group_pct": 79.5382,
+        "multischool_pred_records": 319,
+        "jaccard_pct": 83.7049,
+        "f1_pct": 85.1075,
+        "set_f1_pct": 85.1075,
+        "precision_pct": 86.0934,
+        "recall_pct": 85.5228,
+        "exact_pct": 79.5382,
+        "rational_jaccard": "1577/1884",
+        "rational_f1": "21379/25120",
+        "rational_exact": "999/1256"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 2513,
+        "groups": 2512,
+        "exact_full_groups": 2005,
+        "exact_full_group_pct": 79.8169,
+        "multischool_pred_records": 302,
+        "jaccard_pct": 83.5456,
+        "f1_pct": 84.801,
+        "set_f1_pct": 84.801,
+        "precision_pct": 85.8015,
+        "recall_pct": 85.0849,
+        "exact_pct": 79.8169,
+        "rational_jaccard": "787/942",
+        "rational_f1": "10651/12560",
+        "rational_exact": "2005/2512"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 2513,
+        "groups": 2512,
+        "exact_full_groups": 1998,
+        "exact_full_group_pct": 79.5382,
+        "multischool_pred_records": 310,
+        "jaccard_pct": 83.811,
+        "f1_pct": 85.2548,
+        "set_f1_pct": 85.2548,
+        "precision_pct": 86.1465,
+        "recall_pct": 85.8015,
+        "exact_pct": 79.5382,
+        "rational_jaccard": "1579/1884",
+        "rational_f1": "2677/3140",
+        "rational_exact": "999/1256"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 2513,
+        "groups": 2512,
+        "exact_full_groups": 1850,
+        "exact_full_group_pct": 73.6465,
+        "multischool_pred_records": 173,
+        "jaccard_pct": 80.7325,
+        "f1_pct": 83.0945,
+        "set_f1_pct": 83.0945,
+        "precision_pct": 85.8479,
+        "recall_pct": 82.7163,
+        "exact_pct": 73.6465,
+        "rational_jaccard": "507/628",
+        "rational_f1": "3131/3768",
+        "rational_exact": "925/1256"
+      }
+    },
+    "Hangzhou_Known": {
+      "PACEZone_XGB": {
+        "records": 1049,
+        "groups": 1049,
+        "exact_full_groups": 988,
+        "exact_full_group_pct": 94.1849,
+        "multischool_pred_records": 56,
+        "jaccard_pct": 95.5831,
+        "f1_pct": 96.0597,
+        "set_f1_pct": 96.0597,
+        "precision_pct": 96.9971,
+        "recall_pct": 95.6308,
+        "exact_pct": 94.1849,
+        "rational_jaccard": "3008/3147",
+        "rational_f1": "3023/3147",
+        "rational_exact": "988/1049"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 1049,
+        "groups": 1049,
+        "exact_full_groups": 988,
+        "exact_full_group_pct": 94.1849,
+        "multischool_pred_records": 56,
+        "jaccard_pct": 95.5831,
+        "f1_pct": 96.0597,
+        "set_f1_pct": 96.0597,
+        "precision_pct": 96.9971,
+        "recall_pct": 95.6308,
+        "exact_pct": 94.1849,
+        "rational_jaccard": "3008/3147",
+        "rational_f1": "3023/3147",
+        "rational_exact": "988/1049"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 1049,
+        "groups": 1049,
+        "exact_full_groups": 988,
+        "exact_full_group_pct": 94.1849,
+        "multischool_pred_records": 56,
+        "jaccard_pct": 95.5831,
+        "f1_pct": 96.0597,
+        "set_f1_pct": 96.0597,
+        "precision_pct": 96.9971,
+        "recall_pct": 95.6308,
+        "exact_pct": 94.1849,
+        "rational_jaccard": "3008/3147",
+        "rational_f1": "3023/3147",
+        "rational_exact": "988/1049"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 1049,
+        "groups": 1049,
+        "exact_full_groups": 887,
+        "exact_full_group_pct": 84.5567,
+        "multischool_pred_records": 23,
+        "jaccard_pct": 88.8783,
+        "f1_pct": 90.3209,
+        "set_f1_pct": 90.3209,
+        "precision_pct": 92.3578,
+        "recall_pct": 89.7521,
+        "exact_pct": 84.5567,
+        "rational_jaccard": "2797/3147",
+        "rational_f1": "14212/15735",
+        "rational_exact": "887/1049"
+      }
+    },
+    "Hangzhou_Sparse": {
+      "PACEZone_XGB": {
+        "records": 1213,
+        "groups": 1212,
+        "exact_full_groups": 985,
+        "exact_full_group_pct": 81.2706,
+        "multischool_pred_records": 145,
+        "jaccard_pct": 85.4373,
+        "f1_pct": 86.8317,
+        "set_f1_pct": 86.8317,
+        "precision_pct": 86.9637,
+        "recall_pct": 88.0501,
+        "exact_pct": 81.2706,
+        "rational_jaccard": "2071/2424",
+        "rational_f1": "877/1010",
+        "rational_exact": "985/1212"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 1213,
+        "groups": 1212,
+        "exact_full_groups": 993,
+        "exact_full_group_pct": 81.9307,
+        "multischool_pred_records": 116,
+        "jaccard_pct": 85.3823,
+        "f1_pct": 86.5264,
+        "set_f1_pct": 86.5264,
+        "precision_pct": 86.9774,
+        "recall_pct": 87.1837,
+        "exact_pct": 81.9307,
+        "rational_jaccard": "6209/7272",
+        "rational_f1": "10487/12120",
+        "rational_exact": "331/404"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 1213,
+        "groups": 1212,
+        "exact_full_groups": 984,
+        "exact_full_group_pct": 81.1881,
+        "multischool_pred_records": 136,
+        "jaccard_pct": 85.2585,
+        "f1_pct": 86.6282,
+        "set_f1_pct": 86.6282,
+        "precision_pct": 86.7849,
+        "recall_pct": 87.8025,
+        "exact_pct": 81.1881,
+        "rational_jaccard": "775/909",
+        "rational_f1": "15749/18180",
+        "rational_exact": "82/101"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 1213,
+        "groups": 1212,
+        "exact_full_groups": 953,
+        "exact_full_group_pct": 78.6304,
+        "multischool_pred_records": 101,
+        "jaccard_pct": 84.0897,
+        "f1_pct": 85.8911,
+        "set_f1_pct": 85.8911,
+        "precision_pct": 86.9912,
+        "recall_pct": 86.5649,
+        "exact_pct": 78.6304,
+        "rational_jaccard": "6115/7272",
+        "rational_f1": "347/404",
+        "rational_exact": "953/1212"
+      }
+    }
+  },
+  "aurc_risk_coverage": {
+    "Hangzhou_3561g": {
+      "PACEZone_XGB": {
+        "groups": 3561,
+        "tied_buckets": 231,
+        "aurc_jaccard_risk_pct": 4.2386,
+        "aurc_exact_risk_pct": 5.349
+      },
+      "PACEZone_Conf_OpenRuleHard1": {
+        "groups": 3561,
+        "tied_buckets": 25,
+        "aurc_jaccard_risk_pct": 5.4807,
+        "aurc_exact_risk_pct": 7.0468
+      },
+      "PACEZone_Conf_MarginalProb": {
+        "groups": 3561,
+        "tied_buckets": 30,
+        "aurc_jaccard_risk_pct": 6.406,
+        "aurc_exact_risk_pct": 8.5259
+      }
+    },
+    "Hangzhou_Unknown": {
+      "PACEZone_XGB": {
+        "groups": 2512,
+        "tied_buckets": 24,
+        "aurc_jaccard_risk_pct": 6.0835,
+        "aurc_exact_risk_pct": 7.6169
+      },
+      "PACEZone_Conf_OpenRuleHard1": {
+        "groups": 2512,
+        "tied_buckets": 24,
+        "aurc_jaccard_risk_pct": 6.0835,
+        "aurc_exact_risk_pct": 7.6169
+      },
+      "PACEZone_Conf_MarginalProb": {
+        "groups": 2512,
+        "tied_buckets": 29,
+        "aurc_jaccard_risk_pct": 8.9215,
+        "aurc_exact_risk_pct": 12.2568
+      }
+    },
+    "Hangzhou_Known": {
+      "PACEZone_XGB": {
+        "groups": 1049,
+        "tied_buckets": 189,
+        "aurc_jaccard_risk_pct": 1.369,
+        "aurc_exact_risk_pct": 1.7218
+      },
+      "PACEZone_Conf_OpenRuleHard1": {
+        "groups": 1049,
+        "tied_buckets": 1,
+        "aurc_jaccard_risk_pct": 4.4169,
+        "aurc_exact_risk_pct": 5.8151
+      },
+      "PACEZone_Conf_MarginalProb": {
+        "groups": 1049,
+        "tied_buckets": 1,
+        "aurc_jaccard_risk_pct": 4.3818,
+        "aurc_exact_risk_pct": 5.7362
+      }
+    },
+    "Hangzhou_Sparse": {
+      "PACEZone_XGB": {
+        "groups": 1212,
+        "tied_buckets": 7,
+        "aurc_jaccard_risk_pct": 4.3768,
+        "aurc_exact_risk_pct": 5.6187
+      },
+      "PACEZone_Conf_OpenRuleHard1": {
+        "groups": 1212,
+        "tied_buckets": 7,
+        "aurc_jaccard_risk_pct": 4.3768,
+        "aurc_exact_risk_pct": 5.6187
+      },
+      "PACEZone_Conf_MarginalProb": {
+        "groups": 1212,
+        "tied_buckets": 16,
+        "aurc_jaccard_risk_pct": 7.0847,
+        "aurc_exact_risk_pct": 9.3277
+      }
+    }
+  },
+  "by_district": {
+    "Hangzhou::拱墅区": {
+      "PACEZone_XGB": {
+        "records": 1243,
+        "groups": 1243,
+        "exact_full_groups": 1070,
+        "exact_full_group_pct": 86.0821,
+        "multischool_pred_records": 185,
+        "jaccard_pct": 89.7023,
+        "f1_pct": 90.9064,
+        "set_f1_pct": 90.9064,
+        "precision_pct": 92.8533,
+        "recall_pct": 90.1448,
+        "exact_pct": 86.0821,
+        "rational_jaccard": "1115/1243",
+        "rational_f1": "33899/37290",
+        "rational_exact": "1070/1243"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 1243,
+        "groups": 1243,
+        "exact_full_groups": 1077,
+        "exact_full_group_pct": 86.6452,
+        "multischool_pred_records": 198,
+        "jaccard_pct": 89.823,
+        "f1_pct": 90.8957,
+        "set_f1_pct": 90.8957,
+        "precision_pct": 92.5583,
+        "recall_pct": 90.3459,
+        "exact_pct": 86.6452,
+        "rational_jaccard": "203/226",
+        "rational_f1": "6779/7458",
+        "rational_exact": "1077/1243"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 1243,
+        "groups": 1243,
+        "exact_full_groups": 1076,
+        "exact_full_group_pct": 86.5648,
+        "multischool_pred_records": 177,
+        "jaccard_pct": 90.1314,
+        "f1_pct": 91.3221,
+        "set_f1_pct": 91.3221,
+        "precision_pct": 93.1751,
+        "recall_pct": 90.6275,
+        "exact_pct": 86.5648,
+        "rational_jaccard": "3361/3729",
+        "rational_f1": "17027/18645",
+        "rational_exact": "1076/1243"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 1243,
+        "groups": 1243,
+        "exact_full_groups": 917,
+        "exact_full_group_pct": 73.7731,
+        "multischool_pred_records": 44,
+        "jaccard_pct": 83.4674,
+        "f1_pct": 86.6988,
+        "set_f1_pct": 86.6988,
+        "precision_pct": 92.317,
+        "recall_pct": 84.3121,
+        "exact_pct": 73.7731,
+        "rational_jaccard": "2075/2486",
+        "rational_f1": "3233/3729",
+        "rational_exact": "917/1243"
+      }
+    },
+    "Hangzhou::萧山区": {
+      "PACEZone_XGB": {
+        "records": 1139,
+        "groups": 1139,
+        "exact_full_groups": 953,
+        "exact_full_group_pct": 83.6699,
+        "multischool_pred_records": 49,
+        "jaccard_pct": 86.4794,
+        "f1_pct": 87.4451,
+        "set_f1_pct": 87.4451,
+        "precision_pct": 88.5133,
+        "recall_pct": 87.4305,
+        "exact_pct": 83.6699,
+        "rational_jaccard": "985/1139",
+        "rational_f1": "996/1139",
+        "rational_exact": "953/1139"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 1139,
+        "groups": 1139,
+        "exact_full_groups": 949,
+        "exact_full_group_pct": 83.3187,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 86.216,
+        "f1_pct": 87.211,
+        "set_f1_pct": 87.211,
+        "precision_pct": 88.2938,
+        "recall_pct": 87.211,
+        "exact_pct": 83.3187,
+        "rational_jaccard": "982/1139",
+        "rational_f1": "2980/3417",
+        "rational_exact": "949/1139"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 1139,
+        "groups": 1139,
+        "exact_full_groups": 950,
+        "exact_full_group_pct": 83.4065,
+        "multischool_pred_records": 57,
+        "jaccard_pct": 86.6111,
+        "f1_pct": 87.7085,
+        "set_f1_pct": 87.7085,
+        "precision_pct": 88.645,
+        "recall_pct": 87.9573,
+        "exact_pct": 83.4065,
+        "rational_jaccard": "1973/2278",
+        "rational_f1": "999/1139",
+        "rational_exact": "950/1139"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 1139,
+        "groups": 1139,
+        "exact_full_groups": 903,
+        "exact_full_group_pct": 79.2801,
+        "multischool_pred_records": 54,
+        "jaccard_pct": 83.1138,
+        "f1_pct": 84.4132,
+        "set_f1_pct": 84.4132,
+        "precision_pct": 85.4258,
+        "recall_pct": 84.782,
+        "exact_pct": 79.2801,
+        "rational_jaccard": "2840/3417",
+        "rational_f1": "14422/17085",
+        "rational_exact": "903/1139"
+      }
+    },
+    "Hangzhou::富阳区": {
+      "PACEZone_XGB": {
+        "records": 434,
+        "groups": 434,
+        "exact_full_groups": 335,
+        "exact_full_group_pct": 77.1889,
+        "multischool_pred_records": 41,
+        "jaccard_pct": 82.2581,
+        "f1_pct": 84.0246,
+        "set_f1_pct": 84.0246,
+        "precision_pct": 83.2181,
+        "recall_pct": 86.5207,
+        "exact_pct": 77.1889,
+        "rational_jaccard": "51/62",
+        "rational_f1": "547/651",
+        "rational_exact": "335/434"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 434,
+        "groups": 434,
+        "exact_full_groups": 340,
+        "exact_full_group_pct": 78.341,
+        "multischool_pred_records": 25,
+        "jaccard_pct": 81.8356,
+        "f1_pct": 83.0108,
+        "set_f1_pct": 83.0108,
+        "precision_pct": 82.6421,
+        "recall_pct": 84.447,
+        "exact_pct": 78.341,
+        "rational_jaccard": "2131/2604",
+        "rational_f1": "386/465",
+        "rational_exact": "170/217"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 434,
+        "groups": 434,
+        "exact_full_groups": 336,
+        "exact_full_group_pct": 77.4194,
+        "multischool_pred_records": 43,
+        "jaccard_pct": 82.4885,
+        "f1_pct": 84.255,
+        "set_f1_pct": 84.255,
+        "precision_pct": 83.3333,
+        "recall_pct": 86.8664,
+        "exact_pct": 77.4194,
+        "rational_jaccard": "179/217",
+        "rational_f1": "1097/1302",
+        "rational_exact": "24/31"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 434,
+        "groups": 434,
+        "exact_full_groups": 330,
+        "exact_full_group_pct": 76.0369,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 82.1045,
+        "f1_pct": 84.0707,
+        "set_f1_pct": 84.0707,
+        "precision_pct": 82.8341,
+        "recall_pct": 87.212,
+        "exact_pct": 76.0369,
+        "rational_jaccard": "1069/1302",
+        "rational_f1": "5473/6510",
+        "rational_exact": "165/217"
+      }
+    },
+    "Hangzhou::临安区": {
+      "PACEZone_XGB": {
+        "records": 746,
+        "groups": 745,
+        "exact_full_groups": 628,
+        "exact_full_group_pct": 84.2953,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 87.0246,
+        "f1_pct": 87.9105,
+        "set_f1_pct": 87.9105,
+        "precision_pct": 88.1432,
+        "recall_pct": 88.5459,
+        "exact_pct": 84.2953,
+        "rational_jaccard": "389/447",
+        "rational_f1": "9824/11175",
+        "rational_exact": "628/745"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 746,
+        "groups": 745,
+        "exact_full_groups": 627,
+        "exact_full_group_pct": 84.1611,
+        "multischool_pred_records": 88,
+        "jaccard_pct": 86.9351,
+        "f1_pct": 87.8434,
+        "set_f1_pct": 87.8434,
+        "precision_pct": 88.3221,
+        "recall_pct": 88.2774,
+        "exact_pct": 84.1611,
+        "rational_jaccard": "1943/2235",
+        "rational_f1": "19633/22350",
+        "rational_exact": "627/745"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 746,
+        "groups": 745,
+        "exact_full_groups": 624,
+        "exact_full_group_pct": 83.7584,
+        "multischool_pred_records": 89,
+        "jaccard_pct": 86.3311,
+        "f1_pct": 87.1767,
+        "set_f1_pct": 87.1767,
+        "precision_pct": 87.5168,
+        "recall_pct": 87.6734,
+        "exact_pct": 83.7584,
+        "rational_jaccard": "3859/4470",
+        "rational_f1": "9742/11175",
+        "rational_exact": "624/745"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 746,
+        "groups": 745,
+        "exact_full_groups": 587,
+        "exact_full_group_pct": 78.7919,
+        "multischool_pred_records": 51,
+        "jaccard_pct": 83.1991,
+        "f1_pct": 84.6711,
+        "set_f1_pct": 84.6711,
+        "precision_pct": 86.6219,
+        "recall_pct": 84.1834,
+        "exact_pct": 78.7919,
+        "rational_jaccard": "3719/4470",
+        "rational_f1": "3154/3725",
+        "rational_exact": "587/745"
+      }
+    }
+  },
+  "by_district_unknown": {
+    "Hangzhou::拱墅区": {
+      "PACEZone_XGB": {
+        "records": 824,
+        "groups": 824,
+        "exact_full_groups": 659,
+        "exact_full_group_pct": 79.9757,
+        "multischool_pred_records": 141,
+        "jaccard_pct": 85.1335,
+        "f1_pct": 86.8487,
+        "set_f1_pct": 86.8487,
+        "precision_pct": 89.5833,
+        "recall_pct": 85.801,
+        "exact_pct": 79.9757,
+        "rational_jaccard": "1403/1648",
+        "rational_f1": "21469/24720",
+        "rational_exact": "659/824"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 824,
+        "groups": 824,
+        "exact_full_groups": 666,
+        "exact_full_group_pct": 80.8252,
+        "multischool_pred_records": 154,
+        "jaccard_pct": 85.3155,
+        "f1_pct": 86.8325,
+        "set_f1_pct": 86.8325,
+        "precision_pct": 89.1383,
+        "recall_pct": 86.1044,
+        "exact_pct": 80.8252,
+        "rational_jaccard": "703/824",
+        "rational_f1": "1431/1648",
+        "rational_exact": "333/412"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 824,
+        "groups": 824,
+        "exact_full_groups": 665,
+        "exact_full_group_pct": 80.7039,
+        "multischool_pred_records": 133,
+        "jaccard_pct": 85.7807,
+        "f1_pct": 87.4757,
+        "set_f1_pct": 87.4757,
+        "precision_pct": 90.0688,
+        "recall_pct": 86.5291,
+        "exact_pct": 80.7039,
+        "rational_jaccard": "4241/4944",
+        "rational_f1": "901/1030",
+        "rational_exact": "665/824"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 824,
+        "groups": 824,
+        "exact_full_groups": 550,
+        "exact_full_group_pct": 66.7476,
+        "multischool_pred_records": 40,
+        "jaccard_pct": 78.5194,
+        "f1_pct": 82.4434,
+        "set_f1_pct": 82.4434,
+        "precision_pct": 89.1383,
+        "recall_pct": 79.6723,
+        "exact_pct": 66.7476,
+        "rational_jaccard": "647/824",
+        "rational_f1": "1019/1236",
+        "rational_exact": "275/412"
+      }
+    },
+    "Hangzhou::萧山区": {
+      "PACEZone_XGB": {
+        "records": 701,
+        "groups": 701,
+        "exact_full_groups": 556,
+        "exact_full_group_pct": 79.3153,
+        "multischool_pred_records": 37,
+        "jaccard_pct": 82.5012,
+        "f1_pct": 83.5949,
+        "set_f1_pct": 83.5949,
+        "precision_pct": 84.4032,
+        "recall_pct": 83.9753,
+        "exact_pct": 79.3153,
+        "rational_jaccard": "1735/2103",
+        "rational_f1": "586/701",
+        "rational_exact": "556/701"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 701,
+        "groups": 701,
+        "exact_full_groups": 552,
+        "exact_full_group_pct": 78.7447,
+        "multischool_pred_records": 35,
+        "jaccard_pct": 82.0732,
+        "f1_pct": 83.2145,
+        "set_f1_pct": 83.2145,
+        "precision_pct": 84.0466,
+        "recall_pct": 83.6186,
+        "exact_pct": 78.7447,
+        "rational_jaccard": "1726/2103",
+        "rational_f1": "1750/2103",
+        "rational_exact": "552/701"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 701,
+        "groups": 701,
+        "exact_full_groups": 553,
+        "exact_full_group_pct": 78.8873,
+        "multischool_pred_records": 45,
+        "jaccard_pct": 82.7152,
+        "f1_pct": 84.0228,
+        "set_f1_pct": 84.0228,
+        "precision_pct": 84.6172,
+        "recall_pct": 84.8312,
+        "exact_pct": 78.8873,
+        "rational_jaccard": "3479/4206",
+        "rational_f1": "589/701",
+        "rational_exact": "553/701"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 701,
+        "groups": 701,
+        "exact_full_groups": 552,
+        "exact_full_group_pct": 78.7447,
+        "multischool_pred_records": 35,
+        "jaccard_pct": 82.0732,
+        "f1_pct": 83.2145,
+        "set_f1_pct": 83.2145,
+        "precision_pct": 84.0466,
+        "recall_pct": 83.6186,
+        "exact_pct": 78.7447,
+        "rational_jaccard": "1726/2103",
+        "rational_f1": "1750/2103",
+        "rational_exact": "552/701"
+      }
+    },
+    "Hangzhou::富阳区": {
+      "PACEZone_XGB": {
+        "records": 412,
+        "groups": 412,
+        "exact_full_groups": 317,
+        "exact_full_group_pct": 76.9417,
+        "multischool_pred_records": 41,
+        "jaccard_pct": 82.2816,
+        "f1_pct": 84.1424,
+        "set_f1_pct": 84.1424,
+        "precision_pct": 83.2929,
+        "recall_pct": 86.7718,
+        "exact_pct": 76.9417,
+        "rational_jaccard": "339/412",
+        "rational_f1": "260/309",
+        "rational_exact": "317/412"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 412,
+        "groups": 412,
+        "exact_full_groups": 322,
+        "exact_full_group_pct": 78.1553,
+        "multischool_pred_records": 25,
+        "jaccard_pct": 81.8366,
+        "f1_pct": 83.0744,
+        "set_f1_pct": 83.0744,
+        "precision_pct": 82.6861,
+        "recall_pct": 84.5874,
+        "exact_pct": 78.1553,
+        "rational_jaccard": "2023/2472",
+        "rational_f1": "2567/3090",
+        "rational_exact": "161/206"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 412,
+        "groups": 412,
+        "exact_full_groups": 318,
+        "exact_full_group_pct": 77.1845,
+        "multischool_pred_records": 43,
+        "jaccard_pct": 82.5243,
+        "f1_pct": 84.3851,
+        "set_f1_pct": 84.3851,
+        "precision_pct": 83.4142,
+        "recall_pct": 87.1359,
+        "exact_pct": 77.1845,
+        "rational_jaccard": "85/103",
+        "rational_f1": "1043/1236",
+        "rational_exact": "159/206"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 412,
+        "groups": 412,
+        "exact_full_groups": 312,
+        "exact_full_group_pct": 75.7282,
+        "multischool_pred_records": 47,
+        "jaccard_pct": 82.1197,
+        "f1_pct": 84.1909,
+        "set_f1_pct": 84.1909,
+        "precision_pct": 82.8883,
+        "recall_pct": 87.5,
+        "exact_pct": 75.7282,
+        "rational_jaccard": "1015/1236",
+        "rational_f1": "5203/6180",
+        "rational_exact": "78/103"
+      }
+    },
+    "Hangzhou::临安区": {
+      "PACEZone_XGB": {
+        "records": 576,
+        "groups": 575,
+        "exact_full_groups": 466,
+        "exact_full_group_pct": 81.0435,
+        "multischool_pred_records": 100,
+        "jaccard_pct": 84.1449,
+        "f1_pct": 85.1478,
+        "set_f1_pct": 85.1478,
+        "precision_pct": 85.1594,
+        "recall_pct": 86.1159,
+        "exact_pct": 81.0435,
+        "rational_jaccard": "2903/3450",
+        "rational_f1": "2448/2875",
+        "rational_exact": "466/575"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 576,
+        "groups": 575,
+        "exact_full_groups": 465,
+        "exact_full_group_pct": 80.8696,
+        "multischool_pred_records": 88,
+        "jaccard_pct": 84.029,
+        "f1_pct": 85.0609,
+        "set_f1_pct": 85.0609,
+        "precision_pct": 85.3913,
+        "recall_pct": 85.7681,
+        "exact_pct": 80.8696,
+        "rational_jaccard": "2899/3450",
+        "rational_f1": "4891/5750",
+        "rational_exact": "93/115"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 576,
+        "groups": 575,
+        "exact_full_groups": 462,
+        "exact_full_group_pct": 80.3478,
+        "multischool_pred_records": 89,
+        "jaccard_pct": 83.2464,
+        "f1_pct": 84.1971,
+        "set_f1_pct": 84.1971,
+        "precision_pct": 84.3478,
+        "recall_pct": 84.9855,
+        "exact_pct": 80.3478,
+        "rational_jaccard": "1436/1725",
+        "rational_f1": "7262/8625",
+        "rational_exact": "462/575"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 576,
+        "groups": 575,
+        "exact_full_groups": 436,
+        "exact_full_group_pct": 75.8261,
+        "multischool_pred_records": 51,
+        "jaccard_pct": 81.2754,
+        "f1_pct": 83.0957,
+        "set_f1_pct": 83.0957,
+        "precision_pct": 85.4493,
+        "recall_pct": 82.5507,
+        "exact_pct": 75.8261,
+        "rational_jaccard": "1402/1725",
+        "rational_f1": "2389/2875",
+        "rational_exact": "436/575"
+      }
+    }
+  },
+  "by_district_known": {
+    "Hangzhou::拱墅区": {
+      "PACEZone_XGB": {
+        "records": 419,
+        "groups": 419,
+        "exact_full_groups": 411,
+        "exact_full_group_pct": 98.0907,
+        "multischool_pred_records": 44,
+        "jaccard_pct": 98.6874,
+        "f1_pct": 98.8862,
+        "set_f1_pct": 98.8862,
+        "precision_pct": 99.284,
+        "recall_pct": 98.6874,
+        "exact_pct": 98.0907,
+        "rational_jaccard": "827/838",
+        "rational_f1": "1243/1257",
+        "rational_exact": "411/419"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 419,
+        "groups": 419,
+        "exact_full_groups": 411,
+        "exact_full_group_pct": 98.0907,
+        "multischool_pred_records": 44,
+        "jaccard_pct": 98.6874,
+        "f1_pct": 98.8862,
+        "set_f1_pct": 98.8862,
+        "precision_pct": 99.284,
+        "recall_pct": 98.6874,
+        "exact_pct": 98.0907,
+        "rational_jaccard": "827/838",
+        "rational_f1": "1243/1257",
+        "rational_exact": "411/419"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 419,
+        "groups": 419,
+        "exact_full_groups": 411,
+        "exact_full_group_pct": 98.0907,
+        "multischool_pred_records": 44,
+        "jaccard_pct": 98.6874,
+        "f1_pct": 98.8862,
+        "set_f1_pct": 98.8862,
+        "precision_pct": 99.284,
+        "recall_pct": 98.6874,
+        "exact_pct": 98.0907,
+        "rational_jaccard": "827/838",
+        "rational_f1": "1243/1257",
+        "rational_exact": "411/419"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 419,
+        "groups": 419,
+        "exact_full_groups": 367,
+        "exact_full_group_pct": 87.5895,
+        "multischool_pred_records": 4,
+        "jaccard_pct": 93.1981,
+        "f1_pct": 95.0676,
+        "set_f1_pct": 95.0676,
+        "precision_pct": 98.568,
+        "recall_pct": 93.4368,
+        "exact_pct": 87.5895,
+        "rational_jaccard": "781/838",
+        "rational_f1": "1195/1257",
+        "rational_exact": "367/419"
+      }
+    },
+    "Hangzhou::萧山区": {
+      "PACEZone_XGB": {
+        "records": 438,
+        "groups": 438,
+        "exact_full_groups": 397,
+        "exact_full_group_pct": 90.6393,
+        "multischool_pred_records": 12,
+        "jaccard_pct": 92.8463,
+        "f1_pct": 93.6073,
+        "set_f1_pct": 93.6073,
+        "precision_pct": 95.0913,
+        "recall_pct": 92.9604,
+        "exact_pct": 90.6393,
+        "rational_jaccard": "610/657",
+        "rational_f1": "205/219",
+        "rational_exact": "397/438"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 438,
+        "groups": 438,
+        "exact_full_groups": 397,
+        "exact_full_group_pct": 90.6393,
+        "multischool_pred_records": 12,
+        "jaccard_pct": 92.8463,
+        "f1_pct": 93.6073,
+        "set_f1_pct": 93.6073,
+        "precision_pct": 95.0913,
+        "recall_pct": 92.9604,
+        "exact_pct": 90.6393,
+        "rational_jaccard": "610/657",
+        "rational_f1": "205/219",
+        "rational_exact": "397/438"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 438,
+        "groups": 438,
+        "exact_full_groups": 397,
+        "exact_full_group_pct": 90.6393,
+        "multischool_pred_records": 12,
+        "jaccard_pct": 92.8463,
+        "f1_pct": 93.6073,
+        "set_f1_pct": 93.6073,
+        "precision_pct": 95.0913,
+        "recall_pct": 92.9604,
+        "exact_pct": 90.6393,
+        "rational_jaccard": "610/657",
+        "rational_f1": "205/219",
+        "rational_exact": "397/438"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 438,
+        "groups": 438,
+        "exact_full_groups": 351,
+        "exact_full_group_pct": 80.137,
+        "multischool_pred_records": 19,
+        "jaccard_pct": 84.7793,
+        "f1_pct": 86.3318,
+        "set_f1_pct": 86.3318,
+        "precision_pct": 87.6332,
+        "recall_pct": 86.6438,
+        "exact_pct": 80.137,
+        "rational_jaccard": "557/657",
+        "rational_f1": "2836/3285",
+        "rational_exact": "117/146"
+      }
+    },
+    "Hangzhou::富阳区": {
+      "PACEZone_XGB": {
+        "records": 22,
+        "groups": 22,
+        "exact_full_groups": 18,
+        "exact_full_group_pct": 81.8182,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.8182,
+        "f1_pct": 81.8182,
+        "set_f1_pct": 81.8182,
+        "precision_pct": 81.8182,
+        "recall_pct": 81.8182,
+        "exact_pct": 81.8182,
+        "rational_jaccard": "9/11",
+        "rational_f1": "9/11",
+        "rational_exact": "9/11"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 22,
+        "groups": 22,
+        "exact_full_groups": 18,
+        "exact_full_group_pct": 81.8182,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.8182,
+        "f1_pct": 81.8182,
+        "set_f1_pct": 81.8182,
+        "precision_pct": 81.8182,
+        "recall_pct": 81.8182,
+        "exact_pct": 81.8182,
+        "rational_jaccard": "9/11",
+        "rational_f1": "9/11",
+        "rational_exact": "9/11"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 22,
+        "groups": 22,
+        "exact_full_groups": 18,
+        "exact_full_group_pct": 81.8182,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.8182,
+        "f1_pct": 81.8182,
+        "set_f1_pct": 81.8182,
+        "precision_pct": 81.8182,
+        "recall_pct": 81.8182,
+        "exact_pct": 81.8182,
+        "rational_jaccard": "9/11",
+        "rational_f1": "9/11",
+        "rational_exact": "9/11"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 22,
+        "groups": 22,
+        "exact_full_groups": 18,
+        "exact_full_group_pct": 81.8182,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 81.8182,
+        "f1_pct": 81.8182,
+        "set_f1_pct": 81.8182,
+        "precision_pct": 81.8182,
+        "recall_pct": 81.8182,
+        "exact_pct": 81.8182,
+        "rational_jaccard": "9/11",
+        "rational_f1": "9/11",
+        "rational_exact": "9/11"
+      }
+    },
+    "Hangzhou::临安区": {
+      "PACEZone_XGB": {
+        "records": 170,
+        "groups": 170,
+        "exact_full_groups": 162,
+        "exact_full_group_pct": 95.2941,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 96.7647,
+        "f1_pct": 97.2549,
+        "set_f1_pct": 97.2549,
+        "precision_pct": 98.2353,
+        "recall_pct": 96.7647,
+        "exact_pct": 95.2941,
+        "rational_jaccard": "329/340",
+        "rational_f1": "248/255",
+        "rational_exact": "81/85"
+      },
+      "Abl_MarginalDecoder": {
+        "records": 170,
+        "groups": 170,
+        "exact_full_groups": 162,
+        "exact_full_group_pct": 95.2941,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 96.7647,
+        "f1_pct": 97.2549,
+        "set_f1_pct": 97.2549,
+        "precision_pct": 98.2353,
+        "recall_pct": 96.7647,
+        "exact_pct": 95.2941,
+        "rational_jaccard": "329/340",
+        "rational_f1": "248/255",
+        "rational_exact": "81/85"
+      },
+      "Abl_NoNeighborVote": {
+        "records": 170,
+        "groups": 170,
+        "exact_full_groups": 162,
+        "exact_full_group_pct": 95.2941,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 96.7647,
+        "f1_pct": 97.2549,
+        "set_f1_pct": 97.2549,
+        "precision_pct": 98.2353,
+        "recall_pct": 96.7647,
+        "exact_pct": 95.2941,
+        "rational_jaccard": "329/340",
+        "rational_f1": "248/255",
+        "rational_exact": "81/85"
+      },
+      "Abl_NoPolicyRules": {
+        "records": 170,
+        "groups": 170,
+        "exact_full_groups": 151,
+        "exact_full_group_pct": 88.8235,
+        "multischool_pred_records": 0,
+        "jaccard_pct": 89.7059,
+        "f1_pct": 90.0,
+        "set_f1_pct": 90.0,
+        "precision_pct": 90.5882,
+        "recall_pct": 89.7059,
+        "exact_pct": 88.8235,
+        "rational_jaccard": "61/68",
+        "rational_f1": "9/10",
+        "rational_exact": "151/170"
+      }
+    }
+  },
+  "paired_bootstrap_10000": {
+    "Hangzhou_3561g": {
+      "PACEZone_XGB_vs_Abl_MarginalDecoder": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Abl_MarginalDecoder",
+        "groups": 3561,
+        "delta_jaccard_pp": 0.1123,
+        "ci95_pp": [
+          -0.2632,
+          0.508
+        ],
+        "p_value_two_sided": 0.564944,
+        "statistically_significant_95": false,
+        "delta_exact_pp": -0.1966,
+        "exact_ci95_pp": [
+          -0.8463,
+          0.4313
+        ],
+        "exact_p_value_two_sided": 0.567343,
+        "exact_statistically_significant_95": false,
+        "improved_groups": 59,
+        "harmed_groups": 50,
+        "tied_groups": 3452,
+        "exact_improved_groups": 34,
+        "exact_harmed_groups": 41,
+        "exact_tied_groups": 3486,
+        "win_loss": {
+          "groups": 3561,
+          "changed_groups": 119,
+          "wins": 59,
+          "losses": 50,
+          "neutral_flips": 10,
+          "net_wins": 9
+        }
+      },
+      "PACEZone_XGB_vs_Abl_NoNeighborVote": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Abl_NoNeighborVote",
+        "groups": 3561,
+        "delta_jaccard_pp": -0.0749,
+        "ci95_pp": [
+          -0.5919,
+          0.3826
+        ],
+        "p_value_two_sided": 0.79552,
+        "statistically_significant_95": false,
+        "delta_exact_pp": 0.0,
+        "exact_ci95_pp": [
+          -0.544,
+          0.4952
+        ],
+        "exact_p_value_two_sided": 1.0,
+        "exact_statistically_significant_95": false,
+        "improved_groups": 21,
+        "harmed_groups": 28,
+        "tied_groups": 3512,
+        "exact_improved_groups": 18,
+        "exact_harmed_groups": 18,
+        "exact_tied_groups": 3525,
+        "win_loss": {
+          "groups": 3561,
+          "changed_groups": 52,
+          "wins": 21,
+          "losses": 28,
+          "neutral_flips": 3,
+          "net_wins": -7
+        }
+      },
+      "PACEZone_XGB_vs_Abl_NoPolicyRules": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Abl_NoPolicyRules",
+        "groups": 3561,
+        "delta_jaccard_pp": 4.0719,
+        "ci95_pp": [
+          1.9785,
+          6.5593
+        ],
+        "p_value_two_sided": 0.0002,
+        "statistically_significant_95": true,
+        "delta_exact_pp": 6.9924,
+        "exact_ci95_pp": [
+          3.0113,
+          11.7732
+        ],
+        "exact_p_value_two_sided": 0.0002,
+        "exact_statistically_significant_95": true,
+        "improved_groups": 327,
+        "harmed_groups": 74,
+        "tied_groups": 3160,
+        "exact_improved_groups": 303,
+        "exact_harmed_groups": 54,
+        "exact_tied_groups": 3204,
+        "win_loss": {
+          "groups": 3561,
+          "changed_groups": 423,
+          "wins": 327,
+          "losses": 74,
+          "neutral_flips": 22,
+          "net_wins": 253
+        }
+      }
+    },
+    "Hangzhou_Unknown": {
+      "PACEZone_XGB_vs_Abl_MarginalDecoder": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Abl_MarginalDecoder",
+        "groups": 2512,
+        "delta_jaccard_pp": 0.1592,
+        "ci95_pp": [
+          -0.3852,
+          0.7214
+        ],
+        "p_value_two_sided": 0.549945,
+        "statistically_significant_95": false,
+        "delta_exact_pp": -0.2787,
+        "exact_ci95_pp": [
+          -1.1685,
+          0.6111
+        ],
+        "exact_p_value_two_sided": 0.575142,
+        "exact_statistically_significant_95": false,
+        "improved_groups": 59,
+        "harmed_groups": 50,
+        "tied_groups": 2403,
+        "exact_improved_groups": 34,
+        "exact_harmed_groups": 41,
+        "exact_tied_groups": 2437,
+        "win_loss": {
+          "groups": 2512,
+          "changed_groups": 119,
+          "wins": 59,
+          "losses": 50,
+          "neutral_flips": 10,
+          "net_wins": 9
+        }
+      },
+      "PACEZone_XGB_vs_Abl_NoNeighborVote": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Abl_NoNeighborVote",
+        "groups": 2512,
+        "delta_jaccard_pp": -0.1062,
+        "ci95_pp": [
+          -0.8355,
+          0.5372
+        ],
+        "p_value_two_sided": 0.79512,
+        "statistically_significant_95": false,
+        "delta_exact_pp": 0.0,
+        "exact_ci95_pp": [
+          -0.7801,
+          0.7019
+        ],
+        "exact_p_value_two_sided": 1.0,
+        "exact_statistically_significant_95": false,
+        "improved_groups": 21,
+        "harmed_groups": 28,
+        "tied_groups": 2463,
+        "exact_improved_groups": 18,
+        "exact_harmed_groups": 18,
+        "exact_tied_groups": 2476,
+        "win_loss": {
+          "groups": 2512,
+          "changed_groups": 52,
+          "wins": 21,
+          "losses": 28,
+          "neutral_flips": 3,
+          "net_wins": -7
+        }
+      },
+      "PACEZone_XGB_vs_Abl_NoPolicyRules": {
+        "arm_cand": "PACEZone_XGB",
+        "arm_ctrl": "Abl_NoPolicyRules",
+        "groups": 2512,
+        "delta_jaccard_pp": 2.9724,
+        "ci95_pp": [
+          0.778,
+          5.5735
+        ],
+        "p_value_two_sided": 0.0034,
+        "statistically_significant_95": true,
+        "delta_exact_pp": 5.8917,
+        "exact_ci95_pp": [
+          1.6177,
+          11.0342
+        ],
+        "exact_p_value_two_sided": 0.0026,
+        "exact_statistically_significant_95": true,
+        "improved_groups": 214,
+        "harmed_groups": 63,
+        "tied_groups": 2235,
+        "exact_improved_groups": 193,
+        "exact_harmed_groups": 45,
+        "exact_tied_groups": 2274,
+        "win_loss": {
+          "groups": 2512,
+          "changed_groups": 295,
+          "wins": 214,
+          "losses": 63,
+          "neutral_flips": 18,
+          "net_wins": 151
+        }
+      }
+    }
+  },
+  "elapsed_sec": 35.81
+}

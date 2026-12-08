@@ -4,7 +4,7 @@
 
 公开输入共 5,978 个点位，其中 5,909 个有对口学校真值，归入 **5,807 组**（深圳 2,045 组、长沙 3,762 组）。封存定型纯单树模型（已完成跨区同楼盘源端净化）的组均 Jaccard 为 **86.71%**，Jaccard AURC 为 **3.80%**。每组先算学校名单完全正确的点位比例，再按组平均，得到 **82.81%**。整组所有点位都判对的有 **4,805 组，占 82.75%**（杭州四区 `3,561` 组独立扩展评测组均 Jaccard 为 **87.20%**、整组全对 **2,986** 组、J-AURC **4.24%**，三城十二区合计 `9,368` 组达 **86.90%**、整组全对 **7,791** 组）。所有预测均非空，且满足已编码的硬约束。
 
-仓库内置定型版 **24 份 `.ubj` 纯单树权重**（`checkpoints/pace_zone/`，2 城 × 4 折 × 1 分支 `sync_geo` × 3 种子，零 `af_geo`、零 `sync_ref`、零 `tau_0`/`beta_geo` 门控）、编译好的输入、封存预测和评分代码；早期三分支 v7 版（72 份 `.ubj`）的独立归档压缩包与 SHA-256 复核记录亦保留供溯源核查。[定型版 Gate-A 审计](outputs/pace_zone_final_20261203/verification/gate_a_pace_zone_audit.json) · [下载 v7 归档复现包](https://github.com/1489214241/multi-source-school-district-mining/releases/download/pace-zone-v7-sz-cs-5807/PACE-Zone_SZ-CS_5807.zip) · [v7 独立复核记录](outputs/submission_sz_cs/reproduction_check.json)
+仓库内置定型版 **深长 24 份 + 杭州 12 份 `.ubj` 纯单树权重**（`checkpoints/pace_zone/` 与 `checkpoints/pace_zone_hangzhou/`，均为 1 分支 `sync_geo` × 3 种子，零 `af_geo`、零 `sync_ref`、零 `tau_0`/`beta_geo` 门控）、三城编译好的输入、封存预测和评分代码；早期三分支 v7 版（72 份 `.ubj`）的独立归档压缩包与 SHA-256 复核记录亦保留供溯源核查。[深长 Gate-A 审计](outputs/pace_zone_final_20261203/verification/gate_a_pace_zone_audit.json) · [杭州评测账本](outputs/pace_zone_hangzhou_final/verification/pace_zone_hangzhou_ledger.json) · [下载 v7 归档复现包](https://github.com/1489214241/multi-source-school-district-mining/releases/download/pace-zone-v7-sz-cs-5807/PACE-Zone_SZ-CS_5807.zip) · [v7 独立复核记录](outputs/submission_sz_cs/reproduction_check.json)
 
 ## 在自己的电脑上开始
 
@@ -32,8 +32,12 @@ python -B -X utf8 scripts/run_pace_zone_stage2.py --output-dir outputs/local-rep
 # 2) 从 24 份 .ubj 纯单树权重确定性重载 Stage-1（约 80 秒，0 次读取 source_supervision/*.npz）
 python -B -X utf8 -u scripts/run_pace_zone_stage1.py --mode reload --stage1-out outputs/my-pace-run/stage1_blind
 
-# 3) （可选）从零重训 24 份 .ubj 纯单树权重（固定 nthread=8）；写入默认 checkpoints/pace_zone 需显式加 --overwrite-checkpoints
+# 3) （可选）从零重训深长 24 份 .ubj 纯单树权重（固定 nthread=8）；写入默认 checkpoints/pace_zone 需显式加 --overwrite-checkpoints
 python -B -X utf8 -u scripts/run_pace_zone_stage1.py --mode retrain --ckpt-dir outputs/my-pace-run/ckpt --stage1-out outputs/my-pace-run/stage1_retrain
+
+# 4) （可选）直接重载杭州 12 份 .ubj 纯单树权重并复核 3,561 组评测结果
+python -B -X utf8 -u scripts/run_pace_zone_stage1.py --mode reload --include-hangzhou --views hangzhou_pure_policy --ckpt-dir checkpoints/pace_zone_hangzhou --stage1-out outputs/my-hz-run/stage1_blind
+python -B -X utf8 scripts/run_pace_zone_stage2.py --stage1-dir outputs/my-hz-run/stage1_blind --ckpt-dir checkpoints/pace_zone_hangzhou --output-dir outputs/my-hz-run/verification
 ```
 
 **重跑核验。** 加载仓库内发布的 24 个纯单树模型文件（`--mode reload`）后，在全部 5,978 个点位给出的学校名单和置信度，均与从零重新训练（`--mode retrain`）得到的结果逐位完全一致。[封存预测](outputs/pace_zone_final_20261203/stage1_blind/) · [Gate-A 审计记录](outputs/pace_zone_final_20261203/verification/gate_a_pace_zone_audit.json)
@@ -100,8 +104,8 @@ multisource-zoning/
 │   ├── run_pace_zone_stage2.py        # PACE-Zone Stage-2 Gate-A 审计、消融与外部基线评测
 │   └── run_stage1_blind.py            # Set-TabM 与 B0..B3 基线 Stage-1
 ├── tests/                             # pytest 单元与防泄漏契约测试
-├── data/                              # 深长两城数据（详见 data/DATA_MANIFEST.md）；gold/ 仅 Stage-2 可读
-├── checkpoints/                       # pace_zone/ 24 份纯单树 .ubj；shenzhen/、changsha/ 24 份历史 Set-TabM 权重
+├── data/                              # 深、长、杭三城数据（详见 data/DATA_MANIFEST.md）；gold/ 仅 Stage-2 可读
+├── checkpoints/                       # pace_zone/ 深长 24 份 + pace_zone_hangzhou/ 杭州 12 份纯单树 .ubj；shenzhen/、changsha/ 24 份历史 Set-TabM 权重
 ├── outputs/                           # Stage-1 封存预测与 Stage-2 评测报告
 └── docs/                              # 方法说明、证据台账与框架图
 ```

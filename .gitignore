@@ -34,6 +34,7 @@ Thumbs.db
 # Keep published results; new runs, downloads and intermediate caches stay local.
 /outputs/*
 !/outputs/pace_zone_final_20261203/
+!/outputs/pace_zone_hangzhou_final/
 !/outputs/v3_redundancy_audit_20261202/
 !/outputs/stage1_blind/
 !/outputs/verification/
