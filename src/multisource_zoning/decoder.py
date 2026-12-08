@@ -676,9 +676,11 @@ def prepare_pace_clean_item(
             hyp_weights[k_h] /= tot_hw
 
     # 3. Parameter-free conjugate Beta-Bernoulli local Empirical-Bayes regime posterior
+    pool_underrep = float(np.clip(dist_prior.get("pool_underrep", 0.0), 0.0, 1.0))
     loc_free_multi = sum(w_h for h_c, w_h in hyp_weights.items() if discretionary_extra_schools(h_c, inc, exc, edges) >= 1)
     nu_q = float(nb_k["near_prox"]) if tot_hw > 1e-6 else 0.0
-    pi_free_q = float(np.clip((nu_q * loc_free_multi + pi_dist) / (nu_q + 1.0), 1e-4, 0.98))
+    nu_eff_multi = nu_q * (1.0 - pool_underrep)
+    pi_free_q = float(np.clip((nu_eff_multi * loc_free_multi + pi_dist) / (nu_eff_multi + 1.0), 1e-4, 0.98))
     logit_pi_free_gap = float(math.log(pi_free_q / (1.0 - pi_free_q)) - LOGIT_PI_NEUTRAL)
 
     pv = np.clip(p_net.copy(), 1e-5, 1.0 - 1e-5)
@@ -717,6 +719,7 @@ def prepare_pace_clean_item(
     hw_eff = np.zeros(m_c, dtype=np.float64)
     free_extra_vec = np.zeros(m_c, dtype=np.float64)
     prox_scale = nu_q
+    hyp_cov_items = [(set(h_c), float(w_h)) for h_c, w_h in hyp_cov_proj.items()] if pool_underrep > 0.0 else []
 
     for ci, c in enumerate(all_cands):
         c_idx = list(c)
@@ -726,10 +729,24 @@ def prepare_pace_clean_item(
         any_uncov[ci] = 0.0 if k_u == 0 else 1.0
         hw_exact[ci] = prox_scale * hyp_weights.get(c, 0.0)
         if k_u == 0:
-            hw_eff[ci] = hw_exact[ci]
+            hw_base = hw_exact[ci]
         else:
             base_proj = hyp_cov_proj.get(c_cov, 0.0) if c_cov else 1.0
-            hw_eff[ci] = prox_scale * base_proj * (p_uncov_0 ** k_u)
+            hw_base = prox_scale * base_proj * (p_uncov_0 ** k_u)
+        if pool_underrep > 0.0 and hyp_cov_items:
+            if c_cov:
+                c_cov_set = set(c_cov)
+                j_ov = sum(
+                    w_h * (len(c_cov_set & h_set) / len(c_cov_set | h_set))
+                    for h_set, w_h in hyp_cov_items
+                    if c_cov_set & h_set
+                )
+            else:
+                j_ov = 1.0
+            hw_jacc = prox_scale * j_ov * (p_uncov_0 ** k_u)
+            hw_eff[ci] = (1.0 - pool_underrep) * hw_base + pool_underrep * hw_jacc
+        else:
+            hw_eff[ci] = hw_base
         free_extra_vec[ci] = float(discretionary_extra_schools(c, inc, exc, edges))
 
     pol_q = u_pack["pol_mat"][q]
@@ -749,7 +766,6 @@ def prepare_pace_clean_item(
     eta_f = lo_raw[free]
     lk_eff = lk_raw if tot_hw > 1e-6 else 1.0
     sh_lk = _compute_free_cardinality_shift(eta_f, lk_eff, len(inc))
-    pool_underrep = float(np.clip(dist_prior.get("pool_underrep", 0.0), 0.0, 1.0))
     if pool_underrep > 0.0 and sh_lk < 0.0:
         sh_lk = (1.0 - pool_underrep) * sh_lk
     lo_vec = lo_raw.copy()
@@ -1284,7 +1300,7 @@ def _solve_learned_energy_lbfgs(
         (0.00, 5.0),                                        # 4: w_sp (soft positive policy)
         (0.00, 5.0),                                        # 5: w_sn (soft negative policy)
         (0.00, 5.0),                                        # 6: w_reg (Empirical-Bayes regime log-odds gap)
-        (0.00, 5.0 if allow_neighbor_ref else 0.00),        # 7: w_ref (neighbor set log-likelihood)
+        (0.00, 5.0 * (1.0 - u_bias) if allow_neighbor_ref else 0.00),  # 7: w_ref (attenuated by anchor-pool representativeness)
     ]
     if not recs:
         w_empty = th0.copy()
@@ -1316,10 +1332,12 @@ def _solve_learned_energy_lbfgs(
     scale = 1.0 / np.maximum(1.0, rms)
     scale[1] = 0.25  # exact logistic derivative d sigmoid(eta)/d eta |_{eta=0} = 1/4
     if u_bias > 0.0:
-        # Unfreeze threshold offset, implicit co-zoning exclusion, and regime-prior weights from prefix-set variance inflation
+        # Unfreeze threshold offset, implicit co-zoning exclusion, and regime-prior weights from prefix-set variance inflation,
+        # while shrinking neighbor-set vote prior scale in direct proportion to anchor-pool representativeness `1 - u_bias`.
         scale[1] = max(scale[1], 0.50)
         scale[2] = max(scale[2], 1.00)
         scale[6] = max(scale[6], 1.00)
+        scale[7] = max(1e-6, scale[7] * (1.0 - u_bias))
 
     eps_d = 0.03
     beta_m = 10.0
@@ -2265,7 +2283,8 @@ class ConstrainedExpectedJaccardDecoder:
             lk_raw = 1.0
 
         loc_multi = sum(w for c, w in hyp_weights.items() if fs.discretionary_extra(c) >= 1)
-        pi_free_q = float(np.clip((nu_q * loc_multi + pi_dist) / (nu_q + 1.0), 1e-4, 0.98))
+        nu_eff_multi = nu_q * (1.0 - self.pool_underrep)
+        pi_free_q = float(np.clip((nu_eff_multi * loc_multi + pi_dist) / (nu_eff_multi + 1.0), 1e-4, 0.98))
         logit_pi_free_gap = math.log(pi_free_q / (1.0 - pi_free_q)) - LOGIT_PI_NEUTRAL
 
         free = [s for s in avail if s not in inc]
@@ -2312,6 +2331,7 @@ class ConstrainedExpectedJaccardDecoder:
         free_extra = np.zeros(m_c, dtype=np.float64)
         any_uncov = np.zeros(m_c, dtype=np.float64)
         prox_scale = nu_q
+        hyp_cov_items = [(set(h_c), float(w_h)) for h_c, w_h in hyp_cov_proj.items()] if self.pool_underrep > 0.0 else []
         for i_c, c in enumerate(cands):
             c_l = list(c)
             cand_mat[i_c, c_l] = 1.0
@@ -2319,10 +2339,24 @@ class ConstrainedExpectedJaccardDecoder:
             k_u = len(c_l) - len(c_cov)
             any_uncov[i_c] = 0.0 if k_u == 0 else 1.0
             if k_u == 0:
-                hw_eff[i_c] = prox_scale * hyp_weights.get(c, 0.0)
+                hw_base = prox_scale * hyp_weights.get(c, 0.0)
             else:
                 base_proj = hyp_cov_proj.get(c_cov, 0.0) if c_cov else 1.0
-                hw_eff[i_c] = prox_scale * base_proj * (p_uncov_0 ** k_u)
+                hw_base = prox_scale * base_proj * (p_uncov_0 ** k_u)
+            if self.pool_underrep > 0.0 and hyp_cov_items:
+                if c_cov:
+                    c_cov_set = set(c_cov)
+                    j_ov = sum(
+                        w_h * (len(c_cov_set & h_set) / len(c_cov_set | h_set))
+                        for h_set, w_h in hyp_cov_items
+                        if c_cov_set & h_set
+                    )
+                else:
+                    j_ov = 1.0
+                hw_jacc = prox_scale * j_ov * (p_uncov_0 ** k_u)
+                hw_eff[i_c] = (1.0 - self.pool_underrep) * hw_base + self.pool_underrep * hw_jacc
+            else:
+                hw_eff[i_c] = hw_base
             free_extra[i_c] = float(fs.discretionary_extra(c))
 
         if d.policy_cnf is not None and d.site_obs_facts is not None:

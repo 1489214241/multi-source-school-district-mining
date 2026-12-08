@@ -193,6 +193,7 @@ from multisource_zoning.pace_zone import (  # noqa: E402
     load_public_catalogs,
     predict_pace_target_branch_3seeds,
     prepare_pace_target_pack_from_cal,
+    purge_cross_district_source_supervision,
     reload_pace_sync_ref_xgb_3seeds,
     save_pace_city_bundles_cache,
 )
@@ -397,9 +398,11 @@ def run_view(
         ft0 = time.monotonic()
         sources = [d for d in districts if d != target]
         src_sup_sha_map = {}
+        purged_cross_rows: dict[str, list[str]] = {}
         if mode != "reload":
             src_sup = load_three_source_supervision(compiled, view_cfg, sources, target, fingerprint=True)
             src_sup_sha_map = {sd: src_sup[sd]["source_sha256"] for sd in sources}
+            src_sup, purged_cross_rows = purge_cross_district_source_supervision(src_sup, packs_h, [target])
         cache_inputs = {
             "mode": mode,
             "view": view_id,
@@ -437,6 +440,7 @@ def run_view(
             fcal_path = fold_ckpt_dir / "fold_calibration.json"
             fcal_doc = read_json(fcal_path)
             src_sup_sha_map = dict(fcal_doc.get("source_supervision_sha256", {}))
+            purged_cross_rows = dict(fcal_doc.get("purged_cross_district_source_rows", {}))
 
             xb_tgt, _ = precomputed_base[target]
             xg_tgt = np.concatenate(
@@ -502,6 +506,7 @@ def run_view(
                 precomputed_base=precomputed_base,
                 loso_cache=loso_cache,
                 include_af=False,
+                held_out_outer=[target],
             )
 
             # Pure Single-Tree PACE-Zone (`sync_geo` only, locked `hard` decoder, zero `af_geo`, zero `tau0` gate)
@@ -535,6 +540,7 @@ def run_view(
                 "target": target,
                 "sources": sources,
                 "source_supervision_sha256": src_sup_sha_map,
+                "purged_cross_district_source_rows": purged_cross_rows,
                 "seeds": seeds,
                 "nthread": 8,
                 "branches": {
@@ -571,6 +577,7 @@ def run_view(
             "architecture": "pure_single_tree_sync_geo",
             "sources": sources,
             "source_supervision_sha256": src_sup_sha_map,
+            "purged_cross_district_source_rows": purged_cross_rows,
             "n_target_queries": int(len(tgt_queries)),
             "selected_alpha_prop": 0.0,
             "nodiff_alpha_prop": 0.0,

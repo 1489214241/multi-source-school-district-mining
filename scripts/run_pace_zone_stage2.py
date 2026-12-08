@@ -77,6 +77,7 @@ from multisource_zoning.pace_zone import (  # noqa: E402
     attach_public_cozone_to_packs,
     extract_sync_ref_competitive_features,
     load_pace_city_bundles_cache,
+    purge_cross_district_source_supervision,
     reload_pace_sync_ref_xgb_3seeds,
 )
 from multisource_zoning.schemas import sigmoid_np  # noqa: E402
@@ -463,7 +464,8 @@ def _replay_single_factor_ablations_and_mgeo_mod3(
                 allowed_sources=sources,
                 active_view=vid,
             )
-            src_sup = load_three_source_supervision(compiled, vcfg, sources, target)
+            src_sup_raw = load_three_source_supervision(compiled, vcfg, sources, target)
+            src_sup, _ = purge_cross_district_source_supervision(src_sup_raw, packs_h, [target])
 
             assert set(fcal_doc["branches"].keys()) == {"sync_geo"}, (
                 f"Expected pure single-tree `sync_geo` branch in {fold_ckpt_dir}, got {sorted(fcal_doc['branches'])}"
@@ -503,7 +505,7 @@ def _replay_single_factor_ablations_and_mgeo_mod3(
             mgeo_cal_bundle = None
             if ck in ("shenzhen", "changsha") and ck in mgeo_views and target in mgeo_views[ck].get("folds", {}):
                 mgeo_cal_bundle = calibrate_mgeo_mod3(
-                    mgeo_fold_dir, mgeo_views[ck]["folds"][target], ph_10, src_sup,
+                    mgeo_fold_dir, mgeo_views[ck]["folds"][target], ph_10, src_sup_raw,
                     sources, target, psi_ones, extra_coz,
                 )
 

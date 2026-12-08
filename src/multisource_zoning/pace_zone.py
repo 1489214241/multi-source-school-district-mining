@@ -110,6 +110,7 @@ from .v13_data import attach_source_val_preds
 PACE_XGB_NTHREAD: int = 8
 PACE_POS_WEIGHT: float = float(int(round(math.sqrt(REF_K))))
 PACE_PRIOR_SHIFT: float = math.log(PACE_POS_WEIGHT)
+CROSS_DISTRICT_OVERLAP_RADIUS_M: float = 650.0  # Aligned with Stage-0 BND_PAIR_RADIUS_M
 
 Z_POS_REF_COLS: tuple[int, ...] = (3, 6, 7, 8)
 Z_NEG_ZERO_REF_COL: int = 8
@@ -3173,6 +3174,92 @@ def _build_sync_eval_features(
     return full_x, full_at, va_hole_x
 
 
+def _idx_array_sha256(arr: np.ndarray) -> str:
+    a = np.ascontiguousarray(np.asarray(arr, dtype=np.int64))
+    return hashlib.sha256(a.tobytes()).hexdigest()[:16]
+
+
+def find_cross_district_overlap_rows(
+    packs_h: dict[str, dict[str, Any]],
+    source_district: str,
+    held_out_districts: Sequence[str],
+    radius_m: float = CROSS_DISTRICT_OVERLAP_RADIUS_M,
+) -> np.ndarray:
+    """Return sorted source row indices sharing a public estate group and <= `radius_m` with any held-out district.
+
+    Uses strictly public `groups` and metric `coords` from `packs_h` (zero Gold or supervision reads).
+    """
+    if source_district not in packs_h:
+        return np.zeros((0,), dtype=np.int64)
+    pk_s = packs_h[source_district]
+    groups_s = [str(g) for g in pk_s.get("groups", ())]
+    coords_s = np.asarray(pk_s.get("coords", ()), dtype=np.float64)
+    if not groups_s or coords_s.size == 0:
+        return np.zeros((0,), dtype=np.int64)
+
+    held_by_g: dict[str, list[np.ndarray]] = collections.defaultdict(list)
+    for hd in held_out_districts:
+        if hd == source_district or hd not in packs_h:
+            continue
+        pk_h = packs_h[hd]
+        groups_h = pk_h.get("groups", ())
+        coords_h = np.asarray(pk_h.get("coords", ()), dtype=np.float64)
+        if len(groups_h) == 0 or coords_h.size == 0:
+            continue
+        for qh, gh in enumerate(groups_h):
+            held_by_g[str(gh)].append(coords_h[qh])
+
+    if not held_by_g:
+        return np.zeros((0,), dtype=np.int64)
+
+    r2 = float(radius_m) ** 2
+    drop_rows: list[int] = []
+    for qs, gs in enumerate(groups_s):
+        h_pts = held_by_g.get(gs)
+        if not h_pts:
+            continue
+        cs = coords_s[qs]
+        if any(float(np.sum((cs - ch) ** 2)) <= r2 for ch in h_pts):
+            drop_rows.append(qs)
+    return np.asarray(drop_rows, dtype=np.int64)
+
+
+def purge_cross_district_source_supervision(
+    src_sup: dict[str, dict[str, Any]],
+    packs_h: dict[str, dict[str, Any]],
+    held_out_districts: Sequence[str],
+    *,
+    radius_m: float = CROSS_DISTRICT_OVERLAP_RADIUS_M,
+) -> tuple[dict[str, dict[str, Any]], dict[str, list[str]]]:
+    """Return a purified copy of `src_sup` with cross-district same-estate rows removed from `tr_idx`/`va_idx`/`labels`/`bnd_pairs`."""
+    purged_sup: dict[str, dict[str, Any]] = {}
+    purged_map: dict[str, list[str]] = {}
+    for sd, sup in src_sup.items():
+        drop_rows = find_cross_district_overlap_rows(packs_h, sd, held_out_districts, radius_m=radius_m)
+        if len(drop_rows) == 0:
+            purged_sup[sd] = sup
+            continue
+        drop_set = set(int(x) for x in drop_rows.tolist())
+        s2 = dict(sup)
+        for key in ("tr_idx", "va_idx", "cal_idx"):
+            if key in s2 and s2[key] is not None:
+                arr = np.asarray(s2[key], dtype=np.int64)
+                s2[key] = arr[~np.isin(arr, drop_rows)]
+        if "labels" in s2 and s2["labels"] is not None:
+            lbl = np.asarray(s2["labels"]).copy()
+            lbl[drop_rows, :] = 0.0
+            s2["labels"] = lbl
+        if "bnd_pairs" in s2 and s2["bnd_pairs"] is not None:
+            bp = np.asarray(s2["bnd_pairs"])
+            if bp.ndim == 2 and len(bp) > 0:
+                keep_bp = np.array([(int(a) not in drop_set and int(b) not in drop_set) for a, b in bp], dtype=bool)
+                s2["bnd_pairs"] = bp[keep_bp]
+        purged_sup[sd] = s2
+        sids = packs_h[sd].get("site_ids", ())
+        purged_map[sd] = [str(sids[r]) if r < len(sids) else str(r) for r in drop_rows.tolist()]
+    return purged_sup, purged_map
+
+
 def fit_pace_sync_ref_xgb_3seeds(
     seeds: list[int],
     sources: list[str],
@@ -3610,6 +3697,7 @@ def compute_source_loso_oof_margins(
     include_sync_ref: bool = False,
     include_af: bool | None = None,
     include_hole: bool = False,
+    held_out_outer: Sequence[str] = (),
 ) -> dict[str, dict[str, np.ndarray]]:
     """Compute cross-district 3-seed ensemble Leave-One-Source-Out OOF margins strictly within `sources`.
 
@@ -3673,9 +3761,11 @@ def compute_source_loso_oof_margins(
                 )
                 clean_af[sd] = np.concatenate([x_af, bundles_by_d[sd]["geotopo14_clean"][:, :, :8]], axis=-1).astype(np.float32)
 
-        tck = ("tr_clean", sd, bool(do_af))
+        tr_idx_sd = src_sup[sd]["tr_idx"]
+        tr_sha_sd = _idx_array_sha256(tr_idx_sd)
+        tck = ("tr_clean", sd, tr_sha_sd, bool(do_af))
         if tck not in cache:
-            tr_idx = src_sup[sd]["tr_idx"]
+            tr_idx = tr_idx_sd
             rk_rows = src_sup[sd].get("rk_or_ref")
             tr_tk_clean = build_gpu_task(
                 neural_u[sd],
@@ -3743,9 +3833,9 @@ def compute_source_loso_oof_margins(
             hole_geo[sd] = xh_geo_cached
 
         for seed_i in seed_list:
-            ck = ("cens_tr", sd, seed_i)
+            ck = ("cens_tr", sd, tr_sha_sd, seed_i)
             if ck not in cache:
-                tr_idx = src_sup[sd]["tr_idx"]
+                tr_idx = tr_idx_sd
                 tr_tk = build_gpu_task(
                     neural_u[sd],
                     tr_idx,
@@ -3779,22 +3869,29 @@ def compute_source_loso_oof_margins(
     def _fit_or_get_sub_ubj(
         branch_name: str,
         train_ds: list[str],
+        sub_sup_map: dict[str, dict[str, Any]],
         eval_clean_map: dict[str, np.ndarray],
         tr_clean_map: dict[str, np.ndarray],
         cens_map: dict[str, np.ndarray] | None,
         it_grid: tuple[int, ...],
         seed_i: int,
     ) -> tuple[bytes, int]:
-        bk = ("pair_bst", branch_name, tuple(sorted(train_ds)), seed_i)
+        sup_sig = tuple(
+            (sd, _idx_array_sha256(sub_sup_map[sd]["tr_idx"]), _idx_array_sha256(sub_sup_map[sd]["va_idx"]))
+            for sd in sorted(train_ds)
+        )
+        bk = ("pair_bst", branch_name, sup_sig, seed_i)
         if bk in cache:
             return cache[bk]
 
         x_rows, y_rows, w_rows = [], [], []
         for sd in train_ds:
-            sup = src_sup[sd]
+            sup = sub_sup_map[sd]
             sm = sup["scope_mask"]
             tr_idx = sup["tr_idx"]
-            xc = tr_clean_map[sd][:, sm, :]
+            base_tr_idx = src_sup[sd]["tr_idx"]
+            keep_tr = np.isin(base_tr_idx, tr_idx) if len(tr_idx) != len(base_tr_idx) else slice(None)
+            xc = tr_clean_map[sd][keep_tr][:, sm, :]
             yc = (sup["labels"][tr_idx][:, sm] > 0.5).astype(np.float32).reshape(-1)
             wy = np.where(yc > 0.5, PACE_POS_WEIGHT, 1.0).astype(np.float32)
             x_rows.append(xc.reshape(-1, xc.shape[-1]))
@@ -3802,10 +3899,12 @@ def compute_source_loso_oof_margins(
             w_rows.append(wy)
         if cens_map is not None:
             for sd in train_ds:
-                sup = src_sup[sd]
+                sup = sub_sup_map[sd]
                 sm = sup["scope_mask"]
                 tr_idx = sup["tr_idx"]
-                x_sc = cens_map[sd][:, sm, :]
+                base_tr_idx = src_sup[sd]["tr_idx"]
+                keep_tr = np.isin(base_tr_idx, tr_idx) if len(tr_idx) != len(base_tr_idx) else slice(None)
+                x_sc = cens_map[sd][keep_tr][:, sm, :]
                 yc = (sup["labels"][tr_idx][:, sm] > 0.5).astype(np.float32).reshape(-1)
                 wy = np.where(yc > 0.5, PACE_POS_WEIGHT, 1.0).astype(np.float32)
                 x_rows.append(x_sc.reshape(-1, x_sc.shape[-1]))
@@ -3839,7 +3938,7 @@ def compute_source_loso_oof_margins(
 
         va_dmats = {
             sd: xgb.DMatrix(
-                eval_clean_map[sd][src_sup[sd]["va_idx"]].reshape(-1, eval_clean_map[sd].shape[-1]),
+                eval_clean_map[sd][sub_sup_map[sd]["va_idx"]].reshape(-1, eval_clean_map[sd].shape[-1]),
                 nthread=PACE_XGB_NTHREAD,
             )
             for sd in train_ds
@@ -3849,13 +3948,13 @@ def compute_source_loso_oof_margins(
             cur_va = {
                 sd: (
                     bst.predict(va_dmats[sd], iteration_range=(0, it), output_margin=True).reshape(
-                        len(src_sup[sd]["va_idx"]), eval_clean_map[sd].shape[1]
+                        len(sub_sup_map[sd]["va_idx"]), eval_clean_map[sd].shape[1]
                     )
                     - PACE_PRIOR_SHIFT
                 ).astype(np.float32)
                 for sd in train_ds
             }
-            jv, prv = quick_val_jaccard(train_ds, packs_h, src_sup, cur_va)
+            jv, prv = quick_val_jaccard(train_ds, packs_h, sub_sup_map, cur_va)
             rk = (round(jv, 6), round(prv, 6), -it)
             if best_key is None or rk > best_key:
                 best_key, best_it = rk, it
@@ -3884,6 +3983,11 @@ def compute_source_loso_oof_margins(
 
     for s_hold in sources:
         sub_srcs = [s for s in sources if s != s_hold]
+        sub_sup_map, _ = purge_cross_district_source_supervision(
+            {s: src_sup[s] for s in sub_srcs},
+            packs_h,
+            [*held_out_outer, s_hold],
+        )
         preds_ref_s: list[np.ndarray] = []
         preds_hole_ref_s: list[np.ndarray] = []
         preds_geo_s: list[np.ndarray] = []
@@ -3895,6 +3999,7 @@ def compute_source_loso_oof_margins(
                 ubj_r, it_r = _fit_or_get_sub_ubj(
                     "sync_ref",
                     sub_srcs,
+                    sub_sup_map,
                     clean_ref,
                     tr_clean_ref,
                     cens_ref_by_seed[seed_i],
@@ -3908,6 +4013,7 @@ def compute_source_loso_oof_margins(
             ubj_g, it_g = _fit_or_get_sub_ubj(
                 "sync_geo",
                 sub_srcs,
+                sub_sup_map,
                 clean_geo,
                 tr_clean_geo,
                 cens_geo_by_seed[seed_i],
@@ -3922,6 +4028,7 @@ def compute_source_loso_oof_margins(
                 ubj_a, it_a = _fit_or_get_sub_ubj(
                     "af_geo",
                     sub_srcs,
+                    sub_sup_map,
                     clean_af,
                     tr_clean_af,
                     None,

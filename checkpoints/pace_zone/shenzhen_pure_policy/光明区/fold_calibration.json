@@ -13,6 +13,7 @@
     "龙岗区": "cd39eaf052ee0265acbff43bd7d4cee6e1d8c07a5b71b3f53a4599343502022a",
     "坪山区": "893526b496ee57b35eabeb52954ee3a3e6024d71b7875db2c0f8fb97f9fe9643"
   },
+  "purged_cross_district_source_rows": {},
   "seeds": [
     2026112201,
     2026112202,

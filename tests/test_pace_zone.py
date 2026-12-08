@@ -1630,6 +1630,87 @@ def test_module3_city_pool_selection_bias_and_conditional_soft_neg() -> None:
         recs_excl, 0.0, l2_reg=0.03, w_sn_emp=0.0, w_lo_emp=1.0, pool_underrep=1.0, psi_implicit_cozoning=1.0
     )
     assert float(w_unfrozen_excl[2]) > 0.5  # Unfrozen from `w_excl_0 = 0.0` despite `-45.0` prefix variance
+    assert float(w_unfrozen_excl[7]) == 0.0  # `w_ref` bounded to 0.0 when `pool_underrep == 1.0`
+
+
+def test_cross_district_overlap_purge_public_only() -> None:
+    from multisource_zoning.pace_zone import (
+        find_cross_district_overlap_rows,
+        purge_cross_district_source_supervision,
+    )
+
+    packs_h = {
+        "D_SRC": {
+            "site_ids": ["s0", "s1", "s2", "s3"],
+            "groups": np.array(["estate:dup", "estate:far_same", "estate:close_diff", "estate:ok"], dtype=object),
+            "coords": np.array([[0.0, 0.0], [900.0, 0.0], [100.0, 0.0], [2000.0, 0.0]], dtype=np.float64),
+        },
+        "D_TGT": {
+            "site_ids": ["t0", "t1"],
+            "groups": np.array(["estate:dup", "estate:far_same"], dtype=object),
+            "coords": np.array([[464.0, 0.0], [0.0, 0.0]], dtype=np.float64),
+        },
+    }
+    drop = find_cross_district_overlap_rows(packs_h, "D_SRC", ["D_TGT"], radius_m=650.0)
+    assert drop.tolist() == [0]
+
+    orig_lbl = np.ones((4, 3), dtype=np.float32)
+    src_sup = {
+        "D_SRC": {
+            "tr_idx": np.array([0, 1, 2], dtype=np.int64),
+            "va_idx": np.array([3], dtype=np.int64),
+            "labels": orig_lbl,
+            "bnd_pairs": np.array([[0, 1], [1, 2], [2, 3]], dtype=np.int32),
+            "scope_mask": np.ones(3, dtype=bool),
+        }
+    }
+    purged, pmap = purge_cross_district_source_supervision(src_sup, packs_h, ["D_TGT"], radius_m=650.0)
+    assert pmap == {"D_SRC": ["s0"]}
+    assert purged["D_SRC"]["tr_idx"].tolist() == [1, 2]
+    assert purged["D_SRC"]["va_idx"].tolist() == [3]
+    assert float(purged["D_SRC"]["labels"][0].sum()) == 0.0
+    assert float(orig_lbl[0].sum()) == 3.0  # Original array not mutated
+    assert purged["D_SRC"]["bnd_pairs"].tolist() == [[1, 2], [2, 3]]
+
+
+def test_pool_underrep_neighbor_vote_and_pi_free_q_consistency() -> None:
+    from multisource_zoning.decoder import prepare_pace_clean_item
+
+    pk = {
+        "policy_mode": "full_pub",
+        "school_ids": ["S0", "S1", "S2"],
+        "groups": np.array(["g0", "g1", "g2"], dtype=object),
+        "coords": np.array([[0.0, 0.0], [50.0, 0.0], [60.0, 0.0]], dtype=np.float64),
+        "inc_sets": [set(), set(), set()],
+        "exc_sets": [set(), set(), set()],
+        "site_edges_list": [[], [], []],
+        "rule_records": [{"rule_known": False, "rule_school_ids": []} for _ in range(3)],
+        "pol_mat": np.zeros((3, 3, 4), dtype=np.float32),
+        "adj_explicit": np.ones((3, 3), dtype=bool),
+        "adj_compat": np.ones((3, 3), dtype=bool),
+        "unit_xy": np.array([[50.0, 0.0], [60.0, 0.0]], dtype=np.float64),
+        "unit_mat": np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float32),
+        "unit_grp": np.array(["g1", "g2"], dtype=object),
+        "unit_weights_all": np.array([[0.6, 0.4], [0.0, 0.0], [0.0, 0.0]], dtype=np.float64),
+        "unit_weights_by_k": {},
+        "ok_votes": np.array([[0.6, 0.4, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float64),
+        "local_ref_k": np.array([1.0, 1.0, 1.0], dtype=np.float64),
+        "policy_cnf": None,
+        "site_obs_facts": None,
+    }
+    logits = np.array([1.5, 1.2, -2.0], dtype=np.float64)
+    it_u0 = prepare_pace_clean_item(pk, logits, 0, {"pi_dist_free_multi": 0.25, "pool_underrep": 0.0})
+    it_u1 = prepare_pace_clean_item(pk, logits, 0, {"pi_dist_free_multi": 0.25, "pool_underrep": 1.0})
+
+    idx_pair_0 = it_u0["cand_list"].index((0, 1))
+    idx_pair_1 = it_u1["cand_list"].index((0, 1))
+    # Under `pool_underrep == 0.0`, exact-set neighbor match gives 0.0 log_ref to unseen pair (0, 1)
+    assert float(it_u0["phi"][idx_pair_0, 7]) == 0.0
+    # Under `pool_underrep == 1.0`, Jaccard neighbor overlap gives positive log_ref to (0, 1)
+    assert float(it_u1["phi"][idx_pair_1, 7]) > 2.0
+    # Under `pool_underrep == 1.0`, biased single-school anchors no longer drag `pi_free_q` below `pi_dist`
+    assert float(it_u1["phi"][idx_pair_1, 6]) > float(it_u0["phi"][idx_pair_0, 6])
+
 
 
 

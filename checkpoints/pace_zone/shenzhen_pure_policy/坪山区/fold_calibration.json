@@ -13,6 +13,7 @@
     "龙岗区": "cd39eaf052ee0265acbff43bd7d4cee6e1d8c07a5b71b3f53a4599343502022a",
     "光明区": "a1dbdbe0d0771370e6380fbc80855b83670bb867cd1d1da5c9bb1e8cf4ef0bcb"
   },
+  "purged_cross_district_source_rows": {},
   "seeds": [
     2026112201,
     2026112202,

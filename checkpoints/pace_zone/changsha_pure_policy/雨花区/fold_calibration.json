@@ -13,6 +13,11 @@
     "芙蓉区": "5c8ba88682bb9fe936b937617fd008008133fb4706748b70aee7b73d77793822",
     "开福区": "d0d03c62ad1ce29c96d6a555ee286fd678cbb5cfe84c7febb98ef92d0c5bf402"
   },
+  "purged_cross_district_source_rows": {
+    "天心区": [
+      "天心区:q:350"
+    ]
+  },
   "seeds": [
     2026112201,
     2026112202,
@@ -23,21 +28,21 @@
     "sync_geo": [
       {
         "seed": 2026112201,
-        "best_iteration": 240,
+        "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112201.ubj",
-        "ubj_sha256": "06acdb5a94bc61b8a2da92a4b152b9da51ba2917d29de6451d22fe5c85a4fbd9"
+        "ubj_sha256": "1a27faacb4b6518b3ca7ceb00e0c1d4d4517b161a06978ebe49835f842ce3f8d"
       },
       {
         "seed": 2026112202,
-        "best_iteration": 320,
+        "best_iteration": 180,
         "ubj_file": "sync_geo_seed2026112202.ubj",
-        "ubj_sha256": "32df5be1bdf6db41680d7de9c957f1d543df1ad8fdd33ab449a95c14c56974de"
+        "ubj_sha256": "3c571933840554ce0b0f0feb4ad9d15faadb4675d9750c5c5fc6189359022e8a"
       },
       {
         "seed": 2026112203,
-        "best_iteration": 280,
+        "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112203.ubj",
-        "ubj_sha256": "40bc373f14b97aeb82992405bb257fc5e5efc14da0b99a0b8e461c16c356c083"
+        "ubj_sha256": "4119c6fb7cf1376b1a5acce4e4691ead9fb8e3093b82c65da0bbc1642e49eca2"
       }
     ]
   },
@@ -57,45 +62,45 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.753698574136765,
-      "eta_thresh": -0.2499815449087164,
-      "rho_excl": 1.4999994006067654,
+      "tau_lik": 0.7603371333543993,
+      "eta_thresh": -0.2500137382101641,
+      "rho_excl": 1.500001281852033,
       "w_cnf": 0.0,
-      "kappa_card": 1.0000009853824021,
-      "p_rule_src": 0.974299
+      "kappa_card": 1.0000026118147076,
+      "p_rule_src": 0.974277
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.2352544791924048,
+      0.35911764869301593,
       0.0,
       0.0
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
     "source_val_metrics": {
-      "groups": 2532.0,
-      "single_groups": 2532.0,
+      "groups": 2531.0,
+      "single_groups": 2531.0,
       "multi_groups": 0.0,
-      "jaccard": 0.913474,
-      "precision": 0.913474,
-      "recall": 0.913474,
-      "exact": 0.913474,
-      "pr_sum": 1.826948,
-      "single_jaccard": 0.913474,
-      "single_exact": 0.913474,
+      "jaccard": 0.91423,
+      "precision": 0.91423,
+      "recall": 0.91423,
+      "exact": 0.91423,
+      "pr_sum": 1.82846,
+      "single_jaccard": 0.91423,
+      "single_exact": 0.91423,
       "multi_jaccard": null
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.1,
+    "selected_l2_reg": 0.03,
     "learned_weights": [
-      0.753698574136765,
-      0.18841073395820523,
-      1.4999994006067654,
+      0.7603371333543993,
+      0.19009472900993343,
+      1.500001281852033,
       0.0,
       0.0,
       0.0,
-      1.0000009853824021,
-      0.2352544791924048
+      1.0000026118147076,
+      0.35911764869301593
     ],
     "learned_feature_names": [
       "sum_lo",
