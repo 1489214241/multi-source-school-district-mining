@@ -182,7 +182,25 @@ def _compute_open_rule_expected_jaccard_conf(
     )
     for s_ex in pk["exc_sets"][q]:
         if 0 <= int(s_ex) < len(p_marg) and int(s_ex) not in s_pred:
-            p_marg[int(s_ex)] = 1e-6
+            p_marg[int(s_ex)] = 0.0
+    pub_dir_edges = pk.get("_public_directed_edges_by_q", {}).get(int(q))
+    if pub_dir_edges:
+        exc_set = {int(s_ex) for s_ex in pk["exc_sets"][q] if 0 <= int(s_ex) < len(p_marg) and int(s_ex) not in s_pred}
+        edge_list = [
+            (int(a), int(b))
+            for a, b in pub_dir_edges
+            if 0 <= int(a) < len(p_marg)
+            and 0 <= int(b) < len(p_marg)
+            and int(a) not in exc_set
+            and int(b) not in exc_set
+        ]
+        changed = True
+        while changed:
+            changed = False
+            for a, b in edge_list:
+                if p_marg[a] > p_marg[b] + 1e-9:
+                    p_marg[b] = p_marg[a]
+                    changed = True
     ej_marg = _exact_bernoulli_expected_jaccard(idxs, p_marg)
 
     unlocked_pk = pk.get("_unlocked_conf_view")

@@ -147,8 +147,13 @@ def clean_road_candidates(raw: str) -> tuple[list[str], bool]:
     ):
         return [], False
 
-    # Strip leading prepositions / section headers — never strip standalone `和` (`和睦路`/`和顺路`/`和平路`)
-    s = re.sub(r"^(?:即|由|自|从|沿|以及|其中|单校划片学区|多校联动学区|范围[一二三四1234])", "", s).strip(" ：:，,")
+    # Strip leading clause enumerators, prepositions, and section headers — never strip standalone `和` (`和睦路`/`和顺路`/`和平路`)
+    s = re.sub(
+        r"^(?:[0-9]{1,2}[.、]|[（(][一二三四五六七八九十0-9]+[）)]|[一二三四五六七八九十]+、)\s*",
+        "",
+        s,
+    ).strip(" ：:，,")
+    s = re.sub(r"^(?:即|由|自|从|沿|以及|其中|单校划片学区|多校联动学区|范围[一二三四1234]|片区[一二三四1234])", "", s).strip(" ：:，,")
     # Iteratively strip leading admin qualifiers (`精英路社区芙蓉中路`, `沙坪街道中青社区大明片区中大明大道`),
     # never amputating <=4-char road names (`新区大道`, `西乡大道`, `新村东路`) or leaving bare suffixes (`大道`).
     while len(s) > 4:
@@ -476,20 +481,49 @@ def resolve_named_line(
     }
 
 
-def _is_wide_river_side(side: tuple[shapely.Geometry, list[dict[str, Any]], str | None]) -> bool:
-    """Detect major wide waterways generically via waterway class/suffix and geometric span (`>= 800 m`)."""
+def _waterway_side_gap_limit_m(
+    side: tuple[shapely.Geometry, list[dict[str, Any]], str | None],
+    max_gap_m: float = 320.0,
+    max_river_gap_m: float = 1200.0,
+) -> float:
+    """Compute physically scaled joint-gap tolerance for waterways by straight chord span and hydronym scale."""
     geom = side[0]
     b0, b1, b2, b3 = geom.bounds
-    geom_span = max(float(geom.length), float(np.hypot(b2 - b0, b3 - b1)))
-    if geom_span < WIDE_WATERWAY_MIN_SPAN_M:
-        return False
+    bbox_span = float(np.hypot(b2 - b0, b3 - b1))
+    if bbox_span < WIDE_WATERWAY_MIN_SPAN_M:
+        return float(max_gap_m)
+
+    is_water = False
+    has_macro_open_suffix = False
+    has_river_trunk_suffix = False
     for m in side[1]:
         if bool(m.get("is_waterway", False)):
-            return True
+            is_water = True
         for tok in (*str(m.get("resolved", "")).split("+"), *str(m.get("requested", "")).split("|")):
-            if tok and tok.endswith(WATERWAY_SUFFIXES):
-                return True
-    return False
+            if not tok:
+                continue
+            if tok.endswith(WATERWAY_SUFFIXES):
+                is_water = True
+            if tok.endswith(("江", "湖", "湾")):
+                has_macro_open_suffix = True
+            elif tok.endswith(("河", "港")):
+                has_river_trunk_suffix = True
+    if not is_water:
+        return float(max_gap_m)
+
+    # Major wide rivers/lakes/bays (`江`/`湖`/`湾` >= 800m, or regional trunk `河`/`港` >= 8km straight span)
+    if has_macro_open_suffix or (has_river_trunk_suffix and bbox_span >= 8000.0):
+        return float(min(max_river_gap_m, max(max_gap_m, 0.55 * bbox_span)))
+    # Medium urban rivers (`河`/`港` with 2.5km..8km straight span): moderate embankment setback <= 480m
+    if has_river_trunk_suffix and bbox_span >= 2500.0:
+        return float(min(max_river_gap_m, max(max_gap_m, 480.0)))
+    # Narrow streams, creeks, ditches, and short canals (`溪`/`渠`/`涌`/`水` or < 2.5km): standard road gap
+    return float(max_gap_m)
+
+
+def _is_wide_river_side(side: tuple[shapely.Geometry, list[dict[str, Any]], str | None]) -> bool:
+    """Detect waterways eligible for embankment-to-centerline gap bridging beyond `320 m`."""
+    return _waterway_side_gap_limit_m(side, 320.0, 1200.0) > 320.0
 
 
 def find_valid_boundary_cycles(
@@ -502,15 +536,14 @@ def find_valid_boundary_cycles(
     k = len(sides)
     if k < 3 or k > 10:
         return [sides]
-    is_riv = [_is_wide_river_side(s) for s in sides]
+    side_lims = [_waterway_side_gap_limit_m(s, max_gap_m, max_river_gap_m) for s in sides]
     dist_mat = np.zeros((k, k), dtype=np.float64)
     lim_mat = np.full((k, k), max_gap_m, dtype=np.float64)
     for i in range(k):
         for j in range(i + 1, k):
             d = float(sides[i][0].distance(sides[j][0]))
             dist_mat[i, j] = dist_mat[j, i] = d
-            if is_riv[i] or is_riv[j]:
-                lim_mat[i, j] = lim_mat[j, i] = max_river_gap_m
+            lim_mat[i, j] = lim_mat[j, i] = max(side_lims[i], side_lims[j])
 
     nbrs = [
         sorted([j for j in range(k) if j != i and dist_mat[i, j] <= lim_mat[i, j]], key=lambda j: dist_mat[i, j])
@@ -546,15 +579,14 @@ def find_open_boundary_paths(
     k = len(sides)
     if k < 3 or k > 10:
         return [sides]
-    is_riv = [_is_wide_river_side(s) for s in sides]
+    side_lims = [_waterway_side_gap_limit_m(s, max_gap_m, max_river_gap_m) for s in sides]
     dist_mat = np.zeros((k, k), dtype=np.float64)
     lim_mat = np.full((k, k), max_gap_m, dtype=np.float64)
     for i in range(k):
         for j in range(i + 1, k):
             d = float(sides[i][0].distance(sides[j][0]))
             dist_mat[i, j] = dist_mat[j, i] = d
-            if is_riv[i] or is_riv[j]:
-                lim_mat[i, j] = lim_mat[j, i] = max_river_gap_m
+            lim_mat[i, j] = lim_mat[j, i] = max(side_lims[i], side_lims[j])
 
     nbrs = [
         sorted([j for j in range(k) if j != i and dist_mat[i, j] <= lim_mat[i, j]], key=lambda j: dist_mat[i, j])
@@ -648,7 +680,7 @@ def build_polygon_from_ordered_sides(
     """Connect ordered boundary sides into a validated closed polygon."""
     lines = [s[0] for s in ordered_sides]
     dirs = [s[2] for s in ordered_sides]
-    is_riv = [_is_wide_river_side(s) for s in ordered_sides]
+    side_lims = [_waterway_side_gap_limit_m(s, max_joint_gap_m, max_river_joint_gap_m) for s in ordered_sides]
     all_meta = [m for s in ordered_sides for m in s[1]]
 
     joints: list[Point] = []
@@ -668,7 +700,7 @@ def build_polygon_from_ordered_sides(
         else:
             pa, pb = nearest_points(a, b)
             gap = float(pa.distance(pb))
-            allowed = max_river_joint_gap_m if (is_riv[i] or is_riv[j_next]) else max_joint_gap_m
+            allowed = max(side_lims[i], side_lims[j_next])
             if gap > allowed:
                 n_a = ordered_sides[i][1][-1]["requested"]
                 n_b = ordered_sides[j_next][1][0]["requested"]

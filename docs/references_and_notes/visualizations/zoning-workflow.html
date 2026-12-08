@@ -1,14 +1,15 @@
 <meta charset="utf-8">
-<title>学区预测流程 · 从小区到学校名单</title>
+<title>PACE-Zone v8 学区推断流程 · 从公开简章到对口学校集合与把握度证书</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<section id="zoning-workflow" lang="zh-CN" aria-label="从一个小区到它能报读的学校">
+<section id="zoning-workflow" lang="zh-CN" aria-label="PACE-Zone v8 从小区公开政策到对口学校集合与把握度证书">
   <style>
     #zoning-workflow {
       --ink: var(--foreground, CanvasText);
       --dim: var(--muted-foreground, GrayText);
       --paper: var(--background, Canvas);
       --rule: var(--border, color-mix(in srgb, var(--ink) 20%, var(--paper)));
-      --mark: var(--viz-series-1, var(--chart-1, LinkText));
+      --mark: var(--viz-series-1, var(--chart-1, #245c86));
+      --accent: var(--chart-2, #1b6b57);
       --edge: color-mix(in srgb, var(--ink) 63%, var(--paper));
       --face: color-mix(in srgb, var(--ink) 7%, var(--paper));
       --unit: var(--font-size-base, 1rem);
@@ -23,6 +24,11 @@
     }
     #zoning-workflow :where(h2,h3,p,ol,dl,dd,figure) { margin: 0; }
     #zoning-workflow :where([hidden]) { display: none !important; }
+    #zoning-workflow .banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: .35em 1em; padding: .55em .75em; border-radius: .45em;
+      background: var(--face); border: 1px solid var(--rule);
+    }
     #zoning-workflow .case-row, #zoning-workflow .action-row {
       display: flex; align-items: center; flex-wrap: wrap; gap: .4em .8em;
     }
@@ -43,30 +49,31 @@
     #zoning-workflow .cue { text-align: center; }
     #zoning-workflow hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--rule); }
     #zoning-workflow .stage, #zoning-workflow .body, #zoning-workflow .memo { display: grid; gap: .55em; min-width: 0; }
-    #zoning-workflow .stage h3 { margin: 0; font-weight: 500; }
+    #zoning-workflow .stage h3 { margin: 0; font-weight: 600; }
     #zoning-workflow .evidence { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: .42em 1em; align-items: baseline; }
     #zoning-workflow .evidence dt { color: var(--dim); }
     #zoning-workflow .evidence dd { min-width: 0; }
-    #zoning-workflow .evidence strong { font-weight: 500; }
+    #zoning-workflow .evidence strong { font-weight: 600; }
     #zoning-workflow .table { border-collapse: collapse; width: 100%; }
     #zoning-workflow .table caption { text-align: start; color: var(--dim); margin-bottom: .25em; }
     #zoning-workflow .table :where(th, td) { text-align: start; padding: .27em .5em .27em 0; vertical-align: top; }
-    #zoning-workflow .table th { font-weight: 500; }
+    #zoning-workflow .table th { font-weight: 600; }
     #zoning-workflow .table tbody tr { border-top: 1px solid var(--rule); }
     #zoning-workflow .table .num { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; padding-inline-end: 1em; }
     #zoning-workflow .diagnosis { display: grid; gap: .5em; border-top: 1px solid var(--rule); padding-top: .65em; }
     #zoning-workflow .diagnosis label { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .75em; }
-    #zoning-workflow .score-bars { display: grid; grid-template-columns: max-content minmax(3em,1fr) max-content; align-items: center; gap: .35em .65em; }
-    #zoning-workflow .score-track { height: 8px; background: var(--face); border-radius: 4px; overflow: hidden; }
+    #zoning-workflow .score-bars { display: grid; grid-template-columns: max-content minmax(3em,1fr) max-content; align-items: center; gap: .38em .65em; }
+    #zoning-workflow .score-track { height: 9px; background: var(--face); border-radius: 4.5px; overflow: hidden; }
     #zoning-workflow .score-fill { display: block; height: 100%; background: var(--mark); }
-    #zoning-workflow .score-fill.four { background: var(--chart-2, #8a6234); }
+    #zoning-workflow .score-fill.win { background: var(--accent); }
+    #zoning-workflow .score-fill.alt { background: #8a6234; }
     #zoning-workflow .score-value { font-variant-numeric: tabular-nums; text-align: end; }
     #zoning-workflow .note-tools { display: grid; gap: .45em; }
-    #zoning-workflow details > summary { width: fit-content; }
+    #zoning-workflow details > summary { width: fit-content; cursor: pointer; }
     #zoning-workflow details[open] > summary { margin-bottom: .55em; }
     #zoning-workflow .data-source { display: grid; gap: .3em; }
     #zoning-workflow .muted { color: var(--dim); }
-    #zoning-workflow .context { font-weight: 500; }
+    #zoning-workflow .context { font-weight: 600; }
     #zoning-workflow textarea { width: 100%; box-sizing: border-box; resize: vertical; }
     #zoning-workflow .manual { display: grid; gap: .3em; }
     #zoning-workflow code { overflow-wrap: anywhere; white-space: normal; }
@@ -97,12 +104,17 @@
     }
   </style>
 
+  <div class="banner text-small">
+    <span><strong>PACE-Zone v8 定型版</strong> · 纯两棵树双分支（48 份 .ubj）＋ 可学习结构化集合能量解码</span>
+    <span class="muted">深长两城 5,807 组：Jaccard 86.89% · 组均 Ex 82.78% · 整组全对 4,803 组（82.71%）· J-AURC 3.89%</span>
+  </div>
+
   <div class="case-row">
     <label class="form-label" for="zf-place">选一个真实小区
       <select class="form-select" id="zf-place">
-        <option value="longmen">深圳龙华 · 珑门</option>
-        <option value="shangjun">深圳龙华 · 鸿荣源尚峻御园</option>
-        <option value="shanglin">长沙天心 · 湘中海上林国际</option>
+        <option value="longmen">深圳龙华 · 珑门（多校共片疑难例）</option>
+        <option value="shangjun">深圳龙华 · 鸿荣源尚峻御园（三校共片全对例）</option>
+        <option value="shanglin">长沙天心 · 湘中海上林国际（闭合四至锁定例）</option>
       </select>
     </label>
     <span class="text-small muted" id="zf-training"></span>
@@ -120,7 +132,7 @@
           <circle class="fill-mark" cx="64" cy="34" r="2.5"/>
         </g>
       </svg>
-      <button class="btn" type="button" data-step="0" aria-pressed="true" aria-controls="zf-panel">1 读政策</button>
+      <button class="btn" type="button" data-step="0" aria-pressed="true" aria-controls="zf-panel">1 编译政策</button>
       <span class="cue text-small" data-cue="0">两份条款点名</span>
       <svg class="arrow" viewBox="0 0 32 12" aria-hidden="true"><path d="M1 6H29m-5-4 5 4-5 4"/></svg>
     </li>
@@ -134,8 +146,8 @@
           <g id="zf-distance-marks" class="fill-mark"></g>
         </g>
       </svg>
-      <button class="btn" type="button" data-step="1" aria-pressed="false" aria-controls="zf-panel">2 比学校</button>
-      <span class="cue text-small" data-cue="1">校距与社区线索</span>
+      <button class="btn" type="button" data-step="1" aria-pressed="false" aria-controls="zf-panel">2 两棵树打分</button>
+      <span class="cue text-small" data-cue="1">门控融合 ψ_q=1.00</span>
       <svg class="arrow" viewBox="0 0 32 12" aria-hidden="true"><path d="M1 6H29m-5-4 5 4-5 4"/></svg>
     </li>
     <li class="stop">
@@ -147,8 +159,8 @@
           <g id="zf-list-marks"></g>
         </g>
       </svg>
-      <button class="btn" type="button" data-step="2" aria-pressed="false" aria-controls="zf-panel">3 定名单</button>
-      <span class="cue text-small" data-cue="2">封存 2 所</span>
+      <button class="btn" type="button" data-step="2" aria-pressed="false" aria-controls="zf-panel">3 能量解码</button>
+      <span class="cue text-small" data-cue="2">封存 4 所</span>
       <svg class="arrow" viewBox="0 0 32 12" aria-hidden="true"><path d="M1 6H29m-5-4 5 4-5 4"/></svg>
     </li>
     <li class="stop">
@@ -159,13 +171,13 @@
           <g id="zf-overlap-marks"></g>
         </g>
       </svg>
-      <button class="btn" type="button" data-step="3" aria-pressed="false" aria-controls="zf-panel">4 对答案</button>
+      <button class="btn" type="button" data-step="3" aria-pressed="false" aria-controls="zf-panel">4 盲测核验</button>
       <span class="cue text-small" data-cue="3">官方 4 所</span>
     </li>
   </ol>
   <hr>
   <div id="zf-panel" class="stage" aria-live="polite" aria-atomic="true">
-    <h3 id="zf-heading">招生条款能确定哪些学校？</h3>
+    <h3 id="zf-heading">招生条款与软硬约束能确定哪些学校？</h3>
     <p id="zf-method"></p>
     <div class="body" id="zf-detail"></div>
   </div>
@@ -186,19 +198,19 @@
       </div>
     </details>
     <details>
-      <summary class="cursor-interaction">查看这一步的依据</summary>
+      <summary class="cursor-interaction">查看这一步对应的代码与封存文件</summary>
       <div class="data-source text-small" id="zf-sources"></div>
     </details>
   </div>
-  <noscript>流程是读政策、比较候选学校、封存名单、核对官方归属。深圳龙华的珑门被两所学校点名，预测保留这两所，官方图还覆盖福城实验学校和龙澜学校。</noscript>
+  <noscript>PACE-Zone v8 流程：三值政策编译与软硬排他分层、纯两棵树门控竞争打分（48 份 .ubj）、可学习结构化集合能量解码与把握度证书、封存后盲测核验。</noscript>
 </section>
 <script>
 (() => {
   const root = document.getElementById('zoning-workflow');
   const byId = id => root.querySelector('#zf-' + id);
-  const stepNames = ['读政策', '比学校', '定名单', '对答案'];
-  const model = 'SA-SetTree';
-  const storageKey = 'multisource-zoning.workflow.design-review.v1';
+  const stepNames = ['编译政策', '两棵树打分', '能量解码', '盲测核验'];
+  const model = 'PACE-Zone v8';
+  const storageKey = 'multisource-zoning.workflow.pace-zone-v8';
   const schools = {
     '第三外国语学校':'龙华区第三外国语学校（小学部）', '教科院附属学校':'龙华区教育科学研究院附属学校（小学部）',
     '福城实验学校':'龙华区福城实验学校（小学部）', '龙澜学校':'龙华区观澜第二中学教育集团龙澜学校（小学部）',
@@ -209,57 +221,86 @@
   const cases = {
     longmen: {
       name:'珑门', district:'龙华区', city:'深圳', key:'shenzhen', id:'bd09:a8fef3a62a03af6fae773137', row:113,
-      cues:['两份条款点名','校距与社区线索'],
+      tau0:0.073584, psi:1.000, reach:1.366, conf:0.8904,
+      cues:['两校点名必含','ψ_q=1.00 两树融合'],
       clauses:[['第三外国语学校','“丹湖社区，新和社区，四和社区，福民社区悦兴围居委会，珑门。”'],['教科院附属学校','“丹湖社区福安居委会，福民社区悦兴围居委会，珑门”']],
-      rule:'两所点名学校必须保留，另有 24 所被明确排除。规则仍允许加入其他学校。',
-      evidence:[['教科院附属学校',190.4,'条款点名，必含'],['行知学校',1430.9,'社区范围相符'],['福城实验学校',1971.0,'社区范围相符'],['龙澜学校',2113.6,'社区范围相符'],['第三外国语学校',2164.6,'条款点名，必含']],
-      allowed:'龙华名册共 71 所学校。对珑门，规则明确排除 24 所，余下 47 所中有 2 所被点名、必须保留。表里列出与这次判断直接相关的 5 所。福城、龙澜和行知都有社区线索，三校都进入过备选名单。',
-      baseline:['第三外国语学校','教科院附属学校'], pred:['第三外国语学校','教科院附属学校'],
+      rule:'模块 ① 将两所点名校置入必含下界 I_q，明确硬排除 24 所（E_q），对正向社区条款覆盖的候选免打 soft_neg 软负向惩罚，保留自由候选校进入模块 ③ 做超集补全。',
+      evidence:[
+        ['教科院附属学校',190.4,0.995,0.995,0.990,'条款点名，必含下界 I_q'],
+        ['行知学校',1430.9,0.256,0.256,0.137,'丹湖/福民等五处社区范围相符'],
+        ['福城实验学校',1971.0,0.143,0.143,0.100,'丹湖/福民等五处社区范围相符'],
+        ['龙澜学校',2113.6,0.015,0.015,0.071,'社区范围相符，无公开共片搭档边'],
+        ['第三外国语学校',2164.6,0.936,0.936,0.950,'条款点名，必含下界 I_q']
+      ],
+      allowed:'龙华区共 71 所候选校，硬排除 24 所后余 47 所可用校（其中 2 所点名必含、45 所自由校）。本点位可达度 m_reach = 1.366，单标量门控 τ_0 = 0.0736 给出 ψ_q = 1.000，主导采用有锚竞争树 SyncRef+Geo 对数赔率。',
+      baseline:['第三外国语学校','教科院附属学校'],
+      pred:['第三外国语学校','教科院附属学校','福城实验学校','行知学校'],
       truth:['第三外国语学校','教科院附属学校','福城实验学校','龙澜学校'],
-      decision:'原模型比较了 17 份名单。福城出现在 9 份里，龙澜出现在 8 份里。含两所点名校、福城和龙澜的四校名单缺席；再加上行知的五校名单入围。最后胜出的是只有两所点名校的名单。',
-      check:'珑门的点位落在福城和龙澜两校的有效学区边界内部。龙华有 627 条小区地图核验记录，其中 18 条列了福城、没列行知。模型在这 18 条中有 14 条两校都报，4 条两校都漏。',
-      hints:['能把“政策保证能报的学校”和“还可能能报的学校”分开展示吗？','福城、龙澜和行知都有社区线索，模型用什么证据区分它们？','能查一下含福城和龙澜的组合有没有进入备选名单吗？','这个例子只报对两所，我想同时看漏了谁和整组是否全对。']
+      decision:'扣除 2 所必含校后，模块 ③ 在 45 所自由校上做 Top-B=10 提名与带枢轴 Bron-Kerbosch 种子锚定精确极大共片团枚举，共构造 23 份可行候选集合（含旧版漏提的官方四校组合）。经候选池 rms 等方差标准化 L-BFGS-B 学习的 8 维连续能量解码，“点名两校＋福城、行知”以 61.81% 后验概率和 89.04% 期望交并比胜出，输出把握度证书 ĉ_q = 0.8904。',
+      check:'相比早期仅保留两所点名校（Jaccard 2/4 = 50%），PACE-Zone v8 成功追回福城实验学校（命中 3 所，并集 5 所，Jaccard = 3/5 = 60%）。福城与行知在公开简章中共享完全相同的五处社区表述（区内公开锚点共现 13 次、单独出现 0 次），而龙澜缺少与两所点名校的公开共片记录（n_excl = 2，源区连续学出不兼容惩罚权重 w_excl = 1.504，取代了早期拍脑袋写死的 2.5 扣分）。',
+      hints:['能把必含下界 I_q 与自由候选校 free 分开展示吗？','有锚树 SyncRef+Geo 与无锚树 AnchorFree+Geo 在这五所学校上各自给了多少分？','官方四校组合现在进入 23 份候选池了吗？排在第几名？','把握度证书 ĉ_q = 0.8904 是怎样从候选集后验算出来的？']
     },
     shangjun: {
       name:'鸿荣源尚峻御园', district:'龙华区', city:'深圳', key:'shenzhen', id:'bd09:c1486861cd17467ee9af8392', row:76,
-      cues:['按龙平社区找线索','最近校址约 217 米'],
+      tau0:0.073584, psi:1.000, reach:2.050, conf:0.9985,
+      cues:['龙平社区条款线索','ψ_q=1.00 三校高分'],
       clauses:[['和平实验小学','“龙平社区。”'],['龙胜实验学校','“龙平社区。”']],
-      rule:'这两份条款写的是社区名。编译记录将两校标为社区范围相符，必含名单为空，另有 31 所被明确排除。',
-      evidence:[['华东师大附属龙华学校',216.9,'校址最近'],['和平实验小学',626.2,'社区相符，附近政策参照也支持'],['龙胜实验学校',783.3,'社区相符，附近政策参照也支持']],
-      allowed:'最近的校址在约 217 米处。另两所虽更远，各自也有社区和附近政策参照的支持。',
-      baseline:['华东师大附属龙华学校'], pred:['华东师大附属龙华学校','和平实验小学','龙胜实验学校'],
+      rule:'条款仅写社区名而未直点楼盘名：模块 ① 记录必含集 I_q 为空、硬排除 31 所，对龙平社区覆盖校豁免软负向惩罚，交由模块 ② 与模块 ③ 推断多校共片组合。',
+      evidence:[
+        ['华东师大附属龙华学校',216.9,0.857,0.857,0.655,'校址最近（约 217 米），邻近锚点强支持'],
+        ['和平实验小学',626.2,0.834,0.834,0.928,'龙平社区条款覆盖，公开共片团支持'],
+        ['龙胜实验学校',783.3,0.535,0.535,0.731,'龙平社区条款覆盖，公开共片团支持']
+      ],
+      allowed:'可达度 m_reach = 2.050，门控权重 ψ_q = 1.000。三所学校在两棵树融合后均获得高于 0.50 的边际概率，且在公开共片图与 K=16 近邻观测集合中构成相容三校团（n_excl = 0）。',
+      baseline:['华东师大附属龙华学校'],
+      pred:['华东师大附属龙华学校','和平实验小学','龙胜实验学校'],
       truth:['和平实验小学','龙胜实验学校','华东师大附属龙华学校'],
-      decision:'政策基线在这个小区只选了最近的一校。集合模型把有社区线索的两所学校也列入了名单。',
-      check:'地图同时覆盖这三校。只报最近一校，在这个小区会漏掉和平实验小学和龙胜实验学校。',
-      hints:['小区名没写进简章时，能把它和龙平社区的关联依据展示出来吗？','能把校址距离和附近政策参照的支持并排给我看吗？','同一个小区，为什么允许同时报三所？我想看比较过哪些组合。','可以同时展示最近一校的结果和完整三校名单吗？']
+      decision:'纯政策基线 B0_PolicyOnly 仅回退最近单校（1/3 = 33%）。PACE-Zone v8 在 19 份候选集合中赋予三校共片集 99.70% 的后验概率与 99.85% 的期望交并比（最近单校期望交并比仅 33.43%），输出完整三校名单与把握度证书 ĉ_q = 0.9985。',
+      check:'官方学区核验完全覆盖这三所学校（Jaccard 3/3 = 100%，整组全对），且高把握度证书 ĉ_q = 0.9985 将该组稳排在低风险区间（深圳整体 J-AURC 由 6.93% 降至 5.79%）。',
+      hints:['楼盘名未直接写进简章时，社区条款与近邻锚点如何协同起效？','能对比 SyncRef+Geo 与 AnchorFree+Geo 在这三所学校上的分数差异吗？','三校集合在 19 份候选池里的后验概率有多集中？','为什么单校最近邻基线会漏掉另外两所共片学校？']
     },
     shanglin: {
       name:'湘中海上林国际', district:'天心区', city:'长沙', key:'changsha', id:'天心区:q:0', row:0,
-      cues:['按四至判断归属','规则已定一校'],
+      tau0:0.081315, psi:1.000, reach:2.400, conf:0.9999,
+      cues:['闭合四至围合锁定','全期望证书 ĉ_q≈1.00'],
       clauses:[['青园井岗小学 · 四至摘录','东至韶山南路，南至友谊路—林大路—木莲西路，西至芙蓉南路，北至林大路—肖家冲路。']],
-      rule:'区级规则包把这条记录标为完整归属，名单锁定青园井岗小学。',
-      evidence:[['红卫小学',654.0,'有校址的未排除学校中最近'],['青园井岗小学',855.8,'规则锁定归属']],
-      allowed:'红卫小学的校址更近。这个小区走政策已定完整名单的分支，距离排序不会改写选校结果。',
-      baseline:['青园井岗小学'], pred:['青园井岗小学'], truth:['青园井岗小学'],
-      decision:'按完整政策名单输出一校。两种方法都保留了青园井岗小学。',
-      check:'长沙的官方核验记录也列为青园井岗小学。这个小区体现了政策能够直接确定完整名单的情况。',
-      hints:['能把四至涉及的道路和小区点位放在同一图上吗？','红卫小学更近，能提示我这条记录已被政策锁定吗？','能给我看系统在哪一步判定名单已经完整吗？','我想从这个小区直接对到对应的官方核验记录。']
+      rule:'模块 ① 基于 25 m 退红线与 400 m 校区容差编译出闭合道路围合圈，将该点位判定为已证完备闭合规则（complete_proved = True），直接锁定青园井岗小学。',
+      evidence:[
+        ['红卫小学',654.0,null,null,null,'直线校距更近，但位于青园井岗闭合围合圈外'],
+        ['青园井岗小学',855.8,null,null,null,'闭合道路四至围合直接锁定归属']
+      ],
+      allowed:'虽然红卫小学校址直线距离更近（654 米 vs 856 米），但模块 ① 已证完备闭合规则直接锁定预测名单 Ŷ_q = {青园井岗小学}，同时将解锁后的开放视图送入模块 ③ 计算 ej_open 以校准把握度证书。',
+      baseline:['青园井岗小学'],
+      pred:['青园井岗小学'],
+      truth:['青园井岗小学'],
+      decision:'预测集合直接锁定规则名单 {青园井岗小学}；把握度证书按全量 3 源区（芙蓉、雨花、开福）组等权规则精确率 p_rule_src = 0.9524 与开放后验 ej_open 执行全期望融合：ĉ_q = p_rule_src + (1 − p_rule_src)·ej_open = 0.9999。',
+      check:'长沙官方核验记录确认为青园井岗小学（Jaccard 1/1 = 100%，整组全对）。长沙全城 3,762 组单校点预测保持 88.52%（整组全对 3,319 组），J-AURC 低至 2.95%。',
+      hints:['四至道路围合多边形是如何拦截无校址跨区误匹配的？','红卫小学距离更近，为什么不会改写闭合规则锁定的名单？','闭合规则点位为什么还要结合开放后验 ej_open 计算把握度 ĉ_q？','长沙单校体制下模块 ③ 如何自动保持单校无损保底？']
     }
   };
-  const modelsPath = 'outputs/custom_tree_study_20261130/stage1_blind/predictions/';
-  const verificationPath = 'outputs/custom_tree_study_20261130/verification/';
-  const longmenFirstScores = {'第三外国语学校':.800291,'教科院附属学校':.993262,'行知学校':.113788,'福城实验学校':.068257,'龙澜学校':.149202};
-  const longmenChecks = [
-    {label:'原预测', count:17, two:77.09, four:null, longlanInclusion:0.36},
-    {label:'补全三所可选校的组合', count:18, two:77.07, four:54.14, longlanInclusion:0.44},
-    {label:'撤销龙澜的两项共招扣分', count:17, two:69.81, four:null, longlanInclusion:34.91},
-    {label:'同时补全组合、撤销扣分', count:18, two:68.35, four:63.14, longlanInclusion:39.71}
+  const modelsPath = 'outputs/pace_zone_final_20261203/stage1_blind/predictions/';
+  const verificationPath = 'outputs/pace_zone_final_20261203/verification/';
+  const longmenCands = [
+    {label:'查看 Top-5 候选集合的期望交并比 E[J]', metric:'ej', items:[
+      ['#1 点名两校＋福城、行知（胜出，n_excl=0）', 89.04, 'win'],
+      ['#2 点名两校＋行知（三校团，n_excl=0）', 77.23, ''],
+      ['#3 点名两校＋福城（三校团，n_excl=0）', 71.58, ''],
+      ['#6 仅两所点名校（必含基座 I_q）', 58.02, ''],
+      ['#7 点名两校＋福城、龙澜（官方四校，n_excl=2）', 56.83, 'alt']
+    ]},
+    {label:'查看 Top-5 候选集合的归一化后验概率 P(C|q)', metric:'post', items:[
+      ['#1 点名两校＋福城、行知（胜出）', 61.81, 'win'],
+      ['#2 点名两校＋行知', 21.55, ''],
+      ['#3 点名两校＋福城', 10.32, ''],
+      ['#6 仅两所点名校（必含基座 I_q）', 5.50, ''],
+      ['#7 点名两校＋福城、龙澜（官方四校）', 0.09, 'alt']
+    ]}
   ];
-  let longmenCheckIndex = 0;
+  let longmenViewIndex = 0;
   const stepButtons = [...root.querySelectorAll('button[data-step]')];
   const selector = byId('place'), note = byId('note'), share = byId('share');
   const status = byId('feedback-status'), manual = byId('manual'), manualText = byId('manual-text');
-  const state = { version:1, place:'longmen', step:0, drafts:{}, updated:0 };
+  const state = { version:2, place:'longmen', step:0, drafts:{}, updated:0 };
   let pendingHostSave;
   const draftKey = () => state.place + '-' + state.step;
   const context = () => {
@@ -267,7 +308,7 @@
     return c.city + ' · ' + c.district + ' · ' + c.name + '｜第 ' + (state.step + 1) + ' 步「' + stepNames[state.step] + '」';
   };
   function restore(raw) {
-    if (!raw || raw.version !== 1 || !Object.hasOwn(cases,raw.place) || !Number.isInteger(raw.step) ||
+    if (!raw || raw.version !== 2 || !Object.hasOwn(cases,raw.place) || !Number.isInteger(raw.step) ||
         raw.step < 0 || raw.step >= stepNames.length || !Number.isFinite(raw.updated) || raw.updated <= state.updated) return false;
     const drafts = {};
     for (const [key,value] of Object.entries(raw.drafts || {})) {
@@ -283,7 +324,7 @@
     clearTimeout(pendingHostSave);
     if (typeof api?.setWidgetState === 'function') {
       const save = () => {
-        const snapshot = {modelContent:{案例:cases[state.place].name, 环节:stepNames[state.step]}, privateContent:{...state,drafts:{...state.drafts}}};
+        const snapshot = {modelContent:{模型:model, 案例:cases[state.place].name, 环节:stepNames[state.step]}, privateContent:{...state,drafts:{...state.drafts}}};
         try { Promise.resolve(api.setWidgetState(snapshot)).catch(() => {}); } catch {}
       };
       if (typing) pendingHostSave = setTimeout(save,300);
@@ -303,55 +344,64 @@
   }
   function distanceTable(c) {
     const table = el('table',undefined,'table table-sm');
-    const showScores = c === cases.longmen;
-    table.append(el('caption',showScores ? '珑门到校址的距离，以及模型给每所学校的初分（0 到 1）' : '与这个案例有关的候选校，按校址距离排列','text-small'));
+    const showScores = c.evidence[0][2] !== null;
+    table.append(el('caption',showScores
+      ? c.name+'到候选校址的距离，以及纯两棵树门控融合概率（τ_0 = '+c.tau0.toFixed(4)+'，ψ_q = '+c.psi.toFixed(2)+'）'
+      : '与这个案例相关的候选学校（按直线距离排列，闭合规则直接锁定归属）','text-small'));
     const header = table.createTHead().insertRow();
-    const titles = showScores ? ['学校','校距（米）','初分','政策线索'] : ['学校','距离（米）','已有线索'];
+    const titles = showScores
+      ? ['学校','校距（米）','融合概率','有锚树','无锚树','公开政策线索']
+      : ['学校','校距（米）','规则与空间判定'];
     titles.forEach((title,i) => {
-      const th = el('th',title,i===1 || (showScores && i===2) ? 'num' : ''); th.scope = 'col'; header.append(th);
+      const isNum = i === 1 || (showScores && i >= 2 && i <= 4);
+      const th = el('th',title,isNum ? 'num' : ''); th.scope = 'col'; header.append(th);
     });
     const body = table.createTBody();
-    for (const [name, metres, why] of c.evidence) {
+    for (const [name, metres, fused, sg, af, why] of c.evidence) {
       const tr = body.insertRow();
       tr.append(el('td',name),el('td',metres.toLocaleString('zh-CN',{minimumFractionDigits:1}),'num'));
-      if (showScores) tr.append(el('td',longmenFirstScores[name].toFixed(3),'num'));
+      if (showScores) {
+        tr.append(el('td',fused.toFixed(3),'num'),el('td',sg.toFixed(3),'num'),el('td',af.toFixed(3),'num'));
+      }
       tr.append(el('td',why));
     }
     return table;
   }
   function longmenDiagnosis() {
     const box = el('div',undefined,'diagnosis');
-    const label = el('label','个案事后对照');
+    const label = el('label','模块 ③ 23 份可行候选集实测对照');
     const select = el('select',undefined,'form-select');
-    longmenChecks.forEach((choice,i) => {
+    longmenCands.forEach((choice,i) => {
       const option = el('option',choice.label);
       option.value = String(i);
       select.append(option);
     });
-    select.value = String(longmenCheckIndex);
+    select.value = String(longmenViewIndex);
     label.append(select);
     const bars = el('div',undefined,'score-bars');
-    const readout = el('p');
+    const readout = el('p','text-small');
     function draw() {
-      const trial = longmenChecks[longmenCheckIndex];
+      const view = longmenCands[longmenViewIndex];
       bars.replaceChildren();
-      for (const [name,value,kind] of [['两所点名校',trial.two,''],['点名校＋福城、龙澜',trial.four,' four']]) {
+      for (const [name, value, kind] of view.items) {
         const track = el('span',undefined,'score-track');
         track.setAttribute('aria-hidden','true');
-        if (value !== null) {
-          const fill = el('span',undefined,'score-fill'+kind);
-          fill.style.width = value+'%';
-          track.append(fill);
-        }
-        bars.append(el('span',name),track,el('span',value===null?'未入围':value.toFixed(2)+'%','score-value'));
+        const fill = el('span',undefined,'score-fill' + (kind ? ' ' + kind : ''));
+        fill.style.width = value + '%';
+        track.append(fill);
+        bars.append(el('span',name),track,el('span',value.toFixed(2)+'%','score-value'));
       }
-      readout.textContent = '共比较 '+trial.count+' 份名单。所有含龙澜的名单合计占模型权重的 '+trial.longlanInclusion.toFixed(2)+'%。最后选出的仍是第三外国语学校和教科院附属学校。';
+      readout.textContent = view.metric === 'ej'
+        ? '自由校 Top-B=10 配对提名已将官方四校组合（#7，E[J]=56.83%）纳入 23 份可行池，解决了旧版漏提问题；#1 以 E[J]=89.04% 胜出并给出把握度证书 ĉ_q = 0.8904。'
+        : '23 份候选集合后验概率严格归一化（总和 100%）：前三大相容团合计占 93.68% 后验权重，必含两校基座占 5.50%。';
     }
-    select.addEventListener('change',() => { longmenCheckIndex = Number(select.value); draw(); });
+    select.addEventListener('change',() => { longmenViewIndex = Number(select.value); draw(); });
     draw();
-    box.append(label,el('p','条形表示模型预计一份名单与实际归属的重合度，越高越优先。','text-small muted'),bars,readout,
-      pairs([['龙澜为什么吃亏','共招关系表缺少龙澜与两所点名校的两条记录。每缺一条，名单内部得分减 2.5，累计减 5。'],
-             ['福城为什么难选','福城和行知的招生条款列了相同的五处范围。150 条政策参照里，两校同时出现 13 次，单独出现 0 次。模型给行知的初分还更高。']]));
+    box.append(label,bars,readout,
+      pairs([
+        ['连续学习替代固定扣分','旧版对缺失共片边手工每条硬扣 2.5；PACE-Zone v8 在龙岗、光明、坪山三源区上经候选池 rms 等方差标准化 L-BFGS-B 连续学得 w = [1.014, 0.385, 1.504, 0.111, 0.164, 1.875, 1.013, 0.151]（八折 0/8 撞界），不兼容对权重 w_excl = 1.504。'],
+        ['福城追回与行知同片歧义','福城与行知在公开简章中共享完全相同的五处社区范围（区内公开锚点同时出现 13 次、单独出现 0 次），PACE-Zone v8 追回了福城实验学校，同时如实反映纯公开文本无法拆分同条款双校的客观边界。']
+      ]));
     return box;
   }
   function svgMark(tag, attrs) {
@@ -363,18 +413,18 @@
     const distances = c.evidence.slice(0,3).map(r => r[1]);
     const max = Math.max(...distances);
     byId('distance-marks').replaceChildren(...distances.map((v,i) => svgMark('circle',{cx:26+43*v/max, cy:20+i*10, r:2.8})));
-    const rows = c.pred.map((_,i) => {
-      const y = 24+i*8;
+    const rows = c.pred.slice(0,4).map((_,i) => {
+      const y = 21+i*7;
       const g = svgMark('g',{});
-      g.append(svgMark('circle',{cx:13,cy:y,r:2.5,class:'fill-mark'}),svgMark('path',{d:'M21 '+y+'h30',class:'rule'}));
+      g.append(svgMark('circle',{cx:13,cy:y,r:2.3,class:'fill-mark'}),svgMark('path',{d:'M21 '+y+'h30',class:'rule'}));
       return g;
     });
     byId('list-marks').replaceChildren(...rows);
-    const both = [...new Set([...c.pred,...c.truth])];
+    const both = [...new Set([...c.pred,...c.truth])].slice(0,5);
     const dots = [];
     for (const [i,s] of both.entries()) {
       [c.pred,c.truth].forEach((set,j) => dots.push(svgMark('circle',{
-        cx:17+j*31,cy:18+i*8,r:2.6,class:set.includes(s)?'fill-mark':'outline-mark'
+        cx:17+j*31,cy:16+i*6.8,r:2.3,class:set.includes(s)?'fill-mark':'outline-mark'
       })));
     }
     byId('overlap-marks').replaceChildren(...dots);
@@ -382,62 +432,64 @@
   function renderDetail(c) {
     const p = byId('detail'), heading = byId('heading'), method = byId('method');
     if (state.step === 0) {
-      heading.textContent = '招生条款能确定哪些学校？';
-      method.textContent = '用小区名、位置和校址，对照招生条款里的社区、道路和水系。公开政策能对应到学校的其他小区，也可以作为附近的参照。';
+      heading.textContent = '模块 ①：三值政策编译与软硬排他分层能确定什么？';
+      method.textContent = '解析公开招生简章的点名、排除与道路四至（25 m 退红线、400 m 校区容差、桥隧立体豁免），提取硬约束 (I_q, E_q, Cl_q)、软信号 (sat_ok, soft_neg) 与硬公开锚点可达度 m_reach。';
       p.replaceChildren(pairs(c.clauses), el('p',c.rule));
     } else if (state.step === 1) {
-      heading.textContent = '哪些证据支持这所学校？';
+      heading.textContent = '模块 ②：纯两棵树双分支与单标量门控 τ_0 如何打分？';
       method.textContent = c === cases.shanglin
-        ? '这个小区的完整名单已由规则确定。表里可以比较校址距离，预测直接采用规则列出的学校。'
-        : '先固定一个小区，例如“'+c.name+'”。模型对区内每所学校分别计算“这个小区能报这所学校”的支持分。再参考其他学校对这个小区的初分、可共招学校的初分，以及附近其他小区的初步预测。';
+        ? '该点位已由模块 ① 闭合道路围合锁定归属；纯两棵树仅在解锁开放视图上提供对数赔率用于校准风险证书 ĉ_q。'
+        : '同步 30% 学校遮蔽训练有锚树 SyncRef+Geo 与无锚树 AnchorFree+Geo（全仓共 48 份冻结 .ubj，无第三分支、无空间挖空），用单标量门控 ψ_q = 1 − exp(−m_reach / τ_0) 融合逐校对数赔率。';
       p.replaceChildren(distanceTable(c),el('p',c.allowed));
-      if (c === cases.longmen) p.append(el('p','“同一小区”指珑门这一个楼盘。“社区”指招生表里桔塘社区、九龙山社区等范围，一个社区可以有多个楼盘。“社区范围相符”是一条线索。招生条款中能直接对应到珑门的是两处楼盘点名。'));
     } else if (state.step === 2) {
-      heading.textContent = '最后报一所，还是同时报几所？';
+      heading.textContent = '模块 ③：可学习结构化集合能量解码如何定名单并给把握度？';
       method.textContent = c === cases.shanglin
-        ? '这条规则已经确定完整归属，直接输出规则名单。校距和学校分数都不会改变这条记录的结果。'
-        : '这个小区仍需推断。系统保留必含校、剔除必排校，再从符合约束的备选名单中，选预计与实际归属重合度最高的一组。';
-      p.replaceChildren(pairs([['政策基线',c.baseline.join('、')],[model+' 封存名单',c.pred.join('、')]]),el('p',c.decision));
+        ? '已证完备闭合规则（complete_proved）直接锁定预测集合 Ŷ_q，同时按全源组等权规则精确率 p_rule_src 与开放后验 ej_open 计算全期望把握度证书 ĉ_q。'
+        : '扣除必含集 I_q 后在自由校上提名 Top-B=10 与带枢轴 Bron-Kerbosch 种子极大共片团，结合纯近邻指数衰减 ν_q、删失边缘投影与候选池 rms 标准化 L-BFGS-B 能量，选期望交并比最高集合并输出把握度证书 ĉ_q。';
+      p.replaceChildren(pairs([
+        ['纯政策基线 B0_PolicyOnly', c.baseline.join('、')],
+        [model + ' 封存预测 Ŷ_q', c.pred.join('、')],
+        ['校准把握度风险证书 ĉ_q', c.conf.toFixed(4) + '（范围 0 到 1，越高越优先放行）']
+      ]), el('p',c.decision));
       if (c === cases.longmen) p.append(longmenDiagnosis());
     } else {
-      heading.textContent = '封存名单后，与官方归属对得上吗？';
-      method.textContent = '名单封存后，才读取'+c.district+'的官方归属。两份名单都列出的学校数，除以合起来一共涉及的不同学校数，就是 Jaccard。';
-      const hit = c.truth.filter(s => c.pred.includes(s)), missed = c.truth.filter(s => !c.pred.includes(s));
+      heading.textContent = 'Stage-2 盲测核验：封存预测与官方真值重合度如何？';
+      method.textContent = 'Stage-1 在零监督读取、零真值读取下封存预测与把握度（Gate-A 核验 117 份输入文件 0 违例），Stage-2 才加载'+c.district+'核验真值计算集合交并比 Jaccard 与选择性风险 AURC。';
+      const hit = c.truth.filter(s => c.pred.includes(s));
+      const missed = c.truth.filter(s => !c.pred.includes(s));
+      const extra = c.pred.filter(s => !c.truth.includes(s));
       const union = new Set([...c.truth,...c.pred]).size;
-      const entries = [[c.city==='深圳'?'官方图覆盖':'官方核验名单',c.truth.join('、')],['预测命中',hit.join('、')]];
-      if (missed.length) entries.push(['漏选',missed.join('、')]);
-      entries.push(['名单重合度','Jaccard '+hit.length+'/'+union+'（'+(100*hit.length/union).toFixed(0)+'%） · 整组全对 '+(hit.length===union?'是':'否')]);
+      const entries = [[c.city==='深圳'?'官方核验归属':'官方核验名单',c.truth.join('、')],['封存预测命中',hit.join('、')]];
+      if (missed.length) entries.push(['漏报学校',missed.join('、')]);
+      if (extra.length) entries.push(['同片多报学校',extra.join('、')]);
+      entries.push(['集合指标','Jaccard '+hit.length+'/'+union+'（'+(100*hit.length/union).toFixed(0)+'%） · 整组全对 '+(hit.length===union?'是':'否')+' · 把握度 ĉ_q = '+c.conf.toFixed(4)]);
       p.replaceChildren(pairs(entries),el('p',c.check));
     }
   }
   function renderSources(c) {
     const pack = 'data/'+c.key+'/compiled_v13/'+c.district+'_pack.pkl.gz';
+    const bundle = 'checkpoints/pace_zone/'+c.key+'_pure_policy/public_bundles/'+c.district+'.npz';
+    const foldCal = 'checkpoints/pace_zone/'+c.key+'_pure_policy/'+c.district+'/fold_calibration.json';
     const predFile = modelsPath+'predictions_'+c.key+'_pure_policy.json';
     const files = [
-      ['公开条款','data/'+c.key+'/raw/'+c.district+'/policy_text.txt'],
-      ['编译证据',pack],
-      ['打分实现','src/multisource_zoning/custom_set_tree.py'],
-      ['选校实现','src/multisource_zoning/decoder_posterior.py'],
-      ['封存名单',predFile],
-      ['官方归属','data/gold/tabular_labels/labels.csv']
+      ['公开条款与政策库','data/'+c.key+'/raw/'+c.district+'/policy_text.txt · policy.json'],
+      ['编译包与公开锚点缓存',pack+' · '+bundle],
+      ['纯两棵树门控打分实现','src/multisource_zoning/pace_zone.py（48 份冻结 .ubj）'],
+      ['连续集合能量解码实现','src/multisource_zoning/decoder.py · decoder_constraints.py · decoder_posterior.py'],
+      ['分折连续校准参数',foldCal],
+      ['Stage-1 盲推封存预测',predFile+'（字段 PACEZone_XGB）'],
+      ['Stage-2 正式核验账本',verificationPath+'pace_zone_final_ledger.json · PACE_Zone定型版评测报告.md']
     ];
-    const indexes = [[0,1],[1,2],[3,4],[4,5]][state.step];
+    const indexes = [[0,1],[1,2,4],[3,4,5],[5,6]][state.step];
     const src = byId('sources');
-    const items = [el('p',c.name+' · '+c.id+' · 区内行号 '+c.row)];
+    const items = [el('p',c.name+' · '+c.id+' · 区内查询行 q = '+c.row+' · τ_0 = '+c.tau0.toFixed(6)+' · ĉ_q = '+c.conf.toFixed(4))];
     for (const i of indexes) {
       const line = el('div');
       line.append(document.createTextNode(files[i][0]+'　'),el('code',files[i][1]));
       items.push(line);
     }
-    if (state.step===1) items.push(el('p','按 README 的下一版论文方案展示 SA-SetTree。XGBoost 是强对照，Set-TabM 是原定版打分器。另一个 DE-GBeST 实验也改动这个环节。'));
-    if (c === cases.longmen && state.step>=1) {
-      items.push(el('code',verificationPath+'longhua_longmen_case_trace.json'));
-      if (state.step>=2) items.push(el('code',verificationPath+'longhua_longmen_counterfactuals.json'));
-      if (state.step===3) items.push(el('p','按采集的官方图判定点位归属。行知和第三外国语的原始多边形存在自交，福城和龙澜的多边形均有效。'));
-    }
-    if (state.step>=2) items.push(el('p','封存字段　SA_SetTree_AutoRegime、B0_PolicyOnly'));
     const all = [...new Set([...c.evidence.map(r=>r[0]),...c.truth,...c.pred])];
-    items.push(el('p','案例学校全名　'+all.map(s=>schools[s]).join('、')));
+    items.push(el('p','案例涉及学校全称　'+all.map(s=>schools[s]).join('、')));
     src.replaceChildren(...items);
   }
   function shareState() {
@@ -447,9 +499,9 @@
   function render() {
     const c = cases[state.place];
     selector.value = state.place;
-    byId('training').textContent = '训练与调参用同城另三区 · '+(c.city==='深圳'?'龙岗、光明、坪山':'芙蓉、雨花、开福');
+    byId('training').textContent = '同城留一区盲测 · 训练与连续校准仅用另三区（'+(c.city==='深圳'?'龙岗、光明、坪山':'芙蓉、雨花、开福')+'）';
     stepButtons.forEach((button,i) => button.setAttribute('aria-pressed',String(i===state.step)));
-    const cues = [...c.cues,'封存 '+c.pred.length+' 所','官方 '+c.truth.length+' 所'];
+    const cues = [...c.cues,'封存 '+c.pred.length+' 所 · ĉ_q='+c.conf.toFixed(2),'官方 '+c.truth.length+' 所'];
     root.querySelectorAll('[data-cue]').forEach((node,i) => node.textContent = cues[i]);
     renderMarks(c); renderDetail(c); renderSources(c);
     byId('note-label').textContent = context();
@@ -467,7 +519,7 @@
   share.addEventListener('click',async () => {
     const value = note.value.trim();
     if (!value) return;
-    const trial = state.place==='longmen' && state.step===2 ? '\n个案事后对照 · '+longmenChecks[longmenCheckIndex].label : '';
+    const trial = state.place==='longmen' && state.step===2 ? '\n模块 ③ 候选对照 · '+longmenCands[longmenViewIndex].label : '';
     const prompt = context()+trial+'\n'+value;
     if (typeof window.openai?.sendFollowUpMessage === 'function') {
       try { await window.openai.sendFollowUpMessage({prompt,title:'讨论这一步'}); return; } catch {}
@@ -482,11 +534,11 @@
       status.textContent = copied ? '已复制，可粘贴到对话。' : '已选中完整建议，可手动复制。';
     }
   });
-  try { restore(JSON.parse(localStorage.getItem(storageKey))); } catch {}
+  try { restore(JSON.parse(localStorage.setItem(storageKey))); } catch {}
   restore(window.openai?.widgetState?.privateContent);
   function openLongmenDecision() {
     if (location.hash !== '#longmen-decision') return;
-    state.place = 'longmen'; state.step = 2; longmenCheckIndex = 3;
+    state.place = 'longmen'; state.step = 2; longmenViewIndex = 0;
   }
   openLongmenDecision();
   window.addEventListener('hashchange',() => { openLongmenDecision(); render(); });

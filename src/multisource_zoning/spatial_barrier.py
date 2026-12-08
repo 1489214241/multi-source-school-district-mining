@@ -237,12 +237,14 @@ def build_purified_barrier_network(
 
     stats = collections.Counter()
 
+    bridge_road_geoms: list[shapely.Geometry] = []
     for w in ways:
         cls = str(w.get("cls", ""))
         nm = str(w.get("name") or "").strip()
         g = shapely.linestrings(w["xy"])
         # Apply 3D tunnel filtering to underground road/rail tunnels while preserving continuous river barriers.
         is_tunnel = bool(w.get("tunnel", False)) and cls != "river"
+        is_bridge = bool(w.get("bridge", False))
 
         cite_cnt = int(div_counts.get(nm, 0)) if not is_tunnel else 0
         s_pol = min(1.0, float(np.log1p(cite_cnt) / np.log(6.0))) if cite_cnt > 0 else 0.0
@@ -250,6 +252,16 @@ def build_purified_barrier_network(
         if cls == "rail":
             if is_tunnel or (SUBWAY_PAT.search(nm) and cite_cnt == 0):
                 stats["filtered_subway_or_rail_tunnel"] += 1
+                continue
+            if is_bridge:
+                stats["filtered_elevated_rail_bridge"] += 1
+                if cite_cnt > 0:
+                    pol_lines.append(g)
+                    active_geoms.append(g)
+                    active_base_costs.append(float(180.0 * s_pol))
+                    active_is_river.append(False)
+                    active_is_poldiv.append(True)
+                    stats["policy_divider_segments"] += 1
                 continue
             base_cost = 360.0
             is_riv = False
@@ -269,7 +281,6 @@ def build_purified_barrier_network(
             macro_lines.append(g)
             meso_lines.append(g)
         elif cls == "major":
-            surface_road_geoms.append(g)
             is_riv = False
             if EXPRESS_PAT.search(nm):
                 base_cost = 340.0
@@ -277,6 +288,10 @@ def build_purified_barrier_network(
                 macro_lines.append(g)
                 meso_lines.append(g)
             else:
+                if is_bridge:
+                    bridge_road_geoms.append(g)
+                else:
+                    surface_road_geoms.append(g)
                 base_cost = 240.0
                 stats["arterial"] += 1
                 meso_lines.append(g)
@@ -284,7 +299,10 @@ def build_purified_barrier_network(
                 pol_lines.append(g)
                 macro_lines.append(g)
         elif cls == "secondary":
-            surface_road_geoms.append(g)
+            if is_bridge:
+                bridge_road_geoms.append(g)
+            else:
+                surface_road_geoms.append(g)
             base_cost = 90.0
             is_riv = False
             stats["secondary"] += 1
@@ -293,7 +311,10 @@ def build_purified_barrier_network(
                 macro_lines.append(g)
                 meso_lines.append(g)
         elif cls in ("tertiary", "local"):
-            surface_road_geoms.append(g)
+            if is_bridge:
+                bridge_road_geoms.append(g)
+            else:
+                surface_road_geoms.append(g)
             if cite_cnt == 0:
                 stats["ignored_unmentioned_minor"] += 1
                 continue
@@ -314,16 +335,24 @@ def build_purified_barrier_network(
         if cite_cnt > 0:
             stats["policy_divider_segments"] += 1
 
-    # Detect surface road-over-river bridge crossing points (exact atomic intersections, no MultiPoint land centroid)
+    # Detect surface/bridge road-over-river crossing points (exact atomic intersections, excluding elevated expressways)
     bridge_arr = np.zeros((0, 2), dtype=np.float64)
-    if river_geoms and surface_road_geoms:
-        rd_tree = shapely.STRtree(surface_road_geoms)
-        rv_i, rd_i = rd_tree.query(river_geoms, predicate="intersects")
-        if len(rv_i) > 0:
-            rv_arr = np.asarray(river_geoms, dtype=object)[rv_i]
-            rd_arr = np.asarray(surface_road_geoms, dtype=object)[rd_i]
-            inter = shapely.intersection(rv_arr, rd_arr)
-            bridge_arr, _ = _extract_atomic_crossing_xy(inter)
+    if river_geoms and (bridge_road_geoms or surface_road_geoms):
+        rv_arr_all = np.asarray(river_geoms, dtype=object)
+        bxy_parts: list[np.ndarray] = []
+        for rd_list, pred in ((bridge_road_geoms, "intersects"), (surface_road_geoms, "crosses")):
+            if not rd_list:
+                continue
+            rd_arr = np.asarray(rd_list, dtype=object)
+            rd_tree = shapely.STRtree(rd_list)
+            rv_i, rd_i = rd_tree.query(rv_arr_all, predicate=pred)
+            if len(rv_i) > 0:
+                inter = shapely.intersection(rv_arr_all[rv_i], rd_arr[rd_i])
+                pts_xy, _ = _extract_atomic_crossing_xy(inter)
+                if len(pts_xy) > 0:
+                    bxy_parts.append(pts_xy)
+        if bxy_parts:
+            bridge_arr = np.unique(np.round(np.vstack(bxy_parts), 3), axis=0)
 
     bridge_kdtree = cKDTree(bridge_arr) if len(bridge_arr) > 0 else None
     stats["detected_bridges"] = int(len(bridge_arr))
@@ -460,13 +489,26 @@ def compute_pairwise_corridor_impedance(
             imp[qa[u_segs], qb[u_segs]] = seg_imp
             pol_cross[qa[u_segs], qb[u_segs]] = seg_pol
 
-        # Smooth monotone continuation beyond max_check_m (eliminates any cliff at max_check_m!)
+        # Smooth sector-monotone continuation beyond max_check_m (eliminates any cliff at max_check_m!)
         near_checked = elig & (straight > 0.55 * max_check_m) & (straight <= max_check_m)
         tail_anchor = float(np.quantile(imp[near_checked], 0.75)) if np.any(near_checked) else 520.0
         tail_anchor = max(tail_anchor, 420.0)
         far_mask = elig & (straight > max_check_m)
         if np.any(far_mask):
-            imp[far_mask] = tail_anchor + 0.18 * (straight[far_mask] - max_check_m)
+            n_sec = 16
+            sec_w = (2.0 * np.pi) / float(n_sec)
+            sec_max = np.full((n_a, n_sec), tail_anchor, dtype=np.float64)
+            qn_i, bn_i = np.nonzero(cand_mask)
+            if len(qn_i) > 0:
+                ang_n = np.arctan2(b_xy[bn_i, 1] - a_xy[qn_i, 1], b_xy[bn_i, 0] - a_xy[qn_i, 0])
+                sn_i = np.clip(np.floor((ang_n + np.pi) / sec_w).astype(np.int32), 0, n_sec - 1)
+                np.maximum.at(sec_max, (qn_i, sn_i), imp[qn_i, bn_i])
+            qf_i, bf_i = np.nonzero(far_mask)
+            ang_f = np.arctan2(b_xy[bf_i, 1] - a_xy[qf_i, 1], b_xy[bf_i, 0] - a_xy[qf_i, 0])
+            sf_i = np.clip(np.floor((ang_f + np.pi) / sec_w).astype(np.int32), 0, n_sec - 1)
+            base_f = sec_max[qf_i, sf_i]
+            slope_f = np.maximum(0.18, 0.25 * base_f / max(float(max_check_m), 1.0))
+            imp[qf_i, bf_i] = base_f + slope_f * (straight[qf_i, bf_i] - max_check_m)
 
     d_eff = straight + imp
     return (

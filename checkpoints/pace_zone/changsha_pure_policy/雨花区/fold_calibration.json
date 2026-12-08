@@ -1,5 +1,6 @@
 {
-  "schema": "pace_zone_fold_calibration_v4",
+  "schema": "pace_zone_fold_calibration_v5_single_tree",
+  "architecture": "pure_single_tree_sync_geo",
   "view_id": "changsha_pure_policy",
   "target": "雨花区",
   "sources": [
@@ -22,52 +23,26 @@
     "sync_geo": [
       {
         "seed": 2026112201,
-        "best_iteration": 280,
+        "best_iteration": 240,
         "ubj_file": "sync_geo_seed2026112201.ubj",
-        "ubj_sha256": "6ec6d36b27ec83c55585d1a9b4bd2703ffb686b0656fa7be5adc3e81fe9cce2c"
+        "ubj_sha256": "06acdb5a94bc61b8a2da92a4b152b9da51ba2917d29de6451d22fe5c85a4fbd9"
       },
       {
         "seed": 2026112202,
         "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112202.ubj",
-        "ubj_sha256": "a5449eaadc05f37c9b7bc94606e5e01408824f6a1b932acd3b03acc6ea9a3e0b"
+        "ubj_sha256": "32df5be1bdf6db41680d7de9c957f1d543df1ad8fdd33ab449a95c14c56974de"
       },
       {
         "seed": 2026112203,
         "best_iteration": 280,
         "ubj_file": "sync_geo_seed2026112203.ubj",
-        "ubj_sha256": "5a79d89c5af1c322b9c99da857c6e65498839a2de64adc618cf7d53ced82f66b"
-      }
-    ],
-    "af_geo": [
-      {
-        "seed": 2026112201,
-        "best_iteration": 220,
-        "ubj_file": "af_geo_seed2026112201.ubj",
-        "ubj_sha256": "ede4b977cf0b6710d88f20cdbc8a383c3edabcc7685f31bf20b1548b00a89e37"
-      },
-      {
-        "seed": 2026112202,
-        "best_iteration": 270,
-        "ubj_file": "af_geo_seed2026112202.ubj",
-        "ubj_sha256": "1992b10864b34e8cd46b5e9252485d7be81a372abf9a1d40ce95e4947b014d1e"
-      },
-      {
-        "seed": 2026112203,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112203.ubj",
-        "ubj_sha256": "9c4b980189eb394fe0583c0bf4c287f23e198d21e3f8f97cafd52390a88ab89a"
+        "ubj_sha256": "40bc373f14b97aeb82992405bb257fc5e5efc14da0b99a0b8e461c16c356c083"
       }
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.08403,
-    "tau_s": 0.0,
-    "alpha_prop": 0.0
-  },
-  "qpsi_scorer_calibration": {
-    "tau0": 0.08403,
-    "tau_s": 0.0,
+    "architecture": "pure_single_tree_sync_geo",
     "alpha_prop": 0.0
   },
   "decoder_calibration": {
@@ -82,45 +57,45 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.9999826721188453,
-      "eta_thresh": -0.24998955239248652,
-      "rho_excl": 1.5000000922266148,
+      "tau_lik": 0.753698574136765,
+      "eta_thresh": -0.2499815449087164,
+      "rho_excl": 1.4999994006067654,
       "w_cnf": 0.0,
-      "kappa_card": 1.0000002713325256,
-      "p_rule_src": 0.973125
+      "kappa_card": 1.0000009853824021,
+      "p_rule_src": 0.974299
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.0480203313061188,
+      0.2352544791924048,
       0.0,
       0.0
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
     "source_val_metrics": {
-      "groups": 271.0,
-      "single_groups": 271.0,
+      "groups": 2532.0,
+      "single_groups": 2532.0,
       "multi_groups": 0.0,
-      "jaccard": 0.942804,
-      "precision": 0.942804,
-      "recall": 0.942804,
-      "exact": 0.942804,
-      "pr_sum": 1.885609,
-      "single_jaccard": 0.942804,
-      "single_exact": 0.942804,
+      "jaccard": 0.913474,
+      "precision": 0.913474,
+      "recall": 0.913474,
+      "exact": 0.913474,
+      "pr_sum": 1.826948,
+      "single_jaccard": 0.913474,
+      "single_exact": 0.913474,
       "multi_jaccard": null
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.3,
+    "selected_l2_reg": 0.1,
     "learned_weights": [
-      0.9999826721188453,
-      0.24998522060323275,
-      1.5000000922266148,
+      0.753698574136765,
+      0.18841073395820523,
+      1.4999994006067654,
       0.0,
       0.0,
       0.0,
-      1.0000002713325256,
-      0.0480203313061188
+      1.0000009853824021,
+      0.2352544791924048
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -140,80 +115,7 @@
       "pool_raw_free_multi_rate": 0.0,
       "pi_dist_free_multi": 0.0001,
       "pi_dist_open_extra": 0.0001,
-      "explicit_cozoned_school_pairs": 10.0,
-      "policy_explicit_share_ratio": 0.039841
-    }
-  },
-  "qpsi_decoder_calibration": {
-    "decoder_version": "v9_learned_energy",
-    "declared_city_regime": "auto_zero_decl",
-    "ablation_regime": null,
-    "chosen_policy_channel": "hard",
-    "selected_pubref_weights": [
-      1.0,
-      0.0
-    ],
-    "ref_k": 16,
-    "alpha_sp": 0.0,
-    "base_cfg": {
-      "tau_lik": 0.9999826721188453,
-      "eta_thresh": -0.24998955239248652,
-      "rho_excl": 1.5000000922266148,
-      "w_cnf": 0.0,
-      "kappa_card": 1.0000002713325256,
-      "p_rule_src": 0.973125
-    },
-    "disc_cfg": [
-      "LearnedEnergy",
-      0.0480203313061188,
-      0.0,
-      0.0
-    ],
-    "tau_rc": null,
-    "comm_prior_weight": 0.0,
-    "source_val_metrics": {
-      "groups": 271.0,
-      "single_groups": 271.0,
-      "multi_groups": 0.0,
-      "jaccard": 0.942804,
-      "precision": 0.942804,
-      "recall": 0.942804,
-      "exact": 0.942804,
-      "pr_sum": 1.885609,
-      "single_jaccard": 0.942804,
-      "single_exact": 0.942804,
-      "multi_jaccard": null
-    },
-    "beam_b": 10,
-    "selected_l2_reg": 0.3,
-    "learned_weights": [
-      0.9999826721188453,
-      0.24998522060323275,
-      1.5000000922266148,
-      0.0,
-      0.0,
-      0.0,
-      1.0000002713325256,
-      0.0480203313061188
-    ],
-    "learned_feature_names": [
-      "sum_lo",
-      "sz_vec",
-      "neg_n_excl",
-      "sat_ok",
-      "sum_soft_pos",
-      "neg_sum_soft_neg",
-      "regime_prior",
-      "log_ref"
-    ],
-    "theta": null,
-    "cozoning_prop_cfg": null,
-    "target_pool_regime": {
-      "pool_units": 392.0,
-      "pool_free_multi_units": 0.0,
-      "pool_raw_free_multi_rate": 0.0,
-      "pi_dist_free_multi": 0.0001,
-      "pi_dist_open_extra": 0.0001,
+      "pool_underrep": 0.0,
       "explicit_cozoned_school_pairs": 10.0,
       "policy_explicit_share_ratio": 0.039841
     }

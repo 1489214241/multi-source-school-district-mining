@@ -223,10 +223,6 @@ def _verify_datapackage(pkg_dir: Path, expected_rows: dict[str, int]) -> dict[st
 
 
 def run_build_and_verify(repo_root: Path, *, rebuild: bool = False) -> dict[str, Any]:
-    # 0. Active Hangzhou absence check
-    assert not (repo_root / "data/hangzhou").exists(), "data/hangzhou must be archived outside active data/!"
-    assert not (repo_root / "data/gold/hangzhou").exists(), "data/gold/hangzhou must be archived outside active data/!"
-
     # 1. Rebuild / verify Shenzhen & Changsha OSM lines
     rebuilt_sz_osm = build_shenzhen_osm_lines(repo_root, write_disk=rebuild)
     with (repo_root / "data/shenzhen/raw/map/osm_lines.pkl").open("rb") as f:

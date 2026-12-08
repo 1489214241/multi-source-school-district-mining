@@ -319,6 +319,62 @@ class FastPurifiedCorridorIndex:
         return pen
 
 
+def _continue_far_barrier_penalty_monotone(
+    xy: np.ndarray,
+    anchors_sub: np.ndarray,
+    straight_sub: np.ndarray,
+    elig_sub: np.ndarray,
+    pen_sub_mat: np.ndarray,
+    p_idx: FastPurifiedCorridorIndex,
+    radius_m: float,
+    *,
+    min_floor_m: float = 900.0,
+    n_sectors: int = 16,
+) -> None:
+    """Populate `pen_sub_mat` for `straight_sub > radius_m` monotonically from azimuthal boundary probes & near-sector maxima."""
+    nq, na = straight_sub.shape
+    if nq == 0 or na == 0:
+        return
+    r_lim = float(radius_m)
+    far_mask = elig_sub & (straight_sub > r_lim)
+    if not np.any(far_mask):
+        return
+
+    sec_w = (2.0 * np.pi) / float(n_sectors)
+    sector_near_max = np.zeros((nq, n_sectors), dtype=np.float32)
+    near_mask = elig_sub & (straight_sub > 1e-3) & (straight_sub <= r_lim)
+    qn, an = np.nonzero(near_mask)
+    if len(qn) > 0:
+        ang_n = np.arctan2(anchors_sub[an, 1] - xy[qn, 1], anchors_sub[an, 0] - xy[qn, 0])
+        sec_n = np.clip(np.floor((ang_n + np.pi) / sec_w).astype(np.int32), 0, n_sectors - 1)
+        np.maximum.at(sector_near_max, (qn, sec_n), pen_sub_mat[qn, an])
+
+    active_q = np.flatnonzero(np.any(far_mask, axis=1))
+    ang_centers = np.linspace(-np.pi, np.pi, n_sectors, endpoint=False) + 0.5 * sec_w
+    unit_dirs = np.stack([np.cos(ang_centers), np.sin(ang_centers)], axis=1)
+    q_rep = np.repeat(xy[active_q], n_sectors, axis=0)
+    b_rep = q_rep + r_lim * np.tile(unit_dirs, (len(active_q), 1))
+    ray_pen = p_idx.penalty(q_rep, b_rep).reshape(len(active_q), n_sectors)
+    ray_env = np.maximum(
+        ray_pen,
+        0.5 * (np.roll(ray_pen, 1, axis=1) + np.roll(ray_pen, -1, axis=1)),
+    )
+    sector_base_act = np.maximum(
+        float(min_floor_m),
+        np.maximum(ray_env, sector_near_max[active_q]),
+    )
+    q_to_act = np.full(nq, -1, dtype=np.int32)
+    q_to_act[active_q] = np.arange(len(active_q), dtype=np.int32)
+
+    qf, af = np.nonzero(far_mask)
+    ang_f = np.arctan2(anchors_sub[af, 1] - xy[qf, 1], anchors_sub[af, 0] - xy[qf, 0])
+    sec_f = np.clip(np.floor((ang_f + np.pi) / sec_w).astype(np.int32), 0, n_sectors - 1)
+    base_f = sector_base_act[q_to_act[qf], sec_f]
+    excess_m = np.maximum(straight_sub[qf, af] - r_lim, 0.0)
+    slope_f = np.maximum(0.18, 0.25 * base_f / max(r_lim, 1.0))
+    pen_sub_mat[qf, af] = (base_f + slope_f * excess_m).astype(np.float32)
+
+
 def build_district_geotopo_bundle(
     pk: dict[str, Any],
     ways_all: list[dict[str, Any]],
@@ -388,6 +444,28 @@ def build_district_geotopo_bundle(
     pen_mat = np.where(check_mask, 0.0, 900.0).astype(np.float32)
     if len(qi) > 0:
         pen_mat[qi, ai] = pen_sub
+    if nr > 0:
+        _continue_far_barrier_penalty_monotone(
+            xy,
+            anchors[:nr],
+            straight[:, :nr],
+            elig_qa[:, :nr],
+            pen_mat[:, :nr],
+            p_idx,
+            float(LOCAL_NEIGHBOR_RADIUS_M),
+            min_floor_m=900.0,
+        )
+    if nc > 0:
+        _continue_far_barrier_penalty_monotone(
+            xy,
+            anchors[nr:],
+            straight[:, nr:],
+            elig_qa[:, nr:],
+            pen_mat[:, nr:],
+            p_idx,
+            float(CAMPUS_BARRIER_RADIUS_M),
+            min_floor_m=900.0,
+        )
     pen_mat[straight <= 1e-3] = 0.0
 
     diff_meso = (cmeso_q[:, None] != cmeso_a[None, :]).astype(np.float32)

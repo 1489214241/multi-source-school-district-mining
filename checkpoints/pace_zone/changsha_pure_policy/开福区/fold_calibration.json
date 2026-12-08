@@ -1,5 +1,6 @@
 {
-  "schema": "pace_zone_fold_calibration_v4",
+  "schema": "pace_zone_fold_calibration_v5_single_tree",
+  "architecture": "pure_single_tree_sync_geo",
   "view_id": "changsha_pure_policy",
   "target": "开福区",
   "sources": [
@@ -22,52 +23,26 @@
     "sync_geo": [
       {
         "seed": 2026112201,
-        "best_iteration": 320,
+        "best_iteration": 280,
         "ubj_file": "sync_geo_seed2026112201.ubj",
-        "ubj_sha256": "b8c569c3594843d5aabab8dfcf8cef36ff0bf954f1098bf29c4651b068e34bf3"
+        "ubj_sha256": "1db84c74fb5ea303450e0c894ad6210c85de734568cd030f2d32b0eeb575fc1b"
       },
       {
         "seed": 2026112202,
         "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112202.ubj",
-        "ubj_sha256": "ddfbc0e52068cc9ac7e4d869d64e9831422b3cd66a271865c99a200f7d7343df"
+        "ubj_sha256": "db148052848be6ec227051125ea286ffa67badcf06a12810885c2e1c92c18c5e"
       },
       {
         "seed": 2026112203,
-        "best_iteration": 320,
+        "best_iteration": 280,
         "ubj_file": "sync_geo_seed2026112203.ubj",
-        "ubj_sha256": "8e746733b0d13a51cb174dd751579790e102ada2a76da2b45ca414bc099ce7a2"
-      }
-    ],
-    "af_geo": [
-      {
-        "seed": 2026112201,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112201.ubj",
-        "ubj_sha256": "836da56bcf612742df338f71942b65082940e9538e9061f6c61fd600687ddfde"
-      },
-      {
-        "seed": 2026112202,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112202.ubj",
-        "ubj_sha256": "bcec504dc36eb5c9cdefb0e383a52f36eed774c34b323cf3fa9272a3c59219a2"
-      },
-      {
-        "seed": 2026112203,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112203.ubj",
-        "ubj_sha256": "8e5ba522474c806d6b46443e9b166e39aa9c53e7d701a8ea824c9adcee70c4b0"
+        "ubj_sha256": "0d7d4f4d9bb793321506020edf161d71e3669f8bb0e7bc09e0bc408ff5eb6768"
       }
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.080034,
-    "tau_s": 0.0,
-    "alpha_prop": 0.0
-  },
-  "qpsi_scorer_calibration": {
-    "tau0": 0.080034,
-    "tau_s": 0.0,
+    "architecture": "pure_single_tree_sync_geo",
     "alpha_prop": 0.0
   },
   "decoder_calibration": {
@@ -82,45 +57,45 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.9534978470109275,
-      "eta_thresh": -0.24974652152670532,
-      "rho_excl": 1.500002201385779,
+      "tau_lik": 0.7725686437358156,
+      "eta_thresh": -0.24951085154912292,
+      "rho_excl": 1.500039818207906,
       "w_cnf": 0.0,
-      "kappa_card": 1.0000195259899642,
-      "p_rule_src": 0.967357
+      "kappa_card": 1.0000423709918231,
+      "p_rule_src": 0.969355
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.0,
+      0.18582454878071344,
       0.0,
       0.0
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
     "source_val_metrics": {
-      "groups": 332.0,
-      "single_groups": 331.0,
-      "multi_groups": 1.0,
-      "jaccard": 0.868223,
-      "precision": 0.869729,
-      "recall": 0.868223,
-      "exact": 0.866717,
-      "pr_sum": 1.737952,
-      "single_jaccard": 0.869335,
-      "single_exact": 0.869335,
-      "multi_jaccard": 0.5
+      "groups": 2876.0,
+      "single_groups": 2863.0,
+      "multi_groups": 13.0,
+      "jaccard": 0.875435,
+      "precision": 0.87613,
+      "recall": 0.877173,
+      "exact": 0.873001,
+      "pr_sum": 1.753303,
+      "single_jaccard": 0.875568,
+      "single_exact": 0.873821,
+      "multi_jaccard": 0.846154
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.3,
+    "selected_l2_reg": 0.1,
     "learned_weights": [
-      0.9534978470109275,
-      0.23813277057418178,
-      1.500002201385779,
+      0.7725686437358156,
+      0.19276426017867432,
+      1.500039818207906,
       0.0,
       0.0,
       0.0,
-      1.0000195259899642,
-      0.0
+      1.0000423709918231,
+      0.18582454878071344
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -138,82 +113,9 @@
       "pool_units": 228.0,
       "pool_free_multi_units": 0.0,
       "pool_raw_free_multi_rate": 0.0,
-      "pi_dist_free_multi": 0.0001226,
-      "pi_dist_open_extra": 0.0001226,
-      "explicit_cozoned_school_pairs": 0.0,
-      "policy_explicit_share_ratio": 0.0
-    }
-  },
-  "qpsi_decoder_calibration": {
-    "decoder_version": "v9_learned_energy",
-    "declared_city_regime": "auto_zero_decl",
-    "ablation_regime": null,
-    "chosen_policy_channel": "hard",
-    "selected_pubref_weights": [
-      1.0,
-      0.0
-    ],
-    "ref_k": 16,
-    "alpha_sp": 0.0,
-    "base_cfg": {
-      "tau_lik": 0.9534978470109275,
-      "eta_thresh": -0.24974652152670532,
-      "rho_excl": 1.500002201385779,
-      "w_cnf": 0.0,
-      "kappa_card": 1.0000195259899642,
-      "p_rule_src": 0.967357
-    },
-    "disc_cfg": [
-      "LearnedEnergy",
-      0.0,
-      0.0,
-      0.0
-    ],
-    "tau_rc": null,
-    "comm_prior_weight": 0.0,
-    "source_val_metrics": {
-      "groups": 332.0,
-      "single_groups": 331.0,
-      "multi_groups": 1.0,
-      "jaccard": 0.868223,
-      "precision": 0.869729,
-      "recall": 0.868223,
-      "exact": 0.866717,
-      "pr_sum": 1.737952,
-      "single_jaccard": 0.869335,
-      "single_exact": 0.869335,
-      "multi_jaccard": 0.5
-    },
-    "beam_b": 10,
-    "selected_l2_reg": 0.3,
-    "learned_weights": [
-      0.9534978470109275,
-      0.23813277057418178,
-      1.500002201385779,
-      0.0,
-      0.0,
-      0.0,
-      1.0000195259899642,
-      0.0
-    ],
-    "learned_feature_names": [
-      "sum_lo",
-      "sz_vec",
-      "neg_n_excl",
-      "sat_ok",
-      "sum_soft_pos",
-      "neg_sum_soft_neg",
-      "regime_prior",
-      "log_ref"
-    ],
-    "theta": null,
-    "cozoning_prop_cfg": null,
-    "target_pool_regime": {
-      "pool_units": 228.0,
-      "pool_free_multi_units": 0.0,
-      "pool_raw_free_multi_rate": 0.0,
-      "pi_dist_free_multi": 0.0001226,
-      "pi_dist_open_extra": 0.0001226,
+      "pi_dist_free_multi": 0.0001215,
+      "pi_dist_open_extra": 0.0001215,
+      "pool_underrep": 0.0,
       "explicit_cozoned_school_pairs": 0.0,
       "policy_explicit_share_ratio": 0.0
     }

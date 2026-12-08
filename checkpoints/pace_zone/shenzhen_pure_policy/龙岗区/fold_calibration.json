@@ -1,5 +1,6 @@
 {
-  "schema": "pace_zone_fold_calibration_v4",
+  "schema": "pace_zone_fold_calibration_v5_single_tree",
+  "architecture": "pure_single_tree_sync_geo",
   "view_id": "shenzhen_pure_policy",
   "target": "龙岗区",
   "sources": [
@@ -22,52 +23,26 @@
     "sync_geo": [
       {
         "seed": 2026112201,
-        "best_iteration": 280,
+        "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112201.ubj",
-        "ubj_sha256": "e80e1e937d35c67b5e38edf35bf81a9ab45dd0f9c6c82aea856dd77731f75a6a"
+        "ubj_sha256": "193b66e95d884c10971c8872da5ec1ad2060f79dd8b59b2dc8e03e55949807a0"
       },
       {
         "seed": 2026112202,
-        "best_iteration": 180,
+        "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112202.ubj",
-        "ubj_sha256": "28711318b38f43e8ee4641df90194b212b105f77b7b005fd3ff0f625e2c68ddf"
+        "ubj_sha256": "a4b07a93ab70030eb6c90b388ce800e4e6da76909d20f2180f32fd04c41bac0a"
       },
       {
         "seed": 2026112203,
         "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112203.ubj",
-        "ubj_sha256": "51eb71931b697dfd6a6adfd4593bfe773b359d48d5fe7f92291cae507fd47ee5"
-      }
-    ],
-    "af_geo": [
-      {
-        "seed": 2026112201,
-        "best_iteration": 160,
-        "ubj_file": "af_geo_seed2026112201.ubj",
-        "ubj_sha256": "c7ecebc757bf33af1dd4f305d53a8687debc662712d3e872a4e807f5d77374bd"
-      },
-      {
-        "seed": 2026112202,
-        "best_iteration": 270,
-        "ubj_file": "af_geo_seed2026112202.ubj",
-        "ubj_sha256": "d5b47d35de5ec79b995dcb64541381e0939a98a96eb46495dddf2927d14481ee"
-      },
-      {
-        "seed": 2026112203,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112203.ubj",
-        "ubj_sha256": "c26feb35689f84bc195e160dd8dd84c1b57c9f66ec1fbe0b232b153376a674f3"
+        "ubj_sha256": "2f59048864982e17f898255ba60968d03f38e3d622c384d1e87f28876c5c000d"
       }
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.052535,
-    "tau_s": 0.0,
-    "alpha_prop": 0.0
-  },
-  "qpsi_scorer_calibration": {
-    "tau0": 0.052535,
-    "tau_s": 0.0,
+    "architecture": "pure_single_tree_sync_geo",
     "alpha_prop": 0.0
   },
   "decoder_calibration": {
@@ -82,46 +57,46 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 1.0097902875882547,
-      "eta_thresh": -0.48874064787614346,
-      "rho_excl": 1.4833875787387332,
-      "w_cnf": 0.5311552139612512,
-      "kappa_card": 1.105560115342912,
+      "tau_lik": 0.8002622271672547,
+      "eta_thresh": -0.26003140383197937,
+      "rho_excl": 1.4999180372631296,
+      "w_cnf": 0.2691583055200582,
+      "kappa_card": 1.0050320326679436,
       "p_rule_src": 1.0,
-      "p_open_base_src": 0.912467
+      "p_open_base_src": 0.919614
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.0,
-      0.5181468371683057,
-      0.9431385681871842
+      0.1659079473328648,
+      0.07131408218083078,
+      1.6923728295668508
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
     "source_val_metrics": {
-      "groups": 110.0,
-      "single_groups": 8.0,
-      "multi_groups": 102.0,
-      "jaccard": 0.791021,
-      "precision": 0.91303,
-      "recall": 0.815328,
-      "exact": 0.663636,
-      "pr_sum": 1.728359,
-      "single_jaccard": 0.708333,
-      "single_exact": 0.625,
-      "multi_jaccard": 0.797506
+      "groups": 902.0,
+      "single_groups": 226.0,
+      "multi_groups": 676.0,
+      "jaccard": 0.791999,
+      "precision": 0.858236,
+      "recall": 0.82494,
+      "exact": 0.68071,
+      "pr_sum": 1.683176,
+      "single_jaccard": 0.765487,
+      "single_exact": 0.69469,
+      "multi_jaccard": 0.800863
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.03,
+    "selected_l2_reg": 0.3,
     "learned_weights": [
-      1.0097902875882547,
-      0.4935255593749209,
-      1.4833875787387332,
-      0.5311552139612512,
-      0.5181468371683057,
-      0.9431385681871842,
-      1.105560115342912,
-      0.0
+      0.8002622271672547,
+      0.2080933103640076,
+      1.4999180372631296,
+      0.2691583055200582,
+      0.07131408218083078,
+      1.6923728295668508,
+      1.0050320326679436,
+      0.1659079473328648
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -137,85 +112,11 @@
     "cozoning_prop_cfg": null,
     "target_pool_regime": {
       "pool_units": 260.0,
-      "pool_free_multi_units": 8.0,
-      "pool_raw_free_multi_rate": 0.030769,
-      "pi_dist_free_multi": 0.052014735294117646,
-      "pi_dist_open_extra": 0.052014735294117646,
-      "explicit_cozoned_school_pairs": 140.0,
-      "policy_explicit_share_ratio": 1.0
-    }
-  },
-  "qpsi_decoder_calibration": {
-    "decoder_version": "v9_learned_energy",
-    "declared_city_regime": "auto_zero_decl",
-    "ablation_regime": null,
-    "chosen_policy_channel": "hard",
-    "selected_pubref_weights": [
-      1.0,
-      0.0
-    ],
-    "ref_k": 16,
-    "alpha_sp": 0.0,
-    "base_cfg": {
-      "tau_lik": 1.0097902875882547,
-      "eta_thresh": -0.48874064787614346,
-      "rho_excl": 1.4833875787387332,
-      "w_cnf": 0.5311552139612512,
-      "kappa_card": 1.105560115342912,
-      "p_rule_src": 1.0,
-      "p_open_base_src": 0.912467
-    },
-    "disc_cfg": [
-      "LearnedEnergy",
-      0.0,
-      0.5181468371683057,
-      0.9431385681871842
-    ],
-    "tau_rc": null,
-    "comm_prior_weight": 0.0,
-    "source_val_metrics": {
-      "groups": 110.0,
-      "single_groups": 8.0,
-      "multi_groups": 102.0,
-      "jaccard": 0.791021,
-      "precision": 0.91303,
-      "recall": 0.815328,
-      "exact": 0.663636,
-      "pr_sum": 1.728359,
-      "single_jaccard": 0.708333,
-      "single_exact": 0.625,
-      "multi_jaccard": 0.797506
-    },
-    "beam_b": 10,
-    "selected_l2_reg": 0.03,
-    "learned_weights": [
-      1.0097902875882547,
-      0.4935255593749209,
-      1.4833875787387332,
-      0.5311552139612512,
-      0.5181468371683057,
-      0.9431385681871842,
-      1.105560115342912,
-      0.0
-    ],
-    "learned_feature_names": [
-      "sum_lo",
-      "sz_vec",
-      "neg_n_excl",
-      "sat_ok",
-      "sum_soft_pos",
-      "neg_sum_soft_neg",
-      "regime_prior",
-      "log_ref"
-    ],
-    "theta": null,
-    "cozoning_prop_cfg": null,
-    "target_pool_regime": {
-      "pool_units": 260.0,
-      "pool_free_multi_units": 8.0,
-      "pool_raw_free_multi_rate": 0.030769,
-      "pi_dist_free_multi": 0.052014735294117646,
-      "pi_dist_open_extra": 0.052014735294117646,
+      "pool_free_multi_units": 17.0,
+      "pool_raw_free_multi_rate": 0.065385,
+      "pi_dist_free_multi": 0.08667916176470589,
+      "pi_dist_open_extra": 0.08667916176470589,
+      "pool_underrep": 0.0,
       "explicit_cozoned_school_pairs": 140.0,
       "policy_explicit_share_ratio": 1.0
     }

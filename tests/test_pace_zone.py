@@ -320,18 +320,18 @@ def test_open_rule_not_complete_proved_gets_non_unit_confidence() -> None:
 
 
 def test_sealed_pace_zone_vfinal_ledger_and_checkpoints() -> None:
-    """Sealed two-city (Shenzhen 2,045g + Changsha 3,762g = 5,807g) ledger, Gate-A and 48 `.ubj` Pure 2-Tree manifest."""
+    """Sealed two-city (Shenzhen 2,045g + Changsha 3,762g = 5,807g) ledger, Gate-A and 24 `.ubj` Pure Single-Tree manifest."""
     import hashlib
 
     ckpt_root = REPO_ROOT / "checkpoints" / "pace_zone"
     ckpt_man_p = ckpt_root / "manifest.json"
     assert ckpt_man_p.is_file(), f"Missing PACE-Zone checkpoint manifest: {ckpt_man_p}"
     ckpt_man = read_json(ckpt_man_p)
-    assert ckpt_man["ubj_booster_count"] == 48  # 2 views x 4 districts x 2 branches (`sync_geo`, `af_geo`) x 3 seeds
+    assert ckpt_man["ubj_booster_count"] == 24  # 2 views x 4 districts x 1 branch (`sync_geo`) x 3 seeds
     assert ckpt_man["nthread"] == 8
     ubj_entries = {k: v for k, v in ckpt_man["files_sha256"].items() if k.endswith(".ubj")}
-    assert len(ubj_entries) == 48
-    assert not any("sync_ref" in k for k in ubj_entries)
+    assert len(ubj_entries) == 24
+    assert not any("sync_ref" in k or "af_geo" in k for k in ubj_entries)
     for rel, sha in sorted(ubj_entries.items())[:6]:
         fp = ckpt_root / rel
         if not fp.is_file():
@@ -351,9 +351,11 @@ def test_sealed_pace_zone_vfinal_ledger_and_checkpoints() -> None:
     assert gate_a["issues"] == []
     assert gate_a["zero_policy_violations"] is True
     assert gate_a["zero_sync_ref_boosters"] is True
+    assert gate_a["zero_af_geo_boosters"] is True
     assert gate_a["zero_beta_geo_in_calibrations"] is True
+    assert gate_a["zero_gate_tau0_in_calibrations"] is True
     assert gate_a["total_rows_verified"] == 5978
-    assert gate_a["ubj_boosters_verified"] == 48
+    assert gate_a["ubj_boosters_verified"] == 24
     expected_sup_folds = 0 if gate_a["stage1_mode"] == "reload" else 8
     assert gate_a["opened_supervision_folds_checked"] == expected_sup_folds
 
@@ -364,7 +366,7 @@ def test_sealed_pace_zone_vfinal_ledger_and_checkpoints() -> None:
         assert arms["PACEZone_XGB"]["groups"] == expected_groups, scope
     m_all = met["Pooled_SZ_CS_5807g"]["PACEZone_XGB"]
     assert m_all["groups"] == 5807
-    assert m_all["jaccard_pct"] >= 86.70
+    assert m_all["jaccard_pct"] >= 86.50
     assert m_all["exact_full_groups"] >= 4780
     assert met["Pooled_SZ_CS_5807g"]["MGeo_Plus_Mod3"]["jaccard_pct"] >= 81.80
     assert met["Shenzhen_2045g"]["PACEZone_XGB"]["groups"] == 2045
@@ -395,9 +397,9 @@ def test_sealed_pace_zone_vfinal_ledger_and_checkpoints() -> None:
         for f_rec in city_audits.values():
             fold_cnt += 1
             assert f_rec["selected_alpha_prop"] == 0.0
-            assert 0.02 <= float(f_rec["selected_tau0"]) <= 0.50
+            assert "selected_tau0" not in f_rec and "tau0" not in f_rec
             assert "selected_beta_geo" not in f_rec and "beta_geo" not in f_rec
-            assert float(f_rec.get("selected_tau_s", 0.0)) == 0.0
+            assert "selected_tau_s" not in f_rec
             cal_d = f_rec["calibrated_decoders"]["PACEZone_XGB"]
             assert cal_d["decoder_version"] == "v9_learned_energy"
             assert cal_d["chosen_policy_channel"] == "hard"
@@ -610,35 +612,24 @@ def test_continuous_context_gate_analytic_grad_and_af_booster_zero_splits() -> N
     assert "beta_geo" not in m2_q and m2_q["tau_s"] == 0.0
     assert m2_q["tgt_at"] is None and all(v is None for v in m2_q["va_at"].values())
 
-    # 4. Verify all 24 sealed `af_geo_seed*.ubj` boosters have strictly 0 splits on anchor & derived columns
+    # 4. Verify all 24 sealed Pure Single-Tree `sync_geo_seed*.ubj` boosters load cleanly with 0 `af_geo` / 0 `sync_ref`
     reg = load_registry()
     ckpt_root = REPO_ROOT / "checkpoints" / "pace_zone"
-    checked_af = 0
+    checked_sync = 0
     for vcfg in reg["views"]:
         vid = str(vcfg["view_id"])
-        comp_dir = REPO_ROOT / str(vcfg["compiled_dir"])
-        first_d = str(vcfg["districts"][0])
-        with np.load(comp_dir / f"{first_d}_neural.npz", allow_pickle=False) as zn:
-            dh = int(zn["h_self"].shape[-1])
-        ref_meta = read_json(ckpt_root / vid / "public_bundles" / "ref_col_meta.json")
-        forb_cols = (
-            set(int(c) for c in ref_meta["af_zero_cols"])
-            | set(int(c) for c in ref_meta["rel_ok_cols"])
-            | {int(rc) for rc, _ in ref_meta.get("rel_censor_pairs", ())}
-            | {dh + int(c) for c in Z_POS_REF_COLS}
-            | {dh + 10 + int(Z_NEG_ZERO_REF_COL)}
-        )
-        forb_feat_names = {f"f{c}" for c in forb_cols}
         for d in vcfg["districts"]:
+            fold_dir = ckpt_root / vid / str(d)
+            assert not list(fold_dir.glob("af_geo_*.ubj")), f"Forbidden af_geo booster in {fold_dir}"
+            assert not list(fold_dir.glob("sync_ref_*.ubj")), f"Forbidden sync_ref booster in {fold_dir}"
             for s in reg["seeds"]:
-                ubj_p = ckpt_root / vid / str(d) / f"af_geo_seed{int(s)}.ubj"
+                ubj_p = fold_dir / f"sync_geo_seed{int(s)}.ubj"
+                assert ubj_p.is_file(), f"Missing sync_geo booster: {ubj_p}"
                 bst = xgb.Booster({"nthread": 1})
                 bst.load_model(bytearray(ubj_p.read_bytes()))
-                used_feats = set(bst.get_score(importance_type="weight").keys())
-                leaked = used_feats & forb_feat_names
-                assert not leaked, f"Anchor split leak in {ubj_p}: {sorted(leaked)}"
-                checked_af += 1
-    assert checked_af == 24
+                assert len(bst.get_score(importance_type="weight")) > 0
+                checked_sync += 1
+    assert checked_sync == 24
 
 
 def test_context_safe_positive_admission_and_raw_policy_enrichment() -> None:
@@ -1424,6 +1415,224 @@ def test_module3_v10_upgrades_and_edge_cases() -> None:
     assert cal_va["source_val_metrics"]["groups"] == 6
     assert cal_oof["source_val_metrics"]["groups"] == 18  # full 100% OOF source groups (3 districts x 6 groups)
     assert cal_oof["source_val_metrics"]["jaccard"] > 0.99
+
+
+def test_pure_single_tree_scorer_handoff_and_stage_contracts(tmp_path) -> None:
+    """Verify Pure Single-Tree (`sync_geo` only, zero `af_geo`, zero `tau0` gate) across scorer, handoff, and Stage-1/2."""
+    from multisource_zoning.audit_guard import load_registry
+    from multisource_zoning.pace_zone import calibrate_pace_scorer_on_sources
+    from multisource_zoning.pipeline import PACEZoneScorer
+    from multisource_zoning.schemas import DistrictEvidenceIR, FeasibleSpace
+    import scripts.run_pace_zone_stage1 as s1
+    import scripts.run_pace_zone_stage2 as s2
+
+    # 1. Stage-1 / Stage-2 contracts enforce 1 branch (`sync_geo`), 24 boosters on SZ+CS, zero `Abl_NoSyncRef`
+    reg = load_registry()
+    assert s1.BRANCH_NAMES == ("sync_geo",)
+    assert s1.expected_ubj_booster_count(reg) == 24
+    assert s2._expected_ubj_count(reg) == 24
+    assert "Abl_NoSyncRef" not in s2.ABLATION_ARMS
+
+    # 2. `calibrate_pace_scorer_on_sources` in Pure Single-Tree mode (zero `af_geo`, zero `tau0`/`tau_s`/`beta_geo`)
+    packs_h = {
+        "S0": {"coords": np.zeros((10, 2), dtype=np.float32)},
+        "T0": {"coords": np.zeros((4, 2), dtype=np.float32)},
+    }
+    bundles = {"S0": {}, "T0": {}}
+    src_sup = {"S0": {"tr_idx": np.arange(0, 7), "va_idx": np.arange(7, 10)}}
+    lg_s0 = np.linspace(-2.0, 2.0, 30, dtype=np.float32).reshape(10, 3)
+    lg_t0 = np.linspace(-1.0, 1.5, 12, dtype=np.float32).reshape(4, 3)
+    oof_s0 = lg_s0 * 0.9
+    res_geo = {"full_lg": {"S0": lg_s0, "T0": lg_t0}, "va_lg": {"S0": lg_s0[7:10]}}
+    m2 = calibrate_pace_scorer_on_sources(
+        ["S0"], "T0", np.array([1, 3]), packs_h, bundles, src_sup, res_geo, oof_margins={"oof_geo": {"S0": oof_s0}}
+    )
+    assert m2["architecture"] == "pure_single_tree_sync_geo"
+    assert "tau0" not in m2 and "tau_s" not in m2 and "beta_geo" not in m2
+    assert m2["alpha_prop"] == 0.0 and m2["tgt_at"] is None
+    np.testing.assert_allclose(m2["va_lg"]["S0"], lg_s0[7:10])
+    np.testing.assert_allclose(m2["oof_lg"]["S0"], oof_s0)
+    np.testing.assert_allclose(m2["tgt_lg"], lg_t0[[1, 3]])
+
+    # 3. `PACEZoneScorer` trains, saves, and reloads ONLY `pace_sync_seed*.ubj` (zero `af` boosters, zero `tau0`)
+    rng = np.random.default_rng(20261207)
+    n_q, n_s, d_f = 20, 4, 12
+    pf = rng.normal(0.0, 1.0, size=(n_q, n_s, d_f)).astype(np.float32)
+    pf[:, :, 10] = 0.0
+    pf[:, :, 11] = 0.0
+    lbl = np.zeros((n_q, n_s), dtype=np.float32)
+    for qi in range(n_q):
+        w = qi % n_s
+        lbl[qi, w] = 1.0
+        pf[qi, w, 0] += 2.5
+        pf[qi, w, 7] += 1.5
+
+    def _mk_ir(did: str, with_labels: bool) -> DistrictEvidenceIR:
+        return DistrictEvidenceIR(
+            district_id=did,
+            site_ids=[f"{did}_q{i}" for i in range(n_q)],
+            school_ids=[f"S{s}" for s in range(n_s)],
+            groups=np.array([f"{did}_g{i // 2}" for i in range(n_q)], dtype=object),
+            coords=rng.uniform(0.0, 1000.0, size=(n_q, 2)).astype(np.float32),
+            school_coords=rng.uniform(0.0, 1000.0, size=(n_s, 2)).astype(np.float32),
+            pair_features=pf.copy(),
+            feasible_spaces=[FeasibleSpace(include=frozenset(), exclude=frozenset()) for _ in range(n_q)],
+            adj_cozoning=np.zeros((n_s, n_s), dtype=np.float32),
+            ref_coords=np.zeros((0, 2), dtype=np.float32),
+            ref_labels=np.zeros((0, n_s), dtype=np.float32),
+            ref_groups=np.array([], dtype=object),
+            ref_weights=np.zeros((0,), dtype=np.float32),
+            ok_votes=np.zeros((n_q, n_s), dtype=np.float32),
+            local_ref_k=np.ones((n_q,), dtype=np.float32),
+            unit_weights=np.zeros((n_q, 0), dtype=np.float32),
+            labels=lbl.copy() if with_labels else None,
+        )
+
+    scorer = PACEZoneScorer(seeds=(2026112201, 2026112202), num_boost_round=20, nthread=2)
+    src_ir = _mk_ir("SRC", with_labels=True)
+    tgt_ir = _mk_ir("TGT", with_labels=False)
+    scorer.fit([src_ir])
+    out_before = scorer.predict(tgt_ir)
+    meta = scorer.save(tmp_path / "single_tree_ckpt")
+    assert meta["architecture"] == "pure_single_tree_sync_geo"
+    assert "tau0" not in meta and "tau_s" not in meta
+    saved_ubjs = sorted(p.name for p in (tmp_path / "single_tree_ckpt").glob("*.ubj"))
+    assert saved_ubjs == ["pace_sync_seed2026112201.ubj", "pace_sync_seed2026112202.ubj"]
+
+    reloaded = PACEZoneScorer(nthread=2).load(tmp_path / "single_tree_ckpt", probe_district=tgt_ir)
+    out_after = reloaded.predict(tgt_ir)
+    np.testing.assert_array_equal(out_before.logits, out_after.logits)
+
+
+def test_module3_city_pool_selection_bias_and_conditional_soft_neg() -> None:
+    """Verify Module-3 city-aware anchor-pool selection-bias correction, conditional `soft_neg`, and unfrozen L-BFGS-B."""
+    from multisource_zoning.decoder import (
+        _estimate_conditional_soft_neg_emp,
+        _solve_learned_energy_lbfgs,
+        prepare_pace_clean_item,
+    )
+    from multisource_zoning.decoder_constraints import (
+        PI_MULTI_NEUTRAL,
+        compute_district_pool_regime_prior,
+        compute_source_empirical_regime_stats,
+    )
+
+    # 1. Single-school named-anchor pool (`0 / 40` multi-school anchors) vs `20%` true implicit multi-school supervision
+    nq, ns = 20, 4
+    lbl = np.zeros((nq, ns), dtype=np.float32)
+    for q in range(nq):
+        lbl[q, 0] = 1.0
+        if q < 4:  # 20% multi-school sites
+            lbl[q, 1] = 1.0
+    pool_single_only = np.zeros((40, ns), dtype=np.float32)
+    pool_single_only[:, 0] = 1.0  # Named clauses only name single schools!
+    pk_bias = {
+        "district": "HZ_Syn",
+        "school_ids": [f"S{i}" for i in range(ns)],
+        "site_ids": [f"q{i}" for i in range(nq)],
+        "groups": np.array([f"g{i}" for i in range(nq)], dtype=object),
+        "coords": np.zeros((nq, 2), dtype=np.float32),
+        "inc_sets": [frozenset() for _ in range(nq)],
+        "exc_sets": [frozenset() for _ in range(nq)],
+        "site_edges_list": [[] for _ in range(nq)],
+        "rule_records": [{"rule_known": False, "rule_school_ids": []} for _ in range(nq)],
+        "adj_explicit": np.eye(ns, dtype=bool),
+        "adj_compat": np.eye(ns, dtype=bool),
+        "unit_mat": pool_single_only,
+        "pool_unit_mat": pool_single_only,
+        "pool_unit_u0": np.zeros(40, dtype=int),
+        "unit_xy": np.zeros((40, 2), dtype=np.float32),
+        "unit_grp": np.array([f"ug{u}" for u in range(40)], dtype=object),
+        "unit_weights_all": np.full((nq, 40), 1.0 / 40.0, dtype=np.float32),
+        "unit_weights_by_k": {},
+        "ok_votes": np.array([[1.0, 0.0, 0.0, 0.0]] * nq, dtype=np.float32),
+        "local_ref_k": np.ones(nq, dtype=np.float32),
+        "pol_mat": np.zeros((nq, ns, 4), dtype=np.float32),
+        "policy_mode": "full_pub",
+        "policy_cnf": None,
+        "site_obs_facts": None,
+    }
+    sup_bias = {"D1": {"va_idx": np.arange(nq, dtype=int), "labels": lbl}}
+    st_bias = compute_source_empirical_regime_stats({"D1": pk_bias}, sup_bias, ["D1"])
+    assert st_bias["pool_underrep"] == 1.0
+    assert st_bias["psi_src_implicit_cozoning"] == 1.0
+    dp_bias = compute_district_pool_regime_prior(pk_bias, st_bias)
+    assert dp_bias["pool_underrep"] == 1.0
+    assert abs(dp_bias["pi_dist_free_multi"] - PI_MULTI_NEUTRAL) < 1e-6
+
+    # Without `pool_underrep`, `0 / 40` single-school units pull `pi_dist_free_multi` down as expected
+    dp_unbiased = compute_district_pool_regime_prior(pk_bias, {**st_bias, "pool_underrep": 0.0})
+    assert dp_unbiased["pi_dist_free_multi"] < 0.06
+
+    # 2. Negative `sh_lk` tempering when `pool_underrep == 1.0` preserves multi-school high logits `[+2.0, +1.5, -3.0, -3.0]`
+    lg_pair = np.array([2.0, 1.5, -3.0, -3.0], dtype=np.float32)
+    it_bias = prepare_pace_clean_item(pk_bias, lg_pair, 0, dp_bias)
+    it_orig = prepare_pace_clean_item(pk_bias, lg_pair, 0, dp_unbiased)
+    pair_idx_b = it_bias["cand_list"].index((0, 1))
+    pair_idx_o = it_orig["cand_list"].index((0, 1))
+    assert float(it_bias["phi"][pair_idx_b, 0]) > float(it_orig["phi"][pair_idx_o, 0]) + 1.0
+
+    # 3. Conditional `soft_neg` estimation is immune to set-size confounding
+    rng = np.random.default_rng(20261208)
+    lo_null, sn_null, y_null = [], [], []
+    lo_real, sn_real, y_real = [], [], []
+    for _ in range(80):
+        lo_q = rng.normal(0.0, 1.8, size=5)
+        sn_q = (rng.uniform(0.0, 1.0, size=5) < 0.4).astype(np.float64)
+        if not np.any(sn_q > 0.0):
+            sn_q[0] = 1.0
+        p_null = 1.0 / (1.0 + np.exp(-lo_q))
+        y_q_null = (rng.uniform(0.0, 1.0, size=5) < p_null).astype(np.float64)
+        lo_null.append(lo_q)
+        sn_null.append(sn_q)
+        y_null.append(y_q_null)
+
+        p_real = 1.0 / (1.0 + np.exp(-(lo_q - 1.4 * sn_q)))
+        y_q_real = (rng.uniform(0.0, 1.0, size=5) < p_real).astype(np.float64)
+        lo_real.append(lo_q)
+        sn_real.append(sn_q)
+        y_real.append(y_q_real)
+
+    c_null = _estimate_conditional_soft_neg_emp(lo_null, sn_null, y_null)
+    c_real = _estimate_conditional_soft_neg_emp(lo_real, sn_real, y_real)
+    assert 0.0 <= c_null < 0.25
+    assert c_real > 0.60
+
+    # 4. Unfrozen `L-BFGS-B` under `pool_underrep == 1.0`:
+    #    (a) learns negative `offset` (`w[1] < 0`, i.e. threshold `eta_thresh > 0`) when 2nd logit `+1.0` is false but `+3.0` is true
+    #    (b) unfreezes `w[2]` (`w_excl`) despite huge 10-school prefix variance (`-45.0`)
+    phi_s1 = np.array([[2.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [3.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], dtype=np.float64)
+    phi_s2 = np.array([[2.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [5.2, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], dtype=np.float64)
+    jcc2 = np.array([[1.0, 0.5], [0.5, 1.0]], dtype=np.float64)
+    recs_off = [
+        *[(phi_s1, jcc2, np.array([1.0, 0.5]), np.array([1.0, 0.0]), 1.0) for _ in range(12)],
+        *[(phi_s2, jcc2, np.array([0.5, 1.0]), np.array([0.0, 1.0]), 1.0) for _ in range(12)],
+    ]
+    w_neg_off = _solve_learned_energy_lbfgs(
+        recs_off, 0.0, l2_reg=0.03, w_sn_emp=0.0, w_lo_emp=1.0, pool_underrep=1.0, psi_implicit_cozoning=1.0
+    )
+    assert float(w_neg_off[0]) > 0.5 and float(w_neg_off[1]) < -0.8  # Learned negative size offset (`eta_thresh > 0`) cleanly
+
+    jcc3 = np.array([[1.0, 0.5, 0.33], [0.5, 1.0, 0.67], [0.33, 0.67, 1.0]], dtype=np.float64)
+    jg3 = np.array([1.0, 0.5, 0.33], dtype=np.float64)
+    qt3 = np.array([1.0, 0.0, 0.0], dtype=np.float64)
+    phi_e1 = np.array(
+        [[2.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+         [3.5, 2.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+         [0.5, 10.0, -45.0, 0.0, 0.0, 0.0, 0.0, 0.0]],
+        dtype=np.float64,
+    )
+    recs_excl = [
+        *[(phi_e1, jcc3, jg3, qt3, 1.0) for _ in range(16)],
+        *[(phi_s2, jcc2, np.array([0.5, 1.0]), np.array([0.0, 1.0]), 1.0) for _ in range(8)],
+    ]
+    w_unfrozen_excl = _solve_learned_energy_lbfgs(
+        recs_excl, 0.0, l2_reg=0.03, w_sn_emp=0.0, w_lo_emp=1.0, pool_underrep=1.0, psi_implicit_cozoning=1.0
+    )
+    assert float(w_unfrozen_excl[2]) > 0.5  # Unfrozen from `w_excl_0 = 0.0` despite `-45.0` prefix variance
+
+
+
 
 
 

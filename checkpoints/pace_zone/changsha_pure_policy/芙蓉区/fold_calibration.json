@@ -1,5 +1,6 @@
 {
-  "schema": "pace_zone_fold_calibration_v4",
+  "schema": "pace_zone_fold_calibration_v5_single_tree",
+  "architecture": "pure_single_tree_sync_geo",
   "view_id": "changsha_pure_policy",
   "target": "芙蓉区",
   "sources": [
@@ -22,52 +23,26 @@
     "sync_geo": [
       {
         "seed": 2026112201,
-        "best_iteration": 320,
+        "best_iteration": 280,
         "ubj_file": "sync_geo_seed2026112201.ubj",
-        "ubj_sha256": "562c2e95a4a9fcc60ae1858b13e27c11fd9df68d1c756934907b59b33f6e2636"
+        "ubj_sha256": "b2c82105b2eaa33bf68751844005038151a56279aa6742fc1d95478a099b228e"
       },
       {
         "seed": 2026112202,
         "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112202.ubj",
-        "ubj_sha256": "f4bcaf87236d25196aad4aa16e835fef8dcf4ef560d5d0bf04b9c1e455d32914"
+        "ubj_sha256": "4b85e0754f96962c3dc257c01574f62d279c99003c6fc0cfcac1c166bdc8c714"
       },
       {
         "seed": 2026112203,
         "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112203.ubj",
-        "ubj_sha256": "f782335fd183866763b749e0bc9993110ecf16399417d280d0b3e7c7d6caad14"
-      }
-    ],
-    "af_geo": [
-      {
-        "seed": 2026112201,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112201.ubj",
-        "ubj_sha256": "8694994dccceeaf79d6a59ad7bd753960979e9c815d1a7eb7f36fd9b0289acac"
-      },
-      {
-        "seed": 2026112202,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112202.ubj",
-        "ubj_sha256": "ac900b7a1c7953ddba9473c7d52e28ce7e247757167ffef8a497dde263202ba9"
-      },
-      {
-        "seed": 2026112203,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112203.ubj",
-        "ubj_sha256": "bdd5eca5e66f5042fd32e2f746f1f1bf804cc30bd9238d0edd66d73f04b96bc8"
+        "ubj_sha256": "3e999d24e209a52877c4ac476e43398f14372aeb26c3e68280cb3e3c5d11aa6d"
       }
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.081422,
-    "tau_s": 0.0,
-    "alpha_prop": 0.0
-  },
-  "qpsi_scorer_calibration": {
-    "tau0": 0.081422,
-    "tau_s": 0.0,
+    "architecture": "pure_single_tree_sync_geo",
     "alpha_prop": 0.0
   },
   "decoder_calibration": {
@@ -82,45 +57,45 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.9207063812501218,
-      "eta_thresh": -0.24966862124073214,
-      "rho_excl": 1.500001235751921,
+      "tau_lik": 0.7710917840008885,
+      "eta_thresh": -0.24819745771831023,
+      "rho_excl": 1.5001070153465426,
       "w_cnf": 0.0,
-      "kappa_card": 1.0000204874753287,
-      "p_rule_src": 0.961521
+      "kappa_card": 1.000121557359564,
+      "p_rule_src": 0.963725
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.0,
-      0.0,
+      0.2966653104052828,
+      5.789703489007029e-05,
       0.0
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
     "source_val_metrics": {
-      "groups": 369.0,
-      "single_groups": 368.0,
-      "multi_groups": 1.0,
-      "jaccard": 0.865176,
-      "precision": 0.866531,
-      "recall": 0.865176,
-      "exact": 0.863821,
-      "pr_sum": 1.731707,
-      "single_jaccard": 0.866168,
-      "single_exact": 0.866168,
-      "multi_jaccard": 0.5
+      "groups": 2905.0,
+      "single_groups": 2892.0,
+      "multi_groups": 13.0,
+      "jaccard": 0.869306,
+      "precision": 0.86988,
+      "recall": 0.870568,
+      "exact": 0.86747,
+      "pr_sum": 1.740448,
+      "single_jaccard": 0.869467,
+      "single_exact": 0.868257,
+      "multi_jaccard": 0.833333
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.3,
+    "selected_l2_reg": 0.03,
     "learned_weights": [
-      0.9207063812501218,
-      0.22987149277426178,
-      1.500001235751921,
+      0.7710917840008885,
+      0.19138302045649694,
+      1.5001070153465426,
       0.0,
+      5.789703489007029e-05,
       0.0,
-      0.0,
-      1.0000204874753287,
-      0.0
+      1.000121557359564,
+      0.2966653104052828
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -140,80 +115,7 @@
       "pool_raw_free_multi_rate": 0.0,
       "pi_dist_free_multi": 0.0001,
       "pi_dist_open_extra": 0.0001,
-      "explicit_cozoned_school_pairs": 0.0,
-      "policy_explicit_share_ratio": 0.0
-    }
-  },
-  "qpsi_decoder_calibration": {
-    "decoder_version": "v9_learned_energy",
-    "declared_city_regime": "auto_zero_decl",
-    "ablation_regime": null,
-    "chosen_policy_channel": "hard",
-    "selected_pubref_weights": [
-      1.0,
-      0.0
-    ],
-    "ref_k": 16,
-    "alpha_sp": 0.0,
-    "base_cfg": {
-      "tau_lik": 0.9207063812501218,
-      "eta_thresh": -0.24966862124073214,
-      "rho_excl": 1.500001235751921,
-      "w_cnf": 0.0,
-      "kappa_card": 1.0000204874753287,
-      "p_rule_src": 0.961521
-    },
-    "disc_cfg": [
-      "LearnedEnergy",
-      0.0,
-      0.0,
-      0.0
-    ],
-    "tau_rc": null,
-    "comm_prior_weight": 0.0,
-    "source_val_metrics": {
-      "groups": 369.0,
-      "single_groups": 368.0,
-      "multi_groups": 1.0,
-      "jaccard": 0.865176,
-      "precision": 0.866531,
-      "recall": 0.865176,
-      "exact": 0.863821,
-      "pr_sum": 1.731707,
-      "single_jaccard": 0.866168,
-      "single_exact": 0.866168,
-      "multi_jaccard": 0.5
-    },
-    "beam_b": 10,
-    "selected_l2_reg": 0.3,
-    "learned_weights": [
-      0.9207063812501218,
-      0.22987149277426178,
-      1.500001235751921,
-      0.0,
-      0.0,
-      0.0,
-      1.0000204874753287,
-      0.0
-    ],
-    "learned_feature_names": [
-      "sum_lo",
-      "sz_vec",
-      "neg_n_excl",
-      "sat_ok",
-      "sum_soft_pos",
-      "neg_sum_soft_neg",
-      "regime_prior",
-      "log_ref"
-    ],
-    "theta": null,
-    "cozoning_prop_cfg": null,
-    "target_pool_regime": {
-      "pool_units": 435.0,
-      "pool_free_multi_units": 0.0,
-      "pool_raw_free_multi_rate": 0.0,
-      "pi_dist_free_multi": 0.0001,
-      "pi_dist_open_extra": 0.0001,
+      "pool_underrep": 0.0,
       "explicit_cozoned_school_pairs": 0.0,
       "policy_explicit_share_ratio": 0.0
     }

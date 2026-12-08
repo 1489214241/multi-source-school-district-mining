@@ -1,5 +1,6 @@
 {
-  "schema": "pace_zone_fold_calibration_v4",
+  "schema": "pace_zone_fold_calibration_v5_single_tree",
+  "architecture": "pure_single_tree_sync_geo",
   "view_id": "changsha_pure_policy",
   "target": "天心区",
   "sources": [
@@ -24,50 +25,24 @@
         "seed": 2026112201,
         "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112201.ubj",
-        "ubj_sha256": "d1b60c650c3a625a24c997b9c3ca65a03e60ad3e9daf8ec48a8ca2f49a693df4"
+        "ubj_sha256": "2019197ecb8dd6cbcac7845453956be286c112975bc87fa0aba7509311a76a64"
       },
       {
         "seed": 2026112202,
         "best_iteration": 320,
         "ubj_file": "sync_geo_seed2026112202.ubj",
-        "ubj_sha256": "f101f53b68f4bdca76247c6e382f1f23994f244f0683d1c8da1a82861f2ccb40"
+        "ubj_sha256": "135330b06f65a62710450aab496936564aa7e82324153574d7db1965e908f71f"
       },
       {
         "seed": 2026112203,
-        "best_iteration": 320,
+        "best_iteration": 280,
         "ubj_file": "sync_geo_seed2026112203.ubj",
-        "ubj_sha256": "237a5702b573237ec56caaa528cd819c0e7ac90c7455dd98edf0bf39b29b4157"
-      }
-    ],
-    "af_geo": [
-      {
-        "seed": 2026112201,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112201.ubj",
-        "ubj_sha256": "b1bb2d6f912f0f432a7ad322cbfed4cbf02a70f6d410bc1a96d2e69b0dbbbfa1"
-      },
-      {
-        "seed": 2026112202,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112202.ubj",
-        "ubj_sha256": "8d601d515ecaa5ba51509b77c9921e1b15ad115dcb14a239ccbcda1838e5abf0"
-      },
-      {
-        "seed": 2026112203,
-        "best_iteration": 320,
-        "ubj_file": "af_geo_seed2026112203.ubj",
-        "ubj_sha256": "5e330532a1f348d36a0edb23a3d919a2f7886e02e2c4e3d99a29329a292a4412"
+        "ubj_sha256": "1c7015793aa30e38d307d9019a371b2becc1a03c1c7304dfb26fac5678228d4f"
       }
     ]
   },
   "scorer_calibration": {
-    "tau0": 0.081315,
-    "tau_s": 0.0,
-    "alpha_prop": 0.0
-  },
-  "qpsi_scorer_calibration": {
-    "tau0": 0.081315,
-    "tau_s": 0.0,
+    "architecture": "pure_single_tree_sync_geo",
     "alpha_prop": 0.0
   },
   "decoder_calibration": {
@@ -82,45 +57,45 @@
     "ref_k": 16,
     "alpha_sp": 0.0,
     "base_cfg": {
-      "tau_lik": 0.9641159165620705,
-      "eta_thresh": -0.24968607785346836,
-      "rho_excl": 1.5000000070624253,
+      "tau_lik": 0.8487136847783245,
+      "eta_thresh": -0.24752036216842024,
+      "rho_excl": 1.500103313059562,
       "w_cnf": 0.0,
-      "kappa_card": 1.0000184834377803,
-      "p_rule_src": 0.952411
+      "kappa_card": 1.0001558832764184,
+      "p_rule_src": 0.954758
     },
     "disc_cfg": [
       "LearnedEnergy",
-      0.030126505135885242,
+      0.17966905845334283,
       0.0,
       0.0
     ],
     "tau_rc": null,
     "comm_prior_weight": 0.0,
     "source_val_metrics": {
-      "groups": 363.0,
-      "single_groups": 362.0,
-      "multi_groups": 1.0,
-      "jaccard": 0.871212,
-      "precision": 0.87259,
-      "recall": 0.871212,
-      "exact": 0.869835,
-      "pr_sum": 1.743802,
-      "single_jaccard": 0.872238,
-      "single_exact": 0.872238,
-      "multi_jaccard": 0.5
+      "groups": 2973.0,
+      "single_groups": 2960.0,
+      "multi_groups": 13.0,
+      "jaccard": 0.875491,
+      "precision": 0.875995,
+      "recall": 0.877004,
+      "exact": 0.873472,
+      "pr_sum": 1.752999,
+      "single_jaccard": 0.87545,
+      "single_exact": 0.87393,
+      "multi_jaccard": 0.884615
     },
     "beam_b": 10,
-    "selected_l2_reg": 0.3,
+    "selected_l2_reg": 0.03,
     "learned_weights": [
-      0.9641159165620705,
-      0.24072632180248515,
-      1.5000000070624253,
+      0.8487136847783245,
+      0.21007391863362535,
+      1.500103313059562,
       0.0,
       0.0,
       0.0,
-      1.0000184834377803,
-      0.030126505135885242
+      1.0001558832764184,
+      0.17966905845334283
     ],
     "learned_feature_names": [
       "sum_lo",
@@ -140,80 +115,7 @@
       "pool_raw_free_multi_rate": 0.0,
       "pi_dist_free_multi": 0.0001,
       "pi_dist_open_extra": 0.0001,
-      "explicit_cozoned_school_pairs": 0.0,
-      "policy_explicit_share_ratio": 0.0
-    }
-  },
-  "qpsi_decoder_calibration": {
-    "decoder_version": "v9_learned_energy",
-    "declared_city_regime": "auto_zero_decl",
-    "ablation_regime": null,
-    "chosen_policy_channel": "hard",
-    "selected_pubref_weights": [
-      1.0,
-      0.0
-    ],
-    "ref_k": 16,
-    "alpha_sp": 0.0,
-    "base_cfg": {
-      "tau_lik": 0.9641159165620705,
-      "eta_thresh": -0.24968607785346836,
-      "rho_excl": 1.5000000070624253,
-      "w_cnf": 0.0,
-      "kappa_card": 1.0000184834377803,
-      "p_rule_src": 0.952411
-    },
-    "disc_cfg": [
-      "LearnedEnergy",
-      0.030126505135885242,
-      0.0,
-      0.0
-    ],
-    "tau_rc": null,
-    "comm_prior_weight": 0.0,
-    "source_val_metrics": {
-      "groups": 363.0,
-      "single_groups": 362.0,
-      "multi_groups": 1.0,
-      "jaccard": 0.871212,
-      "precision": 0.87259,
-      "recall": 0.871212,
-      "exact": 0.869835,
-      "pr_sum": 1.743802,
-      "single_jaccard": 0.872238,
-      "single_exact": 0.872238,
-      "multi_jaccard": 0.5
-    },
-    "beam_b": 10,
-    "selected_l2_reg": 0.3,
-    "learned_weights": [
-      0.9641159165620705,
-      0.24072632180248515,
-      1.5000000070624253,
-      0.0,
-      0.0,
-      0.0,
-      1.0000184834377803,
-      0.030126505135885242
-    ],
-    "learned_feature_names": [
-      "sum_lo",
-      "sz_vec",
-      "neg_n_excl",
-      "sat_ok",
-      "sum_soft_pos",
-      "neg_sum_soft_neg",
-      "regime_prior",
-      "log_ref"
-    ],
-    "theta": null,
-    "cozoning_prop_cfg": null,
-    "target_pool_regime": {
-      "pool_units": 324.0,
-      "pool_free_multi_units": 0.0,
-      "pool_raw_free_multi_rate": 0.0,
-      "pi_dist_free_multi": 0.0001,
-      "pi_dist_open_extra": 0.0001,
+      "pool_underrep": 0.0,
       "explicit_cozoned_school_pairs": 0.0,
       "policy_explicit_share_ratio": 0.0
     }

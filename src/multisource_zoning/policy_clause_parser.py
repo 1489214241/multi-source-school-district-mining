@@ -19,6 +19,8 @@ and zero Gold access:
 from __future__ import annotations
 
 import collections
+import csv
+from pathlib import Path
 import re
 from typing import Any, Iterable
 
@@ -47,7 +49,12 @@ from .policy_road_resolver import (
     preprocess_policy_branch,
     resolve_named_line,
 )
-from .spatial_barrier import VALID_DIVIDER_SUFFIX, extract_policy_salient_dividers
+from .audit_guard import _ALLOWED_CITIES, REPO_ROOT, read_json
+from .spatial_barrier import (
+    VALID_DIVIDER_SUFFIX,
+    extract_policy_salient_dividers,
+    recover_exact_campus_xy_from_pack,
+)
 
 _ZH_NUMERAL_TABLE = str.maketrans({
     "壹": "一",
@@ -921,6 +928,23 @@ def _extend_line_endpoints_m(line_geom: shapely.Geometry, ext_m: float = 900.0) 
     return shapely.unary_union(out) if len(out) > 1 else out[0]
 
 
+def _face_satisfies_dir_rules(
+    face: Polygon,
+    dir_checks: list[tuple[shapely.Geometry, int, int]],
+    tol_m: float = 5.0,
+) -> bool:
+    """Return True iff `face`'s interior representative point satisfies all `(road_geom, axis, sign)` half-planes."""
+    if not dir_checks:
+        return True
+    rep_pt = face.representative_point()
+    for lg, ax, sg in dir_checks:
+        ca = shapely.get_coordinates(shapely.shortest_line(rep_pt, lg))
+        delta = float(ca[0, 0] - ca[1, 0]) if int(ax) == 0 else float(ca[0, 1] - ca[1, 1])
+        if int(sg) * delta < -float(tol_m):
+            return False
+    return True
+
+
 def extract_school_roads_dirs_and_polygons(
     pos_text: str,
     named_geoms: dict[str, shapely.Geometry],
@@ -956,6 +980,7 @@ def extract_school_roads_dirs_and_polygons(
 
     cited_set: set[str] = set()
     general_cited_set: set[str] = set()
+    general_branch_specs: list[tuple[set[str], list[tuple[str, int, int]]]] = []
     dir_rules: list[tuple[str, int, int]] = []
     seen_dir: set[tuple[str, int, int]] = set()
     branch_raw_cands: list[str] = []
@@ -971,6 +996,8 @@ def extract_school_roads_dirs_and_polygons(
         cited_set.update(c_set)
         if is_general_regional_branch(br):
             general_cited_set.update(c_set)
+            b_stems = {_road_distinct_stem(nm) for nm in c_set if nm in work_geoms and _road_distinct_stem(nm)}
+            general_branch_specs.append((b_stems, _filter_intra_subzone_step_conflicts(c_dirs)))
         for tup in c_dirs:
             if tup not in seen_dir:
                 seen_dir.add(tup)
@@ -1005,7 +1032,7 @@ def extract_school_roads_dirs_and_polygons(
                     polygons.append(poly)
 
     # 5B. Tightened `polygonize` fallback: requires general regional scope, valid campus within `CAMPUS_LOOP_TOL_M`,
-    #     `>= 3` stem-distinct roads, and centerline-restored `p_full` asphalt overlap `<= MAX_ROAD_SURFACE_OVERLAP`.
+    #     `>= 3` stem-distinct roads, directional half-plane consistency, and asphalt overlap `<= MAX_ROAD_SURFACE_OVERLAP`.
     general_cited_sorted = sorted(general_cited_set)
     if not polygons and campus_pt is not None and len(general_cited_sorted) >= 3:
         stem_geom_pairs: list[tuple[str, shapely.Geometry]] = [
@@ -1014,6 +1041,14 @@ def extract_school_roads_dirs_and_polygons(
             if nm in work_geoms
         ]
         distinct_all_stems = {st for st, _ in stem_geom_pairs if st}
+        branch_dir_checks: list[tuple[set[str], list[tuple[shapely.Geometry, int, int]]]] = [
+            (
+                b_stems,
+                [(work_geoms[rnm], int(ax), int(sg)) for rnm, ax, sg in b_dirs if rnm in work_geoms],
+            )
+            for b_stems, b_dirs in general_branch_specs
+            if b_dirs
+        ]
         if len(stem_geom_pairs) >= 3 and len(distinct_all_stems) >= 3:
             loop_lines = [g for _, g in stem_geom_pairs]
             road_surface_18 = shapely.unary_union(
@@ -1055,6 +1090,14 @@ def extract_school_roads_dirs_and_polygons(
                     }
                     if len(touching_stems) < 3:
                         continue
+                    if branch_dir_checks:
+                        if not any(
+                            len(touching_stems & b_stems) >= min(3, len(b_stems))
+                            and _face_satisfies_dir_rules(p_full, b_dchecks)
+                            for b_stems, b_dchecks in branch_dir_checks
+                            if b_dchecks
+                        ):
+                            continue
                     cand_polys.append(p_full)
                 if not cand_polys:
                     continue
@@ -1062,7 +1105,12 @@ def extract_school_roads_dirs_and_polygons(
                     p for p in cand_polys if shapely.covers(shapely.buffer(p, CAMPUS_LOOP_TOL_M), campus_pt)
                 ]
                 if containing:
-                    polygons.append(min(containing, key=lambda p: float(shapely.area(p))))
+                    polygons.append(
+                        min(
+                            containing,
+                            key=lambda p: (0 if shapely.covers(p, campus_pt) else 1, float(shapely.area(p))),
+                        )
+                    )
                     break
 
     # 5C. Admin-boundary-closed 2/3-wall regional polygons (`admin_boundaries.json.gz`: `<2..3 roads> + <区/街道/镇>区域内`)
@@ -1077,7 +1125,8 @@ def extract_school_roads_dirs_and_polygons(
             _, br_dirs, _ = _extract_single_clause_roads_and_dirs(
                 br, work_geoms, ways_by_name=ways_by_name, campus_pt=campus_pt, alias_to_main=alias_to_main
             )
-            if not (2 <= len(br_dirs) <= 3):
+            br_dirs_clean = _filter_intra_subzone_step_conflicts(br_dirs)
+            if not (2 <= len(br_dirs_clean) <= 3):
                 continue
             matched_adm: list[shapely.Geometry] = []
             for tnm, tg in town_map.items():
@@ -1097,7 +1146,8 @@ def extract_school_roads_dirs_and_polygons(
                 continue
             rlines: list[shapely.Geometry] = []
             r_orig: list[shapely.Geometry] = []
-            for rnm, _, _ in br_dirs:
+            r_dir_checks: list[tuple[shapely.Geometry, int, int]] = []
+            for rnm, ax, sg in br_dirs_clean:
                 try:
                     lg, _ = resolve_named_line([rnm], True, ways, campus_pt, alias_to_main)
                 except ValueError:
@@ -1105,7 +1155,8 @@ def extract_school_roads_dirs_and_polygons(
                 if lg is not None:
                     r_orig.append(lg)
                     rlines.append(_extend_line_endpoints_m(lg, 900.0))
-            if len(rlines) != len(br_dirs):
+                    r_dir_checks.append((lg, int(ax), int(sg)))
+            if len(rlines) != len(br_dirs_clean):
                 continue
             noded = shapely.unary_union([shapely.boundary(p_adm), *rlines])
             faces = [
@@ -1116,9 +1167,13 @@ def extract_school_roads_dirs_and_polygons(
                 and float(shapely.area(shapely.intersection(f, p_adm))) >= 0.95 * float(f.area)
                 and shapely.covers(shapely.buffer(f, 80.0), campus_pt)
                 and all(float(shapely.distance(f, lg0)) <= 80.0 for lg0 in r_orig)
+                and _face_satisfies_dir_rules(f, r_dir_checks)
             ]
             if faces:
-                best_f = min(faces, key=lambda p: float(p.area))
+                best_f = min(
+                    faces,
+                    key=lambda p: (0 if shapely.covers(p, campus_pt) else 1, float(p.area)),
+                )
                 if float(shapely.area(shapely.buffer(best_f, -MIN_BLOCK_EROSION_M))) >= MIN_ENCLOSED_AREA_M2:
                     polygons.append(best_f)
 
@@ -1450,6 +1505,39 @@ def _build_school_aliases_for_cozoning(
     return aliases, fallback_stems
 
 
+_GEO_ANCHOR_TOK_RE = re.compile(
+    r"[\u4e00-\u9fa5]{1,8}(?:大道|东路|西路|南路|北路|中路|路|街|巷|弄|河|江|溪|涌|港|渠|社区|行政村|村)"
+)
+
+
+def _extract_school_campus_dir(raw_name: str) -> str:
+    nm = str(raw_name or "").replace("(", "（").replace(")", "）")
+    if "本部" in nm or "本校区" in nm:
+        return "本"
+    m_c = re.search(r"([东西南北])校区", nm)
+    return m_c.group(1) if m_c else ""
+
+
+def _stem_campus_mention_matches_owner(
+    mod_dir: str,
+    owner_campus_dir: str,
+    sent_txt: str,
+    owner_pos_txt: str,
+) -> bool:
+    """Prevent binding `<stem><dir>校区` to a conflicting directional campus or an unrelated `本部`."""
+    if not mod_dir or mod_dir == owner_campus_dir:
+        return True
+    if owner_campus_dir in ("东", "西", "南", "北") and mod_dir != owner_campus_dir:
+        return False
+    if owner_campus_dir == "本" and mod_dir in ("东", "西", "南", "北"):
+        if not owner_pos_txt:
+            return False
+        s_toks = set(_GEO_ANCHOR_TOK_RE.findall(sent_txt))
+        o_toks = set(_GEO_ANCHOR_TOK_RE.findall(owner_pos_txt))
+        return bool(s_toks & o_toks)
+    return True
+
+
 def extract_public_cozoning_pairs(
     school_ids: list[str],
     policy_csv: dict[str, list[dict[str, str]]],
@@ -1465,6 +1553,7 @@ def extract_public_cozoning_pairs(
 
     aliases_by_i: dict[int, set[str]] = {}
     stems_by_i: dict[int, set[str]] = {}
+    campus_dir_by_i: dict[int, str] = {}
     in_dist_indices: list[int] = []
 
     for i, sid in enumerate(school_ids):
@@ -1473,13 +1562,15 @@ def extract_public_cozoning_pairs(
         if district and s_dist != district:
             continue
         in_dist_indices.append(i)
+        s_nm = str(srec.get("name") or "")
         als, sts = _build_school_aliases_for_cozoning(
-            str(srec.get("name") or ""),
+            s_nm,
             str(srec.get("city") or ""),
             district,
         )
         aliases_by_i[i] = als
         stems_by_i[i] = sts
+        campus_dir_by_i[i] = _extract_school_campus_dir(s_nm)
 
     alias_owners: dict[str, list[int]] = collections.defaultdict(list)
     stem_owners: dict[str, list[int]] = collections.defaultdict(list)
@@ -1525,9 +1616,9 @@ def extract_public_cozoning_pairs(
             p_str, _ = split_positive_and_exclusion_clauses(t_raw)
             if p_str:
                 pos_parts_i.append(p_str)
-        pos_txt = "。".join(pos_parts_i)
-        pos_by_i[i] = pos_txt
+        pos_by_i[i] = "。".join(pos_parts_i)
 
+    for i, pos_txt in pos_by_i.items():
         for m_grp_dual in re.finditer(
             r"([\u4e00-\u9fa5A-Za-z0-9]{2,12}?)[（(]([^（）()]{2,30})[）)]\s*[（(]双(?:学区)?[）)]",
             pos_txt,
@@ -1551,6 +1642,14 @@ def extract_public_cozoning_pairs(
                 j = unique_alias[al]
                 for m in re.finditer(re.escape(al), sent_s):
                     sp = (m.start(), m.end())
+                    if not al.endswith("校区"):
+                        m_tr = re.match(r"^[（(]?\s*([东西南北本]?)校区[）)]?", sent_s[sp[1] :])
+                        if m_tr:
+                            if not _stem_campus_mention_matches_owner(
+                                m_tr.group(1), campus_dir_by_i.get(j, ""), sent_s, pos_by_i.get(j, "")
+                            ):
+                                continue
+                            sp = (sp[0], sp[1] + m_tr.end())
                     if any(not (sp[1] <= o[0] or sp[0] >= o[1]) for o in occupied):
                         continue
                     occupied.append(sp)
@@ -1559,9 +1658,13 @@ def extract_public_cozoning_pairs(
 
             for st in sorted_stems:
                 j = unique_stem[st]
-                for m in re.finditer(re.escape(st) + r"[东西南北本]?校区", sent_s):
+                for m in re.finditer(re.escape(st) + r"([东西南北本]?)校区", sent_s):
                     sp = (m.start(), m.end())
                     if any(not (sp[1] <= o[0] or sp[0] >= o[1]) for o in occupied):
+                        continue
+                    if not _stem_campus_mention_matches_owner(
+                        m.group(1), campus_dir_by_i.get(j, ""), sent_s, pos_by_i.get(j, "")
+                    ):
                         continue
                     occupied.append(sp)
                     if j != i:
@@ -1612,6 +1715,7 @@ def extract_public_cozoning_directives(
 
     aliases_by_i: dict[int, set[str]] = {}
     stems_by_i: dict[int, set[str]] = {}
+    campus_dir_by_i: dict[int, str] = {}
     in_dist_indices: list[int] = []
     for i, sid in enumerate(school_ids):
         srec = schools_csv.get(str(sid), {})
@@ -1619,13 +1723,15 @@ def extract_public_cozoning_directives(
         if district and s_dist != district:
             continue
         in_dist_indices.append(i)
+        s_nm = str(srec.get("name") or "")
         als, sts = _build_school_aliases_for_cozoning(
-            str(srec.get("name") or ""),
+            s_nm,
             str(srec.get("city") or ""),
             district,
         )
         aliases_by_i[i] = als
         stems_by_i[i] = sts
+        campus_dir_by_i[i] = _extract_school_campus_dir(s_nm)
 
     alias_owners: dict[str, list[int]] = collections.defaultdict(list)
     stem_owners: dict[str, list[int]] = collections.defaultdict(list)
@@ -1656,28 +1762,6 @@ def extract_public_cozoning_directives(
             seen_scoped.add(key)
             scoped_rules.append({"src": int(src_i), "dst": int(dst_j), "sub_clause": sc_norm, "kind": kind})
 
-    def _find_mentions(text_s: str) -> list[tuple[int, int, int]]:
-        hits: list[tuple[int, int, int]] = []
-        occupied: list[tuple[int, int]] = []
-        for al in sorted_aliases:
-            j = unique_alias[al]
-            for m in re.finditer(re.escape(al), text_s):
-                sp = (m.start(), m.end())
-                if any(not (sp[1] <= o[0] or sp[0] >= o[1]) for o in occupied):
-                    continue
-                occupied.append(sp)
-                hits.append((sp[0], sp[1], j))
-        for st in sorted_stems:
-            j = unique_stem[st]
-            for m in re.finditer(re.escape(st) + r"[东西南北本]?校区", text_s):
-                sp = (m.start(), m.end())
-                if any(not (sp[1] <= o[0] or sp[0] >= o[1]) for o in occupied):
-                    continue
-                occupied.append(sp)
-                hits.append((sp[0], sp[1], j))
-        hits.sort(key=lambda t: t[0])
-        return hits
-
     dual_tagged_entities: dict[str, set[int]] = collections.defaultdict(set)
     pos_by_i: dict[int, str] = {}
 
@@ -1692,9 +1776,44 @@ def extract_public_cozoning_directives(
             p_str, _ = split_positive_and_exclusion_clauses(t_raw)
             if p_str:
                 pos_parts_i.append(p_str)
-        pos_txt = "。".join(pos_parts_i)
-        pos_by_i[i] = pos_txt
+        pos_by_i[i] = "。".join(pos_parts_i)
 
+    def _find_mentions(text_s: str, full_sent_s: str | None = None) -> list[tuple[int, int, int]]:
+        ctx_s = full_sent_s if full_sent_s is not None else text_s
+        hits: list[tuple[int, int, int]] = []
+        occupied: list[tuple[int, int]] = []
+        for al in sorted_aliases:
+            j = unique_alias[al]
+            for m in re.finditer(re.escape(al), text_s):
+                sp = (m.start(), m.end())
+                if not al.endswith("校区"):
+                    m_tr = re.match(r"^[（(]?\s*([东西南北本]?)校区[）)]?", text_s[sp[1] :])
+                    if m_tr:
+                        if not _stem_campus_mention_matches_owner(
+                            m_tr.group(1), campus_dir_by_i.get(j, ""), ctx_s, pos_by_i.get(j, "")
+                        ):
+                            continue
+                        sp = (sp[0], sp[1] + m_tr.end())
+                if any(not (sp[1] <= o[0] or sp[0] >= o[1]) for o in occupied):
+                    continue
+                occupied.append(sp)
+                hits.append((sp[0], sp[1], j))
+        for st in sorted_stems:
+            j = unique_stem[st]
+            for m in re.finditer(re.escape(st) + r"([东西南北本]?)校区", text_s):
+                sp = (m.start(), m.end())
+                if any(not (sp[1] <= o[0] or sp[0] >= o[1]) for o in occupied):
+                    continue
+                if not _stem_campus_mention_matches_owner(
+                    m.group(1), campus_dir_by_i.get(j, ""), ctx_s, pos_by_i.get(j, "")
+                ):
+                    continue
+                occupied.append(sp)
+                hits.append((sp[0], sp[1], j))
+        hits.sort(key=lambda t: t[0])
+        return hits
+
+    for i, pos_txt in pos_by_i.items():
         for m_grp_dual in re.finditer(
             r"([\u4e00-\u9fa5A-Za-z0-9]{2,12}?)[（(]([^（）()]{2,30})[）)]\s*[（(]双(?:学区)?[）)]",
             pos_txt,
@@ -1710,7 +1829,7 @@ def extract_public_cozoning_directives(
             sent_s = sent.strip()
             if not sent_s or _COZONE_SKIP_SENT_RE.search(sent_s) or _EXC_ANY_RE.search(sent_s):
                 continue
-            mentions = _find_mentions(sent_s)
+            mentions = _find_mentions(sent_s, sent_s)
             other_schools = [j for _, _, j in mentions if j != i]
 
             if _WHOLE_DUAL_SYM_RE.search(sent_s) and other_schools:
@@ -1725,13 +1844,13 @@ def extract_public_cozoning_directives(
                 for j in other_schools:
                     _link_sym(i, j)
                 after_vol = sent_s[m_vol.end() :]
-                after_mentions = [j for _, _, j in _find_mentions(after_vol)]
+                after_mentions = [j for _, _, j in _find_mentions(after_vol, sent_s)]
                 before_vol = sent_s[: m_vol.start()]
-                before_mentions = _find_mentions(before_vol)
-                if i in after_mentions or not after_mentions:
-                    for s0, _, j in before_mentions:
-                        if j == i:
-                            continue
+                before_mentions = _find_mentions(before_vol, sent_s)
+                before_other = [(s0, e0, j) for s0, e0, j in before_mentions if j != i]
+                after_other = [dst_j for dst_j in after_mentions if dst_j != i]
+                if (i in after_mentions or not after_mentions) and before_other:
+                    for s0, _, j in before_other:
                         left_ctx = before_vol[:s0]
                         is_paren_equiv = bool(re.search(r"[（(]\s*$", left_ctx))
                         n_dir_walls = len(parse_directional_side_specs(left_ctx)[0])
@@ -1740,10 +1859,8 @@ def extract_public_cozoning_directives(
                         else:
                             sub_c = re.sub(r"的?$", "", left_ctx).strip(" ，,、（(")
                             _add_scoped(j, i, sub_c, "voluntary_subscope")
-                else:
-                    for dst_j in after_mentions:
-                        if dst_j == i:
-                            continue
+                if after_other and (i not in after_mentions or not before_other):
+                    for dst_j in after_other:
                         sub_c = before_vol.strip(" （(，,、")
                         if not sub_c or re.fullmatch(r"(?:本学区|本校学区|辖区内)?(?:适龄儿童|户籍生|常住户口)", sub_c):
                             global_edges.add((i, dst_j))
@@ -1847,7 +1964,9 @@ _GENERIC_BARE_PAREN_TYPES: frozenset[str] = frozenset({
     "公寓", "单身公寓", "商务公寓", "商住楼", "宿舍", "单位宿舍", "住宅", "商品房",
     "商铺", "门面", "商业", "写字楼", "办公楼", "办公", "别墅", "高层", "多层",
 })
-_GROUP_CONNECTOR_WORDS: tuple[str, ...] = ("奥城", "瀚城", "MOMA")
+_NON_SUBPARCEL_CHENG_SUFFIXES: tuple[str, ...] = (
+    "新城", "老城", "古城", "商城", "大学城", "科学城", "生态城", "世纪城", "太阳城", "商业城",
+)
 _NARROWING_TAIL_RE = re.compile(
     r"(?:的)?(?:非深户生|非户籍生|非本市户籍[\u4e00-\u9fa5]{0,6}|原本地居民|本地居民|原居民子女|"
     r"村民子女|第五类生源|部分住宅|部分住户|部分区域|部分房产|部分散户)$"
@@ -1991,12 +2110,24 @@ def _expand_stem_variants(
             ):
                 out.add(core_xq)
 
-    # Group-connector dual stem (`北辰三角洲奥城` -> `{"北辰三角洲奥城", "北辰三角洲"}`, `万国城MOMA` -> `{"万国城MOMA", "万国城"}`)
-    for conn in _GROUP_CONNECTOR_WORDS:
-        if st.endswith(conn) and len(st) - len(conn) >= 3:
-            pre = st[: -len(conn)]
-            if len(re.findall(r"[\u4e00-\u9fa5]", pre)) >= 3 and pre not in dynamic_stops:
-                out.add(pre)
+    # Generic sub-parcel / Latin-series dual stem:
+    # 1) `<ChineseProject(>=3 chars)><LatinSeries(2..10 chars)>` -> keep full & Chinese base stem
+    # 2) `<ChineseMegaProject(>=4 chars)><SubParcelChar>城` -> keep full & mega-project base stem
+    m_lat_tail = re.match(r"^([\u4e00-\u9fa5]{3,})[A-Za-z]{2,10}$", st)
+    if m_lat_tail and m_lat_tail.group(1) not in dynamic_stops:
+        out.add(m_lat_tail.group(1))
+    if (
+        re.fullmatch(r"[\u4e00-\u9fa5]{6,}", st)
+        and st.endswith("城")
+        and not st.endswith(_NON_SUBPARCEL_CHENG_SUFFIXES)
+    ):
+        pre_c = st[:-2]
+        if (
+            len(pre_c) >= 4
+            and pre_c not in dynamic_stops
+            and not pre_c.endswith(_BRAND_REJECT_SUFFIX_TUP)
+        ):
+            out.add(pre_c)
 
     # Attested dot-brand prefix stripping (`五矿万境水岸` -> `万境水岸`), requiring >=4 Chinese chars remaining & zero conflict
     if brand_prefixes:
@@ -2077,8 +2208,9 @@ def _normalize_zone_token(tok: str) -> set[str]:
     if v_n is not None and 1 <= v_n <= 30:
         return {f"{v_n}区"}
     su = s.upper()
-    # Multi-letter concatenated zone (`ABCD` in `银港水晶城ABCD区`), preserving `B2E2`
-    if re.fullmatch(r"[A-HJ-Z]{2,6}", su) and su not in {"MOMA", "MALL", "LIVE", "BOBO", "PARK"}:
+    # Multi-letter concatenated zone (`ABCD` in `银港水晶城ABCD区`): strictly ascending distinct zone letters,
+    # inherently excluding English brand/series words without any hardcoded word list.
+    if re.fullmatch(r"[A-HJ-Z]{2,6}", su) and all(su[k] < su[k + 1] for k in range(len(su) - 1)):
         return set(su)
     if re.fullmatch(r"[A-Z]\d{0,2}(?:[A-Z]\d{1,2})*", su):
         return {su}
@@ -2181,8 +2313,9 @@ def _road_stem_variants(road_name: str, dynamic_stops: set[str] | frozenset[str]
     if len(r) < 2:
         return frozenset()
     out = {r}
-    # Align `藩城堤巷` <-> `藩城堤` (stacked `堤巷` suffix), without conflating `建湘路` vs `建湘巷`
-    if r.endswith("堤巷") and len(r) >= 4:
+    # Align stacked `<RoadType><巷|弄>` (`r[:-1]` already ends with a road suffix in `_BARE_ROAD_SUFFIX_TUP`),
+    # without conflating distinct parallel suffixes (`建湘路` vs `建湘巷`).
+    if len(r) >= 4 and r[-1] in ("巷", "弄") and r[:-1].endswith(_BARE_ROAD_SUFFIX_TUP):
         out.add(r[:-1])
     # Align `芙蓉中路一段` -> keep `芙蓉中路一段` and base `芙蓉中路`
     m_sec = re.match(r"^(.+?(?:大道|东路|西路|南路|北路|中路|路|街))(?:[一二三四五1-5]段)$", r)
@@ -2696,7 +2829,18 @@ def parse_policy_clause_specs(
         return []
 
     text = canonicalize_zh_numerals(str(clause_text)).strip()
-    text = _INLINE_TRANSITION_RE.sub("（暂定）", text)
+    if not is_exclusion:
+        norm_segs: list[str] = []
+        for _seg_tr in _split_top_level(text, "；;。\n"):
+            _sb_tr = re.sub(r"^[0-9]{1,2}[.、]\s*", "", _seg_tr.strip()).strip()
+            _m_tr = _CLAUSE_INLINE_TRANSITION_TARGET_RE.match(_sb_tr)
+            if _m_tr and _m_tr.group(1).strip():
+                norm_segs.append(f"[{_m_tr.group(1).strip()}]（暂定）")
+            else:
+                norm_segs.append(_INLINE_TRANSITION_RE.sub("（暂定）", _seg_tr))
+        text = "；".join(norm_segs)
+    else:
+        text = _INLINE_TRANSITION_RE.sub("（暂定）", text)
     if is_exclusion:
         text = re.sub(r"^\s*(?:不含|不包含|不包括|不属(?:于)?|除去|除)[:：\s]*", "", text)
         text = re.sub(r"(?:不属于招生范围|不属招生范围|不在此列|除外|以外|外)\s*$", "", text).strip()
@@ -4043,4 +4187,868 @@ def compile_district_scoped_naming_priors(
     }
 
 
+# ---------------------------------------------------------------------------
+# Wave-2 Zero-Leakage Inline Transition, Borrowed-Campus Carve-Out,
+# Sub-Scope Qualification & Inverted-Stem Estate-Overlap Analyzer (`Mod1CpR1`)
+# ---------------------------------------------------------------------------
 
+_SCHOOL_BORROW_HEADER_RE = re.compile(
+    r"[（(\[【][^）)\]】]*(?:暂在|借址|借用|寄宿于|在)\s*([^）)\]】，,；;。]+?)\s*(?:过渡|办学|借址办学|招生|校区过渡)[^）)\]】]*[）)\]】]"
+)
+_SCHOOL_FORMER_CAMPUS_RE = re.compile(
+    r"[（(\[【]\s*原\s*([\u4e00-\u9fa5A-Za-z0-9]{2,12}?)\s*(?:校区|小学|学校)\s*[）)\]】]"
+)
+_CLAUSE_INLINE_TRANSITION_TARGET_RE = re.compile(
+    r"^(.*?)(?:住宅小区|商品房|住宅|楼盘|业主子女|适龄儿童)?\s*(?:\d{4}年|今年|本年度|目前|现阶段)?\s*(?:暂在|借址|委托)\s*([^，,；;。（）()\[\]【】]+?)\s*(?:过渡|办学|代招)\s*$"
+)
+_SELF_SCHOOL_PRONOUNS: frozenset[str] = frozenset({"该校", "本校", "我校区", "我校", "本校区", "该校区"})
+_GENERIC_NON_PROPER_ESTATE_STEMS: frozenset[str] = frozenset({
+    "住宅小区", "商品房小区", "安置小区", "农民安置房", "拆迁安置房", "保障房小区",
+    "职工宿舍", "单位宿舍", "家属宿舍", "教师公寓", "人才公寓", "单身公寓", "商务公寓",
+    "居民住宅", "院内宿舍", "院内住宅", "原有宿舍", "国际公寓", "花园小区",
+})
+_PREFIX_DISQUALIFY_RE = re.compile(
+    r"(?:不含|不包含|不包括|除外|东至|西至|南至|北至|以东|以西|以南|以北|社区|街道|行政村)"
+)
+_POS_ADM_BOUNDARY_LEFT_RE = re.compile(
+    r"(?:[东西南北]{1,2}[至起抵临达止]|[至抵临达止]|沿|起于|止于|起自)$"
+)
+_POS_ADM_VALID_LEFT_DELIM_RE = re.compile(
+    r"(?:^|[；;，,、。：:\s（(\[【“\"'/—\-0-9.]|包括|包含|含|即|及|与|和|以及|招收|覆盖|辖|内|的|"
+    r"街道办事处|街道|社区|片区|镇|乡|行政村|自然村|村)$"
+)
+_POS_ADM_BOUNDARY_RIGHT_RE = re.compile(
+    r"^(?:[（(][^）)]*[）)])?\s*(?:[-—~～至][^，,；;。]{0,18}?)?"
+    r"(?:以[东西南北内]|之[东西南北]|[东西南北][侧面边岸]|为界|一线|"
+    r"(?:所)?(?:围成|围合|合围)|通道以[东西南北]|交汇处|交叉口|路口)"
+)
+_POS_ADM_NARROW_DOOR_RIGHT_RE = re.compile(
+    r"^[（(：:\s]*(?:单号|双号|\d+[—\-~至]\d+|\d+号)"
+)
+
+
+def _clean_zh_alnum(s: str) -> str:
+    return re.sub(r"[^\u4e00-\u9fa5a-zA-Z0-9]", "", canonicalize_zh_numerals(str(s or "")))
+
+
+def _norm_public_school_name_clean(s: str) -> str:
+    s_norm = canonicalize_zh_numerals(str(s or "")).strip()
+    s_norm = re.sub(r"[（(][^）)]*(?:原|现|过渡|公办|民办|小学部|校区)[^）)]*[）)]", "", s_norm)
+    return re.sub(r"[\s·•（）()]", "", s_norm)
+
+
+def _text_alnum_sig_clean(s: str) -> str:
+    return re.sub(r"[^\w\u4e00-\u9fff]", "", canonicalize_zh_numerals(str(s or "")))
+
+
+def _match_positive_admission_mention_safe(pos_raw: str, cand_names: set[str] | list[str]) -> float:
+    """Match positive policy admission mentions while rejecting boundary endpoints, road dividers,
+    institutional prefix collisions, and narrowed bare road + house-number ranges (`0.0` exact hit)."""
+    if not pos_raw or not cand_names:
+        return 0.0
+    pos_norm = re.sub(r"[·•\s]+", "", canonicalize_zh_numerals(pos_raw))
+    if not pos_norm:
+        return 0.0
+    for cand in cand_names:
+        if not cand or len(cand) < 2:
+            continue
+        start_pos = 0
+        while True:
+            idx = pos_norm.find(cand, start_pos)
+            if idx < 0:
+                break
+            start_pos = idx + 1
+            left_ctx = pos_norm[max(0, idx - 6) : idx]
+            right_ctx = pos_norm[idx + len(cand) : idx + len(cand) + 24]
+            if _POS_ADM_BOUNDARY_LEFT_RE.search(left_ctx):
+                continue
+            if _POS_ADM_BOUNDARY_RIGHT_RE.search(right_ctx):
+                continue
+            if idx > 0 and not _POS_ADM_VALID_LEFT_DELIM_RE.search(left_ctx):
+                continue
+            if cand.endswith(("路", "街", "道", "巷", "弄")) and _POS_ADM_NARROW_DOOR_RIGHT_RE.search(right_ctx):
+                continue
+            return 1.0
+    return 0.0
+
+
+def extract_inline_transition_clause_targets(
+    pos_clause_text: str,
+    *,
+    brand_prefixes: frozenset[str] = frozenset(),
+    conflicting_debranded_stems: frozenset[str] = frozenset(),
+    dynamic_stops: set[str] | frozenset[str] = frozenset(),
+) -> list[tuple[list[ScopedNameSpec], str]]:
+    """Parse multi-item `<EstateList>2026年暂在<TargetSchool>过渡` subclauses before `_INLINE_TRANSITION_RE`
+    strips the target school name or truncates enumeration items before the final `、` separator."""
+    if not pos_clause_text or not str(pos_clause_text).strip():
+        return []
+    p_norm = canonicalize_zh_numerals(str(pos_clause_text)).strip()
+    out: list[tuple[list[ScopedNameSpec], str]] = []
+    for seg in re.split(r"[；;。\r\n]+", p_norm):
+        seg_body = re.sub(r"^[0-9]{1,2}[.、]\s*", "", seg.strip()).strip()
+        if not seg_body:
+            continue
+        m_tr = _CLAUSE_INLINE_TRANSITION_TARGET_RE.match(seg_body)
+        if not m_tr:
+            continue
+        est_list_str, target_mention = m_tr.group(1).strip(), m_tr.group(2).strip()
+        if not est_list_str or not target_mention:
+            continue
+        tr_specs = parse_policy_clause_specs(
+            est_list_str,
+            is_exclusion=False,
+            brand_prefixes=brand_prefixes,
+            conflicting_debranded_stems=conflicting_debranded_stems,
+            dynamic_stops=dynamic_stops,
+        )
+        if tr_specs:
+            tr_specs_prov = [sp._replace(is_provisional=True) for sp in tr_specs]
+            out.append((tr_specs_prov, target_mention))
+    return out
+
+
+def _resolve_school_mention_in_district(
+    mention_raw: str,
+    school_ids: list[str],
+    schools_csv: dict[str, dict[str, str]],
+    raw_schools_by_id: dict[str, dict[str, Any]],
+    district: str,
+    exclude_si: int = -1,
+) -> int | None:
+    """Resolve a generic school/campus mention (e.g. from `在<Host>过渡` or `借址<Host>`) to an in-district school index."""
+    m_clean = _norm_public_school_name_clean(mention_raw)
+    m_clean = re.sub(r"^(?:原|现|新)", "", m_clean).strip()
+    if len(m_clean) < 2 or m_clean in _SELF_SCHOOL_PRONOUNS:
+        return None
+
+    cands: list[tuple[int, int]] = []
+    for si, sid in enumerate(school_ids):
+        if si == exclude_si:
+            continue
+        sr = schools_csv.get(sid, {})
+        if sr.get("district") and sr["district"] != district:
+            continue
+        names_si: list[str] = []
+        if sr.get("name"):
+            names_si.append(str(sr["name"]))
+        rs = raw_schools_by_id.get(sid, {})
+        for k in ("school_name", "campus_name", "general_school_name"):
+            if rs.get(k):
+                names_si.append(str(rs[k]))
+        best_score = 0
+        for nm in names_si:
+            nc = _norm_public_school_name_clean(nm)
+            nc_full = _clean_zh_alnum(nm)
+            for target_n in (nc, nc_full):
+                if not target_n:
+                    continue
+                if m_clean == target_n:
+                    best_score = max(best_score, 100)
+                elif len(m_clean) >= 3 and (m_clean in target_n or target_n in m_clean):
+                    best_score = max(best_score, 50 + min(len(m_clean), len(target_n)))
+                else:
+                    m_no_sch = re.sub(r"(?:小学部|小学|学校|教育集团)", "", m_clean)
+                    t_no_sch = re.sub(r"(?:小学部|小学|学校|教育集团)", "", target_n)
+                    if len(m_no_sch) >= 4 and (m_no_sch == t_no_sch or m_no_sch in t_no_sch):
+                        best_score = max(best_score, 40 + len(m_no_sch))
+        if best_score > 0:
+            cands.append((best_score, si))
+
+    if not cands:
+        return None
+    cands.sort(key=lambda x: (-x[0], x[1]))
+    if len(cands) >= 2 and cands[0][0] == cands[1][0]:
+        return None
+    return cands[0][1]
+
+
+def _merge_public_tabular_catalog_dir(
+    cat_dir: Path,
+    schools_csv: dict[str, dict[str, str]],
+    sites_csv: dict[tuple[str, str], dict[str, str]],
+    policy_csv: dict[str, list[dict[str, str]]],
+) -> None:
+    schools_p = cat_dir / "schools.csv"
+    sites_p = cat_dir / "sites.csv"
+    policy_p = cat_dir / "policy.csv"
+    if not (schools_p.is_file() and sites_p.is_file() and policy_p.is_file()):
+        return
+    new_school_ids: set[str] = set()
+    with open(schools_p, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            sid = str(r["school_id"])
+            if sid not in schools_csv:
+                new_school_ids.add(sid)
+            schools_csv[sid] = r
+
+    with open(sites_p, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            sites_csv[(str(r["district"]), str(r["site_id"]))] = r
+
+    with open(policy_p, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            sid = str(r["school_id"])
+            if sid in new_school_ids or sid not in policy_csv:
+                policy_csv.setdefault(sid, []).append(r)
+                new_school_ids.add(sid)
+
+
+def _build_enriched_school_clauses_clean(
+    repo_root: Path,
+    city_key: str,
+    district: str,
+    school_ids: list[str],
+    schools_csv: dict[str, dict[str, str]],
+    policy_csv: dict[str, list[dict[str, str]]],
+    *,
+    include_map_scope_text: bool = True,
+) -> tuple[list[str], list[list[str]], list[dict[str, Any]]]:
+    """Enrich `policy.csv` with whitelisted `data/{city}/raw/{district}/policy.json` fields."""
+    p_path = repo_root / "data" / city_key / "raw" / district / "policy.json"
+    raw_by_sid: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    raw_policy_rows: list[dict[str, Any]] = []
+    if p_path.is_file():
+        doc = read_json(p_path)
+        rows = doc.get("schools", []) if isinstance(doc, dict) else doc
+        raw_policy_rows = list(rows)
+        dist_schools = {sid: sr for sid, sr in schools_csv.items() if sr.get("district") == district}
+        by_col = {
+            int(sr["column_index"]): sid
+            for sid, sr in dist_schools.items()
+            if str(sr.get("column_index", "")).lstrip("-").isdigit()
+        }
+        by_nm: dict[str, list[str]] = collections.defaultdict(list)
+        for sid, sr in dist_schools.items():
+            by_nm[_norm_public_school_name_clean(sr.get("name", ""))].append(sid)
+
+        for row in rows:
+            sid = str(row.get("school_id", ""))
+            if sid not in dist_schools:
+                raw_nm = str(row.get("school_name_normalized") or row.get("school_name") or "")
+                cands_nm = by_nm.get(_norm_public_school_name_clean(raw_nm), [])
+                if len(cands_nm) == 1:
+                    sid = cands_nm[0]
+                elif int(row.get("column_index", -1)) in by_col:
+                    sid = by_col[int(row.get("column_index", -1))]
+                else:
+                    raw_blob = _text_alnum_sig_clean(
+                        "\n".join(
+                            str(row.get(k, ""))
+                            for k in (
+                                "policy_text",
+                                "scope_transcribed",
+                                "named_list_text",
+                                "named_list_text_verbatim",
+                                "ocr_scope_cell",
+                                *(["map_scope_text"] if include_map_scope_text else []),
+                            )
+                        )
+                    )
+                    cands = []
+                    for c_sid in dist_schools:
+                        clauses = [_text_alnum_sig_clean(p["text"]) for p in policy_csv.get(c_sid, []) if p.get("text")]
+                        if clauses and sum(map(len, clauses)) >= 20 and all(c in raw_blob for c in clauses):
+                            cands.append(c_sid)
+                    sid = cands[0] if len(cands) == 1 else ""
+            if sid:
+                raw_by_sid[sid].append(row)
+
+    s_pos_out: list[str] = []
+    s_raw_clauses: list[list[str]] = []
+    scope_fields = (
+        ("policy_text", "scope_transcribed", "map_scope_text")
+        if include_map_scope_text
+        else ("policy_text", "scope_transcribed")
+    )
+    for sid in school_ids:
+        base_texts = [
+            canonicalize_zh_numerals(str(pr.get("text") or ""))
+            for pr in policy_csv.get(sid, [])
+            if pr.get("text")
+        ]
+        seen_sigs = {_text_alnum_sig_clean(t) for t in base_texts if _text_alnum_sig_clean(t)}
+        all_texts = list(base_texts)
+
+        for r_row in raw_by_sid.get(sid, ()):
+            for fk in scope_fields:
+                v = canonicalize_zh_numerals(str(r_row.get(fk) or "")).strip()
+                sg = _text_alnum_sig_clean(v)
+                if sg and all(sg not in ex_sg for ex_sg in seen_sigs):
+                    all_texts.append(v)
+                    seen_sigs.add(sg)
+            for nk in ("named_list_text", "named_list_text_verbatim"):
+                nv = canonicalize_zh_numerals(str(r_row.get(nk) or "")).strip()
+                sg = _text_alnum_sig_clean(nv)
+                if sg and all(sg not in ex_sg for ex_sg in seen_sigs):
+                    all_texts.append(f"主要楼盘包括：{nv}")
+                    seen_sigs.add(sg)
+            for it in r_row.get("independent_texts") or ():
+                if isinstance(it, dict):
+                    st = canonicalize_zh_numerals(str(it.get("scope_text") or "")).strip()
+                    sg = _text_alnum_sig_clean(st)
+                    if sg and all(sg not in ex_sg for ex_sg in seen_sigs):
+                        all_texts.append(st)
+                        seen_sigs.add(sg)
+
+        s_raw_clauses.append(all_texts)
+        pos_parts = []
+        for t in all_texts:
+            p_sub, _ = split_positive_and_exclusion_clauses(t)
+            if p_sub:
+                pos_parts.append(p_sub)
+        s_pos_out.append("；".join(pos_parts))
+
+    return s_pos_out, s_raw_clauses, raw_policy_rows
+
+
+class PublicDistrictRuleAnalyzer:
+    """Zero-leakage, zero-hardcoding public syntactic & geometric rule analyzer with inverted-stem index
+    and in-memory `(city_key, district)` caching (`< 3s` cold across all 12 districts; auto-skips synthetic test packs)."""
+
+    def __init__(self, repo_root: Path | None = None) -> None:
+        self.repo_root = Path(repo_root) if repo_root is not None else REPO_ROOT
+        self._base_catalogs: dict[str, Any] | None = None
+        self._city_catalogs_cache: dict[str, dict[str, Any]] = {}
+        self._city_ctx_cache: dict[str, tuple[str, str, tuple[str, ...]] | None] = {}
+        self._district_static_cache: dict[tuple[Any, ...], dict[str, Any]] = {}
+
+    def _get_base_catalogs(self) -> dict[str, Any]:
+        if self._base_catalogs is None:
+            schools_csv: dict[str, dict[str, str]] = {}
+            sites_csv: dict[tuple[str, str], dict[str, str]] = {}
+            policy_csv: dict[str, list[dict[str, str]]] = collections.defaultdict(list)
+            _merge_public_tabular_catalog_dir(
+                self.repo_root / "data" / "tabular_catalog", schools_csv, sites_csv, policy_csv
+            )
+            self._base_catalogs = {
+                "schools_csv": schools_csv,
+                "sites_csv": sites_csv,
+                "policy_csv": policy_csv,
+            }
+        return self._base_catalogs
+
+    def _get_city_catalogs(self, city_key: str) -> dict[str, Any]:
+        if city_key in self._city_catalogs_cache:
+            return self._city_catalogs_cache[city_key]
+        base = self._get_base_catalogs()
+        schools_csv = dict(base["schools_csv"])
+        sites_csv = dict(base["sites_csv"])
+        policy_csv = collections.defaultdict(list, {k: list(v) for k, v in base["policy_csv"].items()})
+        city_cat_dir = self.repo_root / "data" / city_key / "tabular_catalog"
+        if (city_cat_dir / "schools.csv").is_file():
+            _merge_public_tabular_catalog_dir(city_cat_dir, schools_csv, sites_csv, policy_csv)
+        cat = {"schools_csv": schools_csv, "sites_csv": sites_csv, "policy_csv": policy_csv}
+        self._city_catalogs_cache[city_key] = cat
+        return cat
+
+    def discover_city_context(self, district: str) -> tuple[str, str, tuple[str, ...]] | None:
+        """Dynamically locate `(city_key, city_name_zh, city_districts)` strictly within whitelisted `_ALLOWED_CITIES`.
+        Returns `None` for synthetic unit-test districts (e.g. `"D"`, `"测试区"`)."""
+        d_str = str(district or "").strip()
+        if not d_str:
+            return None
+        if d_str in self._city_ctx_cache:
+            return self._city_ctx_cache[d_str]
+
+        matched_ck: str | None = None
+        for ck in sorted(_ALLOWED_CITIES):
+            raw_d = self.repo_root / "data" / ck / "raw" / d_str
+            if (raw_d / "sites.json").is_file() and (raw_d / "buildings.json").is_file():
+                matched_ck = ck
+                break
+        if matched_ck is None:
+            self._city_ctx_cache[d_str] = None
+            return None
+
+        cat = self._get_city_catalogs(matched_ck)
+        schools_csv = cat["schools_csv"]
+        city_zh = ""
+        for sr in schools_csv.values():
+            if sr.get("district") == d_str and sr.get("city"):
+                city_zh = str(sr["city"]).strip()
+                break
+        if not city_zh:
+            city_zh = matched_ck
+
+        raw_city_dir = self.repo_root / "data" / matched_ck / "raw"
+        city_districts = tuple(
+            sub.name
+            for sub in sorted(raw_city_dir.iterdir(), key=lambda p: p.name)
+            if sub.is_dir() and (sub / "sites.json").is_file() and (sub / "buildings.json").is_file()
+        )
+        res = (matched_ck, city_zh, city_districts)
+        self._city_ctx_cache[d_str] = res
+        return res
+
+    def get_district_analysis(
+        self,
+        district: str,
+        pk: dict[str, Any],
+        bnd: dict[str, Any],
+    ) -> dict[str, Any] | None:
+        """Return public syntactic/geometric analysis & `est_only_cbnh` matrix, or `None` for synthetic packs."""
+        if not all(k in pk for k in ("site_ids", "school_ids", "rule_records", "inc_sets", "exc_sets", "pol_mat", "valid_camp")):
+            return None
+        ctx = self.discover_city_context(district)
+        if ctx is None:
+            return None
+        ck, city_zh, districts = ctx
+
+        school_ids = [str(s) for s in pk["school_ids"]]
+        site_ids = [str(s) for s in pk["site_ids"]]
+        nq, ns = len(site_ids), len(school_ids)
+        if nq == 0 or ns == 0:
+            return None
+        gp = np.asarray(bnd["geo_prior24"], dtype=np.float32)
+        if gp.shape[:2] != (nq, ns):
+            return None
+
+        in_dist_s = tuple(bool(x) for x in np.any(gp[:, :, 9] > 0.5, axis=0).tolist())
+        cache_key = (ck, district, nq, ns, site_ids[0], site_ids[-1], school_ids[0], school_ids[-1], in_dist_s)
+
+        static_ana = self._district_static_cache.get(cache_key)
+        if static_ana is None:
+            raw_city_dir = self.repo_root / "data" / ck / "raw"
+            raw_sites_list = read_json(raw_city_dir / district / "sites.json")
+            raw_sites = {str(r["site_id"]): r for r in raw_sites_list if r.get("site_id") is not None}
+            if not any(sid in raw_sites for sid in site_ids):
+                return None
+
+            cat = self._get_city_catalogs(ck)
+            schools_csv = cat["schools_csv"]
+            sites_csv = cat["sites_csv"]
+            policy_csv = cat["policy_csv"]
+
+            raw_schools_by_id: dict[str, dict[str, Any]] = {}
+            sp_json = raw_city_dir / district / "schools.json"
+            if sp_json.is_file():
+                sdoc = read_json(sp_json)
+                sitems = sdoc["schools"] if isinstance(sdoc, dict) and "schools" in sdoc else sdoc
+                for sr in sitems:
+                    sid_k = str(sr.get("school_id") or sr.get("id") or "")
+                    if sid_k:
+                        raw_schools_by_id[sid_k] = sr
+
+            s_pos_raw, s_raw_clauses, raw_policy_rows = _build_enriched_school_clauses_clean(
+                self.repo_root,
+                ck,
+                district,
+                school_ids,
+                schools_csv,
+                policy_csv,
+                include_map_scope_text=True,
+            )
+
+            dynamic_stops = {
+                city_zh,
+                f"{city_zh.rstrip('市')}市",
+                city_zh.rstrip("市"),
+                district,
+                district.rstrip("区县市"),
+                *(str(x).rstrip("区县市") for x in districts),
+                *(str(x) for x in districts),
+            } - {""}
+
+            raw_blds = read_json(raw_city_dir / district / "buildings.json")
+            base_brand_corpus: list[str] = [t for cl in s_raw_clauses for t in cl if ("·" in t or "•" in t)]
+            for (dk, _), srow in sites_csv.items():
+                if dk == district:
+                    nm_s = srow.get("name") or ""
+                    if "·" in nm_s or "•" in nm_s:
+                        base_brand_corpus.append(str(nm_s))
+            brands_est_cbnh = extract_dot_brand_prefixes(base_brand_corpus, dynamic_stops)
+
+            full_brand_corpus = list(base_brand_corpus)
+            for rec in raw_sites_list:
+                for fk in ("name", "building_name"):
+                    v_fk = rec.get(fk)
+                    if v_fk and ("·" in str(v_fk) or "•" in str(v_fk)):
+                        full_brand_corpus.append(str(v_fk))
+            for rec in raw_blds:
+                for fk in ("building_name", "building_name_original"):
+                    v_fk = rec.get(fk)
+                    if v_fk and ("·" in str(v_fk) or "•" in str(v_fk)):
+                        full_brand_corpus.append(str(v_fk))
+            brand_prefixes = extract_dot_brand_prefixes(full_brand_corpus, dynamic_stops)
+
+            bld_by_id = {str(b["building_id"]): b for b in raw_blds if b.get("building_id")}
+            bld_by_cgrp: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+            bld_by_name: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+            for b in raw_blds:
+                if b.get("coordinate_group_id"):
+                    bld_by_cgrp[str(b["coordinate_group_id"])].append(b)
+                if b.get("building_name"):
+                    bld_by_name[str(b["building_name"])].append(b)
+
+            site_own_lists: list[list[str]] = []
+            site_fb_groups: list[str | None] = []
+            q_specs_list: list[tuple[list[ScopedNameSpec], bool]] = []
+            q_surface_cands: list[list[str]] = []
+            for sid in site_ids:
+                sr = raw_sites.get(sid, {})
+                raw_own: list[str] = []
+                seen_raw_own: set[str] = set()
+
+                def _push_raw(val: Any) -> None:
+                    if val:
+                        sv = str(val)
+                        if sv not in seen_raw_own:
+                            seen_raw_own.add(sv)
+                            raw_own.append(sv)
+
+                fb_g: str | None = None
+                if (district, sid) in sites_csv:
+                    _push_raw(sites_csv[(district, sid)].get("name"))
+                for k in ("name", "building_name"):
+                    _push_raw(sr.get(k))
+                for k in ("building_names", "coordinate_group_building_names"):
+                    for x in sr.get(k) or ():
+                        _push_raw(x)
+                gid_s = str(sr.get("group_id") or "")
+                if ":project:" in gid_s:
+                    fb_g = canonicalize_zh_numerals(gid_s.split(":project:", 1)[1])
+
+                b_recs: list[dict[str, Any]] = []
+                if sr.get("building_id") and str(sr["building_id"]) in bld_by_id:
+                    b_recs.append(bld_by_id[str(sr["building_id"])])
+                for bid in (sr.get("building_ids") or sr.get("coordinate_group_building_ids") or ()):
+                    if str(bid) in bld_by_id:
+                        b_recs.append(bld_by_id[str(bid)])
+                if sr.get("coordinate_group_id") and str(sr["coordinate_group_id"]) in bld_by_cgrp:
+                    b_recs.extend(bld_by_cgrp[str(sr["coordinate_group_id"])])
+                if not b_recs and sr.get("name") and str(sr["name"]) in bld_by_name:
+                    b_recs.extend(bld_by_name[str(sr["name"])])
+                for br in b_recs:
+                    for bk in ("building_name", "building_name_original"):
+                        _push_raw(br.get(bk))
+                    for al in br.get("building_name_aliases") or ():
+                        _push_raw(al)
+                    for al_o in br.get("aliases") or ():
+                        if isinstance(al_o, dict):
+                            _push_raw(al_o.get("name"))
+                        elif isinstance(al_o, str):
+                            _push_raw(al_o)
+
+                own_l = [canonicalize_zh_numerals(x) for x in raw_own]
+
+                site_own_lists.append(own_l)
+                site_fb_groups.append(fb_g)
+                q_sps, is_br = parse_site_scoped_specs(
+                    own_l,
+                    fallback_group_name=fb_g,
+                    brand_prefixes=brand_prefixes,
+                    dynamic_stops=dynamic_stops,
+                )
+                q_specs_list.append((q_sps, is_br))
+                surf = sorted({_clean_zh_alnum(x) for x in own_l if len(_clean_zh_alnum(x)) >= 2}, key=lambda s: (-len(s), s))
+                q_surface_cands.append(surf)
+
+            camp_xy: np.ndarray | None = None
+            valid_c = np.asarray(pk["valid_camp"], dtype=bool)
+
+            # 1. Borrowed-campus schools (`s_guest -> s_host`) & former-campus stems (`(原XX校区)`)
+            borrowed_guest_to_host: dict[int, int | None] = {}
+            former_campus_stems_by_s: dict[int, set[str]] = collections.defaultdict(set)
+            for si, sid in enumerate(school_ids):
+                if not in_dist_s[si]:
+                    continue
+                hdr_blobs: list[str] = []
+                if sid in schools_csv and schools_csv[sid].get("name"):
+                    hdr_blobs.append(str(schools_csv[sid]["name"]))
+                rs = raw_schools_by_id.get(sid, {})
+                for k in ("school_name", "campus_name", "remarks", "note"):
+                    if rs.get(k):
+                        hdr_blobs.append(str(rs[k]))
+                s_norm_target = _norm_public_school_name_clean(schools_csv.get(sid, {}).get("name", ""))
+                for pr in raw_policy_rows:
+                    if str(pr.get("school_id", "")) == sid or (
+                        s_norm_target and _norm_public_school_name_clean(str(pr.get("school_name", ""))) == s_norm_target
+                    ):
+                        for k in ("school_name", "remarks", "note"):
+                            if pr.get(k):
+                                hdr_blobs.append(str(pr[k]))
+
+                host_idx: int | None = None
+                is_borrowed = False
+                for hb in hdr_blobs:
+                    hb_norm = canonicalize_zh_numerals(hb)
+                    for m_fc in _SCHOOL_FORMER_CAMPUS_RE.finditer(hb_norm):
+                        fc_st = _clean_zh_alnum(m_fc.group(1))
+                        if len(fc_st) >= 3 and fc_st not in dynamic_stops:
+                            former_campus_stems_by_s[si].add(fc_st)
+                    m_bh = _SCHOOL_BORROW_HEADER_RE.search(hb_norm)
+                    if m_bh:
+                        is_borrowed = True
+                        host_cand = _resolve_school_mention_in_district(
+                            m_bh.group(1), school_ids, schools_csv, raw_schools_by_id, district, exclude_si=si
+                        )
+                        if host_cand is not None:
+                            host_idx = host_cand
+                if is_borrowed and host_idx is None and bool(valid_c[si]):
+                    if camp_xy is None:
+                        camp_xy = recover_exact_campus_xy_from_pack(pk)
+                    co_cands = [
+                        sj
+                        for sj in range(ns)
+                        if sj != si
+                        and in_dist_s[sj]
+                        and bool(valid_c[sj])
+                        and float(np.hypot(camp_xy[si, 0] - camp_xy[sj, 0], camp_xy[si, 1] - camp_xy[sj, 1])) <= 60.0
+                    ]
+                    if len(co_cands) == 1:
+                        host_idx = co_cands[0]
+                if is_borrowed:
+                    borrowed_guest_to_host[si] = host_idx
+
+            # 2. Inline transition clauses & positive/negative clause specs + inverted stem index for `R1` `est_only_cbnh`
+            s_pos_specs_nonprov: list[list[ScopedNameSpec]] = [[] for _ in range(ns)]
+            s_pos_specs_prov: list[list[ScopedNameSpec]] = [[] for _ in range(ns)]
+            s_pos_specs_all: list[list[ScopedNameSpec]] = [[] for _ in range(ns)]
+            s_neg_specs_all: list[list[ScopedNameSpec]] = [[] for _ in range(ns)]
+            inline_transition_hits: list[tuple[int, int]] = []
+            stem_to_school_psps: dict[str, list[tuple[int, ScopedNameSpec]]] = collections.defaultdict(list)
+
+            # Inverted index for query stems on inline transitions
+            q_by_nonroad_stem: dict[str, list[int]] = collections.defaultdict(list)
+            for qi, (q_sps, is_br) in enumerate(q_specs_list):
+                if q_sps and not is_br:
+                    for st in {st for sp in q_sps for st in sp.stems}:
+                        q_by_nonroad_stem[st].append(qi)
+
+            for si in range(ns):
+                if not in_dist_s[si]:
+                    continue
+                for raw_c in split_school_independent_clauses(s_raw_clauses[si]):
+                    p_str, n_str = split_positive_and_exclusion_clauses(raw_c)
+                    if n_str:
+                        s_neg_specs_all[si].extend(
+                            parse_policy_clause_specs(
+                                n_str, is_exclusion=True, brand_prefixes=brand_prefixes, dynamic_stops=dynamic_stops
+                            )
+                        )
+                    if not p_str:
+                        continue
+                    for tr_specs, target_mention in extract_inline_transition_clause_targets(
+                        p_str, brand_prefixes=brand_prefixes, dynamic_stops=dynamic_stops
+                    ):
+                        if target_mention in _SELF_SCHOOL_PRONOUNS:
+                            host_si: int | None = si
+                        else:
+                            host_si = _resolve_school_mention_in_district(
+                                target_mention, school_ids, schools_csv, raw_schools_by_id, district
+                            )
+                        if host_si is not None:
+                            cand_qis: set[int] = set()
+                            for tsp in tr_specs:
+                                for tst in tsp.stems:
+                                    cand_qis.update(q_by_nonroad_stem.get(tst, ()))
+                            for qi in sorted(cand_qis):
+                                q_sps, is_br = q_specs_list[qi]
+                                if q_sps and not is_br and all(
+                                    is_q_spec_strictly_covered(qsp, tr_specs, is_bare_road_q=False) for qsp in q_sps
+                                ):
+                                    inline_transition_hits.append((qi, host_si))
+
+                    p_sps = parse_policy_clause_specs(
+                        p_str,
+                        is_exclusion=False,
+                        brand_prefixes=brand_prefixes,
+                        dynamic_stops=dynamic_stops,
+                    )
+                    for sp in p_sps:
+                        s_pos_specs_all[si].append(sp)
+                        if sp.is_provisional:
+                            s_pos_specs_prov[si].append(sp)
+                        else:
+                            s_pos_specs_nonprov[si].append(sp)
+
+                    extra_brands = tuple(brand_prefixes - brands_est_cbnh)
+                    p_sps_est = (
+                        p_sps
+                        if (not extra_brands or not any(eb in p_str for eb in extra_brands))
+                        else parse_policy_clause_specs(
+                            p_str,
+                            is_exclusion=False,
+                            brand_prefixes=brands_est_cbnh,
+                            dynamic_stops=dynamic_stops,
+                        )
+                    )
+                    for psp in p_sps_est:
+                        if psp.door_specs:
+                            continue
+                        for st in psp.stems:
+                            if not st.endswith(_BARE_ROAD_SUFFIX_TUP) and not st.endswith(("社区", "街道", "村", "片区")):
+                                stem_to_school_psps[st].append((si, psp))
+
+            est_only_cbnh = np.zeros((nq, ns), dtype=bool)
+            extra_brands_q = tuple(brand_prefixes - brands_est_cbnh)
+            for qi in range(nq):
+                if not extra_brands_q or not any(
+                    eb in nm_q
+                    for nm_q in (*site_own_lists[qi], *( [site_fb_groups[qi]] if site_fb_groups[qi] else [] ))
+                    for eb in extra_brands_q
+                ):
+                    q_sps_e, is_br_e = q_specs_list[qi]
+                else:
+                    q_sps_e, is_br_e = parse_site_scoped_specs(
+                        site_own_lists[qi],
+                        fallback_group_name=site_fb_groups[qi],
+                        brand_prefixes=brands_est_cbnh,
+                        dynamic_stops=dynamic_stops,
+                    )
+                if not q_sps_e or is_br_e:
+                    continue
+                for qsp in q_sps_e:
+                    for st in qsp.stems:
+                        for si, psp in stem_to_school_psps.get(st, ()):
+                            if not est_only_cbnh[qi, si] and _specs_have_compatible_overlap(qsp, psp):
+                                est_only_cbnh[qi, si] = True
+
+            # 3. Dotless 2..4-char Developer-Prefix Alignment (unique owner & zero negative collision)
+            policy_proper_stems: dict[str, set[int]] = collections.defaultdict(set)
+            neg_policy_stems: set[str] = set()
+            for si in range(ns):
+                if not in_dist_s[si]:
+                    continue
+                for nsp in s_neg_specs_all[si]:
+                    neg_policy_stems.update(nsp.stems)
+                for psp in s_pos_specs_nonprov[si]:
+                    if psp.door_specs or psp.has_unknown_narrowing or psp.phases or psp.zones or psp.buildings:
+                        continue
+                    for st in psp.stems:
+                        if (
+                            len(re.findall(r"[\u4e00-\u9fa5]", st)) >= 4
+                            and st.endswith(_ESTATE_ENTITY_TAIL_TUP)
+                            and not st.endswith(_BARE_ROAD_SUFFIX_TUP)
+                            and st not in _GENERIC_NON_PROPER_ESTATE_STEMS
+                            and st not in dynamic_stops
+                        ):
+                            policy_proper_stems[st].add(si)
+
+            prefixed_owners_by_pst: dict[str, set[str]] = collections.defaultdict(set)
+            site_pst_matches: list[tuple[int, str]] = []
+            for qi in range(nq):
+                q_sps, is_br = q_specs_list[qi]
+                if is_br or not q_sps:
+                    continue
+                if any(bool(sp.phases or sp.zones or sp.buildings or sp.door_specs or sp.has_unknown_narrowing) for sp in q_sps):
+                    continue
+                q_sts = {st for sp in q_sps for st in sp.stems}
+                for qst in q_sts:
+                    for pref_len in (2, 3, 4):
+                        if len(qst) >= pref_len + 4:
+                            pst = qst[pref_len:]
+                            if pst in policy_proper_stems:
+                                pref = qst[:pref_len]
+                                if (
+                                    re.fullmatch(r"[\u4e00-\u9fa5]{2,4}", pref)
+                                    and not _PREFIX_DISQUALIFY_RE.search(pref)
+                                    and pref not in dynamic_stops
+                                ):
+                                    prefixed_owners_by_pst[pst].add(qst)
+                                    site_pst_matches.append((qi, pst))
+
+            dotless_prefix_pos_pairs: set[tuple[int, int]] = set()
+            for qi, pst in site_pst_matches:
+                if len(prefixed_owners_by_pst[pst]) == 1 and pst not in neg_policy_stems:
+                    owners_si = policy_proper_stems[pst]
+                    if len(owners_si) == 1:
+                        dotless_prefix_pos_pairs.add((qi, next(iter(owners_si))))
+
+            borrowed_host_carveout_pairs: set[tuple[int, int, int]] = set()
+            for s_guest, s_host in borrowed_guest_to_host.items():
+                if s_host is None:
+                    continue
+                host_fc_stems = former_campus_stems_by_s.get(s_host, set())
+                for qi in range(nq):
+                    q_sps, is_br = q_specs_list[qi]
+                    if is_br or not q_sps:
+                        continue
+                    q_sts = {st for sp in q_sps for st in sp.stems}
+                    if (qi, s_host) in dotless_prefix_pos_pairs or bool(q_sts & host_fc_stems):
+                        borrowed_host_carveout_pairs.add((qi, s_guest, s_host))
+
+            static_ana = {
+                "city_key": ck,
+                "borrowed_guest_to_host": borrowed_guest_to_host,
+                "borrowed_host_carveout_pairs": borrowed_host_carveout_pairs,
+                "dotless_prefix_pos_pairs": dotless_prefix_pos_pairs,
+                "inline_transition_hits": sorted(set(inline_transition_hits)),
+                "est_only_cbnh": est_only_cbnh,
+                "q_specs_list": q_specs_list,
+                "q_surface_cands": q_surface_cands,
+                "s_pos_raw": s_pos_raw,
+                "s_pos_specs_all": s_pos_specs_all,
+                "s_pos_specs_nonprov": s_pos_specs_nonprov,
+                "s_pos_specs_prov": s_pos_specs_prov,
+            }
+            self._district_static_cache[cache_key] = static_ana
+
+        # Evaluate per-`(q, si)` syntactic qualifiers on current `pk["rule_records"]`
+        ks_provisional_only: set[tuple[int, int]] = set()
+        ks_subscope_narrowed: set[tuple[int, int]] = set()
+        ks_boundary_only_mention: set[tuple[int, int]] = set()
+        q_specs_l = static_ana["q_specs_list"]
+        q_surf_l = static_ana["q_surface_cands"]
+        s_pos_raw_l = static_ana["s_pos_raw"]
+        s_all_l = static_ana["s_pos_specs_all"]
+        s_nonprov_l = static_ana["s_pos_specs_nonprov"]
+        s_prov_l = static_ana["s_pos_specs_prov"]
+        by_s = {s: i for i, s in enumerate(school_ids)}
+
+        for q in range(nq):
+            rr = pk["rule_records"][q]
+            if not (rr.get("rule_known") and rr.get("rule_school_ids")):
+                continue
+            q_sps, is_br = q_specs_l[q]
+            q_stems = {st for sp in q_sps for st in sp.stems if not st.endswith(_BARE_ROAD_SUFFIX_TUP)}
+            surf_cands = q_surf_l[q]
+            for s_id in rr["rule_school_ids"]:
+                si = by_s.get(str(s_id))
+                if si is None:
+                    continue
+                all_p = s_all_l[si]
+                nonprov_p = s_nonprov_l[si]
+                prov_p = s_prov_l[si]
+                strictly_cov_nonprov = bool(
+                    q_sps and nonprov_p and all(is_q_spec_strictly_covered(qsp, nonprov_p, is_bare_road_q=is_br) for qsp in q_sps)
+                )
+                strictly_cov_all = bool(
+                    q_sps and all_p and all(is_q_spec_strictly_covered(qsp, all_p, is_bare_road_q=is_br) for qsp in q_sps)
+                )
+                if not strictly_cov_nonprov and any(bool(psp.stems & q_stems) for psp in prov_p):
+                    ks_provisional_only.add((q, si))
+                if not strictly_cov_all and q_stems:
+                    stem_hits = [psp for psp in all_p if bool(psp.stems & q_stems)]
+                    if stem_hits and all(
+                        bool(psp.has_unknown_narrowing or psp.phases or psp.zones or psp.buildings or psp.door_specs)
+                        for psp in stem_hits
+                    ):
+                        ks_subscope_narrowed.add((q, si))
+                if not strictly_cov_all and surf_cands and s_pos_raw_l[si]:
+                    pos_clean = _clean_zh_alnum(s_pos_raw_l[si])
+                    appeared_raw = any(len(c) >= 3 and c in pos_clean for c in surf_cands)
+                    if appeared_raw and _match_positive_admission_mention_safe(s_pos_raw_l[si], surf_cands) < 0.5:
+                        ks_boundary_only_mention.add((q, si))
+
+        return {
+            "borrowed_guest_to_host": static_ana["borrowed_guest_to_host"],
+            "borrowed_host_carveout_pairs": static_ana["borrowed_host_carveout_pairs"],
+            "dotless_prefix_pos_pairs": static_ana["dotless_prefix_pos_pairs"],
+            "inline_transition_hits": static_ana["inline_transition_hits"],
+            "est_only_cbnh": static_ana["est_only_cbnh"],
+            "ks_provisional_only": ks_provisional_only,
+            "ks_subscope_narrowed": ks_subscope_narrowed,
+            "ks_boundary_only_mention": ks_boundary_only_mention,
+        }
+
+
+_DEFAULT_PUBLIC_RULE_ANALYZER: PublicDistrictRuleAnalyzer | None = None
+
+
+def get_public_district_rule_analyzer() -> PublicDistrictRuleAnalyzer:
+    global _DEFAULT_PUBLIC_RULE_ANALYZER
+    if _DEFAULT_PUBLIC_RULE_ANALYZER is None:
+        _DEFAULT_PUBLIC_RULE_ANALYZER = PublicDistrictRuleAnalyzer()
+    return _DEFAULT_PUBLIC_RULE_ANALYZER

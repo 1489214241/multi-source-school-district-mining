@@ -1,18 +1,22 @@
 {
-  "schema": "pace_zone_gate_a_audit_v5_pure_2tree_sz_cs",
-  "audited_utc": "2026-12-06T19:43:47Z",
+  "schema": "pace_zone_gate_a_audit_v6_single_tree",
+  "architecture": "pure_single_tree_sync_geo",
+  "audited_utc": "2026-12-08T02:48:24Z",
   "PASSED": true,
   "passed": true,
   "issues": [],
   "stage1_mode": "reload",
-  "stage1_seal_sha256": "19db10597bd566c55f5f9ad44967ffcbc31fd8c7de67219e959f049ba6494a29",
-  "opened_files_checked": 117,
+  "stage1_seal_sha256": "5b405f5e9e7533d55c97db245935523985f235ef7b48266d3fa7470ca07d3665",
+  "opened_files_checked": 127,
   "opened_supervision_folds_checked": 0,
-  "ubj_boosters_verified": 48,
+  "ubj_boosters_verified": 24,
   "sync_ref_boosters_found": 0,
+  "af_geo_boosters_found": 0,
   "zero_sync_ref_boosters": true,
+  "zero_af_geo_boosters": true,
   "zero_beta_geo_in_calibrations": true,
+  "zero_gate_tau0_in_calibrations": true,
   "total_rows_verified": 5978,
   "zero_policy_violations": true,
-  "stage1_elapsed_sec": 115.25
+  "stage1_elapsed_sec": 78.39
 }

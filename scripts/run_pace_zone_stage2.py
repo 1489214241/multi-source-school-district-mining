@@ -1,19 +1,20 @@
-"""Stage-2 Gate-A Auditor & Exact Two-City (`5,807g`) Evaluator for `PACE-Zone` vFinal (`run_pace_zone_stage2.py`).
+"""Stage-2 Gate-A Auditor & Exact Two-City (`5,807g`) / Hangzhou (`3,561g`) Evaluator for `PACE-Zone` Pure Single-Tree (`run_pace_zone_stage2.py`).
 
 1. Gate-A Strict Anti-Leakage & Fold-Isolation Audit (`audit_pace_stage1`):
-   - Dynamically verifies all registered city views (`Shenzhen 2,047` + `Changsha 3,931` = `5,978` public rows,
-     `8` folds x `2` branches (`sync_geo`, `af_geo`) x `3` seeds = `48` `.ubj` boosters in
-     `checkpoints/pace_zone/manifest.json`, with `0` `sync_ref` boosters and `0` `beta_geo` parameters).
+   - Dynamically verifies all registered city views (`n_folds` x `1` branch (`sync_geo`) x `3` seeds =
+     `24` `.ubj` boosters on Shenzhen+Changsha or `12` on Hangzhou, with `0` `af_geo` boosters, `0`
+     `sync_ref` boosters, `0` `tau0` reachability-gate scalars, and `0` `beta_geo` parameters).
    - Enforces strict input-whitelist post-hoc verification on `opened_files_audit.json` (blocking all `data/gold/`,
      `docs/evidence_ledgers/`, `.local-only/` backups, `labels.csv`, `label_status.csv`, and any `outputs/` directory
      outside `stage1_dir`) and verifies `opened_supervision_by_fold` has zero held-out target `.npz` reads.
-   - Verifies 0 policy violations, 0 empty sets, and locked `hard` policy channel across all 8 folds.
+   - Verifies 0 policy violations, 0 empty sets, and locked `hard` policy channel across all folds.
 2. Gate-B Exact Rational (`Fraction`) & 10,000x `1 km` Paired Spatial-Block Bootstrap Evaluation:
    - Loads Shenzhen (`2,045g`) Gold directly from `data/gold/shenzhen/source_labels/` with mandatory
-     `source_labels_sha256.json` verification, plus Changsha (`3,762g`) Gold from `data/gold/changsha/` (`5,807g` total).
+     `source_labels_sha256.json` verification, plus Changsha (`3,762g`) Gold from `data/gold/changsha/` (`5,807g` total),
+     and optional Hangzhou (`3,561g`) Gold from `data/gold/hangzhou/tabular_labels/`.
    - Partitions `Unknown_3252g` and `Known_2555g` at the estate-group level (`all(rule_known)`) so
      `3,252 + 2,555 == 5,807` with zero double-counting of mixed multi-site groups.
-   - Evaluates `PACEZone_XGB` alongside live single-factor Pure 2-Tree ablations (`Abl_NoPolicyRules`, `Abl_NoSyncRef`,
+   - Evaluates `PACEZone_XGB` alongside live single-factor Pure Single-Tree ablations (`Abl_NoPolicyRules`,
      `Abl_NoNeighborVote`, `Abl_MarginalDecoder`, open-rule vs Expected-Jaccard confidence certificates) and
      external baselines (`SASetTree`, `SetTabM_AutoRegime`, `SetTabM_KnownRegime`, fair same-decoder
      `MGeo_Plus_Mod3`, `MGeo_RuleFiltered`, `MGeo_End2End`, `B3_HistGBDT`, `B2_BarrierLabelProp`,
@@ -74,14 +75,8 @@ from multisource_zoning.evaluator import (  # noqa: E402
 from multisource_zoning.mgeo_replay import calibrate_mgeo_mod3, load_mgeo_target_scores, verify_file  # noqa: E402
 from multisource_zoning.pace_zone import (  # noqa: E402
     attach_public_cozone_to_packs,
-    calibrate_pace_g1_decoder,
-    compute_candidate_aware_psi,
-    compute_psi_from_reach,
-    decode_pace_target,
-    extract_anchor_free_competitive_features,
     extract_sync_ref_competitive_features,
     load_pace_city_bundles_cache,
-    reload_pace_anchor_free_xgb_3seeds,
     reload_pace_sync_ref_xgb_3seeds,
 )
 from multisource_zoning.schemas import sigmoid_np  # noqa: E402
@@ -97,13 +92,30 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 PACE_ARMS: tuple[str, ...] = (
     "PACEZone_XGB",
-    "PACEZone_XGB_QueryPsi",
 )
+
+HZ_DS: tuple[str, ...] = ("拱墅区", "萧山区", "富阳区", "临安区")
+
+HANGZHOU_VIEW_CFG: dict[str, Any] = {
+    "view_id": "hangzhou_pure_policy",
+    "city_key": "hangzhou",
+    "city_name_zh": "杭州",
+    "split_id": "hangzhou_pure_policy_full",
+    "pack_family": "pack_type_h",
+    "city_regime": "auto_zero_decl",
+    "districts": list(HZ_DS),
+    "compiled_dir": "data/hangzhou/compiled_v13",
+    "source_supervision_dir": "data/hangzhou/source_supervision",
+    "policy_cnf_path": None,
+    "checkpoints_dir": "checkpoints/hangzhou",
+    "expected_stage1_rows": 3659,
+    "expected_scored_rows": 3562,
+    "expected_scored_groups": 3561,
+}
 
 ABLATION_ARMS: tuple[str, ...] = (
     "Abl_MarginalDecoder",
     "Abl_NoNeighborVote",
-    "Abl_NoSyncRef",
     "Abl_NoPolicyRules",
 )
 
@@ -130,21 +142,48 @@ GEN1_OLDSUP_ARMS: frozenset[str] = frozenset({
 
 
 def _expected_ubj_count(registry: dict[str, Any]) -> int:
-    return sum(len(v["districts"]) for v in registry["views"]) * 2 * len(registry["seeds"])
+    return sum(len(v["districts"]) for v in registry["views"]) * 1 * len(registry["seeds"])
+
+
+def _resolve_stage2_registry(seal: dict[str, Any]) -> dict[str, Any]:
+    base_reg = dict(load_registry())
+    known_by_vid = {str(v["view_id"]): dict(v) for v in base_reg["views"]}
+    known_by_vid["hangzhou_pure_policy"] = dict(HANGZHOU_VIEW_CFG)
+    sealed_vids = [str(v["view_id"]) for v in seal.get("views", ())]
+    if sealed_vids and all(vid in known_by_vid for vid in sealed_vids):
+        base_reg["views"] = [known_by_vid[vid] for vid in sealed_vids]
+    return base_reg
+
+
+def load_verified_hz_gold_map() -> dict[tuple[str, str], list[str]]:
+    lbl_dir = REPO_ROOT / "data" / "gold" / "hangzhou" / "tabular_labels"
+    with (lbl_dir / "label_status.csv").open(encoding="utf-8-sig", newline="") as f:
+        status_rows = list(csv.DictReader(f))
+    mapped_keys = {(str(r["district"]), str(r["site_id"])) for r in status_rows if r["status"] == "mapped"}
+    assert len(mapped_keys) == 3562, f"Expected 3,562 mapped Hangzhou Gold sites, got {len(mapped_keys)}"
+    hz_gold: dict[tuple[str, str], list[str]] = {}
+    with (lbl_dir / "labels.csv").open(encoding="utf-8-sig", newline="") as f:
+        lbl_rows = list(csv.DictReader(f))
+    assert len(lbl_rows) == 4002, f"Expected 4,002 Hangzhou Gold positive pairs, got {len(lbl_rows)}"
+    for r in lbl_rows:
+        k = (str(r["district"]), str(r["site_id"]))
+        hz_gold.setdefault(k, []).append(str(r["school_id"]))
+    assert set(hz_gold.keys()) == mapped_keys, "Hangzhou labels.csv keys != mapped label_status.csv keys"
+    return {k: sorted(set(v)) for k, v in hz_gold.items()}
 
 
 def audit_pace_stage1(stage1_dir: Path, verif_dir: Path, ckpt_root: Path) -> dict[str, Any]:
-    reg = load_registry()
-    exp_ubj = _expected_ubj_count(reg)
-    exp_views = {str(v["view_id"]): v for v in reg["views"]}
-    exp_total_rows = sum(int(v["expected_stage1_rows"]) for v in reg["views"])
-
     seal_p = stage1_dir / "seal_stage1.json"
     opened_p = stage1_dir / "opened_files_audit.json"
     if not seal_p.is_file():
         raise FileNotFoundError(f"Missing Stage-1 seal: {seal_p}")
     seal = read_json(seal_p)
     opened = read_json(opened_p)
+
+    reg = _resolve_stage2_registry(seal)
+    exp_ubj = _expected_ubj_count(reg)
+    exp_views = {str(v["view_id"]): v for v in reg["views"]}
+    exp_total_rows = sum(int(v["expected_stage1_rows"]) for v in reg["views"])
 
     issues: list[str] = []
     if sha256_file(opened_p) != seal["opened_files_audit_sha256"]:
@@ -164,7 +203,9 @@ def audit_pace_stage1(stage1_dir: Path, verif_dir: Path, ckpt_root: Path) -> dic
     ckpt_man = ckpt_root / "manifest.json"
     ubj_verified = 0
     sync_ref_boosters = 0
+    af_geo_boosters = 0
     beta_geo_in_cal = 0
+    gate_tau0_in_cal = 0
     if not ckpt_man.is_file():
         issues.append(f"Missing checkpoint manifest: {ckpt_man}")
     else:
@@ -180,16 +221,23 @@ def audit_pace_stage1(stage1_dir: Path, verif_dir: Path, ckpt_root: Path) -> dic
                 issues.append(f"Checkpoint file missing or SHA-256 mismatch: {fp}")
             elif str(rel_f).endswith(".ubj"):
                 ubj_verified += 1
-                if "sync_ref" in Path(rel_f).name:
+                fn_b = Path(rel_f).name
+                if "sync_ref" in fn_b:
                     sync_ref_boosters += 1
-                    issues.append(f"Forbidden `sync_ref` booster in Pure 2-Tree manifest: {rel_f}")
+                    issues.append(f"Forbidden `sync_ref` booster in Pure Single-Tree manifest: {rel_f}")
+                if "af_geo" in fn_b:
+                    af_geo_boosters += 1
+                    issues.append(f"Forbidden `af_geo` booster in Pure Single-Tree manifest: {rel_f}")
         disk_ubjs = sorted(p.relative_to(ckpt_root).as_posix() for p in ckpt_root.rglob("*.ubj"))
         man_ubjs = sorted(k for k in files_sha if str(k).endswith(".ubj"))
         if disk_ubjs != man_ubjs:
             issues.append(f"Disk `.ubj` files ({len(disk_ubjs)}) != manifest `.ubj` files ({len(man_ubjs)})")
         if any("sync_ref" in Path(k).name for k in disk_ubjs):
             sync_ref_boosters += sum(1 for k in disk_ubjs if "sync_ref" in Path(k).name)
-            issues.append("Forbidden `sync_ref` `.ubj` file present on disk under checkpoints/pace_zone/")
+            issues.append("Forbidden `sync_ref` `.ubj` file present on disk under checkpoints directory")
+        if any("af_geo" in Path(k).name for k in disk_ubjs):
+            af_geo_boosters += sum(1 for k in disk_ubjs if "af_geo" in Path(k).name)
+            issues.append("Forbidden `af_geo` `.ubj` file present on disk under checkpoints directory")
         if ubj_verified != exp_ubj:
             issues.append(f"Expected {exp_ubj} verified `.ubj` files on disk, found {ubj_verified}")
         for vid, v in exp_views.items():
@@ -200,12 +248,15 @@ def audit_pace_stage1(stage1_dir: Path, verif_dir: Path, ckpt_root: Path) -> dic
                     continue
                 fc_doc = read_json(fc_p)
                 br_keys = set(fc_doc.get("branches", {}).keys())
-                if br_keys != {"sync_geo", "af_geo"}:
-                    issues.append(f"Expected branches {{'sync_geo', 'af_geo'}} in {fc_p}, got {sorted(br_keys)}")
+                if br_keys != {"sync_geo"}:
+                    issues.append(f"Expected single branch {{'sync_geo'}} in {fc_p}, got {sorted(br_keys)}")
                 sc_doc = fc_doc.get("scorer_calibration", {})
                 if isinstance(sc_doc, dict) and "beta_geo" in sc_doc:
                     beta_geo_in_cal += 1
-                    issues.append(f"Unexpected `beta_geo` parameter in Pure 2-Tree fold_calibration.json: {fc_p}")
+                    issues.append(f"Unexpected `beta_geo` parameter in Pure Single-Tree fold_calibration.json: {fc_p}")
+                if isinstance(sc_doc, dict) and ("tau0" in sc_doc or "tau_s" in sc_doc):
+                    gate_tau0_in_cal += 1
+                    issues.append(f"Unexpected `tau0`/`tau_s` gate parameter in Pure Single-Tree fold_calibration.json: {fc_p}")
 
     issues.extend(
         audit_opened_files_strict(
@@ -225,6 +276,10 @@ def audit_pace_stage1(stage1_dir: Path, verif_dir: Path, ckpt_root: Path) -> dic
     active_arms = tuple(seal.get("arms", PACE_ARMS))
     with (REPO_ROOT / "data/tabular_catalog/sites.csv").open(encoding="utf-8-sig") as f:
         public_sites = list(csv.DictReader(f))
+    hz_sites_csv = REPO_ROOT / "data/hangzhou/tabular_catalog/sites.csv"
+    if "hangzhou_pure_policy" in seal_views and hz_sites_csv.is_file():
+        with hz_sites_csv.open(encoding="utf-8-sig") as f:
+            public_sites.extend(list(csv.DictReader(f)))
     tot_rows = 0
     zero_pol_viol = True
     for vid, v in seal_views.items():
@@ -250,6 +305,9 @@ def audit_pace_stage1(stage1_dir: Path, verif_dir: Path, ckpt_root: Path) -> dic
             if "selected_beta_geo" in fa or "beta_geo" in fa:
                 beta_geo_in_cal += 1
                 issues.append(f"Unexpected `beta_geo` field in {vid}/{d_name} fold_audits")
+            if "selected_tau0" in fa or "tau0" in fa or "selected_tau_s" in fa:
+                gate_tau0_in_cal += 1
+                issues.append(f"Unexpected `tau0`/`tau_s` gate field in {vid}/{d_name} fold_audits")
             for ak in active_arms:
                 aa = fa["arm_audits"][ak]
                 if int(aa["policy_violations"]) != 0 or int(aa["empty_predictions"]) != 0:
@@ -268,7 +326,8 @@ def audit_pace_stage1(stage1_dir: Path, verif_dir: Path, ckpt_root: Path) -> dic
 
     passed = len(issues) == 0
     rep = {
-        "schema": "pace_zone_gate_a_audit_v5_pure_2tree_sz_cs",
+        "schema": "pace_zone_gate_a_audit_v6_single_tree",
+        "architecture": "pure_single_tree_sync_geo",
         "audited_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "PASSED": passed,
         "passed": passed,
@@ -279,8 +338,11 @@ def audit_pace_stage1(stage1_dir: Path, verif_dir: Path, ckpt_root: Path) -> dic
         "opened_supervision_folds_checked": len(opened.get("opened_supervision_by_fold", {})),
         "ubj_boosters_verified": ubj_verified,
         "sync_ref_boosters_found": sync_ref_boosters,
+        "af_geo_boosters_found": af_geo_boosters,
         "zero_sync_ref_boosters": sync_ref_boosters == 0,
+        "zero_af_geo_boosters": af_geo_boosters == 0,
         "zero_beta_geo_in_calibrations": beta_geo_in_cal == 0,
+        "zero_gate_tau0_in_calibrations": gate_tau0_in_cal == 0,
         "total_rows_verified": tot_rows,
         "zero_policy_violations": zero_pol_viol,
         "stage1_elapsed_sec": seal["elapsed_sec"],
@@ -377,17 +439,13 @@ def _replay_single_factor_ablations_and_mgeo_mod3(
         extra_coz = {d: set(tuple(p) for p in bundles_by_d[d]["cozone_pairs"]) for d in districts}
 
         precomputed_base: dict[str, tuple[np.ndarray, np.ndarray]] = {}
-        precomputed_af: dict[str, np.ndarray] = {}
         for d in districts:
             nq_d = len(packs_h[d]["coords"])
             ft = build_gpu_task(neural_u[d], np.arange(nq_d), DEVICE)
-            precomputed_base[d] = extract_sync_ref_competitive_features(ft, bundles_by_d[d]["ref_col_meta"], DEVICE)
-            del ft
-            x_af = extract_anchor_free_competitive_features(
-                neural_u[d], np.arange(nq_d), bundles_by_d[d]["ref_col_meta"], DEVICE,
-                geo_prior_sub=bundles_by_d[d]["geo_prior24"],
+            precomputed_base[d] = extract_sync_ref_competitive_features(
+                ft, bundles_by_d[d]["ref_col_meta"], DEVICE, elig_mask=bundles_by_d[d]["elig_s"]
             )
-            precomputed_af[d] = np.concatenate([x_af, bundles_by_d[d]["geotopo14_clean"][:, :, :8]], axis=-1).astype(np.float32)
+            del ft
 
         city_abl: dict[tuple[str, str], dict[str, list[str]]] = {}
         city_mconf: dict[tuple[str, str], float] = {}
@@ -407,76 +465,46 @@ def _replay_single_factor_ablations_and_mgeo_mod3(
             )
             src_sup = load_three_source_supervision(compiled, vcfg, sources, target)
 
-            assert "sync_ref" not in fcal_doc["branches"], f"Forbidden `sync_ref` branch in {fold_ckpt_dir}"
+            assert set(fcal_doc["branches"].keys()) == {"sync_geo"}, (
+                f"Expected pure single-tree `sync_geo` branch in {fold_ckpt_dir}, got {sorted(fcal_doc['branches'])}"
+            )
             res_sync_geo = reload_pace_sync_ref_xgb_3seeds(
                 fcal_doc["branches"]["sync_geo"], sources, target, packs_h, neural_u,
                 bundles_by_d, src_sup, fold_ckpt_dir, DEVICE,
                 use_geoprior_and_geotopo=True, precomputed_base=precomputed_base,
             )
-            res_af_geo = reload_pace_anchor_free_xgb_3seeds(
-                fcal_doc["branches"]["af_geo"], sources, target, packs_h, neural_u,
-                bundles_by_d, src_sup, fold_ckpt_dir, DEVICE,
-                precomputed_af=precomputed_af,
+
+            sc_cfg = fcal_doc.get("scorer_calibration", {})
+            assert "beta_geo" not in sc_cfg and "tau0" not in sc_cfg, (
+                f"Unexpected legacy gate parameter in {fold_ckpt_dir}/fold_calibration.json: {sorted(sc_cfg)}"
             )
 
-            sc_cfg = fcal_doc["scorer_calibration"]
-            assert "beta_geo" not in sc_cfg, f"Unexpected `beta_geo` in {fold_ckpt_dir}/fold_calibration.json"
-            t0_v = float(sc_cfg["tau0"])
-            ts_v = float(sc_cfg.get("tau_s", 0.0))
-
-            fused_full: dict[str, np.ndarray] = {}
-            psi_full: dict[str, np.ndarray] = {}
-            for d in districts:
-                if ts_v <= 1e-6:
-                    p_cand_d = compute_psi_from_reach(bundles_by_d[d]["m_reach"], t0_v)
-                else:
-                    p_cand_d, _ = compute_candidate_aware_psi(
-                        bundles_by_d[d]["m_reach"], t0_v, res_af_geo["full_lg"][d],
-                        bundles_by_d[d]["elig_s"], bundles_by_d[d]["n_anc_eff"], ts_v,
-                        same_admin=bundles_by_d[d]["geo_prior24"][:, :, 9],
-                    )
-                psi_full[d] = p_cand_d
-                dense_d = res_sync_geo["full_lg"][d]
-                fused_full[d] = (p_cand_d[:, None] * dense_d + (1.0 - p_cand_d[:, None]) * res_af_geo["full_lg"][d]).astype(np.float32)
-
+            psi_ones = {d: np.ones(len(packs_h[d]["coords"]), dtype=np.float32) for d in districts}
             pk_t = packs_h[target]
             tgt_queries = pk_t["target_candidate_queries"]
             orig_man = pk_t.get("decision_manifest")
 
-            va_lg: dict[str, np.ndarray] = {}
-            for sd in sources:
-                va_idx = src_sup[sd]["va_idx"]
-                p_va = np.clip(psi_full[sd][va_idx].astype(np.float64), 0.0, 1.0)[:, None]
-                dense_va_nat = res_sync_geo["va_lg"][sd].astype(np.float64)
-                af_va = res_af_geo["va_lg"][sd].astype(np.float64)
-                va_lg[sd] = (p_va * dense_va_nat + (1.0 - p_va) * af_va).astype(np.float32)
+            va_lg = {sd: res_sync_geo["va_lg"][sd].astype(np.float32) for sd in sources}
             va_probs = {sd: sigmoid_np(va_lg[sd]) for sd in sources}
-            tgt_lg = fused_full[target][tgt_queries]
+            tgt_lg = res_sync_geo["full_lg"][target][tgt_queries].astype(np.float32)
             tgt_probs = sigmoid_np(tgt_lg)
 
-            # 1) Pillar ④: Marginal threshold decoder (with symbolic policy rules)
+            # 1) Marginal threshold decoder (with symbolic policy rules)
             marg_multi, marg_tau, _ = calibrate_marginal_on_sources(ph_10, src_sup, sources, va_probs, policy_rules=True)
-            # 2) Pillar ①: Pure threshold readout WITHOUT symbolic policy rules & co-zoning
+            # 2) Pure threshold readout WITHOUT symbolic policy rules & co-zoning
             norule_multi, norule_tau, _ = calibrate_marginal_on_sources(ph_10, src_sup, sources, va_probs, policy_rules=False)
-            # 3) Pillar ③: Module-03 WITHOUT neighbor set voting
+            # 3) Module-03 WITHOUT neighbor set voting
             tpk_novote, cal_novote = _calibrate_mod3_no_neighbor_vote(
                 ph_10, attach_source_val_preds(src_sup, sources, va_lg, {sd: None for sd in sources}), sources, target
             )
-            # 4) Pillar ②: Scorer WITHOUT cross-estate SyncGeo (`af_geo` only, `psi=0`)
-            psi_zero = {d: np.zeros(len(packs_h[d]["coords"]), dtype=np.float32) for d in districts}
-            va_af_lg = {sd: res_af_geo["full_lg"][sd][src_sup[sd]["va_idx"]] for sd in sources}
-            va_af_at: dict[str, None] = {sd: None for sd in sources}
-            tpk_nosync, cal_nosync = calibrate_pace_g1_decoder(
-                ph_10, psi_zero, src_sup, sources, target, va_af_lg, va_af_at, extra_cozone_by_d=extra_coz
-            )
 
-            # 5) Fair same-decoder `MGeo_Plus_Mod3` (if sealed MGeo fold outputs exist)
+            # 4) Fair same-decoder `MGeo_Plus_Mod3` (if sealed MGeo fold outputs exist and match active `va_idx`)
             mgeo_fold_dir = mgeo_stage_dir / "folds" / ck / target
             mgeo_cal_bundle = None
-            if mgeo_views:
+            if ck in ("shenzhen", "changsha") and ck in mgeo_views and target in mgeo_views[ck].get("folds", {}):
                 mgeo_cal_bundle = calibrate_mgeo_mod3(
                     mgeo_fold_dir, mgeo_views[ck]["folds"][target], ph_10, src_sup,
-                    sources, target, psi_full, extra_coz,
+                    sources, target, psi_ones, extra_coz,
                 )
 
             # Exit `train_source` BEFORE decoding held-out target
@@ -492,10 +520,6 @@ def _replay_single_factor_ablations_and_mgeo_mod3(
             ]
             pr_novote, _ = decode_target_unified(
                 tpk_novote, cal_novote, tgt_queries, tgt_lg, None, arm_label="Abl_NoNeighborVote", orig_manifest=orig_man
-            )
-            tgt_af_lg = res_af_geo["full_lg"][target][tgt_queries]
-            pr_nosync, _ = decode_pace_target(
-                tpk_nosync, cal_nosync, tgt_queries, tgt_af_lg, None, arm_label="Abl_NoSyncRef", orig_manifest=orig_man
             )
 
             pace_fold_preds = [pace_preds_by_city[ck][(target, str(pk_t["site_ids"][int(q)]))] for q in tgt_queries]
@@ -517,7 +541,6 @@ def _replay_single_factor_ablations_and_mgeo_mod3(
                 city_abl[key] = {
                     "Abl_MarginalDecoder": pr_marg[ri],
                     "Abl_NoNeighborVote": pr_novote[ri],
-                    "Abl_NoSyncRef": pr_nosync[ri],
                     "Abl_NoPolicyRules": pr_norule[ri],
                 }
                 city_mconf[key] = float(mconfs[ri])
@@ -655,7 +678,7 @@ def _write_markdown_summary(
         "## 一、严格输入白名单与按折隔离审计状态（Gate-A）",
         "",
         f"- **Gate-A 零泄漏盲测审计**：`PASSED={gate_a['passed']}`（共核查 `{gate_a['opened_files_checked']}` 个读取文件、按折监督审计 `{gate_a['opened_supervision_folds_checked']}` 折，0 违规读取 Gold/历史备份/核验账本，0 目标区监督泄漏）",
-        f"- **全量预测规模与合规性**：`{gate_a['total_rows_verified']:,}` 条公开查询行，政策硬约束违例数 `0`，空集预测数 `0`，`8/8` 折锁定 `hard` 政策通道，`{gate_a['ubj_boosters_verified']}` 份纯两棵树 `.ubj` 确定性模型权重（`0` 份 `sync_ref`、`0` 处 `beta_geo`）SHA-256 100% 校验通过",
+        f"- **全量预测规模与合规性**：`{gate_a['total_rows_verified']:,}` 条公开查询行，政策硬约束违例数 `0`，空集预测数 `0`，`8/8` 折锁定 `hard` 政策通道，`{gate_a['ubj_boosters_verified']}` 份纯单树 `.ubj` 确定性模型权重（`0` 份 `af_geo`、`0` 份 `sync_ref`、`0` 处 `tau0`/`beta_geo` 门控参数）SHA-256 100% 校验通过",
         f"- **评测真值与组级无重分区**：深圳 `data/gold/shenzhen/source_labels/`（SHA-256 强制验签，`2,045g`）+ 长沙 `changsha_complete_gold.json`（`3,762g`）= **`5,807` 组**；组级 `Unknown ({m_unk['PACEZone_XGB']['groups']:,}g) + Known ({m_kno['PACEZone_XGB']['groups']:,}g) == {m_all['PACEZone_XGB']['groups']:,}g`；低密度稀疏难例 `Sparse = {m_sp['PACEZone_XGB']['groups']:,}g`",
         "",
         "## 二、两城八区主模型与外部基线全景对比（`5,807` 核验小区组）",
@@ -684,10 +707,10 @@ def _write_markdown_summary(
 
     lines.extend([
         "",
-        "## 三、相同打分权重下的解码与分支对照",
+        "## 三、相同单树打分权重下的解码与约束对照",
         "",
-        "`Abl_NoPolicyRules` 同时采用独立边际阈值并关闭解码时的政策约束。`Abl_NoSyncRef` 仅使用无锚打分分支（`af_geo`，`psi_q = 0`），"
-        "去掉同步遮蔽地理近邻密集分支（`sync_geo`）及其单标量 `tau_0` 可达度门控融合。`Abl_NoNeighborVote` 移除局部近邻参考证据（关闭近邻候选集合、近邻似然项与局部近邻规模统计）并重新校准无近邻菜单。",
+        "`Abl_NoPolicyRules` 同时采用独立边际阈值并关闭解码时的政策约束。`Abl_MarginalDecoder` 保留政策硬约束但改用逐校独立边际阈值解码。"
+        "`Abl_NoNeighborVote` 移除局部近邻参考证据（关闭近邻候选集合、近邻似然项与局部近邻规模统计）并重新校准无近邻菜单。",
         "",
         f"单独检验边际解码时的政策约束时，配对比较 `Abl_MarginalDecoder` 与 `Abl_NoPolicyRules`。"
         f"两者使用相同学校分数和阈值搜索范围，分别在源区校准。ΔJ 为 {rules['delta_jaccard_pp']:+.2f} 个百分点，"
@@ -787,15 +810,108 @@ def _write_markdown_summary(
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _evaluate_hangzhou_rows(
+    hz_doc: dict[str, Any],
+    site_name: dict[tuple[str, str], str],
+    abl_hz: dict[tuple[str, str], dict[str, list[str]]],
+    mconf_hz: dict[tuple[str, str], float],
+    sec_arm: str,
+) -> dict[str, Any]:
+    hz_gold = load_verified_hz_gold_map()
+    hz_packs, hz_keff = compute_city_keff("hangzhou", HZ_DS)
+    hz_rows: list[dict[str, Any]] = []
+    for r in hz_doc["rows"]:
+        key = (str(r["district"]), str(r["site_id"]))
+        if key not in hz_gold:
+            continue
+        d, sid = key
+        q = int(r["q"])
+        pk = hz_packs[d]
+        rr = pk["rule_records"][q]
+        rk_bool = bool(rr["rule_known"] and rr["rule_school_ids"])
+        p_dict = {
+            **dict(r["predictions"]),
+            **abl_hz[key],
+        }
+        conf_pri = float(r["confidences"]["PACEZone_XGB"])
+        hz_rows.append({
+            "city_tag": "Hangzhou",
+            "district": d,
+            "site_id": sid,
+            "name": site_name.get(key, sid),
+            "group": str(r["group"]),
+            "xy": pk["coords"][q].tolist(),
+            "gold": hz_gold[key],
+            "rule_known": rk_bool,
+            "k_eff": float(hz_keff[d][q]),
+            "conf_primary": conf_pri,
+            "conf_open_hard1": 1.0 if rk_bool else conf_pri,
+            "conf_pace_marg": float(mconf_hz[key]),
+            "conf_secondary": float(r["confidences"][sec_arm]),
+            "predictions": p_dict,
+        })
+
+    keys = {(r["district"], r["site_id"]) for r in hz_rows}
+    groups = {(r["district"], r["group"]) for r in hz_rows}
+    if keys != hz_gold.keys() or len(keys) != len(hz_rows) or len(hz_rows) != 3562 or len(groups) != 3561:
+        raise ValueError(f"Hangzhou scored sites/groups mismatch: rows={len(hz_rows)}, groups={len(groups)}")
+
+    unk_hz, kno_hz = partition_rows_by_group_known(hz_rows)
+    sp_hz = [r for r in unk_hz if float(r["k_eff"]) < 0.20]
+    hz_arms = list(dict.fromkeys(["PACEZone_XGB", *ABLATION_ARMS, *([sec_arm] if sec_arm != "PACEZone_XGB" else [])]))
+    slices = {
+        "Hangzhou_3561g": hz_rows,
+        "Hangzhou_Unknown": unk_hz,
+        "Hangzhou_Known": kno_hz,
+        "Hangzhou_Sparse": sp_hz,
+    }
+    hz_metrics = {sk: {a: aggregate_groups_v13(rl, a) for a in hz_arms} for sk, rl in slices.items()}
+    hz_aurc = {
+        sk: {
+            "PACEZone_XGB": compute_aurc(rl, "PACEZone_XGB", "conf_primary"),
+            "PACEZone_Conf_OpenRuleHard1": compute_aurc(rl, "PACEZone_XGB", "conf_open_hard1"),
+            "PACEZone_Conf_MarginalProb": compute_aurc(rl, "PACEZone_XGB", "conf_pace_marg"),
+        }
+        for sk, rl in slices.items() if rl
+    }
+    hz_by_d, hz_by_du, hz_by_dk = {}, {}, {}
+    for d in HZ_DS:
+        sub = [r for r in hz_rows if r["district"] == d]
+        sub_u, sub_k = partition_rows_by_group_known(sub)
+        dk = f"Hangzhou::{d}"
+        hz_by_d[dk] = {a: aggregate_groups_v13(sub, a) for a in hz_arms}
+        hz_by_du[dk] = {a: aggregate_groups_v13(sub_u, a) for a in hz_arms}
+        hz_by_dk[dk] = {a: aggregate_groups_v13(sub_k, a) for a in hz_arms}
+    hz_boot = {}
+    for sk in ("Hangzhou_3561g", "Hangzhou_Unknown"):
+        rl = slices[sk]
+        b_map = {}
+        for ctrl in hz_arms:
+            if ctrl == "PACEZone_XGB":
+                continue
+            b_res = paired_spatial_bootstrap_10000(rl, "PACEZone_XGB", ctrl)
+            b_res["win_loss"] = compute_group_win_loss(rl, "PACEZone_XGB", ctrl)
+            b_map[f"PACEZone_XGB_vs_{ctrl}"] = b_res
+        hz_boot[sk] = b_map
+    return {
+        "fold_audits": hz_doc["fold_audits"],
+        "metrics": hz_metrics,
+        "aurc_risk_coverage": hz_aurc,
+        "by_district": hz_by_d,
+        "by_district_unknown": hz_by_du,
+        "by_district_known": hz_by_dk,
+        "paired_bootstrap_10000": hz_boot,
+    }
+
+
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Score sealed PACE-Zone vFinal predictions on the two-city (`5,807g`) benchmark.")
+    parser = argparse.ArgumentParser(description="Score sealed PACE-Zone vFinal predictions on the two-city (`5,807g`) and optional Hangzhou (`3,562g`) benchmarks.")
     parser.add_argument("--output-dir", type=Path, help="Write the ledger and report to this directory.")
     parser.add_argument("--stage1-dir", type=Path, help="Score the sealed predictions from this Stage-1 directory.")
     parser.add_argument("--ckpt-dir", type=Path, default=None, help="PACE-Zone checkpoint directory (defaults to `checkpoints/pace_zone`).")
     args = parser.parse_args(argv)
 
     t0 = time.monotonic()
-    reg = load_registry()
     study_dir = Path(os.environ.get("PACE_ZONE_STUDY_DIR", REPO_ROOT / "outputs" / "pace_zone_final_20261203")).resolve()
     stage1_dir = args.stage1_dir.resolve() if args.stage1_dir else study_dir / "stage1_blind"
     verif_dir = args.output_dir.resolve() if args.output_dir else stage1_dir.parent / "verification"
@@ -803,6 +919,8 @@ def main(argv: list[str] | None = None) -> None:
 
     gate_a = audit_pace_stage1(stage1_dir, verif_dir, ckpt_root)
     seal_doc = read_json(stage1_dir / "seal_stage1.json")
+    reg = _resolve_stage2_registry(seal_doc)
+    sealed_vids = {str(v["view_id"]) for v in seal_doc.get("views", ())}
     stage1_arms = tuple(seal_doc.get("arms", PACE_ARMS))
     sec_arm = stage1_arms[1] if len(stage1_arms) > 1 else "PACEZone_XGB"
 
@@ -816,13 +934,55 @@ def main(argv: list[str] | None = None) -> None:
     with open(REPO_ROOT / "data" / "tabular_catalog" / "sites.csv", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             site_name[(r["district"], r["site_id"])] = r["name"]
+    hz_sites_csv = REPO_ROOT / "data" / "hangzhou" / "tabular_catalog" / "sites.csv"
+    if "hangzhou_pure_policy" in sealed_vids and hz_sites_csv.is_file():
+        with hz_sites_csv.open(encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                site_name[(r["district"], r["site_id"])] = r["name"]
+
+    if sealed_vids == {"hangzhou_pure_policy"}:
+        hz_doc = read_json(stage1_dir / "predictions" / "predictions_hangzhou_pure_policy.json")
+        pace_preds_hz = {
+            "hangzhou": {(str(r["district"]), str(r["site_id"])): r["predictions"]["PACEZone_XGB"] for r in hz_doc["rows"]}
+        }
+        abl_by_city, mconf_by_city, _ = _replay_single_factor_ablations_and_mgeo_mod3(reg, ckpt_root, pace_preds_hz)
+        hz_eval = _evaluate_hangzhou_rows(
+            hz_doc, site_name, abl_by_city["hangzhou"], mconf_by_city["hangzhou"], sec_arm
+        )
+        hz_ledger = {
+            "schema": "pace_zone_hangzhou_3561g_ledger_v4",
+            "scored_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "framework_name": "PACE-Zone vFinal (Hangzhou Four-District Pure-Policy Benchmark: 3,561g / 3,562r)",
+            "gate_a": gate_a,
+            **hz_eval,
+            "elapsed_sec": round(time.monotonic() - t0, 2),
+        }
+        write_json_checked(verif_dir / "pace_zone_hangzhou_ledger.json", hz_ledger, verif_dir)
+        m_hz = hz_eval["metrics"]["Hangzhou_3561g"]["PACEZone_XGB"]
+        print(
+            f"\n=== [Hangzhou_3561g] J={m_hz['jaccard_pct']:.2f}% | Ex={m_hz['exact_pct']:.2f}% ({m_hz['exact_full_groups']}g) | F1={m_hz['f1_pct']:.2f}% ===",
+            flush=True,
+        )
+        for dk, dv in hz_eval["by_district"].items():
+            pv = dv["PACEZone_XGB"]
+            print(f"  {dk:18s}: J={pv['jaccard_pct']:.2f}% | Ex={pv['exact_pct']:.2f}% ({pv['exact_full_groups']}/{pv['groups']}g)", flush=True)
+        return
 
     sz_doc = read_json(stage1_dir / "predictions" / "predictions_shenzhen_pure_policy.json")
     cs_doc = read_json(stage1_dir / "predictions" / "predictions_changsha_pure_policy.json")
+    hz_doc_opt = (
+        read_json(stage1_dir / "predictions" / "predictions_hangzhou_pure_policy.json")
+        if "hangzhou_pure_policy" in sealed_vids
+        else None
+    )
     pace_preds_by_city = {
         "shenzhen": {(str(r["district"]), str(r["site_id"])): r["predictions"]["PACEZone_XGB"] for r in sz_doc["rows"]},
         "changsha": {(str(r["district"]), str(r["site_id"])): r["predictions"]["PACEZone_XGB"] for r in cs_doc["rows"]},
     }
+    if hz_doc_opt is not None:
+        pace_preds_by_city["hangzhou"] = {
+            (str(r["district"]), str(r["site_id"])): r["predictions"]["PACEZone_XGB"] for r in hz_doc_opt["rows"]
+        }
 
     abl_by_city, mconf_by_city, mgeo_mod3_by_city = _replay_single_factor_ablations_and_mgeo_mod3(
         reg, ckpt_root, pace_preds_by_city
@@ -862,7 +1022,6 @@ def main(argv: list[str] | None = None) -> None:
             "gold": sz_gold_2045[key],
             "rule_known": rk_bool,
             "k_eff": float(sz_keff[d][q]),
-            "psi_pace": float(r["psi_pace"]),
             "conf_primary": conf_pri,
             "conf_open_hard1": 1.0 if rk_bool else conf_pri,
             "conf_pace_marg": float(mconf_by_city["shenzhen"][key]),
@@ -907,7 +1066,6 @@ def main(argv: list[str] | None = None) -> None:
             "gold": cs_gold[key],
             "rule_known": rk_bool,
             "k_eff": float(cs_keff[d][q]),
-            "psi_pace": float(r["psi_pace"]),
             "conf_primary": conf_pri,
             "conf_open_hard1": 1.0 if rk_bool else conf_pri,
             "conf_pace_marg": float(mconf_by_city["changsha"][key]),
@@ -1039,16 +1197,27 @@ def main(argv: list[str] | None = None) -> None:
         b_map["Abl_MarginalDecoder_vs_Abl_NoPolicyRules"] = rule_pair
         boot[sk] = b_map
 
+    hz_eval_opt = (
+        _evaluate_hangzhou_rows(
+            hz_doc_opt, site_name, abl_by_city["hangzhou"], mconf_by_city["hangzhou"], sec_arm
+        )
+        if hz_doc_opt is not None
+        else None
+    )
+    fold_audits_out: dict[str, Any] = {
+        "shenzhen": sz_doc["fold_audits"],
+        "changsha": cs_doc["fold_audits"],
+    }
+    if hz_eval_opt is not None:
+        fold_audits_out["hangzhou"] = hz_eval_opt["fold_audits"]
+
     ledger = {
         "schema": "pace_zone_final_sz_cs_5807g_ledger_v4",
         "scored_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "framework_name": "PACE-Zone vFinal (Two-City Pure-Policy Benchmark: Shenzhen 2,045g + Changsha 3,762g = 5,807g)",
         "gen1_old_supervision_arms": sorted(GEN1_OLDSUP_ARMS & set(ext_arms)),
         "gate_a": gate_a,
-        "fold_audits": {
-            "shenzhen": sz_doc["fold_audits"],
-            "changsha": cs_doc["fold_audits"],
-        },
+        "fold_audits": fold_audits_out,
         "metrics": metrics,
         "macro_2city": macro_2c,
         "aurc_risk_coverage": aurc,
@@ -1056,6 +1225,7 @@ def main(argv: list[str] | None = None) -> None:
         "by_district_unknown": by_district_unk,
         "by_district_known": by_district_kno,
         "paired_bootstrap_10000": boot,
+        **({"hangzhou_3562g": hz_eval_opt} if hz_eval_opt is not None else {}),
         "elapsed_sec": round(time.monotonic() - t0, 2),
     }
     out_ledger = verif_dir / "pace_zone_final_ledger.json"

@@ -195,10 +195,13 @@ def partition_rows_by_group_known(rows: list[dict[str, Any]]) -> tuple[list[dict
 
 
 def _two_sided_boot_pvalue(boot_arr: np.ndarray) -> float:
-    if np.all(np.abs(boot_arr) <= 1e-15):
+    n_draws = int(len(boot_arr))
+    if n_draws == 0 or np.all(np.abs(boot_arr) <= 1e-15):
         return 1.0
-    p_le = float(np.mean(boot_arr <= 0.0))
-    p_ge = float(np.mean(boot_arr >= 0.0))
+    c_le = int(np.sum(boot_arr <= 0.0))
+    c_ge = int(np.sum(boot_arr >= 0.0))
+    p_le = (c_le + 1.0) / (n_draws + 1.0)
+    p_ge = (c_ge + 1.0) / (n_draws + 1.0)
     return round(min(1.0, 2.0 * min(p_le, p_ge)), 6)
 
 
@@ -360,11 +363,12 @@ def audit_opened_files_strict(
 
     sup_files_flat: set[str] = set()
     for raw_op in opened_doc.get("opened_files", ()):
-        rel = Path(str(raw_op)).as_posix()
+        raw_p = Path(str(raw_op))
+        rel = raw_p.as_posix()
         parts = Path(rel).parts
         low = rel.lower()
         name_low = Path(rel).name.lower()
-        abs_p = (REPO_ROOT / rel).resolve()
+        abs_p = raw_p.resolve() if raw_p.is_absolute() else (REPO_ROOT / rel).resolve()
 
         if any(tok in low for tok in _GATE_A_FORBIDDEN_SUBSTRINGS) or name_low in {"labels.csv", "label_status.csv"}:
             issues.append(f"Forbidden Gold/verification/backup file opened in Stage-1: {rel}")
@@ -391,7 +395,12 @@ def audit_opened_files_strict(
             or (len(parts) >= 1 and parts[0] in {"src", "scripts"})
             or (len(parts) >= 2 and parts[0] == "checkpoints" and parts[1] in (allowed_cities | {"pace_zone", "mgeo_paper"}))
             or (len(parts) >= 2 and parts[0] == "data" and parts[1] == "tabular_catalog")
-            or (len(parts) >= 3 and parts[0] == "data" and parts[1] in allowed_cities and parts[2] in {"raw", "compiled_v13"})
+            or (
+                len(parts) >= 3
+                and parts[0] == "data"
+                and parts[1] in allowed_cities
+                and parts[2] in {"raw", "compiled_v13", "tabular_catalog"}
+            )
         )
         if not is_allowed:
             issues.append(f"Unauthorized path outside Stage-1 input whitelist opened: {rel}")

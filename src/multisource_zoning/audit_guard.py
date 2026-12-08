@@ -16,12 +16,13 @@ Enforces strict Stage-1 Gold-blindness and fold-level supervision isolation via 
 """
 from __future__ import annotations
 
+import collections.abc
 import hashlib
 import json
 import os
 from pathlib import Path
 import sys
-from typing import Any, Iterable
+from typing import Any, Iterable, Iterator
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 
@@ -78,7 +79,81 @@ def _load_registry_topology() -> tuple[frozenset[str], dict[str, tuple[str, str,
 
 _ALLOWED_CITIES, _DISTRICT_TOPOLOGY = _load_registry_topology()
 
-_GUARD_STATE: dict[str, Any] = {
+class _AppendOnlyAuditSet(set):
+    """Append-only set for audit logs that forbids silent erasure or tampering."""
+
+    def _forbid(self, *_args: Any, **_kwargs: Any) -> Any:
+        raise PermissionError("Audit trail is append-only; clearing or removing recorded entries is forbidden")
+
+    clear = _forbid
+    remove = _forbid
+    discard = _forbid
+    pop = _forbid
+    difference_update = _forbid
+    intersection_update = _forbid
+    symmetric_difference_update = _forbid
+    __isub__ = _forbid
+    __iand__ = _forbid
+    __ixor__ = _forbid
+
+
+class _AppendOnlyAuditMap(dict):
+    """Append-only mapping of `key -> _AppendOnlyAuditSet` for view/fold audit trails."""
+
+    def _forbid(self, *_args: Any, **_kwargs: Any) -> Any:
+        raise PermissionError("Audit trail map is append-only; deleting or overwriting recorded keys is forbidden")
+
+    def setdefault(self, key: Any, default: Any = None) -> _AppendOnlyAuditSet:
+        if key in self:
+            return dict.__getitem__(self, key)
+        bucket = _AppendOnlyAuditSet(default or ())
+        dict.__setitem__(self, key, bucket)
+        return bucket
+
+    __setitem__ = _forbid
+    __delitem__ = _forbid
+    clear = _forbid
+    pop = _forbid
+    popitem = _forbid
+    update = _forbid
+
+
+class _ProtectedGuardState(collections.abc.Mapping):
+    """Read-only public view of `_RAW_GUARD_STATE` preventing direct external state tampering."""
+
+    def __init__(self, backing: dict[str, Any]) -> None:
+        self._backing = backing
+
+    def __getitem__(self, key: str) -> Any:
+        return self._backing[key]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._backing)
+
+    def __len__(self) -> int:
+        return len(self._backing)
+
+    def __contains__(self, key: object) -> bool:
+        return key in self._backing
+
+    def __repr__(self) -> str:
+        return repr(self._backing)
+
+    def _forbid(self, *_args: Any, **_kwargs: Any) -> Any:
+        raise PermissionError(
+            "Direct mutation of `_GUARD_STATE` is forbidden; use `set_guard_stage` / `set_audit_stage` / `install_blind_audit_hook`"
+        )
+
+    __setitem__ = _forbid
+    __delitem__ = _forbid
+    clear = _forbid
+    pop = _forbid
+    popitem = _forbid
+    update = _forbid
+    setdefault = _forbid
+
+
+_RAW_GUARD_STATE: dict[str, Any] = {
     "installed": False,
     "stage": "init",
     "target": None,
@@ -90,10 +165,12 @@ _GUARD_STATE: dict[str, Any] = {
     "extra_write_roots": (),
     "ckpt_root": None,
     "blocked_external_roots": (),
-    "opened_files": set(),
-    "opened_by_view": {},
-    "opened_supervision_by_fold": {},
+    "opened_files": _AppendOnlyAuditSet(),
+    "opened_by_view": _AppendOnlyAuditMap(),
+    "opened_supervision_by_fold": _AppendOnlyAuditMap(),
 }
+
+_GUARD_STATE: collections.abc.Mapping[str, Any] = _ProtectedGuardState(_RAW_GUARD_STATE)
 
 _FORBIDDEN_PARTS = frozenset({
     "gold",
@@ -166,18 +243,18 @@ def set_guard_stage(
     st_raw = str(stage)
     # Normalize "train_source" -> "fit_source" so downstream `stage != "fit_source"` assertions hold
     st_norm = "fit_source" if st_raw == "train_source" else st_raw
-    _GUARD_STATE["stage"] = st_norm
-    _GUARD_STATE["target"] = str(target) if target is not None else None
+    _RAW_GUARD_STATE["stage"] = st_norm
+    _RAW_GUARD_STATE["target"] = str(target) if target is not None else None
     if st_norm == "fit_source":
-        _GUARD_STATE["allowed_sup_dir"] = Path(allowed_sup_dir).resolve() if allowed_sup_dir is not None else None
-        _GUARD_STATE["allowed_sources"] = frozenset(str(x) for x in allowed_sources)
-        _GUARD_STATE["allow_supervision"] = bool(allow_supervision)
+        _RAW_GUARD_STATE["allowed_sup_dir"] = Path(allowed_sup_dir).resolve() if allowed_sup_dir is not None else None
+        _RAW_GUARD_STATE["allowed_sources"] = frozenset(str(x) for x in allowed_sources)
+        _RAW_GUARD_STATE["allow_supervision"] = bool(allow_supervision)
     else:
-        _GUARD_STATE["allowed_sup_dir"] = None
-        _GUARD_STATE["allowed_sources"] = frozenset()
-        _GUARD_STATE["allow_supervision"] = False
+        _RAW_GUARD_STATE["allowed_sup_dir"] = None
+        _RAW_GUARD_STATE["allowed_sources"] = frozenset()
+        _RAW_GUARD_STATE["allow_supervision"] = False
     if active_view is not None:
-        _GUARD_STATE["active_view"] = str(active_view)
+        _RAW_GUARD_STATE["active_view"] = str(active_view)
 
 
 def set_audit_stage(
@@ -215,12 +292,12 @@ def set_audit_stage(
 
 def get_opened_supervision_by_fold() -> dict[str, list[str]]:
     """Return deterministic per-fold supervision file audit mapping (`fold_key -> sorted rel paths`)."""
-    raw: dict[str, set[str]] = _GUARD_STATE["opened_supervision_by_fold"]
+    raw: dict[str, set[str]] = _RAW_GUARD_STATE["opened_supervision_by_fold"]
     return {k: sorted(v) for k, v in sorted(raw.items())}
 
 
 def _fold_audit_key(rel_parts: tuple[str, ...], target: str) -> str:
-    vw = str(_GUARD_STATE.get("active_view") or "")
+    vw = str(_RAW_GUARD_STATE.get("active_view") or "")
     if vw and vw not in {"init", "setup", "catalog", "public_inputs", "seal"}:
         if vw.endswith(f"/{target}") or vw.endswith(f"::{target}"):
             return vw
@@ -236,23 +313,24 @@ def install_blind_audit_hook(
     ckpt_root: Path | None = None,
     blocked_external_roots: tuple[Path, ...] = (),
 ) -> None:
+    sys.dont_write_bytecode = True
     if write_root is not None:
-        _GUARD_STATE["write_root"] = _validate_configured_root(write_root, "write_root")
-    _GUARD_STATE["extra_write_roots"] = tuple(
+        _RAW_GUARD_STATE["write_root"] = _validate_configured_root(write_root, "write_root")
+    _RAW_GUARD_STATE["extra_write_roots"] = tuple(
         _validate_configured_root(p, "extra_write_root") for p in extra_write_roots
     )
     if ckpt_root is not None:
-        _GUARD_STATE["ckpt_root"] = _validate_configured_root(ckpt_root, "ckpt_root")
+        _RAW_GUARD_STATE["ckpt_root"] = _validate_configured_root(ckpt_root, "ckpt_root")
     env_blocked = tuple(
         Path(p.strip()).expanduser().resolve()
         for p in os.environ.get("MULTISOURCE_BLOCKED_ROOTS", "").split(os.pathsep)
         if p.strip()
     )
     if blocked_external_roots or env_blocked:
-        _GUARD_STATE["blocked_external_roots"] = tuple(
+        _RAW_GUARD_STATE["blocked_external_roots"] = tuple(
             dict.fromkeys([*(Path(p).resolve() for p in blocked_external_roots), *env_blocked])
         )
-    if _GUARD_STATE["installed"]:
+    if _RAW_GUARD_STATE["installed"]:
         return
 
     def _hook(event: str, args: tuple) -> None:
@@ -270,26 +348,49 @@ def install_blind_audit_hook(
         if event != "open" or not args or not isinstance(args[0], (str, bytes, os.PathLike)):
             return
         try:
-            path = Path(os.fsdecode(args[0])).resolve()
+            raw_arg_str = os.fsdecode(args[0])
+            if raw_arg_str.strip().lower() in {"nul", "/dev/null", "\\\\.\\nul"}:
+                return
+            path = Path(raw_arg_str).resolve()
         except Exception:
             return
+        if path.name.lower() == "nul" and str(path).startswith("\\\\.\\"):
+            return
 
-        for ext_r in _GUARD_STATE["blocked_external_roots"]:
+        for ext_r in _RAW_GUARD_STATE["blocked_external_roots"]:
             if path.is_relative_to(ext_r):
                 raise PermissionError(f"External workspace access strictly blocked: {path}")
 
         name_low = path.name.lower()
         tail_parts_low = {p.lower() for p in path.parts[-4:]}
         path_posix_low = path.as_posix().lower()
+        mode = args[1] if len(args) > 1 and isinstance(args[1], str) else "r"
+        is_write = any(ch in mode for ch in ("w", "a", "+", "x"))
+        w_root: Path = _RAW_GUARD_STATE["write_root"]
+        extra_w: tuple[Path, ...] = _RAW_GUARD_STATE.get("extra_write_roots", ())
+        ckpt_root: Path | None = _RAW_GUARD_STATE.get("ckpt_root")
+        in_authorized_write = path.is_relative_to(w_root) or any(path.is_relative_to(er) for er in extra_w)
 
         if not path.is_relative_to(REPO_ROOT):
             if (
                 (tail_parts_low & _GLOBAL_FORBIDDEN_LEAF_PARTS)
                 or name_low in _FORBIDDEN_EXACT_NAMES
                 or name_low.endswith(".geojson")
+                or "source_supervision" in path_posix_low
+                or name_low == "answers.json"
                 or any(tok in path_posix_low for tok in _FORBIDDEN_SUBSTRINGS)
             ):
                 raise PermissionError(f"Gold-blind audit hook blocked external forbidden file: {path}")
+            if is_write and not in_authorized_write:
+                raise PermissionError(
+                    f"Stage-1 external write outside authorized write_root ({w_root}) strictly forbidden: {path} (mode={mode})"
+                )
+            in_authorized_ckpt = ckpt_root is not None and path.is_relative_to(ckpt_root)
+            if in_authorized_write or in_authorized_ckpt:
+                ext_rel = path.as_posix()
+                _RAW_GUARD_STATE["opened_files"].add(ext_rel)
+                vw_ext = str(_RAW_GUARD_STATE.get("active_view") or "init")
+                _RAW_GUARD_STATE["opened_by_view"].setdefault(vw_ext).add(ext_rel)
             return
 
         rel_path_obj = path.relative_to(REPO_ROOT)
@@ -308,12 +409,7 @@ def install_blind_audit_hook(
             raise PermissionError(f"Gold-blind audit hook blocked forbidden file: {path}")
 
         # 2. Strict write containment
-        mode = args[1] if len(args) > 1 and isinstance(args[1], str) else "r"
-        w_root: Path = _GUARD_STATE["write_root"]
-        extra_w: tuple[Path, ...] = _GUARD_STATE.get("extra_write_roots", ())
-        if any(ch in mode for ch in ("w", "a", "+", "x")) and not (
-            path.is_relative_to(w_root) or any(path.is_relative_to(er) for er in extra_w)
-        ):
+        if is_write and not in_authorized_write:
             raise PermissionError(f"Stage-1 write outside {w_root} strictly forbidden: {path} (mode={mode})")
 
         # 3. Source supervision isolation (blocks ALL backup/renamed supervision folders under outputs/ or .local-only/)
@@ -326,17 +422,17 @@ def install_blind_audit_hook(
                 and path.suffix.lower() == ".npz"
             ) or (
                 name_low == "answers.json"
-                and _GUARD_STATE["allowed_sup_dir"] is not None
-                and path.is_relative_to(_GUARD_STATE["allowed_sup_dir"])
+                and _RAW_GUARD_STATE["allowed_sup_dir"] is not None
+                and path.is_relative_to(_RAW_GUARD_STATE["allowed_sup_dir"])
             )
             if not is_canonical_sup:
                 raise PermissionError(f"Non-canonical or backup supervision file strictly blocked: {path}")
 
-            st = _GUARD_STATE["stage"]
-            tgt = _GUARD_STATE["target"]
-            sup_dir = _GUARD_STATE["allowed_sup_dir"]
-            allowed_srcs = _GUARD_STATE["allowed_sources"]
-            if not _GUARD_STATE["allow_supervision"] or st not in {"fit_source", "train_source"}:
+            st = _RAW_GUARD_STATE["stage"]
+            tgt = _RAW_GUARD_STATE["target"]
+            sup_dir = _RAW_GUARD_STATE["allowed_sup_dir"]
+            allowed_srcs = _RAW_GUARD_STATE["allowed_sources"]
+            if not _RAW_GUARD_STATE["allow_supervision"] or st not in {"fit_source", "train_source"}:
                 raise PermissionError(f"Source supervision blocked outside train_source/fit_source (stage={st}): {path}")
             if not tgt:
                 raise PermissionError(f"Source supervision requires active held-out target: {path}")
@@ -348,16 +444,15 @@ def install_blind_audit_hook(
             if sup_dir is None or not path.is_relative_to(sup_dir):
                 raise PermissionError(f"Cross-city supervision access blocked: {path}")
 
-            _GUARD_STATE["opened_files"].add(rel)
-            vw = str(_GUARD_STATE.get("active_view") or "init")
-            _GUARD_STATE["opened_by_view"].setdefault(vw, set()).add(rel)
+            _RAW_GUARD_STATE["opened_files"].add(rel)
+            vw = str(_RAW_GUARD_STATE.get("active_view") or "init")
+            _RAW_GUARD_STATE["opened_by_view"].setdefault(vw).add(rel)
             fk = _fold_audit_key(parts, tgt)
-            _GUARD_STATE["opened_supervision_by_fold"].setdefault(fk, set()).add(rel)
+            _RAW_GUARD_STATE["opened_supervision_by_fold"].setdefault(fk).add(rel)
             return
 
         # 4. Strict workspace input whitelist
-        ckpt_root: Path | None = _GUARD_STATE.get("ckpt_root")
-        in_active_stage1_or_write = path.is_relative_to(w_root) or any(path.is_relative_to(er) for er in extra_w)
+        in_active_stage1_or_write = in_authorized_write
         if ckpt_root is not None:
             in_active_ckpt = path.is_relative_to(ckpt_root)
         else:
@@ -379,15 +474,15 @@ def install_blind_audit_hook(
         )
         if not (in_active_stage1_or_write or in_active_ckpt or in_static_whitelist):
             raise PermissionError(
-                f"Strict input whitelist blocked unauthorized workspace file (stage={_GUARD_STATE['stage']}): {path}"
+                f"Strict input whitelist blocked unauthorized workspace file (stage={_RAW_GUARD_STATE['stage']}): {path}"
             )
 
-        _GUARD_STATE["opened_files"].add(rel)
-        vw = str(_GUARD_STATE.get("active_view") or "init")
-        _GUARD_STATE["opened_by_view"].setdefault(vw, set()).add(rel)
+        _RAW_GUARD_STATE["opened_files"].add(rel)
+        vw = str(_RAW_GUARD_STATE.get("active_view") or "init")
+        _RAW_GUARD_STATE["opened_by_view"].setdefault(vw).add(rel)
 
     sys.addaudithook(_hook)
-    _GUARD_STATE["installed"] = True
+    _RAW_GUARD_STATE["installed"] = True
 
 
 def sha256_file(path: Path) -> str:

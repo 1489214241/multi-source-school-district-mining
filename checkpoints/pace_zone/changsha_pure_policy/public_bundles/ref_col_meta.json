@@ -35,5 +35,13 @@
   "rel_ok_cols": [
     36
   ],
-  "rel_censor_pairs": []
+  "rel_censor_pairs": [],
+  "rel_censor_scales": [],
+  "vote_renorm_cols": [
+    31
+  ],
+  "comm_vote_cols": [],
+  "comm_flag_cols": [],
+  "ref_k_cols": [],
+  "log_ref_k_cols": []
 }

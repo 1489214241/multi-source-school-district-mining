@@ -8,6 +8,7 @@ from typing import Any, Iterable
 import numpy as np
 import pycosat
 
+from .policy_clause_parser import get_public_district_rule_analyzer
 from .policy_road_resolver import LOCAL_NEIGHBOR_RADIUS_M
 from .schemas import close_set_indices, discretionary_extra_schools
 
@@ -210,6 +211,7 @@ def reconcile_public_named_exclusions(
     min_net_hit: float = EXACT_PUBLIC_NAMED_HIT_MIN,
     verified_pos_lift_pairs: Iterable[tuple[int, int]] | None = None,
     verified_neg_exc_pairs: Iterable[tuple[int, int]] | None = None,
+    enforce_cross_district_exc: bool = False,
 ) -> dict[str, Any]:
     """Reconcile static `exc_sets` with verified positive inclusions (`verified_pos_lift_pairs`)
     and verified whole-school negative exclusions (`verified_neg_exc_pairs`).
@@ -259,6 +261,7 @@ def reconcile_public_named_exclusions(
     new_exc = list(u_pack["exc_sets"])
     lifted_pairs: list[tuple[int, int]] = []
     added_neg_pairs: list[tuple[int, int]] = []
+    cross_excl_pairs: list[tuple[int, int]] = []
     thresh = float(min_net_hit)
 
     explicit_pos_by_q: dict[int, set[int]] | None = None
@@ -299,6 +302,50 @@ def reconcile_public_named_exclusions(
             new_exc[q_idx] = sorted(updated_q)
         else:
             new_exc[q_idx] = updated_q
+
+    # Optional explicit cross-district hard exclusion injection (`enforce_cross_district_exc=True`);
+    # by default `out["same_admin"]` is attached and full-pipeline callers (`pace_zone` / `decoder`) enforce it.
+    if enforce_cross_district_exc and not bool(np.all(in_dist)):
+        rule_recs_cd = u_pack.get("rule_records")
+        inc_sets_cd = u_pack.get("inc_sets")
+        site_edges_cd = u_pack.get("site_edges_list")
+        for q in range(n_q):
+            if bool(np.all(in_dist[q])):
+                continue
+            if rule_recs_cd is not None:
+                rr_q_cd = rule_recs_cd[q]
+                if bool(rr_q_cd.get("rule_known") and rr_q_cd.get("rule_school_ids")):
+                    continue
+            exc_q_cd = set(new_exc[q])
+            ks_cd: set[int] = set()
+            if rule_recs_cd is not None:
+                rr_cd = rule_recs_cd[q]
+                if bool(rr_cd.get("rule_known") and rr_cd.get("rule_school_ids")):
+                    ks_cd = {by_s[s] for s in rr_cd.get("rule_school_ids", ()) if s in by_s}
+            inc_cd = (set(inc_sets_cd[q]) if inc_sets_cd is not None else set()) | ks_cd
+            edges_cd = list(site_edges_cd[q]) if site_edges_cd is not None else []
+            forced_cd = (
+                set(close_set_indices(inc_cd, inc_cd, set(), edges_cd))
+                if (inc_cd and edges_cd)
+                else set(inc_cd)
+            )
+            if dm is not None and isinstance(dm, dict) and "checked_policy" in dm:
+                sid_q_cd = dm["site_ids"][q]
+                facts_cd = dm["checked_policy"]["sites"].get(sid_q_cd, {})
+                forced_cd |= {by_s[s] for s in facts_cd.get("include", ()) if s in by_s}
+            avail_in_d = [i for i in range(n_s) if bool(in_dist[q, i]) and i not in exc_q_cd]
+            if not avail_in_d and not forced_cd:
+                continue
+            to_add_cd = [
+                i
+                for i in range(n_s)
+                if not bool(in_dist[q, i]) and i not in exc_q_cd and i not in forced_cd
+            ]
+            if to_add_cd:
+                exc_q_cd.update(to_add_cd)
+                _set_exc_container(q, exc_q_cd)
+                for sx in to_add_cd:
+                    cross_excl_pairs.append((q, sx))
 
     for q in range(n_q):
         exc_q = set(new_exc[q])
@@ -396,12 +443,16 @@ def reconcile_public_named_exclusions(
     prev_recs = list(u_pack.get("reconciled_named_exclusions", ()))
     prev_neg_cnt = int(u_pack.get("added_named_exclusions_count", 0))
     prev_neg_recs = list(u_pack.get("added_named_exclusions", ()))
+    prev_cd_cnt = int(u_pack.get("cross_district_exclusions_count", 0))
     out = dict(u_pack)
-    if not lifted_pairs and not added_neg_pairs:
+    if same_admin_mat is not None or not bool(np.all(in_dist)):
+        out["same_admin"] = np.asarray(in_dist, dtype=np.float32)
+    if not lifted_pairs and not added_neg_pairs and not cross_excl_pairs:
         out["reconciled_named_exclusions_count"] = prev_cnt
         out["reconciled_named_exclusions"] = prev_recs
         out["added_named_exclusions_count"] = prev_neg_cnt
         out["added_named_exclusions"] = prev_neg_recs
+        out["cross_district_exclusions_count"] = prev_cd_cnt
         return out
 
     out["exc_sets"] = new_exc
@@ -415,8 +466,11 @@ def reconcile_public_named_exclusions(
         *prev_neg_recs,
         *((int(q), sch_ids[s]) for q, s in added_neg_pairs),
     ]
+    out["cross_district_exclusions_count"] = prev_cd_cnt + len(cross_excl_pairs)
     if "pol_mat" in u_pack:
         pm = np.asarray(u_pack["pol_mat"]).copy()
+        for q, s in cross_excl_pairs:
+            pm[q, s, 1] = 1.0
         for q, s in lifted_pairs:
             pm[q, s, 1] = 0.0
             pm[q, s, 2] = max(float(pm[q, s, 2]), 1.0)
@@ -433,9 +487,56 @@ def reconcile_public_named_exclusions(
         for q, s in lifted_pairs:
             bn[q, s] = 0.0
         out["blk_neg"] = bn
-    for cache_k in ("_feas_cache", "_obs_tuple_cache", "_nb_cache", "_clean_unlocked_conf_view", "_unlocked_conf_view"):
+    for cache_k in (
+        "_feas_cache",
+        "_obs_tuple_cache",
+        "_nb_cache",
+        "_clean_unlocked_conf_view",
+        "_unlocked_conf_view",
+        "_cross_district_exc_cache",
+        "_in_dist_nb_cache",
+    ):
         out.pop(cache_k, None)
     return out
+
+
+_GLOBAL_EXISTENTIAL_SAT_CACHE: dict[tuple[Any, ...], bool] = {}
+
+
+def _get_dom_struct_sig(dom: Any) -> tuple[Any, ...]:
+    sig = getattr(dom, "_struct_cache_sig", None)
+    if sig is None:
+        c0 = tuple(dom.clauses[0]) if dom.clauses else ()
+        c_last = tuple(dom.clauses[-1]) if dom.clauses else ()
+        sig = (int(dom.count), len(dom.clauses), c0, c_last, tuple(sorted(dom.schools.items())))
+        setattr(dom, "_struct_cache_sig", sig)
+    return sig
+
+
+def _is_existential_cnf_sat_cached(dom: Any, obs_t: Any, sid: str) -> bool:
+    """Lazy per-`(obs_tuple, school_id)` existential `PolicyCNF` satisfiability check cached across packs."""
+    if sid not in dom.schools:
+        return True
+    dom_sig = _get_dom_struct_sig(dom)
+    ck = (dom_sig, obs_t, sid)
+    if ck in _GLOBAL_EXISTENTIAL_SAT_CACHE:
+        return _GLOBAL_EXISTENTIAL_SAT_CACHE[ck]
+    ctx_cache = getattr(dom, "_existential_obs_ctx_cache", None)
+    if ctx_cache is None:
+        ctx_cache = {}
+        setattr(dom, "_existential_obs_ctx_cache", ctx_cache)
+    if obs_t not in ctx_cache:
+        ctx_cache[obs_t] = dom._ctx(obs_t)
+    v = dom.schools[sid]
+    sol = pycosat.solve(ctx_cache[obs_t] + [[v]], vars=dom.count)
+    is_sat = sol != "UNSAT"
+    _GLOBAL_EXISTENTIAL_SAT_CACHE[ck] = is_sat
+    if is_sat and isinstance(sol, list):
+        sol_set = set(sol)
+        for s_other, v_other in dom.schools.items():
+            if v_other in sol_set:
+                _GLOBAL_EXISTENTIAL_SAT_CACHE[(dom_sig, obs_t, s_other)] = True
+    return is_sat
 
 
 def _build_existential_cnf_sat_map(u_pack: dict[str, Any]) -> dict[tuple[int, int], bool]:
@@ -445,20 +546,11 @@ def _build_existential_cnf_sat_map(u_pack: dict[str, Any]) -> dict[tuple[int, in
     if dom is None or obs_list is None or u_pack.get("policy_mode") != "full_pub":
         return {}
     sch_ids = [str(s) for s in u_pack["school_ids"]]
-    obs_sat_cache: dict[tuple[tuple[tuple[str, int], ...], str], bool] = {}
     out: dict[tuple[int, int], bool] = {}
     for q in range(len(obs_list)):
         obs_t = dom.obs_tuple(obs_list[q])
-        ctx = dom._ctx(obs_t)
         for si, sid in enumerate(sch_ids):
-            if sid not in dom.schools:
-                out[(q, si)] = True
-                continue
-            ck = (obs_t, sid)
-            if ck not in obs_sat_cache:
-                v = dom.schools[sid]
-                obs_sat_cache[ck] = pycosat.solve(ctx + [[v]], vars=dom.count) != "UNSAT"
-            out[(q, si)] = obs_sat_cache[ck]
+            out[(q, si)] = _is_existential_cnf_sat_cached(dom, obs_t, sid)
     return out
 
 
@@ -484,6 +576,7 @@ def stratify_public_exclusions(
     verified_pos_lift_pairs: Iterable[tuple[int, int]] | None = None,
     verified_neg_exc_pairs: Iterable[tuple[int, int]] | None = None,
     verified_clause_cov_pairs: Iterable[tuple[int, int]] | None = None,
+    enforce_cross_district_exc: bool = False,
 ) -> dict[str, Any]:
     """Stratify precompiled static `exc_sets` into proved hard exclusions vs soft negative boundaries.
 
@@ -525,6 +618,7 @@ def stratify_public_exclusions(
         min_net_hit=min_net_hit,
         verified_pos_lift_pairs=verified_pos_lift_pairs,
         verified_neg_exc_pairs=verified_neg_exc_pairs,
+        enforce_cross_district_exc=enforce_cross_district_exc,
     )
     clause_cov_set = (
         {(int(q), int(s)) for q, s in verified_clause_cov_pairs}
@@ -567,7 +661,8 @@ def stratify_public_exclusions(
 
     dm = base.get("decision_manifest")
     rel_forb = np.asarray(base["release_forbidden"], dtype=bool) if base.get("release_forbidden") is not None else None
-    cnf_sat = _build_existential_cnf_sat_map(base)
+    dom_b = base.get("dom") if base.get("policy_mode") == "full_pub" else None
+    obs_b = base.get("site_obs_facts") if dom_b is not None else None
     pm_orig = (
         np.asarray(base["pol_mat"], dtype=np.float32)
         if "pol_mat" in base
@@ -626,7 +721,19 @@ def stratify_public_exclusions(
             int(s) for s in exc_q
             if 0 <= int(s) < n_s and any(bool(adj_exp[a, int(s)]) for a in hard_avail_orig if a != int(s))
         }
+        explicit_policy_avail = [
+            a
+            for a in hard_avail_orig
+            if (
+                a in inc_q
+                or float(dnh[q, a]) > 1e-6
+                or float(cbnh[q, a]) > 1e-6
+                or float(in_loop[q, a]) > 0.5
+                or (q, a) in clause_cov_set
+            )
+        ]
 
+        obs_t_q: Any = None
         to_soften: set[int] = set()
         for s in exc_q:
             si = int(s)
@@ -642,14 +749,19 @@ def stratify_public_exclusions(
                 continue
             if pm_orig.shape[2] >= 4 and float(pm_orig[q, si, 3]) >= 0.5:
                 continue
-            if (q, si) in cnf_sat and not cnf_sat[(q, si)]:
-                continue
+            has_explicit_far_policy_or_cozone = (
+                (q, si) in clause_cov_set
+                or float(in_loop[q, si]) > 0.5
+                or float(dnh[q, si]) > 1e-6
+                or float(cbnh[q, si]) > 1e-6
+                or any(bool(adj_exp[a, si]) for a in explicit_policy_avail if a != si)
+                or any(int(a) in hard_avail_orig and int(b) == si for a, b in edges)
+            )
             if (
                 dist_qs is not None
                 and bool(valid_c[si])
                 and float(dist_qs[q, si]) > rad_lim
-                and (q, si) not in clause_cov_set
-                and float(in_loop[q, si]) <= 0.5
+                and not has_explicit_far_policy_or_cozone
             ):
                 continue
             if (q, si) not in clause_cov_set and float(in_loop[q, si]) < -0.5 and abs(float(dir_all[q, si])) < 0.5:
@@ -668,6 +780,11 @@ def stratify_public_exclusions(
             )
             if not has_compat_evidence:
                 continue
+            if dom_b is not None and obs_b is not None:
+                if obs_t_q is None:
+                    obs_t_q = dom_b.obs_tuple(obs_b[q])
+                if not _is_existential_cnf_sat_cached(dom_b, obs_t_q, sch_ids[si]):
+                    continue
             to_soften.add(si)
 
         if to_soften:
@@ -710,9 +827,630 @@ def stratify_public_exclusions(
     ]
     if "pol_mat" in base:
         out["pol_mat"] = pm_new
-    for cache_k in ("_feas_cache", "_obs_tuple_cache", "_nb_cache", "_clean_unlocked_conf_view", "_unlocked_conf_view"):
+    for cache_k in (
+        "_feas_cache",
+        "_obs_tuple_cache",
+        "_nb_cache",
+        "_clean_unlocked_conf_view",
+        "_unlocked_conf_view",
+        "_cross_district_exc_cache",
+        "_in_dist_nb_cache",
+    ):
         out.pop(cache_k, None)
     return out
+
+
+def _wrap_exc_or_inc_like(orig_c: Any, vals: set[int]) -> Any:
+    if isinstance(orig_c, frozenset):
+        return frozenset(vals)
+    if isinstance(orig_c, tuple):
+        return tuple(sorted(vals))
+    if isinstance(orig_c, list):
+        return sorted(vals)
+    return vals
+
+
+def _build_explicit_keep_mask_local(pk_d: dict[str, Any], nq: int, ns: int) -> np.ndarray:
+    keep = np.zeros((nq, ns), dtype=bool)
+    by_s = {str(s): i for i, s in enumerate(pk_d.get("school_ids", ()))}
+    inc_sets = pk_d.get("inc_sets") or ()
+    r_recs = pk_d.get("rule_records") or ()
+    for qi in range(nq):
+        if qi < len(inc_sets):
+            for si in inc_sets[qi]:
+                if 0 <= int(si) < ns:
+                    keep[qi, int(si)] = True
+        if qi < len(r_recs):
+            rr = r_recs[qi]
+            if rr.get("rule_known") and rr.get("rule_school_ids"):
+                for sid in rr["rule_school_ids"]:
+                    si_r = by_s.get(str(sid))
+                    if si_r is not None and 0 <= si_r < ns:
+                        keep[qi, si_r] = True
+    return keep
+
+
+def _enforce_same_admin_exclusions_local(pk_d: dict[str, Any], same_admin: np.ndarray) -> bool:
+    sa_arr = np.asarray(same_admin, dtype=np.float32)
+    if sa_arr.ndim != 2 or bool(np.all(sa_arr > 0.5)):
+        return False
+    nq, ns = sa_arr.shape
+    if "exc_sets" not in pk_d or len(pk_d["exc_sets"]) != nq:
+        return False
+    in_adm = (sa_arr > 0.5) | _build_explicit_keep_mask_local(pk_d, nq, ns)
+    new_exc = list(pk_d["exc_sets"])
+    changed = False
+    for qi in range(nq):
+        out_s = set(np.flatnonzero(~in_adm[qi]).tolist())
+        if not out_s:
+            continue
+        cur_q = set(new_exc[qi])
+        if not out_s.issubset(cur_q):
+            new_exc[qi] = _wrap_exc_or_inc_like(new_exc[qi], cur_q | out_s)
+            changed = True
+    pk_d["same_admin"] = in_adm.astype(np.float32)
+    for ck in ("_cross_district_exc_cache", "_in_dist_nb_cache"):
+        pk_d.pop(ck, None)
+    if changed:
+        pk_d["exc_sets"] = new_exc
+    return changed
+
+
+def _apply_public_site_edges_local(
+    pk_d: dict[str, Any],
+    pub_edges: Iterable[tuple[int, int, int]],
+    verified_neg_exc_pairs: Iterable[tuple[int, int]] | None,
+) -> list[tuple[int, int]]:
+    edge_list = list(pub_edges or ())
+    extra_lifted: list[tuple[int, int]] = []
+    if not edge_list:
+        return extra_lifted
+
+    sch_ids = [str(s) for s in pk_d["school_ids"]]
+    nq_d = len(pk_d["exc_sets"])
+    ns_d = len(sch_ids)
+    dm = pk_d.get("decision_manifest")
+    hard_neg_set = {(int(q), int(s)) for q, s in (verified_neg_exc_pairs or ())}
+
+    def _dm_excl_sids(q_idx: int) -> set[str]:
+        if dm is None or not isinstance(dm, dict):
+            return set()
+        forb_q = np.asarray(dm["forbidden"][q_idx], dtype=bool) if "forbidden" in dm else None
+        m_excl: set[str] = set()
+        if "checked_policy" in dm:
+            sid_q = dm["site_ids"][q_idx]
+            pkt = dm["checked_policy"]
+            facts = pkt["sites"].get(sid_q, {})
+            m_edges = [*pkt["shared"], *facts.get("shared", ())]
+            m_excl = set(facts.get("exclude", ()))
+            if forb_q is not None:
+                m_excl |= {sch_ids[i] for i in np.flatnonzero(forb_q)}
+            while True:
+                add_e = {a_s for a_s, b_s in m_edges if b_s in m_excl} - m_excl
+                if not add_e:
+                    break
+                m_excl.update(add_e)
+        elif forb_q is not None:
+            m_excl = {sch_ids[i] for i in np.flatnonzero(forb_q)}
+        return m_excl
+
+    new_exc = list(pk_d["exc_sets"])
+    new_edges = list(pk_d["site_edges_list"])
+    pub_dir_by_q: dict[int, set[tuple[int, int]]] = collections.defaultdict(
+        set,
+        {int(qk): set(vs) for qk, vs in (pk_d.get("_public_directed_edges_by_q") or {}).items()},
+    )
+    pm_arr = np.asarray(pk_d["pol_mat"]).copy() if "pol_mat" in pk_d else None
+    exc_changed = False
+    edges_changed = False
+
+    by_q_pub: dict[int, list[tuple[int, int]]] = collections.defaultdict(list)
+    for q_e, src_e, dst_e in edge_list:
+        qi, si_a, si_b = int(q_e), int(src_e), int(dst_e)
+        if 0 <= qi < nq_d and 0 <= si_a < ns_d and 0 <= si_b < ns_d and si_a != si_b:
+            by_q_pub[qi].append((si_a, si_b))
+
+    for qi, e_list in sorted(by_q_pub.items()):
+        m_excl_q = _dm_excl_sids(qi)
+        orig_exc_q = set(new_exc[qi])
+        exc_q = set(orig_exc_q)
+        cur_e = list(new_edges[qi])
+        cur_e_set = {(int(a), int(b)) for a, b in cur_e}
+        q_exc_mod = False
+        q_edg_mod = False
+        for si_a, si_b in e_list:
+            if si_a in orig_exc_q or sch_ids[si_a] in m_excl_q or (qi, si_a) in hard_neg_set:
+                continue
+            if sch_ids[si_b] in m_excl_q or (qi, si_b) in hard_neg_set:
+                continue
+            if si_b in exc_q:
+                exc_q.remove(si_b)
+                q_exc_mod = True
+                extra_lifted.append((qi, si_b))
+                if pm_arr is not None:
+                    pm_arr[qi, si_b, 1] = 0.0
+                    if pm_arr.shape[2] >= 4:
+                        pm_arr[qi, si_b, 3] = 0.0
+            if (si_a, si_b) not in cur_e_set:
+                cur_e.append((si_a, si_b))
+                cur_e_set.add((si_a, si_b))
+                q_edg_mod = True
+            pub_dir_by_q[qi].add((si_a, si_b))
+
+        if q_exc_mod:
+            new_exc[qi] = _wrap_exc_or_inc_like(new_exc[qi], exc_q)
+            exc_changed = True
+        if q_edg_mod:
+            new_edges[qi] = tuple(cur_e) if isinstance(new_edges[qi], tuple) else cur_e
+            edges_changed = True
+
+    if exc_changed:
+        pk_d["exc_sets"] = new_exc
+        if pm_arr is not None:
+            pk_d["pol_mat"] = pm_arr
+    if edges_changed:
+        pk_d["site_edges_list"] = new_edges
+    if pub_dir_by_q:
+        pk_d["_public_directed_edges_by_q"] = {qk: sorted(vs) for qk, vs in pub_dir_by_q.items()}
+    return extra_lifted
+
+
+def _synchronize_bundle_elig_local(
+    pk_d: dict[str, Any],
+    bnd_d: dict[str, Any],
+    same_admin: np.ndarray,
+    extra_lifted_pairs: Iterable[tuple[int, int]] = (),
+) -> None:
+    if "elig_s" not in bnd_d:
+        return
+    nq = len(pk_d["exc_sets"])
+    ns = len(pk_d["school_ids"])
+    elig_s = np.asarray(bnd_d["elig_s"], dtype=bool).copy()
+    by_s = {str(sid): idx for idx, sid in enumerate(pk_d["school_ids"])}
+
+    all_lifted: list[tuple[int, int]] = [
+        *(tuple(map(int, p)) for p in (pk_d.get("clause_cov_softened_pairs") or ())),
+        *(tuple(map(int, p)) for p in (bnd_d.get("verified_pos_lift_pairs") or ())),
+        *(tuple(map(int, p)) for p in extra_lifted_pairs),
+    ]
+    for q_r, sid_r in (pk_d.get("softened_exclusions") or ()):
+        s_idx = int(sid_r) if isinstance(sid_r, (int, np.integer)) else by_s.get(str(sid_r))
+        if s_idx is not None:
+            all_lifted.append((int(q_r), int(s_idx)))
+
+    for q_l, s_l in all_lifted:
+        if 0 <= q_l < nq and 0 <= s_l < ns:
+            elig_s[q_l, s_l] = True
+
+    in_adm = (np.asarray(same_admin, dtype=np.float32) > 0.5) | _build_explicit_keep_mask_local(pk_d, nq, ns)
+    elig_s &= in_adm
+    for qi in range(nq):
+        for s_ex in pk_d["exc_sets"][qi]:
+            if 0 <= int(s_ex) < ns:
+                elig_s[qi, int(s_ex)] = False
+
+    fallback = in_adm if bool(np.all(in_adm.sum(axis=1) >= 1)) else np.ones((nq, ns), dtype=bool)
+    too_few = elig_s.sum(axis=1, keepdims=True) < 2
+    bnd_d["elig_s"] = np.where(too_few, fallback, elig_s)
+    if isinstance(bnd_d.get("ref_col_meta"), dict):
+        bnd_d["ref_col_meta"] = {**bnd_d["ref_col_meta"], "_elig_s": bnd_d["elig_s"]}
+
+
+def _stratify_unlocked_queries_inplace(
+    pk_d: dict[str, Any],
+    bnd_d: dict[str, Any],
+    target_queries: set[int],
+    *,
+    local_radius_m: float = LOCAL_NEIGHBOR_RADIUS_M,
+) -> list[tuple[int, int]]:
+    """Run single-query exclusion stratification on queries unlocked by `Mod1CpR1`."""
+    if not target_queries:
+        return []
+    sch_ids = [str(s) for s in pk_d["school_ids"]]
+    by_s = {s: i for i, s in enumerate(sch_ids)}
+    n_q, n_s = len(pk_d["exc_sets"]), len(sch_ids)
+    gp = np.asarray(bnd_d["geo_prior24"], dtype=np.float32)
+
+    same_pol = gp[:, :, 6] > 0.5
+    in_dist = gp[:, :, 9] > 0.5
+    in_loop = gp[:, :, 11]
+    dir_all = gp[:, :, 13]
+    osm_corr = gp[:, :, 20]
+    dnh = gp[:, :, 21]
+    cbnh = gp[:, :, 22]
+
+    clause_cov_set = {(int(q), int(s)) for q, s in (bnd_d.get("verified_clause_cov_pairs") or ())}
+    hard_neg_set = {(int(q), int(s)) for q, s in (bnd_d.get("verified_neg_exc_pairs") or ())}
+
+    dist_qs = np.asarray(pk_d["dist_qs"], dtype=np.float64) if "dist_qs" in pk_d else None
+    valid_c = np.asarray(pk_d["valid_camp"], dtype=bool) if "valid_camp" in pk_d else np.ones(n_s, dtype=bool)
+    ok_votes = np.asarray(pk_d["ok_votes"], dtype=np.float64) if "ok_votes" in pk_d else np.zeros((n_q, n_s), dtype=np.float64)
+    adj_view = dict(pk_d)
+    if bnd_d.get("cozone_pairs") is not None and "_public_cozone_pairs" not in adj_view:
+        adj_view["_public_cozone_pairs"] = bnd_d["cozone_pairs"]
+    adj_exp = (
+        resolve_pack_cozoning_matrices(adj_view)[0]
+        if ("adj_explicit" in adj_view and "adj_compat" in adj_view)
+        else np.eye(n_s, dtype=bool)
+    )
+    dm = pk_d.get("decision_manifest")
+    rel_forb = np.asarray(pk_d["release_forbidden"], dtype=bool) if pk_d.get("release_forbidden") is not None else None
+    dom_u = pk_d.get("dom") if pk_d.get("policy_mode") == "full_pub" else None
+    obs_u = pk_d.get("site_obs_facts") if dom_u is not None else None
+    pm_arr = np.asarray(pk_d["pol_mat"], dtype=np.float32).copy()
+
+    new_exc = list(pk_d["exc_sets"])
+    softened: list[tuple[int, int]] = []
+    rad_lim = float(local_radius_m)
+
+    for q in sorted(target_queries):
+        exc_q = set(new_exc[q])
+        if not exc_q:
+            continue
+        rr = pk_d["rule_records"][q]
+        is_rk = bool(rr.get("rule_known") and rr.get("rule_school_ids"))
+        ks_raw = {by_s[s] for s in rr["rule_school_ids"] if s in by_s} if is_rk else set()
+        inc_q = set(pk_d["inc_sets"][q]) | ks_raw
+        hard_avail_orig = [i for i in range(n_s) if i not in exc_q]
+
+        edges = pk_d["site_edges_list"][q]
+        forced_if_lifted = (
+            set(close_set_indices(inc_q, inc_q, set(), edges)) - inc_q
+            if (inc_q and edges)
+            else set()
+        )
+
+        forb_q: np.ndarray | None = None
+        m_excl_sids: set[str] = set()
+        if dm is not None and isinstance(dm, dict):
+            if "forbidden" in dm:
+                forb_q = np.asarray(dm["forbidden"][q], dtype=bool)
+            if "checked_policy" in dm:
+                sid_q = dm["site_ids"][q]
+                packet = dm["checked_policy"]
+                facts = packet["sites"].get(sid_q, {})
+                m_edges = [*packet["shared"], *facts.get("shared", ())]
+                m_excl_sids = set(facts.get("exclude", ()))
+                if forb_q is not None:
+                    m_excl_sids |= {sch_ids[i] for i in np.flatnonzero(forb_q)}
+                while True:
+                    add_e = {a_s for a_s, b_s in m_edges if b_s in m_excl_sids} - m_excl_sids
+                    if not add_e:
+                        break
+                    m_excl_sids.update(add_e)
+
+        over_constrained = len(hard_avail_orig) < 2 or (not [i for i in hard_avail_orig if i not in inc_q])
+        coz_with_avail = {
+            int(s) for s in exc_q
+            if 0 <= int(s) < n_s and any(bool(adj_exp[a, int(s)]) for a in hard_avail_orig if a != int(s))
+        }
+        explicit_policy_avail = [
+            a
+            for a in hard_avail_orig
+            if (
+                a in inc_q
+                or float(dnh[q, a]) > 1e-6
+                or float(cbnh[q, a]) > 1e-6
+                or float(in_loop[q, a]) > 0.5
+                or (q, a) in clause_cov_set
+            )
+        ]
+
+        obs_t_q: Any = None
+        to_soften: set[int] = set()
+        for s in exc_q:
+            si = int(s)
+            if not (0 <= si < n_s) or not bool(in_dist[q, si]) or si in forced_if_lifted:
+                continue
+            if (forb_q is not None and bool(forb_q[si])) or (sch_ids[si] in m_excl_sids):
+                continue
+            if rel_forb is not None and bool(rel_forb[q, si]):
+                continue
+            if (q, si) in hard_neg_set:
+                continue
+            if float(dnh[q, si]) < -1e-6 or float(cbnh[q, si]) < -1e-6:
+                continue
+            has_pos_policy_cov = (
+                float(in_loop[q, si]) > 0.5
+                or ((q, si) in clause_cov_set)
+                or float(dnh[q, si]) > 1e-6
+                or float(cbnh[q, si]) > 1e-6
+            )
+            if pm_arr.shape[2] >= 4 and float(pm_arr[q, si, 3]) >= 0.5 and not has_pos_policy_cov:
+                continue
+            has_explicit_far_policy_or_cozone = (
+                has_pos_policy_cov
+                or any(bool(adj_exp[a, si]) for a in explicit_policy_avail if a != si)
+                or any(int(a) in hard_avail_orig and int(b) == si for a, b in edges)
+            )
+            if (
+                dist_qs is not None
+                and bool(valid_c[si])
+                and float(dist_qs[q, si]) > rad_lim
+                and not has_explicit_far_policy_or_cozone
+            ):
+                continue
+            if (q, si) not in clause_cov_set and float(in_loop[q, si]) < -0.5 and abs(float(dir_all[q, si])) < 0.5:
+                continue
+            has_compat_evidence = (
+                over_constrained
+                or bool(same_pol[q, si])
+                or has_pos_policy_cov
+                or float(osm_corr[q, si]) > 1e-6
+                or float(ok_votes[q, si]) > 1e-6
+                or (si in coz_with_avail)
+            )
+            if not has_compat_evidence:
+                continue
+            if dom_u is not None and obs_u is not None:
+                if obs_t_q is None:
+                    obs_t_q = dom_u.obs_tuple(obs_u[q])
+                if not _is_existential_cnf_sat_cached(dom_u, obs_t_q, sch_ids[si]):
+                    continue
+            to_soften.add(si)
+
+        if to_soften:
+            new_exc[q] = _wrap_exc_or_inc_like(new_exc[q], exc_q - to_soften)
+            for si in sorted(to_soften):
+                softened.append((q, si))
+                pm_arr[q, si, 1] = 0.0
+                has_pos_cov = (
+                    float(in_loop[q, si]) > 0.5
+                    or ((q, si) in clause_cov_set)
+                    or float(dnh[q, si]) > 1e-6
+                    or float(cbnh[q, si]) > 1e-6
+                )
+                if pm_arr.shape[2] >= 4:
+                    pm_arr[q, si, 3] = 0.0 if has_pos_cov else 1.0
+
+    if softened:
+        pk_d["exc_sets"] = new_exc
+        pk_d["pol_mat"] = pm_arr
+    return softened
+
+
+def _apply_mod1_cpr1_softening_and_transition(
+    pk_in: dict[str, Any],
+    bnd_d: dict[str, Any],
+    ana: dict[str, Any],
+    *,
+    local_radius_m: float = LOCAL_NEIGHBOR_RADIUS_M,
+) -> dict[str, Any]:
+    """Apply `Mod1CpR1` (`B3a` with `R1` estate-only `cbnh` on `complete_proved` + `B4a` + `B4b` + `R2` transition `I_q`)."""
+    pk_d = dict(pk_in)
+    pk_d["exc_sets"] = list(pk_in["exc_sets"])
+    pk_d["inc_sets"] = list(pk_in["inc_sets"])
+    pk_d["site_edges_list"] = list(pk_in["site_edges_list"])
+    pk_d["rule_records"] = [dict(r) for r in pk_in["rule_records"]]
+    if "cozone_pairs" in bnd_d and bnd_d["cozone_pairs"] is not None:
+        pk_d["_public_cozone_pairs"] = set(tuple(p) for p in bnd_d["cozone_pairs"])
+
+    gp = np.asarray(bnd_d["geo_prior24"], dtype=np.float32)
+    _enforce_same_admin_exclusions_local(pk_d, gp[:, :, 9])
+    pre_pub_lifted = _apply_public_site_edges_local(
+        pk_d, bnd_d.get("public_site_edges") or (), bnd_d.get("verified_neg_exc_pairs")
+    )
+
+    sch_ids = [str(s) for s in pk_d["school_ids"]]
+    by_s = {s: i for i, s in enumerate(sch_ids)}
+    nq, ns = len(pk_d["exc_sets"]), len(sch_ids)
+    in_dist = gp[:, :, 9] > 0.5
+    in_loop = gp[:, :, 11]
+    dnh = gp[:, :, 21]
+    cbnh = gp[:, :, 22]
+    est_cbnh = np.asarray(ana["est_only_cbnh"], dtype=bool)
+
+    pos_lift_set = {(int(q), int(s)) for q, s in (bnd_d.get("verified_pos_lift_pairs") or ())} | set(
+        ana["dotless_prefix_pos_pairs"]
+    )
+    neg_exc_set = {(int(q), int(s)) for q, s in (bnd_d.get("verified_neg_exc_pairs") or ())}
+    clause_cov_set = {(int(q), int(s)) for q, s in (bnd_d.get("verified_clause_cov_pairs") or ())}
+
+    carveout_by_qg = {(int(qi), int(sg)): int(sh) for qi, sg, sh in ana["borrowed_host_carveout_pairs"]}
+    inline_tr_by_q: dict[int, set[int]] = collections.defaultdict(set)
+    for qt, st in ana["inline_transition_hits"]:
+        inline_tr_by_q[int(qt)].add(int(st))
+
+    ks_prov_only = ana["ks_provisional_only"]
+    ks_narrow = ana["ks_subscope_narrowed"]
+    ks_bnd_only = ana["ks_boundary_only_mention"]
+
+    pm = np.asarray(pk_d["pol_mat"], dtype=np.float32).copy()
+    dm = pk_d.get("decision_manifest")
+    queries_to_stratify: set[int] = set()
+    extra_lifted: list[tuple[int, int]] = []
+
+    # 1. R2: Unambiguous current-year inline transition clauses (`<EstateList>2026年暂在<Host>过渡`) -> symbolic lower-bound `I_q`
+    for q, host_set in sorted(inline_tr_by_q.items()):
+        rr = pk_d["rule_records"][q]
+        if bool(rr.get("rule_known") and rr.get("rule_school_ids")):
+            continue
+        valid_hosts = [
+            h for h in sorted(host_set)
+            if bool(in_dist[q, h]) and (q, h) not in neg_exc_set and float(dnh[q, h]) >= -0.5
+        ]
+        other_dnh_any = [
+            i for i in range(ns)
+            if i not in valid_hosts and bool(in_dist[q, i]) and float(dnh[q, i]) > 0.5
+        ]
+        if len(valid_hosts) == 1 and not other_dnh_any:
+            h_only = valid_hosts[0]
+            sid_q = str(pk_d["site_ids"][q])
+            forb_h = isinstance(dm, dict) and "forbidden" in dm and bool(np.asarray(dm["forbidden"][q], dtype=bool)[h_only])
+            dm_exc_h = (
+                isinstance(dm, dict)
+                and "checked_policy" in dm
+                and sch_ids[h_only] in set(dm["checked_policy"]["sites"].get(sid_q, {}).get("exclude", ()))
+            )
+            if not forb_h and not dm_exc_h:
+                if h_only in set(pk_d["exc_sets"][q]):
+                    pk_d["exc_sets"][q] = _wrap_exc_or_inc_like(pk_d["exc_sets"][q], set(pk_d["exc_sets"][q]) - {h_only})
+                    extra_lifted.append((q, h_only))
+                    pm[q, h_only, 1] = 0.0
+                pk_d["inc_sets"][q] = _wrap_exc_or_inc_like(pk_d["inc_sets"][q], set(pk_d["inc_sets"][q]) | {h_only})
+                pm[q, h_only, 0] = 1.0
+                if pm.shape[2] >= 4:
+                    pm[q, h_only, 3] = 0.0
+
+    # 2. Evaluate `rule_known` queries for B3a (`R1` estate-only `cbnh` on `complete_proved`), B4a, B4b, and R2 carve-out
+    for q in range(nq):
+        rr = pk_d["rule_records"][q]
+        if not (rr.get("rule_known") and rr.get("rule_school_ids")):
+            continue
+        sid_q = str(pk_d["site_ids"][q])
+        ks_list = [by_s[s] for s in rr["rule_school_ids"] if s in by_s]
+        if not ks_list:
+            continue
+        ks_set = set(ks_list)
+        is_cp = bool(rr.get("complete_proved", False))
+        is_so = bool(rr.get("superset_open", False)) or (not is_cp)
+
+        dm_inc_sids: set[str] = set()
+        if isinstance(dm, dict) and "checked_policy" in dm:
+            dm_inc_sids = set(dm["checked_policy"]["sites"].get(sid_q, {}).get("include", ()))
+
+        other_in_dist = [
+            i for i in range(ns)
+            if i not in ks_set and bool(in_dist[q, i]) and (q, i) not in neg_exc_set and float(dnh[q, i]) >= -0.5
+        ]
+        other_strict_pos = [i for i in other_in_dist if (q, i) in pos_lift_set or float(dnh[q, i]) > 0.5]
+        if is_cp:
+            other_cbnh_pos = [i for i in other_in_dist if bool(est_cbnh[q, i])]
+        else:
+            other_cbnh_pos = [i for i in other_in_dist if float(cbnh[q, i]) > 0.5]
+        other_loop_pos = [i for i in other_in_dist if float(in_loop[q, i]) > 0.5 or (q, i) in clause_cov_set]
+
+        if is_so:
+            exc_q_cur = set(pk_d["exc_sets"][q])
+            inc_q_cur = set(pk_d["inc_sets"][q]) | ks_set
+            free_cur = [i for i in range(ns) if i not in exc_q_cur and i not in inc_q_cur and bool(in_dist[q, i])]
+            if not free_cur:
+                queries_to_stratify.add(q)
+
+        demote_reasons: dict[int, str] = {}
+        promote_iq_hosts: set[int] = set()
+
+        for s_k in ks_list:
+            if sch_ids[s_k] in dm_inc_sids:
+                continue
+            s_k_strict_named = ((q, s_k) in pos_lift_set) or (float(dnh[q, s_k]) > 0.5 and (q, s_k) not in ks_prov_only)
+
+            if (q, s_k) in carveout_by_qg and not s_k_strict_named:
+                h_idx = carveout_by_qg[(q, s_k)]
+                forb_h = isinstance(dm, dict) and "forbidden" in dm and bool(np.asarray(dm["forbidden"][q], dtype=bool)[h_idx])
+                dm_exc_h = (
+                    isinstance(dm, dict)
+                    and "checked_policy" in dm
+                    and sch_ids[h_idx] in set(dm["checked_policy"]["sites"].get(sid_q, {}).get("exclude", ()))
+                )
+                if not forb_h and not dm_exc_h and (q, h_idx) not in neg_exc_set:
+                    demote_reasons[s_k] = "borrowed_carveout"
+                    promote_iq_hosts.add(h_idx)
+                    continue
+
+            reason_hit = ""
+            if (q, s_k) in neg_exc_set or float(dnh[q, s_k]) < -0.5 or float(cbnh[q, s_k]) < -0.5:
+                reason_hit = "hard_neg_hit"
+            elif (q, s_k) in ks_bnd_only:
+                reason_hit = "boundary_only_mention"
+            elif (q, s_k) in ks_narrow:
+                reason_hit = "subscope_narrow"
+            elif other_strict_pos:
+                reason_hit = "other_direct_pos_conflict"
+            elif other_cbnh_pos and not s_k_strict_named:
+                reason_hit = "other_cbnh_conflict"
+            elif (
+                other_loop_pos
+                and not s_k_strict_named
+                and float(in_loop[q, s_k]) <= 0.5
+                and (q, s_k) not in clause_cov_set
+            ):
+                reason_hit = "other_polygon_conflict"
+
+            if reason_hit:
+                demote_reasons[s_k] = reason_hit
+
+        if demote_reasons:
+            demote_schools = set(demote_reasons.keys())
+            surviving_ks = [sch_ids[s_k] for s_k in ks_list if s_k not in demote_schools]
+            rr["complete_proved"] = False
+            if surviving_ks:
+                rr["rule_school_ids"] = surviving_ks
+                rr["superset_open"] = True
+            else:
+                rr["rule_known"] = False
+                rr["rule_school_ids"] = []
+                rr["superset_open"] = False
+
+            inc_cur = (set(pk_d["inc_sets"][q]) - demote_schools) | promote_iq_hosts
+            pk_d["inc_sets"][q] = _wrap_exc_or_inc_like(pk_d["inc_sets"][q], inc_cur)
+
+            zero_sp_reasons = {"hard_neg_hit", "boundary_only_mention", "borrowed_carveout"}
+            for s_k, rsn_k in demote_reasons.items():
+                if rsn_k in zero_sp_reasons:
+                    continue
+                sp_val = 1.0 if ((q, s_k) in pos_lift_set or float(dnh[q, s_k]) > 0.5) else 0.35
+                pm[q, s_k, 2] = max(float(pm[q, s_k, 2]), sp_val)
+                if pm.shape[2] >= 4:
+                    pm[q, s_k, 3] = 0.0
+
+            for h_s in (*promote_iq_hosts, *other_strict_pos):
+                forb_h = isinstance(dm, dict) and "forbidden" in dm and bool(np.asarray(dm["forbidden"][q], dtype=bool)[h_s])
+                dm_exc_h = (
+                    isinstance(dm, dict)
+                    and "checked_policy" in dm
+                    and sch_ids[h_s] in set(dm["checked_policy"]["sites"].get(sid_q, {}).get("exclude", ()))
+                )
+                if not forb_h and not dm_exc_h and h_s in set(pk_d["exc_sets"][q]):
+                    pk_d["exc_sets"][q] = _wrap_exc_or_inc_like(pk_d["exc_sets"][q], set(pk_d["exc_sets"][q]) - {h_s})
+                    extra_lifted.append((q, h_s))
+                    pm[q, h_s, 1] = 0.0
+                pm[q, h_s, 2] = max(float(pm[q, h_s, 2]), 1.0)
+                if pm.shape[2] >= 4:
+                    pm[q, h_s, 3] = 0.0
+
+            queries_to_stratify.add(q)
+
+    pk_d["pol_mat"] = pm
+    softened_new: list[tuple[int, int]] = []
+    extra_pub: list[tuple[int, int]] = []
+    if queries_to_stratify:
+        softened_new = _stratify_unlocked_queries_inplace(
+            pk_d, bnd_d, queries_to_stratify, local_radius_m=local_radius_m
+        )
+        _enforce_same_admin_exclusions_local(pk_d, gp[:, :, 9])
+        extra_pub = _apply_public_site_edges_local(
+            pk_d, bnd_d.get("public_site_edges") or (), bnd_d.get("verified_neg_exc_pairs")
+        )
+
+    prev_soft_recs = list(pk_d.get("softened_exclusions") or ())
+    seen_soft = {(int(qr), str(sr)) for qr, sr in prev_soft_recs}
+    added_soft: list[tuple[int, str]] = []
+    for q_add, s_add in (*pre_pub_lifted, *softened_new, *extra_lifted, *extra_pub):
+        rec_pair = (int(q_add), sch_ids[int(s_add)])
+        if rec_pair not in seen_soft:
+            seen_soft.add(rec_pair)
+            added_soft.append(rec_pair)
+    if added_soft:
+        pk_d["softened_exclusions"] = [*prev_soft_recs, *added_soft]
+        pk_d["softened_exclusions_count"] = int(pk_d.get("softened_exclusions_count", len(prev_soft_recs))) + len(added_soft)
+
+    if queries_to_stratify or extra_lifted or pre_pub_lifted:
+        _synchronize_bundle_elig_local(
+            pk_d, bnd_d, gp[:, :, 9], extra_lifted_pairs=(*pre_pub_lifted, *softened_new, *extra_lifted, *extra_pub)
+        )
+
+    for ck_cache in (
+        "_feas_cache",
+        "_obs_tuple_cache",
+        "_nb_cache",
+        "_clean_unlocked_conf_view",
+        "_unlocked_conf_view",
+        "_cross_district_exc_cache",
+        "_in_dist_nb_cache",
+    ):
+        pk_d.pop(ck_cache, None)
+    return pk_d
 
 
 def reconcile_packs_with_bundles(
@@ -721,8 +1459,10 @@ def reconcile_packs_with_bundles(
     *,
     min_net_hit: float = EXACT_PUBLIC_NAMED_HIT_MIN,
     local_radius_m: float = LOCAL_NEIGHBOR_RADIUS_M,
+    enforce_cross_district_exc: bool = False,
 ) -> dict[str, int]:
-    """Reconcile and stratify `packs_map[d]` in-place from `bundles_by_d` (`geo_prior24` + explicit lift/exc/cov pairs)."""
+    """Reconcile, stratify, and apply `Mod1CpR1` rule softening & current-year transition `I_q` compilation."""
+    analyzer = get_public_district_rule_analyzer()
     counts: dict[str, int] = {}
     for d, bnd in bundles_by_d.items():
         if d in packs_map and "geo_prior24" in bnd:
@@ -731,7 +1471,23 @@ def reconcile_packs_with_bundles(
             v_neg = bnd.get("verified_neg_exc_pairs")
             v_cov = bnd.get("verified_clause_cov_pairs")
             if gp.ndim == 3 and gp.shape[2] >= 23:
-                packs_map[d] = stratify_public_exclusions(
+                bnd_sig = (
+                    gp.shape,
+                    round(float(min_net_hit), 6),
+                    round(float(local_radius_m), 3),
+                    bool(enforce_cross_district_exc),
+                    len(bnd.get("cozone_pairs") or ()),
+                    len(bnd.get("public_site_edges") or ()),
+                    -1 if v_pos is None else len(list(v_pos)),
+                    -1 if v_neg is None else len(list(v_neg)),
+                    -1 if v_cov is None else len(list(v_cov)),
+                )
+                if packs_map[d].get("_mod1_cpr1_sig") == bnd_sig:
+                    _synchronize_bundle_elig_local(packs_map[d], bnd, gp[:, :, 9])
+                    counts[d] = int(packs_map[d]["reconciled_named_exclusions_count"])
+                    continue
+
+                pk_strat = stratify_public_exclusions(
                     packs_map[d],
                     gp,
                     min_net_hit=min_net_hit,
@@ -740,7 +1496,15 @@ def reconcile_packs_with_bundles(
                     verified_pos_lift_pairs=v_pos,
                     verified_neg_exc_pairs=v_neg,
                     verified_clause_cov_pairs=v_cov,
+                    enforce_cross_district_exc=enforce_cross_district_exc,
                 )
+                ana = analyzer.get_district_analysis(str(d), pk_strat, bnd)
+                if ana is not None:
+                    pk_strat = _apply_mod1_cpr1_softening_and_transition(
+                        pk_strat, bnd, ana, local_radius_m=local_radius_m
+                    )
+                    pk_strat["_mod1_cpr1_sig"] = bnd_sig
+                packs_map[d] = pk_strat
             else:
                 packs_map[d] = reconcile_public_named_exclusions(
                     packs_map[d],
@@ -749,9 +1513,31 @@ def reconcile_packs_with_bundles(
                     min_net_hit=min_net_hit,
                     verified_pos_lift_pairs=v_pos,
                     verified_neg_exc_pairs=v_neg,
+                    enforce_cross_district_exc=enforce_cross_district_exc,
                 )
             counts[d] = int(packs_map[d]["reconciled_named_exclusions_count"])
     return counts
+
+
+def _count_raw_pool_multi_units(u_pack: dict[str, Any]) -> tuple[int, int]:
+    """Count raw multi-school anchor units in `pool_unit_mat` without deducting `inc_sets[q_u]`."""
+    pool_mat = u_pack.get("pool_unit_mat", u_pack["unit_mat"])
+    n_units = int(len(pool_mat))
+    shared_global = u_pack.get("global_shared_edges", [])
+    pool_u0 = u_pack.get("pool_unit_u0")
+    multi_units = 0
+    for u in range(n_units):
+        us = sorted(np.flatnonzero(pool_mat[u] > 0.5).tolist())
+        if len(us) >= 2:
+            if pool_u0 is not None and u < len(pool_u0) and 0 <= int(pool_u0[u]) < len(u_pack["exc_sets"]):
+                q_u = int(pool_u0[u])
+                exc_u = set(u_pack["exc_sets"][q_u]) - set(us)
+                df = discretionary_extra_schools(us, set(), exc_u, u_pack["site_edges_list"][q_u])
+            else:
+                df = discretionary_extra_schools(us, set(), set(), shared_global)
+            if df >= 1:
+                multi_units += 1
+    return multi_units, n_units
 
 
 def compute_source_empirical_regime_stats(
@@ -764,9 +1550,14 @@ def compute_source_empirical_regime_stats(
     grp_card: dict[str, list[float]] = collections.defaultdict(list)
     implicit_multi_hits = 0
     total_multi_sites = 0
+    src_pool_multi_units = 0
+    src_pool_total_units = 0
 
     for sd in sources:
         pk = packs_by_sd[sd]
+        m_u, n_u = _count_raw_pool_multi_units(pk)
+        src_pool_multi_units += m_u
+        src_pool_total_units += n_u
         sup = src_sup_by_sd[sd]
         va_idx = sup["va_idx"]
         labels = sup["labels"]
@@ -794,6 +1585,11 @@ def compute_source_empirical_regime_stats(
     pi_src_raw_multi = float(np.mean([np.mean(v) for v in grp_raw_multi.values()])) if grp_raw_multi else 0.0
     mean_src_card = float(np.mean([np.mean(v) for v in grp_card.values()])) if grp_card else 1.0
     psi_implicit = float(implicit_multi_hits / total_multi_sites) if total_multi_sites > 0 else 0.0
+    pi_pool_raw = float(src_pool_multi_units / max(1, src_pool_total_units))
+    if pi_src_raw_multi >= 0.03 and pi_pool_raw < 0.5 * pi_src_raw_multi:
+        pool_underrep = float(np.clip(1.0 - pi_pool_raw / max(pi_src_raw_multi, 1e-4), 0.0, 1.0))
+    else:
+        pool_underrep = 0.0
 
     return {
         "source_groups": len(grp_free_multi),
@@ -801,6 +1597,10 @@ def compute_source_empirical_regime_stats(
         "pi_src_raw_multi": round(pi_src_raw_multi, 6),
         "mean_src_cardinality": round(mean_src_card, 6),
         "psi_src_implicit_cozoning": round(psi_implicit, 6),
+        "src_pool_multi_units": int(src_pool_multi_units),
+        "src_pool_total_units": int(src_pool_total_units),
+        "pi_src_pool_raw_multi": round(pi_pool_raw, 6),
+        "pool_underrep": round(pool_underrep, 6),
     }
 
 
@@ -888,6 +1688,13 @@ def compute_district_pool_regime_prior(
     m0 = EMP_BAYES_POOL_PSEUDOCOUNT
     pi_dist_free = (free_multi_units + m0 * pi_src) / max(1.0, n_units + m0)
     pi_dist_clipped = float(np.clip(pi_dist_free, 1e-4, 0.98))
+    pool_underrep = float(np.clip(src_regime.get("pool_underrep", 0.0), 0.0, 1.0))
+    if pool_underrep > 0.0:
+        # When public named-estate clauses only name single schools while multi-school zones arise implicitly
+        # along boundaries (`pool_underrep > 0` on same-city sources), prevent single-school anchor selection bias
+        # from pulling `pi_dist_free_multi` down to near-zero before `L-BFGS-B` calibrates set energy.
+        pi_floor = float(np.clip(pool_underrep * max(pi_src, PI_MULTI_NEUTRAL), 1e-4, 0.98))
+        pi_dist_clipped = float(max(pi_dist_clipped, pi_floor))
 
     s_len = len(u_pack["school_ids"])
     adj_exp, _, _ = resolve_pack_cozoning_matrices(u_pack)
@@ -900,6 +1707,7 @@ def compute_district_pool_regime_prior(
         "pool_raw_free_multi_rate": round(free_multi_units / max(1, n_units), 6),
         "pi_dist_free_multi": pi_dist_clipped,
         "pi_dist_open_extra": pi_dist_clipped,
+        "pool_underrep": round(pool_underrep, 6),
         "explicit_cozoned_school_pairs": n_exp_pairs,
         "policy_explicit_share_ratio": round(pol_share_ratio, 6),
     }
