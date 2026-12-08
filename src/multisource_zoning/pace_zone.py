@@ -3241,6 +3241,7 @@ def purge_cross_district_source_supervision(
             continue
         drop_set = set(int(x) for x in drop_rows.tolist())
         s2 = dict(sup)
+        old_tr_idx = np.asarray(sup["tr_idx"], dtype=np.int64) if sup.get("tr_idx") is not None else None
         for key in ("tr_idx", "va_idx", "cal_idx"):
             if key in s2 and s2[key] is not None:
                 arr = np.asarray(s2[key], dtype=np.int64)
@@ -3250,10 +3251,24 @@ def purge_cross_district_source_supervision(
             lbl[drop_rows, :] = 0.0
             s2["labels"] = lbl
         if "bnd_pairs" in s2 and s2["bnd_pairs"] is not None:
-            bp = np.asarray(s2["bnd_pairs"])
-            if bp.ndim == 2 and len(bp) > 0:
-                keep_bp = np.array([(int(a) not in drop_set and int(b) not in drop_set) for a, b in bp], dtype=bool)
-                s2["bnd_pairs"] = bp[keep_bp]
+            bp = np.asarray(s2["bnd_pairs"], dtype=np.int32)
+            if bp.ndim == 2 and len(bp) > 0 and old_tr_idx is not None:
+                old_to_new: dict[int, int] = {}
+                new_pos = 0
+                for old_pos, site_idx in enumerate(old_tr_idx.tolist()):
+                    if int(site_idx) not in drop_set:
+                        old_to_new[old_pos] = new_pos
+                        new_pos += 1
+                remapped = [
+                    (old_to_new[int(a)], old_to_new[int(b)])
+                    for a, b in bp
+                    if int(a) in old_to_new and int(b) in old_to_new
+                ]
+                s2["bnd_pairs"] = (
+                    np.asarray(remapped, dtype=np.int32)
+                    if remapped
+                    else np.zeros((0, 2), dtype=np.int32)
+                )
         purged_sup[sd] = s2
         sids = packs_h[sd].get("site_ids", ())
         purged_map[sd] = [str(sids[r]) if r < len(sids) else str(r) for r in drop_rows.tolist()]

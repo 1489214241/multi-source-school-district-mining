@@ -236,7 +236,14 @@ def _json_sha(value: Any) -> str:
 def _view_input_sha(view_cfg: dict[str, Any], view_ckpt_dir: Path) -> str:
     compiled = REPO_ROOT / view_cfg["compiled_dir"]
     public = view_ckpt_dir / "public_bundles"
-    paths = [_SRC_DIR / "multisource_zoning" / "registry.json", public / "ref_col_meta.json"]
+    city_key = str(view_cfg["city_key"])
+    paths: list[Path] = [_SRC_DIR / "multisource_zoning" / "registry.json"]
+    if (public / "ref_col_meta.json").is_file():
+        paths.append(public / "ref_col_meta.json")
+    for district in view_cfg["districts"]:
+        pb_npz = public / f"{district}.npz"
+        if pb_npz.is_file():
+            paths.append(pb_npz)
     paths.extend(
         sorted(
             Path(m.__file__)
@@ -246,9 +253,30 @@ def _view_input_sha(view_cfg: dict[str, Any], view_ckpt_dir: Path) -> str:
     )
     if view_cfg.get("policy_cnf_path"):
         paths.append(REPO_ROOT / view_cfg["policy_cnf_path"])
+    for cat_dir in (REPO_ROOT / "data" / "tabular_catalog", REPO_ROOT / "data" / city_key / "tabular_catalog"):
+        if cat_dir.is_dir():
+            for csv_name in ("policy.csv", "schools.csv", "sites.csv"):
+                cp = cat_dir / csv_name
+                if cp.is_file():
+                    paths.append(cp)
+    raw_dir = REPO_ROOT / "data" / city_key / "raw"
+    raw_map_dir = raw_dir / "map"
+    if raw_map_dir.is_dir():
+        paths.extend(sorted(p for p in raw_map_dir.iterdir() if p.is_file()))
     for district in view_cfg["districts"]:
         paths.extend([compiled / f"{district}_pack.pkl.gz", compiled / f"{district}_neural.npz"])
-    return _json_sha([str(DEVICE), [(p.name, sha256_file(p)) for p in paths]])
+        dist_raw = raw_dir / district
+        if dist_raw.is_dir():
+            paths.extend(sorted(p for p in dist_raw.iterdir() if p.is_file()))
+    dedup_paths = list(dict.fromkeys(p.resolve() for p in paths))
+    entries = []
+    for p in dedup_paths:
+        try:
+            key = p.relative_to(REPO_ROOT.resolve()).as_posix()
+        except ValueError:
+            key = p.name
+        entries.append((key, sha256_file(p)))
+    return _json_sha([str(DEVICE), entries])
 
 
 def _fold_checkpoints(ckpt_root: Path, view_id: str, target: str, seeds: list[int]) -> dict[str, str]:
@@ -349,13 +377,24 @@ def run_view(
         )
         pub_dir = view_ckpt_dir / "public_bundles"
         fcache_dir = stage1_out / "fold_cache"
+        existing_fcaches = sorted(fcache_dir.glob(f"{view_id}_*.json")) if (resume and fcache_dir.is_dir()) else []
         has_existing_pub = (
-            resume
-            and fcache_dir.is_dir()
-            and any(fcache_dir.glob(f"{view_id}_*.json"))
+            bool(existing_fcaches)
             and (pub_dir / "ref_col_meta.json").is_file()
             and all((pub_dir / f"{d}.npz").is_file() for d in districts)
         )
+        if has_existing_pub:
+            probe_sha = _view_input_sha(view_cfg, view_ckpt_dir)
+            matched_cache = False
+            for fc in existing_fcaches:
+                try:
+                    doc = read_json(fc)
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    continue
+                if isinstance(doc, dict) and isinstance(doc.get("inputs"), dict) and doc["inputs"].get("public_and_code_sha256") == probe_sha:
+                    matched_cache = True
+                    break
+            has_existing_pub = matched_cache
         if has_existing_pub:
             bundle_shas = {"public_bundles/ref_col_meta.json": sha256_file(pub_dir / "ref_col_meta.json")}
             for d in districts:

@@ -16,6 +16,7 @@ dependencies = [
     "torch>=2.2",
     "xgboost>=2.0",
     "shapely>=2.0",
+    "pyproj>=3.6",
     "pycosat>=0.6.6",
 ]
 
@@ -30,7 +31,6 @@ dev = [
 ]
 mgeo = [
     "transformers~=4.49.0",
-    "pyproj>=3.6",
     "requests>=2.31",
     "matplotlib>=3.8",
 ]

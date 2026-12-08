@@ -1655,12 +1655,13 @@ def test_cross_district_overlap_purge_public_only() -> None:
     assert drop.tolist() == [0]
 
     orig_lbl = np.ones((4, 3), dtype=np.float32)
+    # `tr_idx` maps positions 0->site 1, 1->site 0 (dropped!), 2->site 2; `bnd_pairs` stores positions in `tr_idx`!
     src_sup = {
         "D_SRC": {
-            "tr_idx": np.array([0, 1, 2], dtype=np.int64),
+            "tr_idx": np.array([1, 0, 2], dtype=np.int64),
             "va_idx": np.array([3], dtype=np.int64),
             "labels": orig_lbl,
-            "bnd_pairs": np.array([[0, 1], [1, 2], [2, 3]], dtype=np.int32),
+            "bnd_pairs": np.array([[0, 1], [1, 2], [0, 2]], dtype=np.int32),
             "scope_mask": np.ones(3, dtype=bool),
         }
     }
@@ -1670,7 +1671,42 @@ def test_cross_district_overlap_purge_public_only() -> None:
     assert purged["D_SRC"]["va_idx"].tolist() == [3]
     assert float(purged["D_SRC"]["labels"][0].sum()) == 0.0
     assert float(orig_lbl[0].sum()) == 3.0  # Original array not mutated
-    assert purged["D_SRC"]["bnd_pairs"].tolist() == [[1, 2], [2, 3]]
+    # Old positions (0, 2) -> sites (1, 2) must remap to new positions (0, 1), strictly < len(new_tr_idx) == 2
+    assert purged["D_SRC"]["bnd_pairs"].tolist() == [[0, 1]]
+    assert int(purged["D_SRC"]["bnd_pairs"].max()) < len(purged["D_SRC"]["tr_idx"])
+
+
+def test_pyproject_requires_pyproj_and_resume_sha_tracks_raw_policy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import tomllib
+    import scripts.run_pace_zone_stage1 as st1
+
+    pyproj_doc = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    deps = pyproj_doc["project"]["dependencies"]
+    assert any(str(d).lower().startswith("pyproj") for d in deps), f"Missing pyproj in core dependencies: {deps}"
+
+    # Verify `_view_input_sha` changes when a raw policy file or tabular policy CSV changes
+    fake_root = tmp_path / "repo"
+    (fake_root / "data" / "tabular_catalog").mkdir(parents=True)
+    (fake_root / "data" / "demo" / "compiled_v13").mkdir(parents=True)
+    (fake_root / "data" / "demo" / "raw" / "D1").mkdir(parents=True)
+    (fake_root / "data" / "demo" / "raw" / "map").mkdir(parents=True)
+    ckpt_dir = tmp_path / "ckpt"
+    (ckpt_dir / "public_bundles").mkdir(parents=True)
+    (ckpt_dir / "public_bundles" / "ref_col_meta.json").write_text("{}", encoding="utf-8")
+    (ckpt_dir / "public_bundles" / "D1.npz").write_bytes(b"npz")
+    (fake_root / "data" / "tabular_catalog" / "policy.csv").write_text("a,b\n1,2\n", encoding="utf-8")
+    (fake_root / "data" / "demo" / "compiled_v13" / "D1_pack.pkl.gz").write_bytes(b"pk")
+    (fake_root / "data" / "demo" / "compiled_v13" / "D1_neural.npz").write_bytes(b"nu")
+    raw_pol = fake_root / "data" / "demo" / "raw" / "D1" / "policy.json"
+    raw_pol.write_text('{"clause": "v1"}', encoding="utf-8")
+    (fake_root / "data" / "demo" / "raw" / "map" / "osm_lines.pkl").write_bytes(b"osm")
+
+    monkeypatch.setattr(st1, "REPO_ROOT", fake_root)
+    vcfg = {"city_key": "demo", "compiled_dir": "data/demo/compiled_v13", "districts": ["D1"]}
+    sha1 = st1._view_input_sha(vcfg, ckpt_dir)
+    raw_pol.write_text('{"clause": "v2"}', encoding="utf-8")
+    sha2 = st1._view_input_sha(vcfg, ckpt_dir)
+    assert sha1 != sha2, "_view_input_sha must invalidate resume cache when raw policy changes"
 
 
 def test_pool_underrep_neighbor_vote_and_pi_free_q_consistency() -> None:
